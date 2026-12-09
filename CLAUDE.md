@@ -1,0 +1,29 @@
+# Kyle's 3rd Leg: notes for Claude
+
+The website for Josh's 10-team fantasy league (ESPN league 1870538635, private). It's hosted on GitHub Pages. `README.md` describes every file in detail; this file covers what to keep in mind when changing things.
+
+## How it fits together
+- `index.html` is the whole site: markup, styles, script, and the hand-entered 2021–2025 history.
+- `scripts/update.py` runs daily through `.github/workflows/update.yml`. It pulls the season from ESPN and writes `data/<season>.json` and `data/articles/<season>.json`, and Claude writes the recaps through the API.
+- `setup/update.yml` is a copy of the workflow. Keep the two identical.
+- Editable content lives in `managers.json`, `league.json`, `rules.json` and `ledger/*.json`. One stray comma or quote stops that file from loading, so check JSON after editing (`python3 -m json.tool FILE`).
+
+## Rules
+- **Never hand-edit `data/`.** The league bot overwrites it every run. To change how something is written, change `update.py`.
+- **Prompt edits cost money.** Changing `RECAP_STYLE`, `ARTICLE_STYLE` or `DRAFT_STYLE` changes its style ID, so the next run rewrites every saved recap, article or draft blurb. Tell Josh before changing a prompt.
+- **2021–2025 history is final.** It came from the limited records ESPN showed after it absorbed NFL.com: final standings only (team name, record, place, playoffs). There is no other source. Never estimate, infer or fill in missing history; pre-2026 points, games, head-to-head and drafts stay marked as unavailable.
+- **Manager IDs** are the lowercase first names in `managers.json` (`josh`, `brett`, `kyle`, `brandon`, `keith`, `brad`, `reis`, `noah`, `tyler`, `cody`; former: `dylan`, `twan`). Josh's team is OMM. Brett is the commissioner.
+- **Secrets stay out of the repo:** ESPN cookies, the Anthropic key, the Supabase service role key and the forum passcode. The forum's publishable key in `index.html` is fine.
+
+## Writing style for anything Claude writes on the site
+- Cover the league the way ESPN or The Athletic covers the NFL: real recaps with the score, key performers, the deciding lineup call, and standings impact. A dry, witty line is fine. Roasts are not.
+- Treat every manager the same. No one gets singled out for extra heat.
+- Team names are only names. Don't use them as material for jokes.
+- Never blame a manager for benching a player who was on bye, injured, suspended or inactive. Each player's `status` field (`bye`, `out`, or an ESPN injury tag) exists for this. Only call a lineup decision bad when the benched player was available and outscored the starter.
+- Use only facts in the data. No invented injuries, trades, quotes or history.
+
+## Checking changes
+- Python: `python3 -m py_compile scripts/update.py`. The script needs ESPN secrets to really run, so test prompt changes by calling the helpers with sample data and a stubbed `ask_claude`.
+- After a change goes live, Josh can run it right away from Actions > Daily ESPN update > Run workflow.
+- If the update fails with an ESPN error, the cookies have probably expired. Josh copies fresh `espn_s2` and `SWID` values into the repository secrets.
+- Commit straight to `main` once Josh has approved the change.
