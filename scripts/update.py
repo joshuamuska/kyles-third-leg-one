@@ -7,9 +7,9 @@ written by Claude; without it, the script writes its own short recaps.
 Saved Claude recaps are reused, so daily runs only call Claude for newly
 finished games or games whose score changed (ESPN stat corrections).
 Each finished week also gets power rankings and a Claude-written roundup article
-in data/articles/<season>.json. Those are written once and never redone.
+in data/articles/<season>.json. Those are written once, and redone only when the article style changes.
 It also saves the league settings (for the Rules page) and the draft with each pick's
-points so far; Claude's draft-grade roasts are rewritten at most once per NFL week.
+points so far; Claude's draft-grade blurbs are rewritten at most once per NFL week.
 Each finished week gets its weekly awards (high score, lucky win and so on) for the manager
 pages, and each season keeps its roster straight out of the draft and its final roster.
 """
@@ -134,22 +134,24 @@ def auto_recap(m, week_hi, week_lo):
 
 
 RECAP_STYLE = (
-    "Write a recap of this fantasy football matchup for a friends' league website. "
-    "3 to 5 sentences, plain text, no headline. These are close friends who love roasting each "
-    "other, so be ruthless: savage, specific trash talk about bad lineup calls, benched points, "
-    "blowouts, and lucky wins. Even the winner gets roasted for something. Keep it PG-13: "
-    "no slurs, nothing about race, religion, sexuality, family or health, and no explicit "
-    "sexual content. Use only facts in the data; don't invent injuries, trades or history. "
-    "Refer to people by manager name."
-)
-TARGETS_NOTE = (
-    " {names} {verb} in this game and {gets} extra heat no matter how it went: if they won, "
-    "make it sound like luck or an embarrassment anyway; if they lost, bury them."
+    "You are a staff writer for this friends' fantasy football league's website, which covers the league "
+    "the way ESPN or The Athletic covers the NFL. Write the game recap for this matchup: 4 to 6 sentences, "
+    "plain text, no headline. Open with the result, the final score and the margin. Then cover who carried "
+    "the winner, what went wrong for the loser, the lineup decision that swung the game if there was one, "
+    "and what the result means for both teams' records. "
+    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
+    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
+    "every manager the same. Refer to people by manager name, and use team names only as names, never "
+    "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
+    "Player availability: a player may have a status. \"bye\" means his NFL team didn't play that week; "
+    "\"out\" means he wasn't expected to play (injured, suspended or inactive); anything else is his ESPN "
+    "injury designation. Never criticize a manager for benching a player who was on bye, out, suspended or "
+    "injured. Only call something a bad lineup decision when the benched player was available and outscored "
+    "the starter he could have replaced. If a starter was out, mention it plainly, without blame."
 )
 # Saved Claude recaps are only reused when they were written with this exact style,
 # so editing the prompt above rewrites every recap on the next run.
-ROAST_TARGETS = ("keith", "brad")
-RECAP_STYLE_ID = hashlib.md5((RECAP_STYLE + TARGETS_NOTE + ",".join(ROAST_TARGETS)).encode()).hexdigest()[:10]
+RECAP_STYLE_ID = hashlib.md5(RECAP_STYLE.encode()).hexdigest()[:10]
 
 
 def ask_claude(prompt, label, max_tokens=1500):
@@ -188,27 +190,27 @@ def ask_claude(prompt, label, max_tokens=1500):
     return None
 
 
-def ai_recap(m, week, fallback):
+def ai_recap(m, week, fallback, records=None):
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
-    targets = [MANAGERS[s["manager"]][0] for s in (m["home"], m["away"])
-               if s.get("manager") in ROAST_TARGETS]
+    records = records or {}
+
+    def rec(s):
+        r = records.get(s["espnId"])
+        return r and f"{r['w']}-{r['l']}" + (f"-{r['t']}" if r["t"] else "")
+
     facts = {
         "week": week,
         "playoff_game": m["playoff"],
         "teams": [
             {"manager": who(s), "team_name": s["name"], "score": s["score"],
+             "record_after_this_game": None if m["playoff"] else rec(s),
              "starters": s["starters"], "bench": s["bench"]}
             for s in (m["home"], m["away"])
         ],
         "notes": fallback,
     }
-    prompt = RECAP_STYLE
-    if targets:
-        prompt += TARGETS_NOTE.format(names=" and ".join(targets),
-                                      verb="both play" if len(targets) > 1 else "plays",
-                                      gets="get" if len(targets) > 1 else "gets")
-    prompt += "\n\n" + json.dumps(facts)
+    prompt = RECAP_STYLE + "\n\n" + json.dumps(facts)
     return ask_claude(prompt, f"recap for {m['key']}")
 
 
@@ -278,21 +280,28 @@ def power_rankings(weeks, upto, prev):
 
 
 ARTICLE_STYLE = (
-    "You write the weekly front-page roundup for a friends' fantasy football league website. "
-    "Using the data below, write a league-wide article about this week: the biggest stories, "
-    "blowouts, close games, bad lineup decisions (points left on the bench), and how the standings "
-    "and power rankings moved. Then write a one-sentence roast for every team in the power rankings. "
-    "These are close friends who love roasting each other, so be ruthless: savage, specific trash "
-    "talk. Even the winners get roasted for something. Keep it PG-13: no slurs, nothing about race, "
-    "religion, sexuality, family or health, and no explicit sexual content. Use only facts in the "
-    "data; don't invent injuries, trades or history. Refer to people by manager name. "
-    "{names} get extra heat in the article and their roasts no matter how their week went: if they "
-    "won, make it sound like luck or an embarrassment anyway; if they lost, bury them.\n\n"
-    "Reply with only a JSON object, no other text:\n"
-    '{{"headline": "short and punchy, under 12 words", "subtitle": "one line", '
-    '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {{"<team id>": "one sentence"}}}}\n'
-    "Include a roast for every team id in power_rankings."
+    "You write the weekly front-page roundup for this friends' fantasy football league's website, which "
+    "covers the league the way ESPN or The Athletic covers the NFL. Using the data below, write a "
+    "league-wide article about this week: the biggest stories, standout performances, blowouts and close "
+    "games, lineup decisions that cost someone a win, and how the standings, playoff picture and power "
+    "rankings moved. Then write a one-sentence power-rankings blurb for every team: why it sits where it "
+    "does and what to watch next. "
+    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
+    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
+    "every manager the same. Refer to people by manager name, and use team names only as names, never "
+    "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
+    "Player availability: a player may have a status. \"bye\" means his NFL team didn't play that week; "
+    "\"out\" means he wasn't expected to play (injured, suspended or inactive); anything else is his ESPN "
+    "injury designation. Never criticize a manager for benching a player who was on bye, out, suspended or "
+    "injured. Only call something a bad lineup decision when the benched player was available and outscored "
+    "the starter he could have replaced. If a starter was out, mention it plainly, without blame. "
+    "\n\nReply with only a JSON object, no other text:\n"
+    '{"headline": "short and sharp, under 12 words", "subtitle": "one line", '
+    '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {"<team id>": "one sentence"}}\n'
+    "Include a blurb in \"roasts\" for every team id in power_rankings."
 )
+# Weekly articles written with an older style are rewritten once on the next run.
+ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
 
 
 def ai_article(wk, weeks, rankings):
@@ -311,6 +320,8 @@ def ai_article(wk, weeks, rankings):
                 "best_starters": [f"{p['name']} ({p['pos']}) {p['pts']}" for p in top[:2]],
                 "worst_starter": f"{top[-1]['name']} ({top[-1]['pos']}) {top[-1]['pts']}" if top else None,
                 "bench_points": round(sum(p["pts"] for p in s["bench"] if p["slot"] != "IR"), 2),
+                "starters_who_were_out": [f"{p['name']} ({p['status']})" for p in s["starters"]
+                                          if p.get("status")] or None,
                 "worst_lineup_call": swap and {
                     "benched": f"{swap[1]['name']} {swap[1]['pts']}",
                     "started_instead": f"{swap[2]['name']} {swap[2]['pts']}",
@@ -338,8 +349,7 @@ def ai_article(wk, weeks, rankings):
                             "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
                             "all_play_record": "-".join(map(str, r["allPlay"]))} for r in rankings],
     }
-    targets = " and ".join(MANAGERS[t][0] for t in ROAST_TARGETS)
-    prompt = ARTICLE_STYLE.format(names=targets) + "\n\n" + json.dumps(facts)
+    prompt = ARTICLE_STYLE + "\n\n" + json.dumps(facts)
     text = ask_claude(prompt, f"week {n} article", max_tokens=6000)
     if not text:
         return None
@@ -354,13 +364,14 @@ def ai_article(wk, weeks, rankings):
         print(f"::warning::Claude's week {n} article couldn't be used ({e}); it will try again next run.")
         return None
     return {"headline": str(got["headline"]).strip(), "subtitle": str(got.get("subtitle") or "").strip(),
-            "paragraphs": paragraphs, "roasts": roasts, "by": "claude",
+            "paragraphs": paragraphs, "roasts": roasts, "by": "claude", "style": ARTICLE_STYLE_ID,
             "written": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")}
 
 
 def update_articles(season, weeks):
     """Power rankings and Claude's roundup for each finished week, saved to data/articles/.
-    Both are written once per week and never redone, so reruns don't spend API credits."""
+    Both are written once per week and redone only when ARTICLE_STYLE changes, so reruns don't
+    spend API credits."""
     path = ROOT / "data" / "articles" / f"{season}.json"
     saved = {}
     if path.exists():
@@ -383,7 +394,8 @@ def update_articles(season, weeks):
         if not entry:
             entry = saved[wk["week"]] = {"week": wk["week"], "rankings": power_rankings(weeks, wk["week"], prev)}
             save()
-        if not entry.get("headline"):
+        if not entry.get("headline") or entry.get("style") != ARTICLE_STYLE_ID:
+            # Old-style articles stay up until a rewrite succeeds.
             got = ai_article(wk, weeks, entry["rankings"])
             if got:
                 entry.update(got)
@@ -686,19 +698,19 @@ def draft_rows(league, by_id, last_week):
 
 
 DRAFT_STYLE = (
-    "You write the draft report card for a friends' fantasy football league website. Each team's draft "
-    "has a letter grade based on the fantasy points its picks have scored so far this season (week {week}). "
-    "Write a one-sentence roast of every team's draft, using its grade, its best and worst picks, and "
-    "players it already gave up on (kept: false means the player is no longer on that team). "
-    "These are close friends who love roasting each other, so be ruthless: savage, specific trash talk. "
-    "Even the A+ drafts get roasted for something. Keep it PG-13: no slurs, nothing about race, religion, "
-    "sexuality, family or health, and no explicit sexual content. Use only facts in the data; don't "
-    "invent injuries, trades or history. Refer to people by manager name. {names} get extra heat no "
-    "matter how their draft went.\n\n"
-    "Reply with only a JSON object, no other text: {{\"<team id>\": \"one sentence\"}}, with an entry "
+    "You write the draft report card for this friends' fantasy football league's website, which covers the "
+    "league the way ESPN or The Athletic covers the NFL. Each team's draft has a letter grade based on the "
+    "fantasy points its picks have scored so far this season (week {week}). Write a one-sentence analysis "
+    "of every team's draft, using its grade, its best and worst picks, and players it already moved on from "
+    "(kept: false means the player is no longer on that team). "
+    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
+    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
+    "every manager the same. Refer to people by manager name, and use team names only as names, never "
+    "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
+    "\n\nReply with only a JSON object, no other text: {{\"<team id>\": \"one sentence\"}}, with an entry "
     "for every team id."
 )
-DRAFT_STYLE_ID = hashlib.md5((DRAFT_STYLE + ",".join(ROAST_TARGETS)).encode()).hexdigest()[:10]
+DRAFT_STYLE_ID = hashlib.md5(DRAFT_STYLE.encode()).hexdigest()[:10]
 
 
 def draft_roasts(draft, by_id, week):
@@ -718,8 +730,7 @@ def draft_roasts(draft, by_id, week):
               "best_pick": line(pick[t["best"]]), "worst_early_pick": line(pick[t["worst"]]),
               "picks": [line(p) for p in draft["picks"] if p["espnId"] == t["espnId"]]}
              for t in draft["teams"]]
-    targets = " and ".join(MANAGERS[t][0] for t in ROAST_TARGETS)
-    text = ask_claude(DRAFT_STYLE.format(week=week, names=targets) + "\n\n" + json.dumps(facts),
+    text = ask_claude(DRAFT_STYLE.format(week=week) + "\n\n" + json.dumps(facts),
                       "draft roasts", max_tokens=3000)
     if not text:
         return None
@@ -892,7 +903,18 @@ def main():
         except Exception:
             pass
 
-    def side(team, score, lineup):
+    def status(p, latest):
+        """Why a player didn't play: bye, out (ESPN projected him for 0), or his injury tag.
+        ESPN only gives today's injury tag, so it's used only for the most recent week."""
+        injury = getattr(p, "injuryStatus", None)
+        tag = None if injury in INJURY_OK else str(injury).replace("_", " ").lower()
+        if getattr(p, "on_bye_week", False):
+            return "bye"
+        if not (p.projected_points or 0) and not (p.points or 0):
+            return tag if latest and tag else "out"
+        return tag if latest else None
+
+    def side(team, score, lineup, latest=False):
         tid = getattr(team, "team_id", team)
         info = by_id.get(tid, {})
         starters, bench = [], []
@@ -900,6 +922,9 @@ def main():
             row = {"id": p.playerId, "name": p.name, "pos": p.position, "nfl": nfl_team(p),
                    "slot": p.slot_position, "pts": round(p.points or 0, 2),
                    "proj": round(p.projected_points or 0, 2)}
+            st = status(p, latest)
+            if st:
+                row["status"] = st
             (bench if p.slot_position in BENCH_SLOTS else starters).append(row)
         return {"espnId": tid, "manager": info.get("manager"), "name": info.get("name"),
                 "score": round(score or 0, 2), "starters": starters, "bench": bench}
@@ -911,8 +936,9 @@ def main():
         for b in league.box_scores(wk, player_team_cache=cache):
             if not b.home_team or not b.away_team:
                 continue  # bye week
-            h = side(b.home_team, b.home_score, b.home_lineup)
-            a = side(b.away_team, b.away_score, b.away_lineup)
+            latest = wk >= current - 1
+            h = side(b.home_team, b.home_score, b.home_lineup, latest)
+            a = side(b.away_team, b.away_score, b.away_lineup, latest)
             ids = sorted([h["espnId"], a["espnId"]])
             matchups.append({"key": f"{season}-{wk}-{ids[0]}-{ids[1]}", "home": h, "away": a,
                              "playoff": b.is_playoff, "type": b.matchup_type, "final": done})
@@ -920,6 +946,7 @@ def main():
             continue
         scores = [s["score"] for m in matchups for s in (m["home"], m["away"])]
         hi, lo = max(scores), min(scores)
+        records = records_through(weeks + [{"week": wk, "final": True, "matchups": matchups}], wk)
         for m in matchups:
             if not done:
                 m["recap"] = None
@@ -933,7 +960,7 @@ def main():
                     and prev["away"]["score"] == m["away"]["score"]):
                 m["recap"], m["recapBy"], m["recapStyle"] = prev["recap"], "claude", RECAP_STYLE_ID
                 continue
-            text = ai_recap(m, wk, base)
+            text = ai_recap(m, wk, base, records)
             if text:
                 m["recap"], m["recapBy"], m["recapStyle"] = text, "claude", RECAP_STYLE_ID
             elif (prev and prev.get("recapBy") == "claude"
