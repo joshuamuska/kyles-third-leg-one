@@ -211,7 +211,7 @@ def ai_recap(m, week, fallback, records=None):
         "notes": fallback,
     }
     prompt = RECAP_STYLE + "\n\n" + json.dumps(facts)
-    return ask_claude(prompt, f"recap for {m['key']}")
+    return ask_claude(prompt, f"recap for {m['key']}", max_tokens=2500)
 
 
 def records_through(weeks, upto):
