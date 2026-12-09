@@ -15,7 +15,8 @@ The website for Josh's 10-team fantasy league (ESPN league 1870538635, private).
 - **Manager IDs** are the lowercase first names in `managers.json` (`josh`, `brett`, `kyle`, `brandon`, `keith`, `brad`, `reis`, `noah`, `tyler`, `cody`; former: `dylan`, `twan`). Josh's team is OMM. Brett is the commissioner.
 - **Secrets stay out of the repo:** ESPN cookies, the Anthropic key, the Supabase service role key and the forum passcode. The forum's publishable key in `index.html` is fine.
 
-## Writing style for anything Claude writes on the site
+## Writing style for recaps, weekly articles and blurbs
+- These rules cover what `update.py` asks Claude to write. The hand-written manager bios (`managers.json`) and rivalry descriptions (`ledger/rivalries.json`) keep their light roast tone on purpose; leave it alone.
 - Cover the league the way ESPN or The Athletic covers the NFL: real recaps with the score, key performers, the deciding lineup call, and standings impact. A dry, witty line is fine. Roasts are not.
 - Treat every manager the same. No one gets singled out for extra heat.
 - Team names are only names. Don't use them as material for jokes.
