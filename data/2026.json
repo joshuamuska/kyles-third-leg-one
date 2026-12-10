@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-09T04:17+00:00",
+ "updated": "2026-12-10T04:51+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -21503,8 +21503,7 @@
         "nfl": "NE",
         "slot": "RB/WR/TE",
         "pts": 12.6,
-        "proj": 6.68,
-        "status": "questionable"
+        "proj": 6.68
        },
        {
         "id": 4869645,
@@ -21655,7 +21654,8 @@
         "nfl": "NYG",
         "slot": "RB/WR/TE",
         "pts": 4.7,
-        "proj": 15.5
+        "proj": 15.5,
+        "status": "questionable"
        },
        {
         "id": 4685472,
@@ -21673,7 +21673,8 @@
         "nfl": "CIN",
         "slot": "QB",
         "pts": 10.24,
-        "proj": 19.14
+        "proj": 19.14,
+        "status": "questionable"
        },
        {
         "id": 2976212,
@@ -21847,7 +21848,8 @@
         "nfl": "CLE",
         "slot": "WR",
         "pts": 17.4,
-        "proj": 9.24
+        "proj": 9.24,
+        "status": "questionable"
        },
        {
         "id": -16014,
@@ -21933,7 +21935,8 @@
         "nfl": "CAR",
         "slot": "BE",
         "pts": 12.1,
-        "proj": 6.66
+        "proj": 6.66,
+        "status": "questionable"
        },
        {
         "id": 4242335,
@@ -21978,7 +21981,8 @@
         "nfl": "CHI",
         "slot": "RB",
         "pts": 3.5,
-        "proj": 14.02
+        "proj": 14.02,
+        "status": "questionable"
        },
        {
         "id": 4360310,
@@ -22081,7 +22085,8 @@
         "nfl": "CLE",
         "slot": "BE",
         "pts": 11.1,
-        "proj": 9.68
+        "proj": 9.68,
+        "status": "questionable"
        },
        {
         "id": 4832955,
@@ -22359,7 +22364,8 @@
         "nfl": "GB",
         "slot": "WR",
         "pts": 20.3,
-        "proj": 14.68
+        "proj": 14.68,
+        "status": "questionable"
        },
        {
         "id": 4569987,
@@ -22435,7 +22441,7 @@
         "slot": "IR",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "injury reserve"
        },
        {
         "id": 4688813,
@@ -22462,7 +22468,8 @@
         "nfl": "CLE",
         "slot": "BE",
         "pts": 2.9,
-        "proj": 9.27
+        "proj": 9.27,
+        "status": "questionable"
        },
        {
         "id": -16023,
@@ -22516,7 +22523,8 @@
         "nfl": "GB",
         "slot": "RB",
         "pts": 10.7,
-        "proj": 13.55
+        "proj": 13.55,
+        "status": "questionable"
        },
        {
         "id": 3915416,
@@ -22588,7 +22596,8 @@
         "nfl": "SF",
         "slot": "WR",
         "pts": 9.4,
-        "proj": 14.77
+        "proj": 14.77,
+        "status": "questionable"
        },
        {
         "id": 4035538,
@@ -22597,7 +22606,8 @@
         "nfl": "HOU",
         "slot": "RB",
         "pts": 7.9,
-        "proj": 8.97
+        "proj": 8.97,
+        "status": "injury reserve"
        }
       ],
       "bench": [
@@ -22637,7 +22647,8 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 6.5,
-        "proj": 7.72
+        "proj": 7.72,
+        "status": "questionable"
        },
        {
         "id": 4689114,
@@ -22720,7 +22731,8 @@
         "nfl": "ATL",
         "slot": "TE",
         "pts": 7.4,
-        "proj": 8.51
+        "proj": 8.51,
+        "status": "questionable"
        },
        {
         "id": 4431611,
@@ -22729,8 +22741,7 @@
         "nfl": "CHI",
         "slot": "QB",
         "pts": 21.16,
-        "proj": 14.36,
-        "status": "questionable"
+        "proj": 14.36
        },
        {
         "id": 4685278,
@@ -22833,8 +22844,7 @@
         "nfl": "LAR",
         "slot": "BE",
         "pts": 10.24,
-        "proj": 12.01,
-        "status": "questionable"
+        "proj": 12.01
        },
        {
         "id": 3117256,
@@ -22888,7 +22898,8 @@
         "nfl": "PHI",
         "slot": "RB/WR/TE",
         "pts": 16.0,
-        "proj": 16.75
+        "proj": 16.75,
+        "status": "questionable"
        },
        {
         "id": 4685702,
@@ -22897,7 +22908,8 @@
         "nfl": "CLE",
         "slot": "RB",
         "pts": 10.4,
-        "proj": 11.49
+        "proj": 11.49,
+        "status": "questionable"
        },
        {
         "id": 4701936,
@@ -22906,7 +22918,8 @@
         "nfl": "GB",
         "slot": "WR",
         "pts": 25.6,
-        "proj": 16.05
+        "proj": 16.05,
+        "status": "questionable"
        },
        {
         "id": 4426385,
@@ -23262,7 +23275,8 @@
         "nfl": "NYG",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 13.8
+        "proj": 13.8,
+        "status": "questionable"
        },
        {
         "id": 4685472,
@@ -23274,22 +23288,23 @@
         "proj": 14.77
        },
        {
+        "id": 4431299,
+        "name": "Rome Odunze",
+        "pos": "WR",
+        "nfl": "CHI",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 12.86
+       },
+       {
         "id": 3915511,
         "name": "Joe Burrow",
         "pos": "QB",
         "nfl": "CIN",
         "slot": "QB",
         "pts": 0,
-        "proj": 18.57
-       },
-       {
-        "id": 2976212,
-        "name": "Stefon Diggs",
-        "pos": "WR",
-        "nfl": "WSH",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 10.54
+        "proj": 18.57,
+        "status": "questionable"
        },
        {
         "id": 4567104,
@@ -23319,33 +23334,24 @@
         "proj": 18.68
        },
        {
-        "id": -16002,
-        "name": "Bills D/ST",
+        "id": -16005,
+        "name": "Browns D/ST",
         "pos": "D/ST",
-        "nfl": "BUF",
+        "nfl": "CLE",
         "slot": "D/ST",
         "pts": 0,
-        "proj": 5.84
+        "proj": 7.14
        }
       ],
       "bench": [
        {
-        "id": 4431299,
-        "name": "Rome Odunze",
+        "id": 2976212,
+        "name": "Stefon Diggs",
         "pos": "WR",
-        "nfl": "CHI",
+        "nfl": "WSH",
         "slot": "BE",
         "pts": 0,
-        "proj": 12.86
-       },
-       {
-        "id": 4678008,
-        "name": "Jonathon Brooks",
-        "pos": "RB",
-        "nfl": "CAR",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 5.35
+        "proj": 10.54
        },
        {
         "id": 4711533,
@@ -23377,13 +23383,23 @@
         "status": "out"
        },
        {
-        "id": 4879194,
-        "name": "Josh Cameron",
-        "pos": "WR",
-        "nfl": "JAX",
+        "id": 3116385,
+        "name": "Joe Mixon",
+        "pos": "RB",
+        "nfl": "FA",
         "slot": "BE",
         "pts": 0,
-        "proj": 5.39
+        "proj": 0,
+        "status": "bye"
+       },
+       {
+        "id": 4912274,
+        "name": "Sione Vaki",
+        "pos": "RB",
+        "nfl": "DET",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 2.6
        }
       ]
      },
@@ -23418,7 +23434,8 @@
         "nfl": "CHI",
         "slot": "RB",
         "pts": 0,
-        "proj": 15.25
+        "proj": 15.25,
+        "status": "questionable"
        },
        {
         "id": 4432620,
@@ -23464,7 +23481,8 @@
         "nfl": "CLE",
         "slot": "TE",
         "pts": 0,
-        "proj": 10.79
+        "proj": 10.78,
+        "status": "questionable"
        },
        {
         "id": 3150744,
@@ -23535,15 +23553,6 @@
         "status": "injury reserve"
        },
        {
-        "id": 4362619,
-        "name": "Chris Rodriguez Jr.",
-        "pos": "RB",
-        "nfl": "JAX",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 4.26
-       },
-       {
         "id": 3116389,
         "name": "Samaje Perine",
         "pos": "RB",
@@ -23553,22 +23562,33 @@
         "proj": 7.86
        },
        {
-        "id": -16009,
-        "name": "Packers D/ST",
-        "pos": "D/ST",
-        "nfl": "GB",
+        "id": 4887558,
+        "name": "Emanuel Wilson",
+        "pos": "RB",
+        "nfl": "SEA",
         "slot": "BE",
         "pts": 0,
-        "proj": 3.93
+        "proj": 8.03,
+        "status": "questionable"
        },
        {
-        "id": 4682648,
-        "name": "Malachi Fields",
+        "id": 4600981,
+        "name": "Pat Bryant",
         "pos": "WR",
-        "nfl": "NYG",
+        "nfl": "DEN",
         "slot": "BE",
         "pts": 0,
-        "proj": 9.49
+        "proj": 9.8
+       },
+       {
+        "id": 4241985,
+        "name": "J.K. Dobbins",
+        "pos": "RB",
+        "nfl": "DEN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 0,
+        "status": "out"
        }
       ]
      },
@@ -23620,7 +23640,8 @@
         "nfl": "GB",
         "slot": "WR",
         "pts": 0,
-        "proj": 14.34
+        "proj": 14.34,
+        "status": "questionable"
        },
        {
         "id": 4569987,
@@ -23656,7 +23677,7 @@
         "nfl": "SF",
         "slot": "QB",
         "pts": 0,
-        "proj": 20.0
+        "proj": 19.99
        },
        {
         "id": 4689936,
@@ -23668,13 +23689,13 @@
         "proj": 11.08
        },
        {
-        "id": -16027,
-        "name": "Buccaneers D/ST",
+        "id": -16003,
+        "name": "Bears D/ST",
         "pos": "D/ST",
-        "nfl": "TB",
+        "nfl": "CHI",
         "slot": "D/ST",
         "pts": 0,
-        "proj": 6.18
+        "proj": 8.24
        }
       ],
       "bench": [
@@ -23696,7 +23717,7 @@
         "slot": "IR",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "injury reserve"
        },
        {
         "id": 4572680,
@@ -23723,7 +23744,8 @@
         "nfl": "CLE",
         "slot": "BE",
         "pts": 0,
-        "proj": 10.99
+        "proj": 10.97,
+        "status": "questionable"
        },
        {
         "id": -16023,
@@ -23768,7 +23790,7 @@
         "nfl": "ATL",
         "slot": "WR",
         "pts": 0,
-        "proj": 13.43
+        "proj": 13.45
        },
        {
         "id": 4702555,
@@ -23777,7 +23799,7 @@
         "nfl": "DEN",
         "slot": "RB",
         "pts": 0,
-        "proj": 16.54
+        "proj": 16.53
        },
        {
         "id": 15847,
@@ -23804,8 +23826,7 @@
         "nfl": "NE",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 8.28,
-        "status": "questionable"
+        "proj": 8.28
        },
        {
         "id": 4869645,
@@ -23823,7 +23844,7 @@
         "nfl": "HOU",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 13.96
+        "proj": 14.02
        },
        {
         "id": -16028,
@@ -23936,14 +23957,13 @@
       "score": 0,
       "starters": [
        {
-        "id": 4430737,
-        "name": "Kyren Williams",
+        "id": 3043078,
+        "name": "Derrick Henry",
         "pos": "RB",
-        "nfl": "LAR",
+        "nfl": "BAL",
         "slot": "RB",
         "pts": 0,
-        "proj": 12.18,
-        "status": "questionable"
+        "proj": 16.56
        },
        {
         "id": 4685382,
@@ -23970,7 +23990,8 @@
         "nfl": "ATL",
         "slot": "TE",
         "pts": 0,
-        "proj": 7.11
+        "proj": 7.12,
+        "status": "questionable"
        },
        {
         "id": 4431611,
@@ -23979,8 +24000,7 @@
         "nfl": "CHI",
         "slot": "QB",
         "pts": 0,
-        "proj": 18.77,
-        "status": "questionable"
+        "proj": 18.78
        },
        {
         "id": 4685278,
@@ -23989,7 +24009,7 @@
         "nfl": "CHI",
         "slot": "WR",
         "pts": 0,
-        "proj": 12.59
+        "proj": 12.58
        },
        {
         "id": 4241416,
@@ -24030,13 +24050,14 @@
       ],
       "bench": [
        {
-        "id": 3043078,
-        "name": "Derrick Henry",
+        "id": 4430737,
+        "name": "Kyren Williams",
         "pos": "RB",
-        "nfl": "BAL",
+        "nfl": "LAR",
         "slot": "BE",
         "pts": 0,
-        "proj": 16.56
+        "proj": 12.18,
+        "status": "questionable"
        },
        {
         "id": 3121422,
@@ -24055,7 +24076,7 @@
         "nfl": "PIT",
         "slot": "BE",
         "pts": 0,
-        "proj": 9.89
+        "proj": 9.9
        },
        {
         "id": 4870795,
@@ -24073,7 +24094,7 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 0,
-        "proj": 8.35
+        "proj": 10.23
        },
        {
         "id": 12483,
@@ -24082,17 +24103,16 @@
         "nfl": "LAR",
         "slot": "BE",
         "pts": 0,
-        "proj": 12.67,
-        "status": "questionable"
+        "proj": 12.67
        },
        {
-        "id": 3117256,
-        "name": "Dalton Schultz",
-        "pos": "TE",
-        "nfl": "HOU",
+        "id": 15818,
+        "name": "Keenan Allen",
+        "pos": "WR",
+        "nfl": "SF",
         "slot": "BE",
         "pts": 0,
-        "proj": 5.27
+        "proj": 8.39
        }
       ]
      },
@@ -24109,7 +24129,7 @@
         "nfl": "ATL",
         "slot": "RB",
         "pts": 0,
-        "proj": 17.96
+        "proj": 17.99
        },
        {
         "id": 4569618,
@@ -24154,7 +24174,8 @@
         "nfl": "CLE",
         "slot": "WR",
         "pts": 0,
-        "proj": 11.69
+        "proj": 11.67,
+        "status": "questionable"
        },
        {
         "id": 4242335,
@@ -24172,7 +24193,7 @@
         "nfl": "LAR",
         "slot": "D/ST",
         "pts": 0,
-        "proj": 3.64
+        "proj": 3.65
        },
        {
         "id": 5082424,
@@ -24240,7 +24261,8 @@
         "nfl": "CAR",
         "slot": "BE",
         "pts": 0,
-        "proj": 7.21
+        "proj": 7.21,
+        "status": "questionable"
        },
        {
         "id": 3068267,
@@ -24250,6 +24272,15 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.5
+       },
+       {
+        "id": 5081397,
+        "name": "Dylan Sampson",
+        "pos": "RB",
+        "nfl": "CLE",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 8.92
        }
       ]
      },
@@ -24336,7 +24367,7 @@
         "nfl": "HOU",
         "slot": "QB",
         "pts": 0,
-        "proj": 18.83
+        "proj": 18.91
        },
        {
         "id": 4242557,
@@ -24398,16 +24429,6 @@
         "proj": 8.28
        },
        {
-        "id": 4360689,
-        "name": "Tyler Shough",
-        "pos": "QB",
-        "nfl": "NO",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 0,
-        "status": "out"
-       },
-       {
         "id": 3054850,
         "name": "Alvin Kamara",
         "pos": "RB",
@@ -24424,6 +24445,15 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.1
+       },
+       {
+        "id": 4883647,
+        "name": "Elic Ayomanor",
+        "pos": "WR",
+        "nfl": "TEN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 8.44
        }
       ]
      },
@@ -24515,7 +24545,7 @@
         "nfl": "SF",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 12.24,
+        "proj": 12.28,
         "status": "questionable"
        },
        {
@@ -24634,7 +24664,8 @@
         "nfl": "PHI",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 17.87
+        "proj": 17.87,
+        "status": "questionable"
        },
        {
         "id": 4612826,
@@ -24652,7 +24683,8 @@
         "nfl": "CLE",
         "slot": "RB",
         "pts": 0,
-        "proj": 14.47
+        "proj": 14.46,
+        "status": "questionable"
        },
        {
         "id": 4701936,
@@ -24661,7 +24693,8 @@
         "nfl": "GB",
         "slot": "WR",
         "pts": 0,
-        "proj": 16.61
+        "proj": 16.61,
+        "status": "questionable"
        },
        {
         "id": 4426385,
@@ -24727,7 +24760,7 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 0,
-        "proj": 8.72
+        "proj": 8.75
        },
        {
         "id": 4038815,
@@ -24793,7 +24826,8 @@
         "nfl": "GB",
         "slot": "RB",
         "pts": 0,
-        "proj": 15.56
+        "proj": 15.56,
+        "status": "questionable"
        },
        {
         "id": 4429615,
@@ -24848,7 +24882,8 @@
         "nfl": "SF",
         "slot": "WR",
         "pts": 0,
-        "proj": 14.42
+        "proj": 14.42,
+        "status": "questionable"
        },
        {
         "id": 4427366,
@@ -24866,7 +24901,8 @@
         "nfl": "HOU",
         "slot": "RB/WR/TE",
         "pts": 0,
-        "proj": 10.25
+        "proj": 0,
+        "status": "injury reserve"
        }
       ],
       "bench": [
@@ -24904,7 +24940,8 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 0,
-        "proj": 7.99
+        "proj": 8.03,
+        "status": "questionable"
        },
        {
         "id": 4689114,
@@ -24924,6 +24961,15 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.05
+       },
+       {
+        "id": 4360698,
+        "name": "Joe Milton III",
+        "pos": "QB",
+        "nfl": "PHI",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 17.53
        }
       ]
      },
@@ -24964,7 +25010,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 137.1
     },
     {
@@ -24982,7 +25028,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 127.2
     },
     {
@@ -25009,7 +25055,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 206.4
     },
     {
@@ -25298,7 +25344,7 @@
      "pos": "RB",
      "slot": "IR",
      "nfl": "SEA",
-     "injury": "OUT",
+     "injury": "INJURY_RESERVE",
      "pts": 47.3
     },
     {
@@ -25307,7 +25353,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 220.4
     },
     {
@@ -25361,7 +25407,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 108.2
     },
     {
@@ -25410,13 +25456,13 @@
      "pts": 226.0
     },
     {
-     "id": -16027,
-     "name": "Buccaneers D/ST",
+     "id": -16003,
+     "name": "Bears D/ST",
      "pos": "D/ST",
      "slot": "D/ST",
-     "nfl": "TB",
+     "nfl": "CHI",
      "injury": null,
-     "pts": 99.0
+     "pts": 95.0
     }
    ]
   },
@@ -25496,15 +25542,6 @@
      "pts": 121.6
     },
     {
-     "id": 4360689,
-     "name": "Tyler Shough",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "NO",
-     "injury": "OUT",
-     "pts": 183.12
-    },
-    {
      "id": 4686361,
      "name": "Cam Little",
      "pos": "K",
@@ -25575,6 +25612,15 @@
      "nfl": "MIN",
      "injury": null,
      "pts": 62.5
+    },
+    {
+     "id": 4883647,
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 79.9
     }
    ]
   },
@@ -25585,7 +25631,7 @@
      "id": 3043078,
      "name": "Derrick Henry",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "BAL",
      "injury": null,
      "pts": 189.98
@@ -25594,7 +25640,7 @@
      "id": 4430737,
      "name": "Kyren Williams",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "LAR",
      "injury": "QUESTIONABLE",
      "pts": 183.3
@@ -25632,7 +25678,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 90.3
     },
     {
@@ -25650,7 +25696,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 171.14
     },
     {
@@ -25713,17 +25759,8 @@
      "pos": "QB",
      "slot": "BE",
      "nfl": "LAR",
-     "injury": "QUESTIONABLE",
-     "pts": 176.46
-    },
-    {
-     "id": 3117256,
-     "name": "Dalton Schultz",
-     "pos": "TE",
-     "slot": "BE",
-     "nfl": "HOU",
      "injury": null,
-     "pts": 94.7
+     "pts": 176.46
     },
     {
      "id": -16021,
@@ -25733,6 +25770,15 @@
      "nfl": "PHI",
      "injury": null,
      "pts": 43.0
+    },
+    {
+     "id": 15818,
+     "name": "Keenan Allen",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "SF",
+     "injury": null,
+     "pts": 125.2
     }
    ]
   },
@@ -25772,7 +25818,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 198.4
     },
     {
@@ -25826,7 +25872,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 140.4
     },
     {
@@ -25875,15 +25921,6 @@
      "pts": 79.8
     },
     {
-     "id": 4362619,
-     "name": "Chris Rodriguez Jr.",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "JAX",
-     "injury": null,
-     "pts": 85.0
-    },
-    {
      "id": 3116389,
      "name": "Samaje Perine",
      "pos": "RB",
@@ -25893,22 +25930,31 @@
      "pts": 84.6
     },
     {
-     "id": -16009,
-     "name": "Packers D/ST",
-     "pos": "D/ST",
+     "id": 4887558,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
      "slot": "BE",
-     "nfl": "GB",
-     "injury": null,
-     "pts": 83.0
+     "nfl": "SEA",
+     "injury": "QUESTIONABLE",
+     "pts": 86.0
     },
     {
-     "id": 4682648,
-     "name": "Malachi Fields",
+     "id": 4600981,
+     "name": "Pat Bryant",
      "pos": "WR",
      "slot": "BE",
-     "nfl": "NYG",
+     "nfl": "DEN",
      "injury": null,
-     "pts": 95.9
+     "pts": 93.4
+    },
+    {
+     "id": 4241985,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "JAX",
+     "injury": null,
+     "pts": 62.5
     }
    ]
   },
@@ -25930,7 +25976,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 54.5
     },
     {
@@ -25993,7 +26039,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 53.7
     },
     {
@@ -26038,7 +26084,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 127.2
     },
     {
@@ -26056,8 +26102,17 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "INJURY_RESERVE",
      "pts": 75.7
+    },
+    {
+     "id": 4360698,
+     "name": "Joe Milton III",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "PHI",
+     "injury": null,
+     "pts": 60.04
     }
    ]
   },
@@ -26169,7 +26224,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 114.4
     },
     {
@@ -26246,7 +26301,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "NYG",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 172.1
     },
     {
@@ -26262,7 +26317,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 153.9
@@ -26273,23 +26328,14 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 281.58
-    },
-    {
-     "id": 4678008,
-     "name": "Jonathon Brooks",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "CAR",
-     "injury": null,
-     "pts": 12.1
     },
     {
      "id": 2976212,
      "name": "Stefon Diggs",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 138.7
@@ -26349,22 +26395,31 @@
      "pts": 0
     },
     {
-     "id": 4879194,
-     "name": "Josh Cameron",
-     "pos": "WR",
+     "id": 3116385,
+     "name": "Joe Mixon",
+     "pos": "RB",
      "slot": "BE",
-     "nfl": "JAX",
+     "nfl": "FA",
      "injury": null,
-     "pts": 70.7
+     "pts": 0
     },
     {
-     "id": -16002,
-     "name": "Bills D/ST",
+     "id": 4912274,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": null,
+     "pts": 43.9
+    },
+    {
+     "id": -16005,
+     "name": "Browns D/ST",
      "pos": "D/ST",
      "slot": "D/ST",
-     "nfl": "BUF",
+     "nfl": "CLE",
      "injury": null,
-     "pts": 72.0
+     "pts": 77.0
     }
    ]
   },
@@ -26458,7 +26513,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 103.0
     },
     {
@@ -26467,7 +26522,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 128.8
     },
     {
@@ -26514,11 +26569,297 @@
      "nfl": "NO",
      "injury": null,
      "pts": 131.2
+    },
+    {
+     "id": 5081397,
+     "name": "Dylan Sampson",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "CLE",
+     "injury": null,
+     "pts": 55.3
     }
    ]
   }
  ],
  "transactions": [
+  {
+   "id": "64c91ae1-1fb1-4297-bf5f-2a6d5fb7b92a",
+   "date": 1796861735250,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": -16005,
+     "action": "add",
+     "team": 9,
+     "name": "Browns D/ST",
+     "pos": "D/ST",
+     "nfl": "CLE"
+    },
+    {
+     "player": -16002,
+     "action": "drop",
+     "team": 9,
+     "name": "Bills D/ST",
+     "pos": "D/ST",
+     "nfl": "BUF",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "4fda6bab-572f-46de-9aa9-25ea071d910c",
+   "date": 1796858997344,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4883647,
+     "action": "add",
+     "team": 4,
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "nfl": "TEN"
+    },
+    {
+     "player": 4360689,
+     "action": "drop",
+     "team": 4,
+     "name": "Tyler Shough",
+     "pos": "QB",
+     "nfl": "NO",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "fbfa9fe8-9558-4414-b2e9-e7bfb5a94c5d",
+   "date": 1796825219831,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4241985,
+     "action": "add",
+     "team": 6,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "nfl": "JAX"
+    },
+    {
+     "player": 4362619,
+     "action": "drop",
+     "team": 6,
+     "name": "Chris Rodriguez Jr.",
+     "pos": "RB",
+     "nfl": "JAX",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "55c42cc6-e313-4127-b530-2b51c49bb42d",
+   "date": 1796825106602,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4600981,
+     "action": "add",
+     "team": 6,
+     "name": "Pat Bryant",
+     "pos": "WR",
+     "nfl": "DEN"
+    },
+    {
+     "player": 4682648,
+     "action": "drop",
+     "team": 6,
+     "name": "Malachi Fields",
+     "pos": "WR",
+     "nfl": "NYG",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "916a760b-1a9b-4155-af9b-4f9e6c5ebc1d",
+   "date": 1796825033795,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4887558,
+     "action": "add",
+     "team": 6,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "nfl": "SEA"
+    },
+    {
+     "player": -16009,
+     "action": "drop",
+     "team": 6,
+     "name": "Packers D/ST",
+     "pos": "D/ST",
+     "nfl": "GB",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "70b32035-9fcf-44c4-be9b-c6bb5dcf8ca8",
+   "date": 1796813584549,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4879194,
+     "action": "drop",
+     "team": 9,
+     "name": "Josh Cameron",
+     "pos": "WR",
+     "nfl": "JAX",
+     "since": 0.0
+    },
+    {
+     "player": 4912274,
+     "action": "add",
+     "team": 9,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "nfl": "DET"
+    }
+   ]
+  },
+  {
+   "id": "1926169f-b119-4511-b9c1-24baa29ceb21",
+   "date": 1796813522225,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4678008,
+     "action": "drop",
+     "team": 9,
+     "name": "Jonathon Brooks",
+     "pos": "RB",
+     "nfl": "CAR",
+     "since": 0.0
+    },
+    {
+     "player": 3116385,
+     "action": "add",
+     "team": 9,
+     "name": "Joe Mixon",
+     "pos": "RB",
+     "nfl": "FA"
+    }
+   ]
+  },
+  {
+   "id": "c59b005b-37fe-4625-a6ba-76b003937e32",
+   "date": 1796803827290,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": -16027,
+     "action": "drop",
+     "team": 3,
+     "name": "Buccaneers D/ST",
+     "pos": "D/ST",
+     "nfl": "TB",
+     "since": 0.0
+    },
+    {
+     "player": -16003,
+     "action": "add",
+     "team": 3,
+     "name": "Bears D/ST",
+     "pos": "D/ST",
+     "nfl": "CHI"
+    }
+   ]
+  },
+  {
+   "id": "edf17457-05ea-4492-ac85-64ea83d84402",
+   "date": 1796803827290,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 15818,
+     "action": "add",
+     "team": 5,
+     "name": "Keenan Allen",
+     "pos": "WR",
+     "nfl": "SF"
+    },
+    {
+     "player": 3117256,
+     "action": "drop",
+     "team": 5,
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "nfl": "HOU",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "2bed9157-845c-4994-979d-51ff046693f4",
+   "date": 1796803827290,
+   "types": [
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 5081397,
+     "action": "add",
+     "team": 10,
+     "name": "Dylan Sampson",
+     "pos": "RB",
+     "nfl": "CLE"
+    }
+   ]
+  },
+  {
+   "id": "607972aa-68b2-4549-a2f5-c3dfbd45425a",
+   "date": 1796803827290,
+   "types": [
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 4360698,
+     "action": "add",
+     "team": 7,
+     "name": "Joe Milton III",
+     "pos": "QB",
+     "nfl": "PHI"
+    }
+   ]
+  },
   {
    "id": "69d57014-6362-4c0a-b572-65a4dac9ae09",
    "date": 1796747180101,
@@ -32819,8 +33160,8 @@
      "team": 10,
      "name": "Jauan Jennings",
      "pos": "WR",
-     "nfl": "MIN",
-     "since": 18.4
+     "nfl": "FA",
+     "since": null
     },
     {
      "player": 4426338,
@@ -34867,7 +35208,7 @@
     "pos": "RB",
     "nfl": "CAR",
     "pts": 12.1,
-    "kept": true,
+    "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 31,
@@ -35513,7 +35854,7 @@
     "player": "Jauan Jennings",
     "playerId": 3886598,
     "pos": "WR",
-    "nfl": "MIN",
+    "nfl": "FA",
     "pts": 18.4,
     "kept": false,
     "keeper": false,
@@ -36332,19 +36673,19 @@
    19
   ],
   "roasts": {
-   "3": "Cody's A+ draft got a league-best 2,320 points because Christian Watson fell to round 7 and turned into WR5, yet the same genius spent a round 2 pick on Saquon Barkley (RB26) and a round 6 pick on Jadarian Price (RB45), then cut Nico Collins loose like a man who's never needed a good player.",
-   "6": "Keith's 'Taylor Swift' team went A and finished second, but he burned a round 3 pick on A.J. Brown (23.8 points, WR56) and still holds him, while cutting Jonathan Taylor, his first-rounder, and Jalen Coker, his best pick, so the only thing he nailed was Jaxon Smith-Njigba at WR1, which he'll call a plan.",
-   "9": "Kyle's A- is propped up by Joe Burrow in round 8 and Stefon Diggs in round 10, but he spent a round 4 pick on Breece Hall (RB28) and then dropped him, and Jonathon Brooks has produced 12.1 points while still taking up a roster spot, so 'WE GOT A SITUATION' is the most honest team name in the league.",
-   "5": "Tyler's A- looks great thanks to Chuba Hubbard in round 11, but his round 5 pick Terry McLaurin has 46 points and is WR53, and he's already given up on Ashton Jeanty, his first-round pick, so the ranking is basically luck with Ashton 3:16 on the jersey.",
-   "2": "Josh's B+ comes from Trey McBride and a round 13 Blake Corum steal, but his second-round Jeremiyah Love is RB43 with 53.4 points, he picked Jayden Reed at 6.4 points before giving up on him, and Ja'Marr Chase at pick 2 ended up as only WR3, so 'OMM' is what everyone said watching his draft.",
-   "1": "Brett's B+ hides a pile of busts: Ladd McConkey (WR41) in round 4, Marvin Harrison Jr. (62.6 points) in round 6, and Rico Dowdle (RB37) in round 7, and the only reason he's sixth is that CeeDee Lamb and a round 8 Matthew Golden did all the work.",
-   "8": "Noah's B is a monument to panic, with Justin Jefferson, Puka Nacua and Drake Maye all gone, and he still keeps Lamar Jackson at 79 points as QB11 after taking him in round 4 as QB2, so 'Gno'msayin Mah-fkah' really means no, nobody understands what he's doing.",
-   "7": "Brad's C landed him eighth, and 'Free Josh Jacobs' is the perfect name for a round 3 pick who has 54.5 points as RB42 and is still on his roster, along with Jordan Addison, Tank Dell and a backup QB, while the Christian McCaffrey he took first overall is already gone, which is pure Brad.",
-   "10": "Reis took Bijan first overall and Josh Allen in round 3, then somehow finished ninth with a D by dropping Bucky Irving (RB6) and Travis Kelce (TE5) after burning picks on Davante Adams, J.K. Dobbins, Brian Thomas Jr. and Isiah Pacheco, who scored exactly zero points.",
-   "4": "Brandon's F came from a round 1 Rashee Rice at WR38, a round 2 Achane at 24.6 points as RB48 that he already cut, and a round 6 De'Zhaun Stribling with zero points that he's still holding, so the only thing carrying Bobby Light is a round 9 Javonte Williams and a kicker, which is the saddest sentence in this column."
+   "3": "Cody's A+ draft leads the league at 2,320.96 points, built on Jahmyr Gibbs (352.9 points, drafted RB3, now RB1) and a round-7 find in Christian Watson (220.4, WR34 to WR5), with Jadarian Price (47.3, RB45) the one early pick that stalled.",
+   "6": "Keith's A-grade draft ranks second at 2,120.34 points, powered by round-4 pick Jaxon Smith-Njigba (295.16, now WR1), though A.J. Brown's 23.8 points as a round-3 pick (WR56) and the departures of Jonathan Taylor and Jalen Coker show where the roster has shifted.",
+   "9": "Kyle's A- draft sits third at 2,083.88 points on the strength of Joe Burrow (281.58, QB1 after going QB6) and Stefon Diggs (138.7 as a round-10 pick), while Breece Hall (90.3, RB28) has since been moved on.",
+   "5": "Tyler's A- draft (2,054.92 points, fourth) turned on Chuba Hubbard, an 11th-round pick with 264.0 points and an RB3 ranking, which more than offset Terry McLaurin's 46.0 points as a fifth-rounder now ranked WR53.",
+   "2": "Josh's B+ draft is fifth at 1,962.52 points, with Trey McBride (218.4, TE1) and 13th-round pick Blake Corum (157.0, RB17) doing the heavy lifting while second-rounder Jeremiyah Love has managed just 53.4 points (RB43).",
+   "1": "Brett's B+ draft ranks sixth at 1,951.2 points, led by CeeDee Lamb (293.5, WR2) and eighth-rounder Matthew Golden (206.4, WR6), while fourth-rounder Ladd McConkey's 95.3 points (WR41) was the softest spot among the early picks.",
+   "8": "Noah's B draft is seventh at 1,881.28 points, and he has already moved on from eight of his first ten picks, including Justin Jefferson (181.6) and Puka Nacua (173.6), while Lamar Jackson's 79.08 points as a round-4 QB (now QB11) were the biggest early shortfall.",
+   "7": "Brad's C draft ranks eighth at 1,697.72 points, getting 271.12 from Dak Prescott (QB2 after going QB7) and 271.1 from Christian McCaffrey before moving on from him, but Josh Jacobs has produced only 54.5 points as a third-round pick (RB42).",
+   "10": "Reis's D draft is ninth at 1,612.4 points, with Bijan Robinson (239.2) and Josh Allen (260.4) delivering up top, though round-4 standout Bucky Irving (228.6, RB6) and Davante Adams (102.0) are both already gone, as are 12 of his 16 picks overall.",
+   "4": "Brandon's F draft is 10th at 1,446.9 points, as ninth-rounder Javonte Williams (232.3, RB5) and kicker Cam Little (129.0, K1) were bright spots, while Rashee Rice (103.8, WR38), De'Von Achane (24.6, RB48) and a 0.0 from De'Zhaun Stribling cost the most."
   },
   "roastWeek": 14,
-  "roastStyle": "01e2841b53"
+  "roastStyle": "4e9d7fd8c3"
  },
  "draftRosters": [
   {
@@ -37872,7 +38213,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 137.1,
      "how": "draft",
      "round": 3,
@@ -37896,7 +38237,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "how": "draft",
      "round": 5,
@@ -37932,7 +38273,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 206.4,
      "how": "draft",
      "round": 8,
@@ -38294,7 +38635,7 @@
      "pos": "RB",
      "slot": "IR",
      "nfl": "SEA",
-     "injury": "OUT",
+     "injury": "INJURY_RESERVE",
      "pts": 47.3,
      "how": "draft",
      "round": 6,
@@ -38306,7 +38647,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 220.4,
      "how": "draft",
      "round": 7,
@@ -38378,7 +38719,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 108.2,
      "how": "draft",
      "round": 14,
@@ -38437,14 +38778,14 @@
      "how": "fa"
     },
     {
-     "id": -16027,
-     "name": "Buccaneers D/ST",
+     "id": -16003,
+     "name": "Bears D/ST",
      "pos": "D/ST",
      "slot": "D/ST",
-     "nfl": "TB",
+     "nfl": "CHI",
      "injury": null,
-     "pts": 99.0,
-     "how": "fa"
+     "pts": 95.0,
+     "how": "waiver"
     }
    ]
   },
@@ -38546,16 +38887,6 @@
      "how": "fa"
     },
     {
-     "id": 4360689,
-     "name": "Tyler Shough",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "NO",
-     "injury": "OUT",
-     "pts": 183.12,
-     "how": "fa"
-    },
-    {
      "id": 4686361,
      "name": "Cam Little",
      "pos": "K",
@@ -38638,6 +38969,16 @@
      "injury": null,
      "pts": 62.5,
      "how": "waiver"
+    },
+    {
+     "id": 4883647,
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 79.9,
+     "how": "fa"
     }
    ]
   },
@@ -38648,7 +38989,7 @@
      "id": 3043078,
      "name": "Derrick Henry",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "BAL",
      "injury": null,
      "pts": 189.98,
@@ -38660,7 +39001,7 @@
      "id": 4430737,
      "name": "Kyren Williams",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "LAR",
      "injury": "QUESTIONABLE",
      "pts": 183.3,
@@ -38710,7 +39051,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 90.3,
      "how": "draft",
      "round": 7,
@@ -38734,7 +39075,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 171.14,
      "how": "draft",
      "round": 9,
@@ -38816,18 +39157,8 @@
      "pos": "QB",
      "slot": "BE",
      "nfl": "LAR",
-     "injury": "QUESTIONABLE",
-     "pts": 176.46,
-     "how": "fa"
-    },
-    {
-     "id": 3117256,
-     "name": "Dalton Schultz",
-     "pos": "TE",
-     "slot": "BE",
-     "nfl": "HOU",
      "injury": null,
-     "pts": 94.7,
+     "pts": 176.46,
      "how": "fa"
     },
     {
@@ -38839,6 +39170,16 @@
      "injury": null,
      "pts": 43.0,
      "how": "fa"
+    },
+    {
+     "id": 15818,
+     "name": "Keenan Allen",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "SF",
+     "injury": null,
+     "pts": 125.2,
+     "how": "waiver"
     }
    ]
   },
@@ -38887,7 +39228,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 198.4,
      "how": "draft",
      "round": 5,
@@ -38957,7 +39298,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 140.4,
      "how": "fa",
      "round": 8,
@@ -39014,16 +39355,6 @@
      "how": "fa"
     },
     {
-     "id": 4362619,
-     "name": "Chris Rodriguez Jr.",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "JAX",
-     "injury": null,
-     "pts": 85.0,
-     "how": "waiver"
-    },
-    {
      "id": 3116389,
      "name": "Samaje Perine",
      "pos": "RB",
@@ -39034,23 +39365,33 @@
      "how": "waiver"
     },
     {
-     "id": -16009,
-     "name": "Packers D/ST",
-     "pos": "D/ST",
+     "id": 4887558,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
      "slot": "BE",
-     "nfl": "GB",
-     "injury": null,
-     "pts": 83.0,
+     "nfl": "SEA",
+     "injury": "QUESTIONABLE",
+     "pts": 86.0,
      "how": "fa"
     },
     {
-     "id": 4682648,
-     "name": "Malachi Fields",
+     "id": 4600981,
+     "name": "Pat Bryant",
      "pos": "WR",
      "slot": "BE",
-     "nfl": "NYG",
+     "nfl": "DEN",
      "injury": null,
-     "pts": 95.9,
+     "pts": 93.4,
+     "how": "fa"
+    },
+    {
+     "id": 4241985,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "JAX",
+     "injury": null,
+     "pts": 62.5,
      "how": "fa"
     }
    ]
@@ -39076,7 +39417,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 54.5,
      "how": "draft",
      "round": 3,
@@ -39160,7 +39501,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 53.7,
      "how": "draft",
      "round": 12,
@@ -39214,7 +39555,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "how": "trade"
     },
@@ -39234,9 +39575,19 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "INJURY_RESERVE",
      "pts": 75.7,
      "how": "trade"
+    },
+    {
+     "id": 4360698,
+     "name": "Joe Milton III",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "PHI",
+     "injury": null,
+     "pts": 60.04,
+     "how": "waiver"
     }
    ]
   },
@@ -39367,7 +39718,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 114.4,
      "how": "waiver"
     },
@@ -39456,7 +39807,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "NYG",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 172.1,
      "how": "draft",
      "round": 3,
@@ -39478,7 +39829,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 153.9,
@@ -39492,29 +39843,17 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 281.58,
      "how": "draft",
      "round": 8,
      "pick": 6
     },
     {
-     "id": 4678008,
-     "name": "Jonathon Brooks",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "CAR",
-     "injury": null,
-     "pts": 12.1,
-     "how": "draft",
-     "round": 9,
-     "pick": 5
-    },
-    {
      "id": 2976212,
      "name": "Stefon Diggs",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 138.7,
@@ -39583,23 +39922,33 @@
      "how": "waiver"
     },
     {
-     "id": 4879194,
-     "name": "Josh Cameron",
-     "pos": "WR",
+     "id": 3116385,
+     "name": "Joe Mixon",
+     "pos": "RB",
      "slot": "BE",
-     "nfl": "JAX",
+     "nfl": "FA",
      "injury": null,
-     "pts": 70.7,
+     "pts": 0,
      "how": "fa"
     },
     {
-     "id": -16002,
-     "name": "Bills D/ST",
+     "id": 4912274,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": null,
+     "pts": 43.9,
+     "how": "fa"
+    },
+    {
+     "id": -16005,
+     "name": "Browns D/ST",
      "pos": "D/ST",
      "slot": "D/ST",
-     "nfl": "BUF",
+     "nfl": "CLE",
      "injury": null,
-     "pts": 72.0,
+     "pts": 77.0,
      "how": "fa"
     }
    ]
@@ -39713,7 +40062,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 103.0,
      "how": "fa"
     },
@@ -39723,7 +40072,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 128.8,
      "how": "trade"
     },
@@ -39776,6 +40125,16 @@
      "injury": null,
      "pts": 131.2,
      "how": "fa"
+    },
+    {
+     "id": 5081397,
+     "name": "Dylan Sampson",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "CLE",
+     "injury": null,
+     "pts": 55.3,
+     "how": "waiver"
     }
    ]
   }
