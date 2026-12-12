@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -50,7 +50,6 @@ export function Page({
   kicker,
   refresh = true,
   onRefresh,
-  refreshing,
   contentStyle,
 }: {
   children: ReactNode;
@@ -58,13 +57,23 @@ export function Page({
   kicker?: string;
   refresh?: boolean;
   // Screens with their own data (the forum) pass their own refresh; the rest reload the league.
-  onRefresh?: () => void;
-  refreshing?: boolean;
+  onRefresh?: () => Promise<unknown>;
   contentStyle?: StyleProp<ViewStyle>;
 }) {
   const c = useColors();
   const league = useLeague();
   const error = onRefresh ? null : league.error;
+  // The spinner only shows while someone is pulling down. Background reloads stay invisible:
+  // driving it from them left iOS's refresh gap stuck at the top of every screen.
+  const [pulling, setPulling] = useState(false);
+  const pull = async () => {
+    setPulling(true);
+    try {
+      await (onRefresh ? onRefresh() : league.refresh(true));
+    } finally {
+      setPulling(false);
+    }
+  };
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.bg }}
@@ -78,10 +87,7 @@ export function Page({
       keyboardDismissMode="interactive"
       refreshControl={
         refresh ? (
-          <RefreshControl
-            refreshing={onRefresh ? !!refreshing : league.loading}
-            onRefresh={onRefresh ?? league.refresh}
-          />
+          <RefreshControl refreshing={pulling} onRefresh={pull} />
         ) : undefined
       }>
       {(kicker || title) && (

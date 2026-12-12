@@ -12,17 +12,13 @@ export default function ThreadScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [thread, setThread] = useState<Thread | null | undefined>(undefined);
   const [error, setError] = useState('');
-  const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
-    setRefreshing(true);
     try {
       setThread(await loadThread(Number(id)));
       setError('');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Couldn’t load this thread.');
-    } finally {
-      setRefreshing(false);
     }
   }, [id]);
 
@@ -34,7 +30,7 @@ export default function ThreadScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
-      <Page onRefresh={load} refreshing={refreshing}>
+      <Page onRefresh={load}>
         {error ? (
           <Empty title="Couldn’t load this thread" body={error} />
         ) : thread === undefined ? (

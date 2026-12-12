@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import historyRows from '@/data/history.json';
@@ -17,7 +17,7 @@ type League = {
   history: HistoryRow[]; // hand-entered 2021-2025 final standings (final, bundled with the app)
   loading: boolean;
   error: string | null;
-  refresh: () => Promise<void>;
+  refresh: (force?: boolean) => Promise<void>;
 };
 
 type Snapshot = Omit<League, 'loading' | 'error' | 'refresh' | 'history'>;
@@ -40,8 +40,10 @@ async function download(): Promise<Snapshot> {
     getJson<Rules>('rules.json').catch(() => null),
   ]);
   const years = [...index.seasons].sort((a, b) => b - a);
-  const seasons = await Promise.all(years.map((y) => getJson<Season>(`data/${y}.json`)));
-  const articles = years.length ? await getJson<Articles>(`data/articles/${years[0]}.json`).catch(() => null) : null;
+  const [seasons, articles] = await Promise.all([
+    Promise.all(years.map((y) => getJson<Season>(`data/${y}.json`))),
+    years.length ? getJson<Articles>(`data/articles/${years[0]}.json`).catch(() => null) : Promise.resolve(null),
+  ]);
   return { managers, season: seasons[0] ?? null, seasons, articles, rules };
 }
 
@@ -50,7 +52,11 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const refresh = useCallback(async () => {
+  const lastFetch = useRef(0);
+  const refresh = useCallback(async (force = false) => {
+    // The site updates once a day, so coming back to the app doesn't need a fresh download every time.
+    if (!force && Date.now() - lastFetch.current < 5 * 60 * 1000) return;
+    lastFetch.current = Date.now();
     setLoading(true);
     try {
       const fresh = await download();
@@ -58,6 +64,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
       setError(null);
       AsyncStorage.setItem(CACHE_KEY, JSON.stringify(fresh)).catch(() => {});
     } catch {
+      lastFetch.current = 0;
       setError("Couldn't reach the league site. Showing the last saved data.");
     } finally {
       setLoading(false);
@@ -70,7 +77,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
         if (raw) setSnap((cur) => (cur.season ? cur : (JSON.parse(raw) as Snapshot)));
       })
       .catch(() => {})
-      .finally(refresh);
+      .finally(() => refresh(true));
     // Pick up the daily update when the app comes back to the foreground.
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') refresh();

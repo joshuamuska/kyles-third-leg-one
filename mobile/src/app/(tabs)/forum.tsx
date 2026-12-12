@@ -12,17 +12,13 @@ export default function Forum() {
   const c = useColors();
   const [threads, setThreads] = useState<Thread[] | null>(null);
   const [error, setError] = useState('');
-  const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
-    setRefreshing(true);
     try {
       setThreads(await loadThreads());
       setError('');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Couldn’t load posts.');
-    } finally {
-      setRefreshing(false);
     }
   }, []);
 
@@ -34,7 +30,7 @@ export default function Forum() {
   );
 
   return (
-    <Page kicker="Trash talk goes here" title="Forum" onRefresh={load} refreshing={refreshing}>
+    <Page kicker="Trash talk goes here" title="Forum" onRefresh={load}>
       <Composer placeholder="Start a thread" onPosted={load} />
       {error ? (
         <Empty title="Couldn’t load posts" body={error} />
