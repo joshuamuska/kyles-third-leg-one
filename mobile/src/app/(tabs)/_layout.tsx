@@ -9,8 +9,8 @@ export default function Tabs() {
   return (
     <NativeTabs tintColor={p.accent}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>This Week</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'football', selected: 'football.fill' }} md="sports_football" />
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="standings">
         <NativeTabs.Trigger.Label>Standings</NativeTabs.Trigger.Label>

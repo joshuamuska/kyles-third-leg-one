@@ -43,7 +43,9 @@ Builds expire after 90 days, so ship a new one at least that often (`build` then
 
 ## Updating the app
 - **Data** (scores, recaps, managers, rules): nothing to do. The app reads the website's files.
-- **Code changes**: `npx eas-cli@latest build -p ios --profile production`, then `submit`. Version numbers go up on their own.
+- **Code changes** (screens, layout, wording): push to `main`. The **iPhone app** workflow (`.github/workflows/app.yml`) sends an over-the-air update, and phones load it the next time the app is opened. No new build, no Apple review. Needs the `EXPO_TOKEN` repository secret (an Expo access token).
+- **New TestFlight build**: needed after adding a package with native code, changing `app.json`, or every 90 days before builds expire. GitHub > Actions > iPhone app > Run workflow > `build`. It builds and submits to TestFlight on its own; check progress on expo.dev. Version numbers go up on their own.
+- Over-the-air updates only reach builds with the same app `version` (`1.0.0` in `app.json`). Bump it only together with a new build.
 
 ## Later: a normal App Store download
 Once it's stable, submit it for App Review with a note that it's for **unlisted distribution**, then request unlisted distribution at developer.apple.com/contact/request/unlisted-app. After approval, the league installs it from a private App Store link, and builds no longer expire. Apple needs a way to review the app: give the reviewer the forum passcode in the review notes.

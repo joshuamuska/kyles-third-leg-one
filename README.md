@@ -46,6 +46,7 @@ Posts are stored in Supabase (project `uppbazlahrfbjjxpfuzl`). The publishable k
 ## Secrets (Settings > Secrets and variables > Actions)
 - `ESPN_S2` and `ESPN_SWID`: required, because the league is private.
 - `ANTHROPIC_API_KEY`: optional. With it, Claude writes the weekly recaps. Without it, the script writes shorter recaps itself.
+- `EXPO_TOKEN`: optional. An Expo access token, so pushes to `mobile/` update the iPhone app and the app workflow can make TestFlight builds.
 - `SUPABASE_SERVICE_KEY`: optional. The Supabase secret key, so the workflow can send the app's notifications. Without it nothing is sent.
 
 ## Things to know

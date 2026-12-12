@@ -29,6 +29,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-updates",
       "expo-secure-store",
       [
         "expo-notifications",
@@ -59,6 +60,14 @@
         "projectId": "d277a9d4-d6d2-4b69-b9d3-752b4e80f9e9"
       }
     },
-    "owner": "joshuamuskas-team"
+    "owner": "joshuamuskas-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d277a9d4-d6d2-4b69-b9d3-752b4e80f9e9",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

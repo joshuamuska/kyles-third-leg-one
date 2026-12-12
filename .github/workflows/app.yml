@@ -1,0 +1,65 @@
+name: iPhone app
+
+# Ships the iPhone app in mobile/ through Expo (EAS). Needs the EXPO_TOKEN repository secret.
+#  - Any push to main that changes mobile/ sends an over-the-air update: phones pick up the new
+#    screens the next time the app is opened, with no new TestFlight build or Apple review.
+#  - "Run workflow" with "build" makes a new TestFlight build and submits it to Apple. That's only
+#    needed after adding a package with native code, after changing app.json, or every 90 days
+#    before TestFlight builds expire.
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "update: send the latest code to phones now. build: new TestFlight build."
+        type: choice
+        options: [update, build]
+        default: update
+
+concurrency:
+  group: iphone-app
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Check for the Expo token
+        id: token
+        working-directory: .
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "The EXPO_TOKEN secret isn't set, so the app wasn't updated."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install
+        if: steps.token.outputs.ok == 'true'
+        run: npm ci
+      - name: Check the code
+        if: steps.token.outputs.ok == 'true'
+        run: npx tsc --noEmit
+      - name: Send update to phones
+        if: steps.token.outputs.ok == 'true' && (github.event_name == 'push' || inputs.action == 'update')
+        env:
+          MESSAGE: ${{ github.event.head_commit.message || 'Manual update' }}
+        run: npx eas-cli@latest update --channel production --environment production --message "$MESSAGE" --non-interactive
+      - name: Build and send to TestFlight
+        if: steps.token.outputs.ok == 'true' && inputs.action == 'build'
+        run: npx eas-cli@latest build -p ios --profile production --non-interactive --auto-submit --no-wait
