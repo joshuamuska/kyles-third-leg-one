@@ -66,4 +66,16 @@ jobs:
         run: npx eas-cli@latest build -p ios --profile production --non-interactive --auto-submit --no-wait
       - name: Send the latest build to TestFlight
         if: steps.token.outputs.ok == 'true' && inputs.action == 'submit'
-        run: npx eas-cli@latest submit -p ios --profile production --latest --non-interactive --no-wait
+        run: |
+          npm install -g eas-cli@latest >/dev/null
+          # Wait for the newest iOS build to finish first (up to 45 minutes).
+          for i in $(seq 1 90); do
+            STATUS=$(eas build:list -p ios --limit 1 --json --non-interactive | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log((JSON.parse(s)[0]||{}).status||"NONE"))')
+            echo "Newest build: $STATUS"
+            case "$STATUS" in
+              FINISHED) break ;;
+              ERRORED|CANCELED|NONE) echo "::error::The newest build is $STATUS, so there's nothing to send."; exit 1 ;;
+            esac
+            sleep 30
+          done
+          eas submit -p ios --profile production --latest --non-interactive --wait
