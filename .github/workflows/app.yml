@@ -6,6 +6,7 @@ name: iPhone app
 #  - "Run workflow" with "build" makes a new TestFlight build and submits it to Apple. That's only
 #    needed after adding a package with native code, after changing app.json, or every 90 days
 #    before TestFlight builds expire.
+#  - "submit" sends the newest finished build to TestFlight, if a build's automatic submit didn't run.
 
 on:
   push:
@@ -14,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "update: send the latest code to phones now. build: new TestFlight build."
+        description: "update: send the latest code to phones now. build: new TestFlight build. submit: send the latest finished build to TestFlight."
         type: choice
-        options: [update, build]
+        options: [update, build, submit]
         default: update
 
 concurrency:
@@ -63,3 +64,6 @@ jobs:
       - name: Build and send to TestFlight
         if: steps.token.outputs.ok == 'true' && inputs.action == 'build'
         run: npx eas-cli@latest build -p ios --profile production --non-interactive --auto-submit --no-wait
+      - name: Send the latest build to TestFlight
+        if: steps.token.outputs.ok == 'true' && inputs.action == 'submit'
+        run: npx eas-cli@latest submit -p ios --profile production --latest --non-interactive --no-wait
