@@ -6,6 +6,7 @@ The website for Josh's 10-team fantasy league (ESPN league 1870538635, private).
 - `index.html` is the whole site: markup, styles, script, and the hand-entered 2021–2025 history.
 - `scripts/update.py` runs daily through `.github/workflows/update.yml`. It pulls the season from ESPN and writes `data/<season>.json` and `data/articles/<season>.json`, and Claude writes the recaps through the API.
 - `setup/update.yml` is a copy of the workflow. Keep the two identical.
+- `mobile/` is the iPhone app (Expo). It reads the same published JSON as the site, so changing a data file's shape in `update.py` can break the app: check `mobile/src/lib/types.ts`. Its own notes are in `mobile/AGENTS.md` and `mobile/README.md`.
 - Editable content lives in `managers.json`, `league.json`, `rules.json` and `ledger/*.json`. One stray comma or quote stops that file from loading, so check JSON after editing (`python3 -m json.tool FILE`).
 
 ## Rules

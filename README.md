@@ -27,6 +27,9 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `requirements.txt`: what the script needs installed.
 - `setup/update.yml`: the daily schedule. Its contents go in `.github/workflows/update.yml` (see setup).
 - `supabase/forum.sql`: the forum's database setup, run once in the Supabase SQL Editor.
+- `supabase/push.sql`: push notifications for the iPhone app (device list and forum alerts), run once after `forum.sql`.
+- `scripts/notify.py`: sends the app's recap and roundup notifications, run by the daily workflow after the update.
+- `mobile/`: the iPhone app. See `mobile/README.md` for setup, builds and TestFlight.
 
 ## Forum
 Posts are stored in Supabase (project `uppbazlahrfbjjxpfuzl`). The publishable key in `FORUM` near the bottom of `index.html` is safe to be public. Never put the service role key or the passcode in this repo.
@@ -43,6 +46,7 @@ Posts are stored in Supabase (project `uppbazlahrfbjjxpfuzl`). The publishable k
 ## Secrets (Settings > Secrets and variables > Actions)
 - `ESPN_S2` and `ESPN_SWID`: required, because the league is private.
 - `ANTHROPIC_API_KEY`: optional. With it, Claude writes the weekly recaps. Without it, the script writes shorter recaps itself.
+- `SUPABASE_SERVICE_KEY`: optional. The Supabase secret key, so the workflow can send the app's notifications. Without it nothing is sent.
 
 ## Things to know
 - **Running it by hand:** Actions tab > Daily ESPN update > Run workflow.

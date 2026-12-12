@@ -1,0 +1,62 @@
+# Kyle's 3rd Leg: iPhone app
+
+A native iPhone app for the league, built with Expo (the same setup as Stride). It reads the same JSON files the website publishes on GitHub Pages, so the daily ESPN workflow keeps the app current with no extra work.
+
+## What's in it
+- **This Week**: every matchup (yours first), the latest roundup, and last week's awards.
+- **Standings**: standings with the playoff line, plus power rankings with each team's blurb.
+- **News**: weekly roundups and every game recap, week by week.
+- **Matchup pages**: score, recap, both lineups side by side with projections, and both benches.
+- **Forum**: read, post and reply. Uses the same Supabase forum and passcode as the website.
+- **League**: manager pages (bio, career numbers, this season's games, season by season), league history and champions, rules and payouts, and the Ledger pages (head-to-head, rivalries, trophies, records, brackets, draft recap, rosters, transactions) shown from the website.
+- **Push notifications**: a new weekly roundup, a finished week's recaps, the season's champion, and forum posts. Each person picks which ones they want.
+- Works offline with the last data it loaded; pull down on any screen to refresh.
+
+## One-time setup
+
+### 1. Supabase (works from a phone browser)
+1. Supabase dashboard > project `uppbazlahrfbjjxpfuzl` > SQL Editor > New query.
+2. Paste all of `supabase/push.sql` and Run. It adds the device list, passcode check and forum alerts.
+3. Project Settings > API Keys: copy the **secret** key (`sb_secret_…`, or the legacy `service_role` key).
+4. GitHub > this repo > Settings > Secrets and variables > Actions > New repository secret: name `SUPABASE_SERVICE_KEY`, value the key from step 3. The daily workflow uses it to send recap alerts.
+
+### 2. First build (needs a computer with Node 20+; Mac or Windows both work, since EAS builds in the cloud)
+```bash
+cd mobile
+npm install
+npx eas-cli@latest login            # your Expo account (joshuamuska)
+npx eas-cli@latest init             # creates the EAS project and adds its ID to app.json; commit that change
+npx eas-cli@latest build -p ios --profile production
+```
+When the build asks, sign in with your Apple Developer account and let it create the certificate, provisioning profile and **push notification key**.
+
+### 3. TestFlight
+```bash
+npx eas-cli@latest submit -p ios --latest
+```
+Then in App Store Connect > the app > TestFlight:
+1. Add a group under **External Testing** and add the other managers' Apple ID emails.
+2. Add the build to that group. The first build goes through a short beta review.
+3. Everyone gets an email, installs TestFlight, and installs the app from there.
+
+Builds expire after 90 days, so ship a new one at least that often (`build` then `submit` again).
+
+## Updating the app
+- **Data** (scores, recaps, managers, rules): nothing to do. The app reads the website's files.
+- **Code changes**: `npx eas-cli@latest build -p ios --profile production`, then `submit`. Version numbers go up on their own.
+
+## Later: a normal App Store download
+Once it's stable, submit it for App Review with a note that it's for **unlisted distribution**, then request unlisted distribution at developer.apple.com/contact/request/unlisted-app. After approval, the league installs it from a private App Store link, and builds no longer expire. Apple needs a way to review the app: give the reviewer the forum passcode in the review notes.
+
+## Working on it
+```bash
+npm start                    # Expo dev server
+npx tsc --noEmit             # type check
+npx expo lint                # lint
+EXPO_PUBLIC_SITE_URL=http://localhost:8000/ npm run web   # preview against a local copy of the site
+```
+- Code lives in `src/`: screens in `src/app/` (Expo Router), shared pieces in `src/components/` and `src/lib/`.
+- `src/lib/config.ts` has the website URL and the Supabase project.
+- `src/data/history.json` is the hand-entered 2021–2025 history, copied from `index.html` by `node scripts/sync-history.mjs`. That history is final; never estimate or fill it in.
+- Push notifications: `src/lib/push.ts` (the app), `scripts/notify.py` (recap alerts from the daily workflow) and `supabase/push.sql` (devices and forum alerts).
+- Notifications only work in real builds on a real iPhone, not in the simulator or Expo Go.

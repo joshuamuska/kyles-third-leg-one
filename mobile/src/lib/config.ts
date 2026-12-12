@@ -1,0 +1,17 @@
+// Where the app gets its data. The website already publishes everything as JSON on GitHub Pages,
+// and the daily ESPN workflow keeps it fresh, so the app reads the same files the site does.
+// EXPO_PUBLIC_SITE_URL overrides it (for example a local server while testing).
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL || 'https://joshuamuska.github.io/kyles-third-leg-one/').replace(
+  /\/?$/,
+  '/',
+);
+
+// Same Supabase project and publishable key the website's forum uses (safe to ship; see supabase/forum.sql).
+export const SUPABASE = {
+  url: 'https://uppbazlahrfbjjxpfuzl.supabase.co',
+  key: 'sb_publishable_HL-D0PiQE5VKQaCdWP91rg_YajYa-WD',
+};
+
+export const FORUM_MAX = 1000;
+
+export const ESPN_IMG = 'https://a.espncdn.com/combiner/i?img=/i/';

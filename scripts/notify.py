@@ -1,0 +1,157 @@
+"""Push notifications for the iPhone app, sent by the daily ESPN workflow right after update.py.
+
+It compares the files update.py just wrote with the last committed copies and sends an alert for:
+  - a new weekly roundup (power rankings article)      -> opens /article/<week>
+  - a week whose games are all final and recapped      -> opens /week/<week>
+  - the season ending, with the champion                -> opens the app's home screen
+Phones are listed in Supabase's push_devices table (see supabase/push.sql), read with the
+SUPABASE_SERVICE_KEY repository secret. Without that secret this script does nothing.
+It never fails the workflow: any problem is printed and skipped.
+"""
+
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://uppbazlahrfbjjxpfuzl.supabase.co")
+EXPO_PUSH = "https://exp.host/--/api/v2/push/send"
+
+
+def committed(path):
+    """The file as of the last commit, or None if it wasn't committed yet."""
+    try:
+        out = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True, check=True)
+        return json.loads(out.stdout)
+    except (subprocess.CalledProcessError, json.JSONDecodeError):
+        return None
+
+
+def current(path):
+    try:
+        return json.loads((ROOT / path).read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def name_of(managers, side):
+    mid = side.get("manager")
+    return (managers.get(mid) or {}).get("name") or side.get("name", "").strip() or "Someone"
+
+
+def week_done(w):
+    return bool(w.get("final")) and bool(w.get("matchups")) and all(m.get("recap") for m in w["matchups"])
+
+
+def build_alerts(old_season, new_season, old_articles, new_articles, managers):
+    alerts = []
+
+    old_heads = {a["week"] for a in (old_articles or {}).get("weeks", []) if a.get("headline")}
+    for a in (new_articles or {}).get("weeks", []):
+        if a.get("headline") and a["week"] not in old_heads:
+            alerts.append({
+                "title": f"Week {a['week']} roundup",
+                "body": a["headline"],
+                "url": f"/article/{a['week']}",
+            })
+
+    old_done = {w["week"] for w in (old_season or {}).get("weeks", []) if week_done(w)}
+    for w in (new_season or {}).get("weeks", []):
+        if not week_done(w) or w["week"] in old_done:
+            continue
+        sides = [s for m in w["matchups"] for s in (m["home"], m.get("away")) if s]
+        top = max(sides, key=lambda s: s.get("score", 0))
+        label = "Playoff" if w.get("playoff") else f"Week {w['week']}"
+        alerts.append({
+            "title": f"{label} recaps are in",
+            "body": f"High score: {name_of(managers, top)} with {top['score']:.2f}. Tap for every game.",
+            "url": f"/week/{w['week']}",
+        })
+
+    if new_season and new_season.get("seasonOver") and not (old_season or {}).get("seasonOver"):
+        champ = next((t for t in new_season.get("teams", []) if t.get("final") == 1), None)
+        if champ:
+            alerts.append({
+                "title": f"{new_season['season']} champion",
+                "body": f"{name_of(managers, champ)} wins Kyle's 3rd Leg with {champ['name'].strip()}.",
+                "url": "/",
+            })
+    return alerts
+
+
+def http(url, method="GET", body=None, headers=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    if data is not None:
+        req.add_header("Content-Type", "application/json")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+        return json.loads(raw) if raw else None
+
+
+def supabase_headers(key):
+    h = {"apikey": key}
+    if key.startswith("eyJ"):  # legacy JWT service_role key
+        h["Authorization"] = f"Bearer {key}"
+    return h
+
+
+def send(alerts, key):
+    devices = http(f"{SUPABASE_URL}/rest/v1/push_devices?select=token&recaps=is.true", headers=supabase_headers(key))
+    tokens = [d["token"] for d in devices or []]
+    print(f"notify: {len(alerts)} alert(s) for {len(tokens)} phone(s)")
+    if not tokens:
+        return
+    messages = [
+        {"to": t, "title": a["title"], "body": a["body"], "sound": "default", "data": {"url": a["url"]}}
+        for a in alerts for t in tokens
+    ]
+    dead = set()
+    for i in range(0, len(messages), 100):  # Expo takes up to 100 per request
+        chunk = messages[i:i + 100]
+        res = http(EXPO_PUSH, "POST", chunk, {"Accept": "application/json"})
+        for msg, ticket in zip(chunk, (res or {}).get("data", [])):
+            if ticket.get("status") == "error":
+                print(f"notify: Expo error: {ticket.get('message')}")
+                if (ticket.get("details") or {}).get("error") == "DeviceNotRegistered":
+                    dead.add(msg["to"])
+    for t in dead:  # the app was deleted from that phone
+        http(f"{SUPABASE_URL}/rest/v1/push_devices?token=eq.{urllib.request.quote(t)}", "DELETE",
+             headers=supabase_headers(key))
+        print("notify: removed a phone that no longer has the app")
+
+
+def main():
+    league = current("league.json") or {}
+    season = league.get("season")
+    if not season:
+        print("notify: no season in league.json, skipping")
+        return
+    paths = (f"data/{season}.json", f"data/articles/{season}.json")
+    old_season, old_articles = (committed(p) for p in paths)
+    new_season, new_articles = (current(p) for p in paths)
+    if old_season is None:
+        print("notify: no earlier copy of this season to compare with, skipping")
+        return
+    alerts = build_alerts(old_season, new_season, old_articles, new_articles, current("managers.json") or {})
+    for a in alerts:
+        print(f"notify: {a['title']}: {a['body']}")
+    if not alerts:
+        return
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not key:
+        print("notify: SUPABASE_SERVICE_KEY isn't set, so nothing was sent")
+        return
+    send(alerts, key)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
+        print(f"notify: skipped after an error: {e}")
+    sys.exit(0)

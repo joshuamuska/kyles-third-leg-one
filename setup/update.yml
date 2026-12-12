@@ -26,6 +26,13 @@ jobs:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Send app notifications
+        # New roundups and finished weeks go to the iPhone app. Needs the SUPABASE_SERVICE_KEY secret;
+        # without it this step just prints what it would have sent.
+        continue-on-error: true
+        run: python scripts/notify.py
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       - name: Save the new data
         run: |
           git config user.name "league-bot"

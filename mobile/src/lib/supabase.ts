@@ -1,0 +1,64 @@
+import { SUPABASE } from '@/lib/config';
+import type { ForumPost } from '@/lib/types';
+
+// Plain REST calls, the same way the website talks to Supabase. Reads are public; every write goes
+// through a database function that checks the league passcode (see supabase/forum.sql and push.sql).
+async function sb<T>(path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = { apikey: SUPABASE.key };
+  if (SUPABASE.key.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE.key}`;
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  let r: Response;
+  try {
+    r = await fetch(`${SUPABASE.url}/rest/v1/${path}`, {
+      method: body !== undefined ? 'POST' : 'GET',
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error("Couldn't reach the forum. Try again in a minute.");
+  }
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || `Forum error (${r.status}).`);
+  return j as T;
+}
+
+export type Thread = ForumPost & { replies: ForumPost[] };
+
+export async function loadThreads(limit = 50): Promise<Thread[]> {
+  const threads = await sb<ForumPost[]>(
+    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=is.null&order=last_activity.desc&limit=${limit}`,
+  );
+  if (!threads.length) return [];
+  const replies = await sb<ForumPost[]>(
+    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=in.(${threads.map((t) => t.id).join(',')})&order=created_at.asc`,
+  );
+  return threads.map((t) => ({ ...t, replies: replies.filter((r) => r.parent_id === t.id) }));
+}
+
+export async function loadThread(id: number): Promise<Thread | null> {
+  const [t] = await sb<ForumPost[]>(`forum_posts?select=id,parent_id,author,body,created_at&id=eq.${id}`);
+  if (!t) return null;
+  const replies = await sb<ForumPost[]>(
+    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=eq.${id}&order=created_at.asc`,
+  );
+  return { ...t, replies };
+}
+
+export const post = (author: string, body: string, passcode: string, parentId: number | null = null) =>
+  sb<ForumPost>('rpc/forum_post', { p_author: author, p_body: body, p_passcode: passcode, p_parent_id: parentId });
+
+// From supabase/push.sql. Returns true when the passcode is right.
+export const checkPasscode = (passcode: string) => sb<boolean>('rpc/league_check_passcode', { p_passcode: passcode });
+
+export type PushPrefs = { recaps: boolean; forum: boolean };
+
+export const registerPush = (token: string, manager: string, passcode: string, prefs: PushPrefs) =>
+  sb<null>('rpc/push_register', {
+    p_token: token,
+    p_manager: manager,
+    p_passcode: passcode,
+    p_recaps: prefs.recaps,
+    p_forum: prefs.forum,
+  });
+
+export const unregisterPush = (token: string) => sb<null>('rpc/push_unregister', { p_token: token });
