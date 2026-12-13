@@ -2,7 +2,8 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, EspnButton, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { espnLinks } from '@/lib/espn';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -370,6 +371,14 @@ export default function TradeCalculator() {
           </Card>
           <SideCard s={result.a} />
           <SideCard s={result.b} />
+          <EspnButton
+            kind="primary"
+            label={`Propose to ${nameOf(tB)} in ESPN`}
+            url={espnLinks.otherTeam(tB.team.espnId, season.season)}
+          />
+          <T kind="small" muted>
+            Opens {nameOf(tB)}’s team in ESPN, where “Propose trade” sets it up. Pick the same players there.
+          </T>
           {result.notes.map((n, i) => (
             <T key={i} kind="small" muted>
               {n}

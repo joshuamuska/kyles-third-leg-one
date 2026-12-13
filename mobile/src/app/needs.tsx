@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, More, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { espnLinks, openEspn } from '@/lib/espn';
 import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -158,6 +159,7 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
 }
 
 function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean; mine?: string | null }) {
+  const c = useColors();
   const p = n.spot.player;
   return (
     <Card style={{ padding: Space.lg, gap: Space.md }}>
@@ -172,9 +174,16 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
       </View>
 
       <Divider />
-      <T kind="kicker" muted style={{ fontSize: 11 }}>
-        On waivers
-      </T>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <T kind="kicker" muted style={{ fontSize: 11 }}>
+          On waivers
+        </T>
+        <Pressable onPress={() => openEspn(espnLinks.addPlayers())} hitSlop={8}>
+          <T kind="small" color={c.accentText} style={{ fontWeight: '700' }}>
+            Add in ESPN ↗
+          </T>
+        </Pressable>
+      </View>
       {n.waivers.length ? (
         n.waivers.map((u) => <UpgradeRow key={u.player.id} u={u} />)
       ) : (
@@ -289,7 +298,12 @@ export default function Needs() {
       </View>
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Biggest needs" lede="The full-strength spots furthest below the league average, and who could fix them for the rest of the season." />
+        <Heading
+          title="Biggest needs"
+          lede={`The full-strength spots furthest below the league average, and who could fix them for the rest of the season. Rosters and the waiver wire are from ESPN as of ${new Date(
+            season.updated.replace(/\+00:00$/, 'Z'),
+          ).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} and refresh every hour.`}
+        />
         {needs.length ? (
           needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} mine={t.team.manager} />)
         ) : (

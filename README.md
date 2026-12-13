@@ -1,6 +1,6 @@
 # Kyle's 3rd Leg
 
-The league website. `index.html` is the site, and `scripts/update.py` pulls the current season from ESPN every morning through GitHub Actions: standings, scores, recaps, rosters and transactions. Recaps already written are reused, so the daily runs only call Claude for games that just finished or had a stat correction.
+The league website. `index.html` is the site, and `scripts/update.py` pulls the current season from ESPN every hour (every 10 minutes during NFL games) through GitHub Actions: standings, scores, recaps, rosters and transactions. Recaps already written are reused, so the runs only call Claude for games that just finished or had a stat correction.
 
 ## Files
 - `CLAUDE.md`: notes for Claude on how the site works and the writing style for recaps.
@@ -29,7 +29,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `rules.json`: the house rules (buy-in, payouts, last-place punishment, anything else) shown at the top of the Rules page, above the league settings the update pulls from ESPN. Anything still starting with "Fill in" shows as a placeholder. Same comma-and-quote rule as `managers.json`.
 - `scripts/update.py`: the ESPN update script.
 - `requirements.txt`: what the script needs installed.
-- `setup/update.yml`: the daily schedule. Its contents go in `.github/workflows/update.yml` (see setup).
+- `setup/update.yml`: the update schedule. Its contents go in `.github/workflows/update.yml` (see setup).
 - `supabase/forum.sql`: the forum's database setup, run once in the Supabase SQL Editor.
 - `supabase/push.sql`: push notifications for the iPhone app (device list and forum alerts), run once after `forum.sql`.
 - `supabase/pickem.sql`: the app's pick'em (picks, and when each week locks), run once after `push.sql`. `scripts/notify.py` writes each week's lock time from the week's `kickoff` in the season file.

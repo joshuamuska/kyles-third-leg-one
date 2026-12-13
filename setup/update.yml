@@ -2,7 +2,7 @@ name: Daily ESPN update
 
 on:
   schedule:
-    - cron: "0 14 * * *"   # every day, about 10am Eastern (9am in winter); saved recaps are reused
+    - cron: "17 * * * *"   # every hour, so rosters, free agents and waivers stay current; saved recaps are reused
     # Game days: every 10 minutes, for live scores and lineup alerts (inactives come out ~90 minutes
     # before kickoff). Times are UTC; GitHub can start a run a few minutes late.
     - cron: "*/10 13-23 * * 0"  # Sunday, about 8-9am to 6-7pm Eastern

@@ -1,5 +1,5 @@
 // Where the app gets its data. The website already publishes everything as JSON on GitHub Pages,
-// and the daily ESPN workflow keeps it fresh, so the app reads the same files the site does.
+// and the ESPN workflow keeps it fresh (hourly, every 10 minutes during games), so the app reads the same files the site does.
 // EXPO_PUBLIC_SITE_URL overrides it (for example a local server while testing).
 export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL || 'https://joshuamuska.github.io/kyles-third-leg-one/').replace(
   /\/?$/,

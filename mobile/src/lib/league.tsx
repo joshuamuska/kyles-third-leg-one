@@ -72,7 +72,8 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
 
   const lastFetch = useRef(0);
   const refresh = useCallback(async (force = false) => {
-    // The site updates once a day, so coming back to the app doesn't need a fresh download every time.
+    // The data updates hourly (every 10 minutes during games), so coming back to the app within 5 minutes
+    // doesn't need a fresh download.
     if (!force && Date.now() - lastFetch.current < 5 * 60 * 1000) return;
     lastFetch.current = Date.now();
     setLoading(true);
@@ -101,7 +102,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {})
       .finally(() => refresh(true));
-    // Pick up the daily update when the app comes back to the foreground.
+    // Pick up the latest update when the app comes back to the foreground.
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') refresh();
     });

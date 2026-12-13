@@ -3,8 +3,9 @@ import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Button, Card, Divider, Heading, Kicker, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
+import { Avatar, Button, Card, EspnButton, Divider, Heading, Kicker, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
 import { f1, f2, managerName, ord, projTotal, rec, slotName, slotRank } from '@/lib/format';
+import { espnLinks, openEspn } from '@/lib/espn';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, type Rated } from '@/lib/needs';
@@ -199,7 +200,8 @@ export default function MyTeam() {
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Your lineup" lede="As it's set on ESPN right now. Change it in the ESPN app." />
+        <Heading title="Your lineup" lede="As it's set on ESPN. Lineup changes happen in ESPN: the button opens your team there." />
+        <EspnButton kind="primary" label="Set lineup in ESPN" url={espnLinks.team(team.espnId, season.season)} />
         {swaps.length || stuck.length ? (
           <Card style={{ gap: Space.sm, borderColor: c.accent }}>
             <Kicker label="Lineup check" />
@@ -262,6 +264,7 @@ export default function MyTeam() {
             <T>Every spot is at or above the league average.</T>
           )}
           <Divider />
+          <More label="Add players in ESPN ↗" onPress={() => openEspn(espnLinks.addPlayers())} />
           <More label="Needs and upgrades" onPress={() => router.push({ pathname: '/needs', params: { team: me.id! } })} />
           <More label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: me.id! } })} />
         </Card>

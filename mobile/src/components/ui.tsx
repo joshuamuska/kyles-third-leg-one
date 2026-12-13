@@ -17,6 +17,7 @@ import {
 import { SITE_URL } from '@/lib/config';
 import { initials, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
+import { openEspn } from '@/lib/espn';
 import { fontFor, Radius, Space, useColors } from '@/lib/theme';
 import type { Player } from '@/lib/types';
 
@@ -253,6 +254,11 @@ export function Empty({ title, body }: { title: string; body?: string }) {
       ) : null}
     </Card>
   );
+}
+
+// A button that leaves the app for ESPN Fantasy, marked with an arrow so it's clear it goes elsewhere.
+export function EspnButton({ label, url, kind = 'plain' }: { label: string; url: string; kind?: 'primary' | 'plain' }) {
+  return <Button label={`${label} ↗`} kind={kind} onPress={() => openEspn(url)} />;
 }
 
 export function Button({
