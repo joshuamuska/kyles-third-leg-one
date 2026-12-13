@@ -138,6 +138,17 @@ export default function ManagerScreen() {
           <T muted>›</T>
         </Card>
       ) : null}
+      {live ? (
+        <Card onPress={() => router.push({ pathname: '/trade', params: { b: id } })} style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <T style={{ fontWeight: '700' }}>Trade calculator</T>
+            <T kind="small" muted>
+              Test a trade with {m.name}
+            </T>
+          </View>
+          <T muted>›</T>
+        </Card>
+      ) : null}
 
       <Section title="Career">
         <Card style={{ padding: Space.sm }}>

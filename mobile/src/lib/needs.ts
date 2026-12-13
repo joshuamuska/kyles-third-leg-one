@@ -53,14 +53,15 @@ export type Rated = {
   byeThisWeek: boolean;
   owned?: number | null;
   team?: number; // ESPN team id, for rostered players
+  slot?: string; // ESPN lineup slot, for rostered players (IR players don't use an active roster spot)
 };
 
 // Long-term unavailable: not counted at full strength.
 export const longTermOut = (p: Rated) => p.avail === 'ir' || p.avail === 'suspended';
-const fullStrength = (p: Rated) => !longTermOut(p);
-const playsNow = (p: Rated) => (p.avail === 'ok' || p.avail === 'questionable') && !p.byeThisWeek;
+export const fullStrength = (p: Rated) => !longTermOut(p);
+export const playsNow = (p: Rated) => (p.avail === 'ok' || p.avail === 'questionable') && !p.byeThisWeek;
 // For pickups and trade pieces: healthy enough to help right away.
-const healthy = (p: Rated) => p.avail === 'ok' || p.avail === 'questionable';
+export const healthy = (p: Rated) => p.avail === 'ok' || p.avail === 'questionable';
 
 type GameLog = Map<number, { week: number; pts: number }[]>;
 
@@ -123,12 +124,13 @@ function rate(p: RosterPlayer | FreeAgent, log: GameLog, byes: Set<number>, team
     byeThisWeek: byes.has(p.id) || ('bye' in p && !!p.bye),
     owned: 'owned' in p ? p.owned : undefined,
     team,
+    slot: 'slot' in p ? p.slot : undefined,
   };
 }
 
 export type SlotKey = string; // "QB1", "RB2", "FLEX1", "D/ST", "K"
 export type LineupSpot = { slot: SlotKey; group: string; eligible: string[]; player: Rated | null };
-type Plan = { group: string; count: number; eligible: string[] }[];
+export type Plan = { group: string; count: number; eligible: string[] }[];
 
 const FLEX_POS = ['RB', 'WR', 'TE'];
 
@@ -147,7 +149,7 @@ function slotPlan(season: Season): Plan {
 }
 
 // Best lineup from the players `can` allows: dedicated spots first, then FLEX from what's left.
-function bestLineup(players: Rated[], plan: Plan, can: (p: Rated) => boolean): { spots: LineupSpot[]; bench: Rated[] } {
+export function bestLineup(players: Rated[], plan: Plan, can: (p: Rated) => boolean): { spots: LineupSpot[]; bench: Rated[] } {
   const pool = players.filter(can).sort((a, b) => b.q - a.q);
   const used = new Set<number>();
   const spots: LineupSpot[] = [];
@@ -163,8 +165,8 @@ function bestLineup(players: Rated[], plan: Plan, can: (p: Rated) => boolean): {
 }
 
 const total = (spots: LineupSpot[]) => spots.reduce((a, s) => a + (s.player?.q ?? 0), 0);
-const fullTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, fullStrength).spots);
-const nowTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, playsNow).spots);
+export const fullTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, fullStrength).spots);
+export const nowTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, playsNow).spots);
 
 export type TeamAnalysis = {
   team: Team;

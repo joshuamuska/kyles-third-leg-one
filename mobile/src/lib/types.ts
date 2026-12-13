@@ -79,7 +79,14 @@ export type Season = {
   transactions?: Transaction[];
   rosters?: Roster[];
   freeAgents?: FreeAgent[];
-  settings?: { slots?: { slot: string; count: number }[] };
+  settings?: {
+    slots?: { slot: string; count: number }[];
+    tradeDeadline?: number | null; // ms since epoch
+    tradeReviewHours?: number;
+    vetoVotes?: number;
+    playoffRoundWeeks?: number;
+    playoffSeeding?: string;
+  };
 };
 
 // Current rosters. avg / projAvg / gp / projWeek arrived with the team-needs tool, so older data lacks them.

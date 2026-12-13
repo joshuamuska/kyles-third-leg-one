@@ -80,9 +80,17 @@ function NeedsTeaser({ myId }: { myId: string }) {
       ) : (
         <T>Every spot in your lineup is at or above the league average.</T>
       )}
-      <T color={c.accentText} style={{ fontWeight: '700' }}>
-        See your needs and upgrades →
-      </T>
+      <View style={{ flexDirection: 'row', gap: Space.lg, flexWrap: 'wrap' }}>
+        <T color={c.accentText} style={{ fontWeight: '700' }}>
+          Needs and upgrades →
+        </T>
+        <T
+          color={c.accentText}
+          style={{ fontWeight: '700' }}
+          onPress={() => router.push({ pathname: '/trade', params: { a: myId } })}>
+          Trade calculator →
+        </T>
+      </View>
     </Card>
   );
 }

@@ -1,8 +1,8 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, More, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
 import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -112,7 +112,7 @@ function Lineup({ t }: { t: TeamAnalysis }) {
   );
 }
 
-function UpgradeRow({ u }: { u: Upgrade }) {
+function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
   const { managers } = useLeague();
   const c = useColors();
   const sub =
@@ -138,14 +138,26 @@ function UpgradeRow({ u }: { u: Upgrade }) {
       {u.from === 'trade' && u.offer ? (
         <T kind="small" muted style={{ marginLeft: 46, marginTop: -2, marginBottom: 6 }}>
           Offer {u.offer.player.name} ({u.offer.player.pos}). Their lineup goes up {f1(u.offer.theirGain)} too
-          {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.
+          {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.{' '}
+          <T
+            kind="small"
+            color={c.accentText}
+            style={{ fontWeight: '700' }}
+            onPress={() =>
+              router.push({
+                pathname: '/trade',
+                params: { a: mine ?? '', b: u.owner?.manager ?? '', give: String(u.offer!.player.id), get: String(u.player.id) },
+              })
+            }>
+            Check this trade →
+          </T>
         </T>
       ) : null}
     </View>
   );
 }
 
-function NeedCard({ n, hasFreeAgents }: { n: Need; hasFreeAgents: boolean }) {
+function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean; mine?: string | null }) {
   const p = n.spot.player;
   return (
     <Card style={{ padding: Space.lg, gap: Space.md }}>
@@ -176,7 +188,7 @@ function NeedCard({ n, hasFreeAgents }: { n: Need; hasFreeAgents: boolean }) {
         Trade ideas
       </T>
       {n.trades.length ? (
-        n.trades.map((u) => <UpgradeRow key={`${u.player.id}-${u.offer?.player.id}`} u={u} />)
+        n.trades.map((u) => <UpgradeRow key={`${u.player.id}-${u.offer?.player.id}`} u={u} mine={mine} />)
       ) : (
         <T kind="small" muted>
           No trade that makes both lineups better.
@@ -265,6 +277,7 @@ export default function Needs() {
         lede={`At full strength: ${f1(t.total)} expected points a game, ${ord(t.totalRank)} of ${league.teams.length}.${
           week.holes.length ? ` This week: ${f1(t.nowTotal)}, with ${week.holes.length} starter${week.holes.length === 1 ? '' : 's'} hurt or on bye.` : ''
         }`}
+        action={<More label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: t.team.manager ?? '' } })} />}
       />
 
       <View style={{ gap: Space.md }}>
@@ -278,7 +291,7 @@ export default function Needs() {
       <View style={{ gap: Space.md }}>
         <Heading title="Biggest needs" lede="The full-strength spots furthest below the league average, and who could fix them for the rest of the season." />
         {needs.length ? (
-          needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} />)
+          needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} mine={t.team.manager} />)
         ) : (
           <Card>
             <T>No lineup spot is meaningfully below the league average. Nice roster.</T>
