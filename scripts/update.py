@@ -832,7 +832,8 @@ def draft_roasts(draft, by_id, week):
     if not text:
         return None
     try:
-        got = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        # Read the first JSON object and ignore anything Claude added after it.
+        got, _ = json.JSONDecoder().raw_decode(text[text.index("{"):])
         roasts = {str(k): str(v).strip() for k, v in got.items() if v}
         missing = [t["espnId"] for t in draft["teams"] if str(t["espnId"]) not in roasts]
         if missing:
