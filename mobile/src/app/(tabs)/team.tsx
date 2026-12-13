@@ -186,6 +186,13 @@ export default function MyTeam() {
                 ) : null}
               </View>
             </View>
+            {!game.final ? (
+              <T kind="small" muted style={{ textAlign: 'center' }}>
+                Scores from ESPN as of{' '}
+                {new Date(season.updated.replace(/\+00:00$/, 'Z')).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}; they update
+                every 10 minutes during games.
+              </T>
+            ) : null}
             <T kind="small" color={c.accentText} style={{ textAlign: 'center', fontWeight: '700' }}>
               Lineups and recap →
             </T>

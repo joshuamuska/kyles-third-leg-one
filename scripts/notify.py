@@ -4,6 +4,9 @@ It compares the files update.py just wrote with the last committed copies and se
   - a new weekly roundup (power rankings article)      -> opens /article/<week>
   - a week whose games are all final and recapped      -> opens /week/<week>
   - the season ending, with the champion                -> opens the app's home screen
+  - a lineup alert, to that manager only: a starter in this week's lineup who is newly out,
+    doubtful, on IR, suspended or on bye, with the best healthy bench player for the spot
+                                                        -> opens My team
 Phones are listed in Supabase's push_devices table (see supabase/push.sql), read with the
 SUPABASE_SERVICE_KEY repository secret. Without that secret this script does nothing.
 It never fails the workflow: any problem is printed and skipped.
@@ -83,6 +86,59 @@ def build_alerts(old_season, new_season, old_articles, new_articles, managers):
     return alerts
 
 
+# Statuses (from update.py) that mean a starter won't play. Questionable players are left alone.
+UNAVAILABLE = ("out", "bye", "doubtful", "injury reserve", "suspension", "suspended")
+FLEX = {"RB/WR/TE": {"RB", "WR", "TE"}, "FLEX": {"RB", "WR", "TE"}, "WR/TE": {"WR", "TE"}, "OP": {"QB", "RB", "WR", "TE"}}
+
+
+def unavailable(p):
+    st = (p.get("status") or "").lower()
+    return any(st.startswith(u) for u in UNAVAILABLE)
+
+
+def current_week(season):
+    wk = (season or {}).get("currentWeek")
+    return next((w for w in (season or {}).get("weeks", []) if w["week"] == wk), None)
+
+
+def lineup_alerts(old_season, new_season):
+    """Starters in this week's lineup who can't play, the first run they show up that way.
+    Only before their game: a starter who already has points isn't flagged."""
+    new_w = current_week(new_season)
+    if not new_w or new_w.get("final"):
+        return []
+    old_w = current_week(old_season)
+    old_flags = set()
+    if old_w and old_w["week"] == new_w["week"]:
+        for m in old_w["matchups"]:
+            for s in (m["home"], m.get("away")):
+                for p in (s or {}).get("starters", []):
+                    if unavailable(p):
+                        old_flags.add((s["espnId"], p["id"], p.get("status")))
+    alerts = []
+    for m in new_w["matchups"]:
+        for s in (m["home"], m.get("away")):
+            if not s or not s.get("manager"):
+                continue
+            for p in s.get("starters", []):
+                if not unavailable(p) or p.get("pts") or (s["espnId"], p["id"], p.get("status")) in old_flags:
+                    continue
+                fits = FLEX.get(p.get("slot"), {p.get("pos")})
+                bench = [b for b in s.get("bench", []) if b.get("pos") in fits and b.get("slot") != "IR" and not unavailable(b)]
+                best = max(bench, key=lambda b: b.get("proj") or 0, default=None)
+                st = p.get("status")
+                why = "on bye" if st == "bye" else f"listed {st}" if st != "out" else "out"
+                tip = (f"Best bench option: {best['name']} ({best.get('proj', 0):.1f} projected)."
+                       if best and best.get("proj") else "Nobody on your bench fits that spot; check waivers.")
+                alerts.append({
+                    "manager": s["manager"],
+                    "title": f"Lineup alert: {p['name']} is {why}",
+                    "body": f"He's in your week {new_w['week']} lineup. {tip} Lineups are set in the ESPN app.",
+                    "url": "/team",
+                })
+    return alerts
+
+
 def http(url, method="GET", body=None, headers=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
@@ -101,15 +157,18 @@ def supabase_headers(key):
 
 
 def send(alerts, key):
-    devices = http(f"{SUPABASE_URL}/rest/v1/push_devices?select=token&recaps=is.true", headers=supabase_headers(key))
-    tokens = [d["token"] for d in devices or []]
-    print(f"notify: {len(alerts)} alert(s) for {len(tokens)} phone(s)")
-    if not tokens:
+    devices = http(f"{SUPABASE_URL}/rest/v1/push_devices?select=token,manager&recaps=is.true", headers=supabase_headers(key))
+    devices = devices or []
+    print(f"notify: {len(alerts)} alert(s) for {len(devices)} phone(s)")
+    if not devices:
         return
+    # League-wide alerts go to everyone; lineup alerts only to that manager's phones.
     messages = [
-        {"to": t, "title": a["title"], "body": a["body"], "sound": "default", "data": {"url": a["url"]}}
-        for a in alerts for t in tokens
+        {"to": d["token"], "title": a["title"], "body": a["body"], "sound": "default", "data": {"url": a["url"]}}
+        for a in alerts for d in devices if not a.get("manager") or a["manager"] == d.get("manager")
     ]
+    if not messages:
+        return
     dead = set()
     for i in range(0, len(messages), 100):  # Expo takes up to 100 per request
         chunk = messages[i:i + 100]
@@ -138,8 +197,9 @@ def main():
         print("notify: no earlier copy of this season to compare with, skipping")
         return
     alerts = build_alerts(old_season, new_season, old_articles, new_articles, current("managers.json") or {})
+    alerts += lineup_alerts(old_season, new_season)
     for a in alerts:
-        print(f"notify: {a['title']}: {a['body']}")
+        print(f"notify: {('to ' + a['manager'] + ': ') if a.get('manager') else ''}{a['title']}: {a['body']}")
     if not alerts:
         return
     key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()

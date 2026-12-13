@@ -47,6 +47,24 @@ async function download(): Promise<Snapshot> {
   return { managers, season: seasons[0] ?? null, seasons, articles, rules };
 }
 
+// NFL game windows, Eastern time: Thursday, Saturday (late season), Sunday and Monday nights.
+// The ESPN update runs every 10 minutes then, so the app checks for new scores every 3.
+function gameTime(): boolean {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const day = parts.find((x) => x.type === 'weekday')?.value;
+    const hour = Number(parts.find((x) => x.type === 'hour')?.value);
+    if (day === 'Sun') return hour >= 9;
+    if (day === 'Sat') return hour >= 12;
+    if (day === 'Mon' || day === 'Fri' || day === 'Tue') return hour < 1 || (day === 'Mon' && hour >= 19);
+    if (day === 'Thu') return hour >= 19;
+    return false;
+  } catch {
+    return false;
+  }
+}
+const LIVE_POLL = 3 * 60 * 1000;
+
 export function LeagueProvider({ children }: { children: ReactNode }) {
   const [snap, setSnap] = useState<Snapshot>(EMPTY);
   const [loading, setLoading] = useState(true);
@@ -71,6 +89,11 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const seasonYear = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    seasonYear.current = snap.season?.season;
+  }, [snap.season?.season]);
+
   useEffect(() => {
     AsyncStorage.getItem(CACHE_KEY)
       .then((raw) => {
@@ -82,7 +105,19 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') refresh();
     });
-    return () => sub.remove();
+    // Live scoring: while the app is open during games, pull the current season again.
+    const live = setInterval(() => {
+      if (AppState.currentState !== 'active' || !gameTime()) return;
+      getJson<Season>(`data/${seasonYear.current}.json`)
+        .then((fresh) =>
+          setSnap((cur) => (cur.season?.season === fresh.season ? { ...cur, season: fresh, seasons: [fresh, ...cur.seasons.slice(1)] } : cur)),
+        )
+        .catch(() => {});
+    }, LIVE_POLL);
+    return () => {
+      sub.remove();
+      clearInterval(live);
+    };
   }, [refresh]);
 
   const value = useMemo<League>(
