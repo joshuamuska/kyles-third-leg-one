@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-13T04:56+00:00",
+ "updated": "2026-12-13T05:07+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -25162,6 +25162,58 @@
   }
  ],
  "upcoming": [],
+ "espnOdds": {
+  "1": {
+   "playoffPct": 0.8127,
+   "clinch": "UNKNOWN",
+   "projRank": 5
+  },
+  "2": {
+   "playoffPct": 0.9295,
+   "clinch": "UNKNOWN",
+   "projRank": 4
+  },
+  "3": {
+   "playoffPct": 1.0,
+   "clinch": "PLAYOFFS",
+   "projRank": 2
+  },
+  "4": {
+   "playoffPct": 0.4303,
+   "clinch": "UNKNOWN",
+   "projRank": 7
+  },
+  "5": {
+   "playoffPct": 0.7598,
+   "clinch": "UNKNOWN",
+   "projRank": 6
+  },
+  "6": {
+   "playoffPct": 1.0,
+   "clinch": "TOP_SEED_BYE",
+   "projRank": 1
+  },
+  "7": {
+   "playoffPct": 0.0,
+   "clinch": "ELIMINATED",
+   "projRank": 10
+  },
+  "8": {
+   "playoffPct": 0.0,
+   "clinch": "ELIMINATED",
+   "projRank": 9
+  },
+  "9": {
+   "playoffPct": 1.0,
+   "clinch": "PLAYOFFS",
+   "projRank": 3
+  },
+  "10": {
+   "playoffPct": 0.0678,
+   "clinch": "UNKNOWN",
+   "projRank": 8
+  }
+ },
  "faab": false,
  "rosters": [
   {
