@@ -13,7 +13,7 @@ export default function Settings() {
   const me = useMe();
   const { managers } = useLeague();
   const { mode, setMode } = useThemeMode();
-  const updated = Updates.createdAt ? Updates.createdAt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null;
+  const updated = Updates.createdAt ? Updates.createdAt.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : null;
 
   return (
     <Page refresh={false}>

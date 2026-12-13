@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { UpdateBar } from '@/components/update-bar';
 import { LeagueProvider } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
 import { useNotificationRouting } from '@/lib/push';
@@ -94,6 +95,7 @@ function Shell() {
         <Stack.Screen name="trade" options={{ title: 'Trade calculator' }} />
         <Stack.Screen name="welcome" options={{ presentation: 'modal', headerShown: false, gestureEnabled: true }} />
       </Stack>
+      <UpdateBar />
     </ThemeProvider>
   );
 }
