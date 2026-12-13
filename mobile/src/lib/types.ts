@@ -76,6 +76,8 @@ export type Season = {
   seasonOver: boolean;
   teams: Team[];
   weeks: Week[];
+  // Games ESPN has scheduled after the current week (ESPN team ids). Playoff games appear once seeded.
+  upcoming?: { week: number; home: number; away: number; playoff: boolean }[];
   transactions?: Transaction[];
   rosters?: Roster[];
   freeAgents?: FreeAgent[];

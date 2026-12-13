@@ -19,6 +19,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
   - `weeks[].awards`: each finished week's awards by ESPN team id: `high`/`low` score, `blowout`/`close` (winner of the biggest and smallest margin), `lucky` (won while scoring below the league median), `unlucky` (lost while scoring above it), `over`/`under` (furthest above and below the starters' projection), `best`/`worst` (highest and lowest share of the best lineup the team could have started from its roster). Ties share an award.
   - `draftRosters`: each team's roster straight out of the draft, with round and pick (starters filled in draft order). Saved once the draft is complete and never redone.
   - `rosters`: each team's current roster with season points and, for the app's team-needs tool, `avg` (points per game), `projAvg` (ESPN's rest-of-season projection per game), `gp` and `projWeek` (this week's projection).
+  - `upcoming`: games ESPN has scheduled after the current week (`week`, `home` and `away` ESPN team ids, `playoff`). Playoff games show up once ESPN seeds them.
   - `freeAgents`: the top 15 available players at each position with the same numbers plus `owned` (% rostered across ESPN) and `bye`.
   - `finalRosters`: the current roster with how each player got there (`draft`, `waiver`, `fa`, `trade`). It stops changing when the season ends, so it becomes the final-week roster.
 - Player headshots and D/ST team logos load straight from ESPN using each player's ESPN id (nothing is stored here). A neutral silhouette shows when ESPN has no image.

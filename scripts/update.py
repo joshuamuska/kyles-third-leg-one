@@ -447,6 +447,22 @@ FA_SLOT_IDS = {"QB": 0, "RB": 2, "WR": 4, "TE": 6, "D/ST": 16, "K": 17}
 DEFAULT_POS = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "D/ST"}
 
 
+def upcoming_rows(league, current):
+    """Matchups ESPN has already scheduled after the current week (regular season, and playoff
+    rounds once they're set). Byes and not-yet-seeded playoff games are left out."""
+    data = league.espn_request.league_get(params={"view": "mMatchupScore"})
+    rows = []
+    for m in data.get("schedule", []):
+        wk = m.get("matchupPeriodId") or 0
+        home = (m.get("home") or {}).get("teamId")
+        away = (m.get("away") or {}).get("teamId")
+        if wk <= current or not home or not away:
+            continue
+        rows.append({"week": wk, "home": home, "away": away,
+                     "playoff": m.get("playoffTierType", "NONE") != "NONE"})
+    return sorted(rows, key=lambda r: (r["week"], r["home"]))
+
+
 def free_agent_rows(league, per_position=15):
     """The best available free agents and waiver players at each position, for the app's
     upgrade suggestions, most-rostered first. Reads ESPN's player feed directly: espn_api's own
@@ -1049,6 +1065,11 @@ def main():
         rosters = roster_rows(league)
     except Exception as e:
         print(f"::warning::Couldn't read rosters ({e}); keeping the last saved ones.")
+    upcoming = []
+    try:
+        upcoming = [] if season_over else upcoming_rows(league, current)
+    except Exception as e:
+        print(f"::warning::Couldn't read upcoming matchups ({e}).")
     free_agents = saved.get("freeAgents", [])
     try:
         free_agents = free_agent_rows(league)
@@ -1103,6 +1124,7 @@ def main():
         "seasonOver": season_over,
         "teams": teams,
         "weeks": weeks,
+        "upcoming": upcoming,
         "faab": faab,
         "rosters": rosters,
         "freeAgents": free_agents,

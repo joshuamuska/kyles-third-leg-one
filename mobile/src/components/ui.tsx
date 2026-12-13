@@ -459,19 +459,21 @@ export function Stat({
   color,
   big,
   align = 'flex-start',
+  onTurf,
 }: {
   value: string;
   label: string;
   color?: string;
   big?: boolean;
   align?: 'flex-start' | 'center' | 'flex-end';
+  onTurf?: boolean; // on a navy card: light text in both themes
 }) {
   return (
     <View style={{ alignItems: align, gap: 1 }}>
-      <T kind={big ? 'display' : 'num'} color={color} style={big ? { fontSize: 26, lineHeight: 28 } : { fontSize: 16 }}>
+      <T kind={big ? 'display' : 'num'} color={color ?? (onTurf ? '#fff' : undefined)} style={big ? { fontSize: 26, lineHeight: 28 } : { fontSize: 16 }}>
         {value}
       </T>
-      <T muted style={{ fontSize: 11.5, fontWeight: '600' }}>
+      <T muted={!onTurf} color={onTurf ? 'rgba(243,245,239,0.7)' : undefined} style={{ fontSize: 11.5, fontWeight: '600' }}>
         {label}
       </T>
     </View>
