@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Banner, DropCap, RankTopCard, Table } from '@/components/cards';
 import { goSection, SiteHeader } from '@/components/site-header';
 import { Avatar, Card, Heading, Kicker, Loading, More, Page, Pill, T, YardLines } from '@/components/ui';
-import { f1, f2, managerName } from '@/lib/format';
+import { f1, f2, managerName, projTotal } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -15,7 +15,6 @@ import { Palette, Space, useColors } from '@/lib/theme';
 import type { Matchup, Side } from '@/lib/types';
 
 const P = Palette.dark;
-const proj = (s: Side) => s.starters.reduce((t, p) => t + (p.proj || 0), 0);
 
 // App-only extra above the site's front page: your game this week.
 function YourGame({ m, myId }: { m: Matchup; myId: string }) {
@@ -34,7 +33,7 @@ function YourGame({ m, myId }: { m: Matchup; myId: string }) {
       </T>
       {!m.final ? (
         <T kind="small" muted>
-          Proj {f1(proj(s))}
+          Proj {f1(projTotal(s))}
         </T>
       ) : null}
     </View>

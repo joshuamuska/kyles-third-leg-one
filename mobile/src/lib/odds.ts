@@ -61,7 +61,10 @@ export function playoffOdds(season: Season | null): Odds[] | null {
 
   // A side of a game that isn't final: live score plus what its unplayed starters are projected for.
   const live = (s: Side) => {
-    const left = s.starters.filter((p) => !p.pts && !out(p)).reduce((a, p) => a + (p.proj || 0), 0);
+    const left =
+      s.projLive != null
+        ? Math.max(0, s.projLive - s.score)
+        : s.starters.filter((p) => !p.pts && !out(p)).reduce((a, p) => a + (p.proj || 0), 0);
     const total = s.starters.reduce((a, p) => a + (p.proj || 0), 0) || 1;
     return { mean: s.score + left, sd: sd * Math.sqrt(Math.min(1, left / total)) };
   };

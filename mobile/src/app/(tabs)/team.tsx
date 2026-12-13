@@ -4,12 +4,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { SiteHeader } from '@/components/site-header';
 import { Avatar, Button, Card, Divider, Heading, Kicker, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
-import { f1, f2, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
+import { f1, f2, managerName, ord, projTotal, rec, slotName, slotRank } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, type Rated } from '@/lib/needs';
 import { Space, useColors } from '@/lib/theme';
-import type { Side } from '@/lib/types';
 
 // The signed-in manager's own page: this week, the lineup they actually set on ESPN (with start/sit
 // suggestions), the whole roster, needs, and recent moves.
@@ -65,7 +64,6 @@ function PlayerRow({ p, slot, right, first }: { p: Rated; slot?: string; right?:
   );
 }
 
-const proj = (s: Side) => s.starters.reduce((t, p) => t + (p.proj || 0), 0);
 
 export default function MyTeam() {
   const { season, managers, articles } = useLeague();
@@ -167,7 +165,7 @@ export default function MyTeam() {
                 </T>
                 {!game.final ? (
                   <T kind="small" muted>
-                    Proj {f1(proj(mySide))}
+                    Proj {f1(projTotal(mySide))}
                   </T>
                 ) : null}
               </View>
@@ -181,7 +179,7 @@ export default function MyTeam() {
                 </T>
                 {opp && !game.final ? (
                   <T kind="small" muted>
-                    {managerName(managers, opp.manager, opp.name)} · proj {f1(proj(opp))}
+                    {managerName(managers, opp.manager, opp.name)} · proj {f1(projTotal(opp))}
                   </T>
                 ) : null}
               </View>

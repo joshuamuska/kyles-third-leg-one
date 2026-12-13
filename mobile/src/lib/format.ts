@@ -68,3 +68,8 @@ export function ago(t: string) {
   if (d < 365) return `${Math.floor(d / 30)}mo ago`;
   return `${Math.floor(d / 365)}y ago`;
 }
+
+// A side's projected total the way ESPN shows it: the live projection from the update (points so
+// far plus what's left of each starter's projection), or the pregame sum for older data.
+export const projTotal = (s: { starters: { proj?: number }[]; projLive?: number }) =>
+  s.projLive ?? s.starters.reduce((t, p) => t + (p.proj || 0), 0);

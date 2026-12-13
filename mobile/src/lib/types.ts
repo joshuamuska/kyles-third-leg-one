@@ -45,6 +45,7 @@ export type Side = {
   score: number;
   starters: Player[];
   bench?: Player[];
+  projLive?: number; // ESPN-style live projection (points so far + what's left), for games not final
 };
 
 export type Matchup = {

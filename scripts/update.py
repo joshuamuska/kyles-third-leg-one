@@ -997,7 +997,24 @@ def main():
             return tag if latest and tag else "out"
         return tag if latest else None
 
-    def side(team, score, lineup, latest=False):
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+
+    def live_proj(p, pts, proj, done):
+        """ESPN-style live projection: points scored plus whatever is left of the projection.
+        Before kickoff it's the projection; after the game it's the points. In between, the
+        projection still to come shrinks as the game clock runs (about 3 hours 15 minutes)."""
+        gd = getattr(p, "game_date", None)
+        if done or not gd or getattr(p, "on_bye_week", False):
+            return pts if (done or pts) else proj
+        start = gd.astimezone(datetime.timezone.utc)  # naive local time (UTC on GitHub's runners)
+        elapsed = (now_utc - start).total_seconds() / 3600
+        if elapsed <= 0:
+            return proj
+        if elapsed >= 3.5:
+            return pts
+        return pts + proj * max(0.0, 1 - elapsed / 3.25)
+
+    def side(team, score, lineup, latest=False, done=True):
         tid = getattr(team, "team_id", team)
         info = by_id.get(tid, {})
         starters, bench = [], []
@@ -1008,9 +1025,14 @@ def main():
             st = status(p, latest)
             if st:
                 row["status"] = st
+            if not done:
+                row["projLive"] = round(live_proj(p, row["pts"], row["proj"], False), 2)
             (bench if p.slot_position in BENCH_SLOTS else starters).append(row)
-        return {"espnId": tid, "manager": info.get("manager"), "name": info.get("name"),
-                "score": round(score or 0, 2), "starters": starters, "bench": bench}
+        out = {"espnId": tid, "manager": info.get("manager"), "name": info.get("name"),
+               "score": round(score or 0, 2), "starters": starters, "bench": bench}
+        if not done:
+            out["projLive"] = round(sum(r["projLive"] for r in starters), 2)
+        return out
 
     weeks, cache = [], {}
     for wk in range(1, last + 1):
@@ -1025,8 +1047,8 @@ def main():
             if not b.home_team or not b.away_team:
                 continue  # bye week
             latest = wk >= current - 1
-            h = side(b.home_team, b.home_score, b.home_lineup, latest)
-            a = side(b.away_team, b.away_score, b.away_lineup, latest)
+            h = side(b.home_team, b.home_score, b.home_lineup, latest, done)
+            a = side(b.away_team, b.away_score, b.away_lineup, latest, done)
             ids = sorted([h["espnId"], a["espnId"]])
             matchups.append({"key": f"{season}-{wk}-{ids[0]}-{ids[1]}", "home": h, "away": a,
                              "playoff": b.is_playoff, "type": b.matchup_type, "final": done})

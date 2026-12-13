@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, Button, Card, Empty, Heading, Kicker, Loading, Note, Page, T } from '@/components/ui';
-import { f1, managerName, rec } from '@/lib/format';
+import { f1, managerName, projTotal, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { pickemLocks, pickemMine, pickemPublic, pickemSet, type Pick } from '@/lib/supabase';
@@ -13,7 +13,6 @@ import type { Matchup, Season, Side } from '@/lib/types';
 // Pick'em: pick the winner of every league game before the week's first kickoff. Picks are hidden
 // from everyone else until then. The leaderboard counts every locked week with final scores.
 
-const proj = (s: Side) => s.starters.reduce((t, p) => t + (p.proj || 0), 0);
 const winnerOf = (m: Matchup) => (!m.final || !m.away ? null : m.home.score > m.away.score ? m.home.espnId : m.away.score > m.home.score ? m.away.espnId : null);
 
 function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[]; locked: Set<number> }) {
@@ -178,7 +177,7 @@ export default function Pickem() {
         <T style={{ fontWeight: '700' }}>{managerName(managers, s.manager, s.name)}</T>
         <T kind="small" muted>
           {team ? rec(team) : ''}
-          {!isLocked ? ` · proj ${f1(proj(s))}` : ` · ${s.score.toFixed(2)}`}
+          {!isLocked ? ` · proj ${f1(projTotal(s))}` : ` · ${s.score.toFixed(2)}`}
         </T>
         {isLocked ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 2, minHeight: 20 }}>
