@@ -184,6 +184,21 @@ def send(alerts, key):
         print("notify: removed a phone that no longer has the app")
 
 
+def save_pickem_lock(season, key):
+    """Pick'em closes at the week's first kickoff (update.py saves it as the week's "kickoff")."""
+    w = current_week(season)
+    if not w or w.get("final") or not w.get("kickoff"):
+        return
+    body = {"season": season["season"], "week": w["week"], "lock_at": w["kickoff"]}
+    h = supabase_headers(key)
+    h["Prefer"] = "resolution=merge-duplicates"
+    try:
+        http(f"{SUPABASE_URL}/rest/v1/pickem_locks", "POST", body, h)
+        print(f"notify: pick'em week {w['week']} locks at {w['kickoff']}")
+    except urllib.error.HTTPError as e:
+        print(f"notify: couldn't save the pick'em lock ({e.code}); has supabase/pickem.sql been run?")
+
+
 def main():
     league = current("league.json") or {}
     season = league.get("season")
@@ -196,13 +211,15 @@ def main():
     if old_season is None:
         print("notify: no earlier copy of this season to compare with, skipping")
         return
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if key and new_season:
+        save_pickem_lock(new_season, key)
     alerts = build_alerts(old_season, new_season, old_articles, new_articles, current("managers.json") or {})
     alerts += lineup_alerts(old_season, new_season)
     for a in alerts:
         print(f"notify: {('to ' + a['manager'] + ': ') if a.get('manager') else ''}{a['title']}: {a['body']}")
     if not alerts:
         return
-    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
     if not key:
         print("notify: SUPABASE_SERVICE_KEY isn't set, so nothing was sent")
         return

@@ -245,6 +245,8 @@ export default function Live() {
       <NextWeekCard season={season} />
 
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <LinkRow label="Pick’em" sub="Pick every game before kickoff; season leaderboard" onPress={() => router.push('/pickem')} />
+        <Divider />
         <LinkRow label="Weekly roundups" sub="The recap of every week, with the lineup calls that decided games" onPress={() => router.push('/articles')} />
         <Divider />
         <LinkRow label="Power rankings" sub="Where every team stands, updated each week" onPress={() => router.push('/rankings')} />

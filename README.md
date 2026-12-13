@@ -19,6 +19,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
   - `weeks[].awards`: each finished week's awards by ESPN team id: `high`/`low` score, `blowout`/`close` (winner of the biggest and smallest margin), `lucky` (won while scoring below the league median), `unlucky` (lost while scoring above it), `over`/`under` (furthest above and below the starters' projection), `best`/`worst` (highest and lowest share of the best lineup the team could have started from its roster). Ties share an award.
   - `draftRosters`: each team's roster straight out of the draft, with round and pick (starters filled in draft order). Saved once the draft is complete and never redone.
   - `rosters`: each team's current roster with season points and, for the app's team-needs tool, `avg` (points per game), `projAvg` (ESPN's rest-of-season projection per game), `gp` and `projWeek` (this week's projection).
+  - each week's `kickoff`: the first NFL game among league lineups, in UTC (pick'em locks then).
   - `upcoming`: games ESPN has scheduled after the current week (`week`, `home` and `away` ESPN team ids, `playoff`). Playoff games show up once ESPN seeds them.
   - `freeAgents`: the top 15 available players at each position with the same numbers plus `owned` (% rostered across ESPN) and `bye`.
   - `finalRosters`: the current roster with how each player got there (`draft`, `waiver`, `fa`, `trade`). It stops changing when the season ends, so it becomes the final-week roster.
@@ -31,6 +32,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `setup/update.yml`: the daily schedule. Its contents go in `.github/workflows/update.yml` (see setup).
 - `supabase/forum.sql`: the forum's database setup, run once in the Supabase SQL Editor.
 - `supabase/push.sql`: push notifications for the iPhone app (device list and forum alerts), run once after `forum.sql`.
+- `supabase/pickem.sql`: the app's pick'em (picks, and when each week locks), run once after `push.sql`. `scripts/notify.py` writes each week's lock time from the week's `kickoff` in the season file.
 - `scripts/notify.py`: sends the app's recap and roundup notifications, run by the daily workflow after the update.
 - `mobile/`: the iPhone app. See `mobile/README.md` for setup, builds and TestFlight.
 

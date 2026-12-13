@@ -62,3 +62,17 @@ export const registerPush = (token: string, manager: string, passcode: string, p
   });
 
 export const unregisterPush = (token: string) => sb<null>('rpc/push_unregister', { p_token: token });
+
+// Pick'em (supabase/pickem.sql). Everyone's picks show once a week locks; your own any time.
+export type Pick = { week: number; matchup_key: string; manager: string; pick: number | null };
+
+export const pickemLocks = (season: number) =>
+  sb<{ week: number; lock_at: string }[]>(`pickem_locks?select=week,lock_at&season=eq.${season}`);
+
+export const pickemPublic = (season: number) => sb<Pick[]>('rpc/pickem_public', { p_season: season });
+
+export const pickemMine = (season: number, manager: string, passcode: string) =>
+  sb<Omit<Pick, 'manager'>[]>('rpc/pickem_mine', { p_season: season, p_manager: manager, p_passcode: passcode });
+
+export const pickemSet = (season: number, week: number, key: string, pick: number, manager: string, passcode: string) =>
+  sb<null>('rpc/pickem_set', { p_season: season, p_week: week, p_key: key, p_pick: pick, p_manager: manager, p_passcode: passcode });

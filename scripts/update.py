@@ -1016,7 +1016,12 @@ def main():
     for wk in range(1, last + 1):
         done = season_over or wk < current
         matchups = []
+        kickoff = None  # the week's first NFL game among league lineups (closes pick'em)
         for b in league.box_scores(wk, player_team_cache=cache):
+            for p in list(b.home_lineup or []) + list(b.away_lineup or []):
+                gd = getattr(p, "game_date", None)
+                if gd and (kickoff is None or gd < kickoff):
+                    kickoff = gd
             if not b.home_team or not b.away_team:
                 continue  # bye week
             latest = wk >= current - 1
@@ -1054,6 +1059,9 @@ def main():
             else:
                 m["recap"], m["recapBy"] = base, "auto"
         week = {"week": wk, "final": done, "playoff": any(m["playoff"] for m in matchups), "matchups": matchups}
+        if kickoff:
+            # espn_api gives naive local times (UTC on GitHub's runners); store UTC ISO.
+            week["kickoff"] = kickoff.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if done:
             week["awards"] = week_awards(week)
         weeks.append(week)
