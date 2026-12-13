@@ -28,11 +28,24 @@ const CACHE_KEY = 'league-cache-v1';
 const EMPTY: Snapshot = { managers: {}, season: null, seasons: [], articles: null, rules: null };
 const Ctx = createContext<League | null>(null);
 
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 async function getJson<T>(path: string): Promise<T> {
   // A changing query string skips any stale copy GitHub Pages or the phone might have cached.
-  const r = await fetch(`${SITE_URL}${path}?t=${Date.now()}`);
-  if (!r.ok) throw new Error(`${path}: ${r.status}`);
-  return (await r.json()) as T;
+  // Coming back to the app, the phone's connection often isn't up yet, so a failure is retried
+  // twice before giving up.
+  let last: unknown;
+  for (const delay of [0, 1500, 4000]) {
+    if (delay) await wait(delay);
+    try {
+      const r = await fetch(`${SITE_URL}${path}?t=${Date.now()}`);
+      if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      return (await r.json()) as T;
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last;
 }
 
 async function download(): Promise<Snapshot> {
@@ -49,21 +62,32 @@ async function download(): Promise<Snapshot> {
   return { managers, season: seasons[0] ?? null, seasons, articles, rules };
 }
 
-// NFL game windows, Eastern time: Thursday, Saturday (late season), Sunday and Monday nights.
-// The ESPN update runs every 10 minutes then, so the app checks for new scores every 3.
-function gameTime(): boolean {
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-    const day = parts.find((x) => x.type === 'weekday')?.value;
-    const hour = Number(parts.find((x) => x.type === 'hour')?.value);
-    if (day === 'Sun') return hour >= 9;
-    if (day === 'Sat') return hour >= 12;
-    if (day === 'Mon' || day === 'Fri' || day === 'Tue') return hour < 1 || (day === 'Mon' && hour >= 19);
-    if (day === 'Thu') return hour >= 19;
-    return false;
-  } catch {
-    return false;
-  }
+// Eastern time without Intl time zones (the iPhone's JS engine doesn't handle every Intl option,
+// and a failure here once switched live scores off): US daylight time runs from 2am on the second
+// Sunday of March to 2am on the first Sunday of November.
+function easternNow(now = new Date()): { day: number; hour: number } {
+  const y = now.getUTCFullYear();
+  const nthSunday = (month: number, n: number) => {
+    const first = new Date(Date.UTC(y, month, 1)).getUTCDay();
+    return 1 + ((7 - first) % 7) + 7 * (n - 1);
+  };
+  const dstStart = Date.UTC(y, 2, nthSunday(2, 2), 7); // 2am EST
+  const dstEnd = Date.UTC(y, 10, nthSunday(10, 1), 6); // 2am EDT
+  const offset = now.getTime() >= dstStart && now.getTime() < dstEnd ? -4 : -5;
+  const e = new Date(now.getTime() + offset * 3600 * 1000);
+  return { day: e.getUTCDay(), hour: e.getUTCHours() };
+}
+
+// NFL game windows, Eastern time: Thursday, Saturday (late season), Sunday and Monday nights,
+// generously. The ESPN update runs every 10 minutes then, so the app checks for new scores often.
+export function gameTime(now = new Date()): boolean {
+  const { day, hour } = easternNow(now); // 0 = Sunday
+  if (day === 0) return hour >= 9;
+  if (day === 6) return hour >= 12;
+  if (day === 1) return hour < 2 || hour >= 19;
+  if (day === 2 || day === 5) return hour < 2;
+  if (day === 4) return hour >= 12; // Thanksgiving day games too
+  return false;
 }
 const LIVE_POLL = 3 * 60 * 1000;
 const SCORES_POLL = 30 * 1000;
@@ -98,6 +122,15 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     seasonYear.current = snap.season?.season;
   }, [snap.season?.season]);
+
+  // After a failed download, keep trying every 30 seconds while the app is open.
+  useEffect(() => {
+    if (!error) return;
+    const t = setInterval(() => {
+      if (AppState.currentState === 'active') refresh(true);
+    }, 30 * 1000);
+    return () => clearInterval(t);
+  }, [error, refresh]);
 
   useEffect(() => {
     AsyncStorage.getItem(CACHE_KEY)
