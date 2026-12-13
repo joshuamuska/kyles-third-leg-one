@@ -57,9 +57,14 @@ export function SiteHeader({ title }: { active?: Section; title?: string }) {
           {title ? (
             <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 50, color: P.onTurf }}>{title}</Text>
           ) : (
-            <T style={{ marginTop: 6 }} color={FADED}>
-              Established 2018{commissioner ? ` · Commissioner: ${commissioner.full || commissioner.name}` : ''}
-            </T>
+            <View style={{ marginTop: 6 }}>
+              <T color={FADED}>Established 2018</T>
+              {commissioner ? (
+                <T color={FADED} numberOfLines={1}>
+                  Commissioner: {commissioner.full || commissioner.name}
+                </T>
+              ) : null}
+            </View>
           )}
         </View>
         <Pressable
