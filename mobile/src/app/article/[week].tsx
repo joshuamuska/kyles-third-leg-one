@@ -1,14 +1,14 @@
-import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
-import { Avatar, Card, Empty, Page, Section, T } from '@/components/ui';
-import { managerName, rec } from '@/lib/format';
+import { DropCap, RankRow } from '@/components/cards';
+import { Empty, Heading, Kicker, Page, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
 
 export default function ArticleScreen() {
   const { week } = useLocalSearchParams<{ week: string }>();
-  const { articles, managers, season } = useLeague();
+  const { articles, season } = useLeague();
   const c = useColors();
   const a = articles?.weeks.find((x) => String(x.week) === week);
 
@@ -20,53 +20,38 @@ export default function ArticleScreen() {
       </Page>
     );
   }
+  const paras = a.paragraphs ?? [];
 
   return (
-    <Page kicker={`${season?.season ?? ''} · Week ${a.week}`} title={a.headline ?? `Week ${a.week}`}>
-      <Stack.Screen options={{ title: `Week ${a.week}` }} />
-      {a.subtitle ? (
-        <T muted style={{ fontSize: 18, lineHeight: 25 }}>
-          {a.subtitle}
-        </T>
-      ) : null}
+    <Page footnote>
+      <Stack.Screen options={{ title: `Week ${a.week} roundup` }} />
       <View style={{ gap: Space.md }}>
-        {(a.paragraphs ?? []).map((p, i) => (
-          <T key={i} style={{ fontSize: 17, lineHeight: 26 }}>
-            {p}
-          </T>
-        ))}
-        {!a.paragraphs?.length ? <T muted>The write-up for this week hasn’t been published yet.</T> : null}
+        <Kicker label={`Week ${a.week} roundup · ${season?.season ?? ''}`} />
+        <T kind="title" style={{ fontSize: 44, lineHeight: 42 }}>
+          {a.headline ?? `Week ${a.week}`}
+        </T>
+        <View style={{ height: 5, backgroundColor: c.accent, width: 64 }} />
+        {a.subtitle ? <T style={{ fontWeight: '700', fontSize: 19, lineHeight: 27 }}>{a.subtitle}</T> : null}
+      </View>
+      <View style={{ gap: Space.lg }}>
+        {paras.map((p, i) =>
+          i === 0 ? (
+            <DropCap key={i} text={p} />
+          ) : (
+            <T key={i} style={{ fontSize: 16.5, lineHeight: 25 }}>
+              {p}
+            </T>
+          ),
+        )}
+        {!paras.length ? <T muted>The write-up for this week hasn’t been published yet.</T> : null}
       </View>
 
-      <Section title="Power rankings">
-        <View style={{ gap: Space.md }}>
-          {a.rankings.map((r) => {
-            const move = r.prev ? r.prev - r.rank : 0;
-            return (
-              <Card
-                key={r.espnId}
-                onPress={() => r.manager && router.push({ pathname: '/manager/[id]', params: { id: r.manager } })}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-                  <T kind="h2" style={{ width: 30 }}>
-                    {r.rank}
-                  </T>
-                  <Avatar id={r.manager} size={30} />
-                  <View style={{ flex: 1 }}>
-                    <T kind="h3">{managerName(managers, r.manager, r.name)}</T>
-                    <T kind="small" muted>
-                      {r.name.trim()} · {rec(r)}
-                    </T>
-                  </View>
-                  <T kind="small" color={move > 0 ? c.up : move < 0 ? c.down : c.muted} style={{ fontWeight: '700' }}>
-                    {move > 0 ? `▲${move}` : move < 0 ? `▼${-move}` : '–'}
-                  </T>
-                </View>
-                {a.roasts?.[String(r.espnId)] ? <T kind="small">{a.roasts[String(r.espnId)]}</T> : null}
-              </Card>
-            );
-          })}
-        </View>
-      </Section>
+      <View style={{ gap: Space.md }}>
+        <Heading kicker={`After week ${a.week}`} title="Power rankings" />
+        {a.rankings.map((r) => (
+          <RankRow key={r.espnId} r={r} blurb={a.roasts?.[String(r.espnId)]} />
+        ))}
+      </View>
     </Page>
   );
 }

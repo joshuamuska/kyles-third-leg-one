@@ -1,8 +1,8 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Empty, Page, Pill, Section, T } from '@/components/ui';
-import { f1, f2, managerColor, managerName, ord, rec } from '@/lib/format';
+import { Avatar, Card, Empty, Page, Pill, Section, T, YardLines } from '@/components/ui';
+import { f1, f2, managerName, ord, rec } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { Radius, Space, useColors } from '@/lib/theme';
@@ -50,7 +50,6 @@ export default function ManagerScreen() {
     );
   }
 
-  const color = managerColor(managers, id);
   const rows = all.filter((r) => r.id === id).sort((a, b) => b.year - a.year);
   const titles = rows.filter((r) => r.place === 1).length;
   const playoffs = rows.filter((r) => r.po).length;
@@ -81,14 +80,24 @@ export default function ManagerScreen() {
     <Page contentStyle={{ gap: Space.xl }}>
       <Stack.Screen options={{ title: m.name }} />
 
-      {/* Hero, in the manager's color */}
-      <View style={{ borderRadius: Radius.lg, overflow: 'hidden', backgroundColor: c.surface }}>
-        <View style={{ height: 84, backgroundColor: color }} />
+      {/* Hero: the site's navy turf with yard lines and a red rule */}
+      <View style={{ borderRadius: Radius.lg, overflow: 'hidden', backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }}>
+        <View
+          style={{
+            height: 92,
+            backgroundColor: c.turf,
+            backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})`,
+            borderBottomWidth: 3,
+            borderBottomColor: c.accent,
+            overflow: 'hidden',
+          }}>
+          <YardLines />
+        </View>
         <View style={{ alignItems: 'center', marginTop: -52, paddingHorizontal: Space.lg, paddingBottom: Space.xl, gap: Space.sm }}>
-          <View style={{ borderRadius: 60, borderWidth: 4, borderColor: c.surface }}>
+          <View style={{ borderRadius: 60, borderWidth: 4, borderColor: c.surface, backgroundColor: c.surface }}>
             <Avatar id={id} size={100} />
           </View>
-          <T kind="title" style={{ textAlign: 'center' }}>
+          <T kind="title" style={{ textAlign: 'center', fontSize: 40, lineHeight: 40 }}>
             {m.full || m.name}
           </T>
           <View style={{ flexDirection: 'row', gap: Space.sm }}>

@@ -1,31 +1,50 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
 
 import { LeagueProvider } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
 import { useNotificationRouting } from '@/lib/push';
-import { Palette } from '@/lib/theme';
+import { fontFor, Palette, ThemeModeProvider, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+// Only the weights the app uses (importing the packages' index would bundle every weight).
+const FONTS = {
+  Barlow_400Regular: require('@expo-google-fonts/barlow/400Regular/Barlow_400Regular.ttf'),
+  Barlow_500Medium: require('@expo-google-fonts/barlow/500Medium/Barlow_500Medium.ttf'),
+  Barlow_600SemiBold: require('@expo-google-fonts/barlow/600SemiBold/Barlow_600SemiBold.ttf'),
+  Barlow_700Bold: require('@expo-google-fonts/barlow/700Bold/Barlow_700Bold.ttf'),
+  Barlow_800ExtraBold: require('@expo-google-fonts/barlow/800ExtraBold/Barlow_800ExtraBold.ttf'),
+  BigShouldersDisplay_700Bold: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_700Bold.ttf'),
+  BigShouldersDisplay_800ExtraBold: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_800ExtraBold.ttf'),
+  BigShouldersDisplay_900Black: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_900Black.ttf'),
+};
+
+// Main pages swap like the website's sections; detail pages slide in with a back button.
+const SECTIONS = ['index', 'articles', 'rankings', 'seasons', 'managers', 'ledger', 'live', 'rosters', 'rules', 'forum'];
+
 function Shell() {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useScheme();
   const p = Palette[scheme];
   const me = useMe();
+  const [fontsLoaded, fontError] = useFonts(FONTS);
+  const ready = me.ready && (fontsLoaded || !!fontError);
   useNotificationRouting();
 
   useEffect(() => {
-    if (!me.ready) return;
+    if (!ready) return;
     SplashScreen.hideAsync().catch(() => {});
     // First launch: ask who they are (skippable; it's only needed to post and get notifications).
     AsyncStorage.getItem(WELCOMED_KEY).then((seen) => {
       if (!seen && !me.id) router.push('/welcome');
     });
-  }, [me.ready, me.id]);
+  }, [ready, me.id]);
+
+  if (!ready) return null;
 
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {
@@ -35,18 +54,26 @@ function Shell() {
 
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal', headerTintColor: p.accent }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerBackButtonDisplayMode: 'minimal',
+          headerStyle: { backgroundColor: p.turf },
+          headerTintColor: p.onTurf,
+          headerTitleStyle: { fontFamily: fontFor('display', 800), fontSize: 22, color: p.onTurf },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: p.bg },
+        }}>
+        {SECTIONS.map((name) => (
+          <Stack.Screen key={name} name={name} options={{ headerShown: false, animation: 'none', title: 'Back' }} />
+        ))}
         <Stack.Screen name="matchup/[key]" options={{ title: 'Matchup' }} />
-        <Stack.Screen name="week/[week]" options={{ title: 'Week' }} />
-        <Stack.Screen name="article/[week]" options={{ title: 'Weekly roundup' }} />
+        <Stack.Screen name="week/[week]" options={{ headerShown: false }} />
+        <Stack.Screen name="article/[week]" options={{ title: 'Roundup' }} />
         <Stack.Screen name="manager/[id]" options={{ title: 'Manager' }} />
         <Stack.Screen name="thread/[id]" options={{ title: 'Thread' }} />
-        <Stack.Screen name="history" options={{ title: 'League history' }} />
-        <Stack.Screen name="rules" options={{ title: 'Rules' }} />
-        <Stack.Screen name="site" options={{ title: 'Full website' }} />
-        <Stack.Screen name="settings" options={{ title: 'You & notifications' }} />
+        <Stack.Screen name="site" options={{ title: 'League website' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="welcome" options={{ presentation: 'modal', headerShown: false, gestureEnabled: true }} />
       </Stack>
     </ThemeProvider>
@@ -55,10 +82,12 @@ function Shell() {
 
 export default function RootLayout() {
   return (
-    <MeProvider>
-      <LeagueProvider>
-        <Shell />
-      </LeagueProvider>
-    </MeProvider>
+    <ThemeModeProvider>
+      <MeProvider>
+        <LeagueProvider>
+          <Shell />
+        </LeagueProvider>
+      </MeProvider>
+    </ThemeModeProvider>
   );
 }

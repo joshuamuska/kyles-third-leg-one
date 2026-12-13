@@ -76,7 +76,20 @@ export type Season = {
   seasonOver: boolean;
   teams: Team[];
   weeks: Week[];
+  transactions?: Transaction[];
 };
+
+export type Move = {
+  player: number;
+  action: 'add' | 'drop' | 'trade' | string;
+  team: number;
+  name: string;
+  pos: string;
+  nfl: string;
+  since?: number; // for drops: points the player has scored since
+  from?: number;
+};
+export type Transaction = { id: string; date: number; types: string[]; moves: Move[] };
 
 export type Ranking = {
   espnId: number;
@@ -91,6 +104,7 @@ export type Ranking = {
   allPlay: [number, number, number];
   rank: number;
   prev: number | null;
+  score?: number;
 };
 
 export type Article = {

@@ -2,7 +2,6 @@ import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -16,48 +15,112 @@ import {
 } from 'react-native';
 
 import { SITE_URL } from '@/lib/config';
-import { initials, managerColor, playerImage } from '@/lib/format';
+import { initials, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { fontFor, Radius, Space, useColors } from '@/lib/theme';
 import type { Player } from '@/lib/types';
 
-// Small building blocks shared by every screen.
+// Building blocks shared by every screen, styled after the website.
 
-type TProps = TextProps & {
-  kind?: 'title' | 'h2' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
-  muted?: boolean;
-  color?: string;
+type Kind = 'title' | 'display' | 'h2' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
+const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
+  title: { family: 'display', style: { fontSize: 44, lineHeight: 42, fontWeight: '900' } },
+  display: { family: 'display', style: { fontSize: 28, lineHeight: 28, fontWeight: '800' } },
+  h2: { family: 'display', style: { fontSize: 32, lineHeight: 32, fontWeight: '800' } },
+  h3: { family: 'body', style: { fontSize: 17, lineHeight: 22, fontWeight: '700' } },
+  body: { family: 'body', style: { fontSize: 16, lineHeight: 24, fontWeight: '400' } },
+  small: { family: 'body', style: { fontSize: 13.5, lineHeight: 19, fontWeight: '400' } },
+  kicker: { family: 'body', style: { fontSize: 12, lineHeight: 16, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' } },
+  num: { family: 'body', style: { fontSize: 17, lineHeight: 22, fontWeight: '700', fontVariant: ['tabular-nums'] } },
 };
+
+type TProps = TextProps & { kind?: Kind; muted?: boolean; color?: string };
 export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
   const c = useColors();
-  return <Text {...rest} style={[type[kind], { color: color ?? (muted ? c.muted : c.text) }, style]} />;
+  const k = KINDS[kind];
+  const flat = StyleSheet.flatten([k.style, style]) as TextStyle;
+  const { fontWeight, ...without } = flat;
+  // The weight chooses the font file; passing fontWeight too would make iOS fake a bolder version.
+  return (
+    <Text
+      {...rest}
+      style={[without, { fontFamily: fontFor(k.family, fontWeight as string), color: color ?? (muted ? c.muted : c.text) }]}
+    />
+  );
 }
 
-const type = StyleSheet.create({
-  title: { fontSize: 32, fontWeight: '800', letterSpacing: -0.5 },
-  h2: { fontSize: 22, fontWeight: '800', letterSpacing: -0.3 },
-  h3: { fontSize: 17, fontWeight: '700' },
-  body: { fontSize: 16, lineHeight: 23 },
-  small: { fontSize: 13, lineHeight: 18 },
-  kicker: { fontSize: 12, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
-  num: { fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'] },
-});
+export function Kicker({ label, color }: { label: string; color?: string }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ width: 18, height: 2.5, backgroundColor: c.accent }} />
+      <T kind="kicker" color={color ?? c.accentText}>
+        {label}
+      </T>
+    </View>
+  );
+}
 
-// Scrollable page with pull-to-refresh, used by every screen.
+// Section heading the way the site does it: a red dash and kicker, a big headline, an optional lede.
+export function Heading({
+  kicker,
+  title,
+  lede,
+  action,
+  big,
+}: {
+  kicker?: string;
+  title: string;
+  lede?: ReactNode;
+  action?: ReactNode;
+  big?: boolean;
+}) {
+  return (
+    <View style={{ gap: 6 }}>
+      {kicker ? <Kicker label={kicker} /> : null}
+      <T kind={big ? 'title' : 'h2'} style={big ? { fontSize: 40, lineHeight: 40 } : undefined}>
+        {title}
+      </T>
+      {lede ? <T muted>{lede}</T> : null}
+      {action}
+    </View>
+  );
+}
+
+// "Full power rankings →" style link.
+export function More({ label, onPress }: { label: string; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <T color={c.accentText} style={{ fontWeight: '700' }} onPress={onPress} suppressHighlighting>
+      {label} →
+    </T>
+  );
+}
+
+export const FOOTNOTE =
+  'Seasons 2021–2025 were rebuilt by hand from saved league records. Points and matchup stats begin with the 2026 ESPN season.';
+
+// Scrollable page with pull-to-refresh. `header` goes above the padded content (the site header).
 export function Page({
   children,
   title,
   kicker,
+  lede,
+  header,
   refresh = true,
   onRefresh,
+  footnote,
   contentStyle,
 }: {
   children: ReactNode;
   title?: string;
   kicker?: string;
+  lede?: ReactNode;
+  header?: ReactNode;
   refresh?: boolean;
   // Screens with their own data (the forum) pass their own refresh; the rest reload the league.
   onRefresh?: () => Promise<unknown>;
+  footnote?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
 }) {
   const c = useColors();
@@ -77,28 +140,38 @@ export function Page({
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.bg }}
-      contentContainerStyle={[
-        // The web preview draws the tab bar floating at the top, so leave room for it there.
-        { padding: Space.lg, paddingTop: Platform.OS === 'web' ? 96 : Space.lg, paddingBottom: Space.xxl * 2, gap: Space.lg },
-        contentStyle,
-      ]}
-      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={{ paddingBottom: Space.xxl * 2 }}
+      contentInsetAdjustmentBehavior={header ? 'never' : 'automatic'}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"
       refreshControl={
-        refresh ? (
-          <RefreshControl refreshing={pulling} onRefresh={pull} />
-        ) : undefined
+        refresh ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={header ? c.onTurf : undefined} /> : undefined
       }>
-      {(kicker || title) && (
-        <View style={{ gap: 2 }}>
-          {kicker ? <T kind="kicker" color={c.accentText}>{kicker}</T> : null}
-          {title ? <T kind="title">{title}</T> : null}
+      {header}
+      <View style={[{ padding: Space.xl, gap: Space.xxl }, contentStyle]}>
+        {kicker || title ? <Heading kicker={kicker} title={title ?? ''} lede={lede} big /> : null}
+        {error ? <Note tone="warn">{error}</Note> : null}
+        {children}
+      </View>
+      {footnote ? (
+        <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line, padding: Space.xl, marginTop: Space.lg }}>
+          <T kind="small" muted>
+            {FOOTNOTE}
+          </T>
         </View>
-      )}
-      {error ? <Note tone="warn">{error}</Note> : null}
-      {children}
+      ) : null}
     </ScrollView>
+  );
+}
+
+// The faint vertical lines the site draws over every navy area.
+export function YardLines({ spacing = 80 }: { spacing?: number }) {
+  return (
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
+      {Array.from({ length: 12 }, (_, i) => (
+        <View key={i} style={{ width: spacing, borderRightWidth: 2, borderRightColor: 'rgba(255,255,255,0.06)' }} />
+      ))}
+    </View>
   );
 }
 
@@ -106,52 +179,46 @@ export function Card({
   children,
   style,
   onPress,
+  featured,
 }: {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
+  // The site's highlighted card: turf gradient with yard lines.
+  featured?: boolean;
 }) {
   const c = useColors();
-  const base = [
+  const base: StyleProp<ViewStyle> = [
     {
-      backgroundColor: c.surface,
+      backgroundColor: featured ? c.turf : c.surface,
       borderRadius: Radius.lg,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: c.line,
+      borderWidth: 1,
+      borderColor: featured ? c.turf : c.line,
       padding: Space.lg,
       gap: Space.sm,
+      overflow: 'hidden',
     },
+    featured ? { backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})` } : null,
     style,
   ];
-  if (!onPress) return <View style={base}>{children}</View>;
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [base, pressed && { opacity: 0.7 }]}>
+  const inner = (
+    <>
+      {featured ? <YardLines /> : null}
       {children}
-    </Pressable>
+    </>
   );
-}
-
-export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  if (!onPress) return <View style={base}>{inner}</View>;
   return (
-    <View style={{ gap: Space.sm }}>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <T kind="h2">{title}</T>
-        {action}
-      </View>
-      {children}
-    </View>
+    <Pressable onPress={onPress} style={({ pressed }) => [base, pressed && { opacity: 0.75 }]}>
+      {inner}
+    </Pressable>
   );
 }
 
 export function Note({ children, tone }: { children: ReactNode; tone?: 'warn' }) {
   const c = useColors();
   return (
-    <View
-      style={{
-        backgroundColor: tone === 'warn' ? c.accentSoft : c.row,
-        borderRadius: Radius.md,
-        padding: Space.md,
-      }}>
+    <View style={{ backgroundColor: tone === 'warn' ? c.accentSoft : c.row, borderRadius: Radius.md, padding: Space.md }}>
       <T kind="small" color={tone === 'warn' ? c.accentText : c.muted}>
         {children}
       </T>
@@ -209,7 +276,7 @@ export function Button({
         paddingHorizontal: Space.lg,
         alignItems: 'center',
         opacity: disabled ? 0.4 : pressed ? 0.75 : 1,
-        borderWidth: primary ? 0 : StyleSheet.hairlineWidth,
+        borderWidth: primary ? 0 : 1,
         borderColor: c.line,
       })}>
       <T kind="h3" color={primary ? '#FFFFFF' : c.text}>
@@ -220,18 +287,19 @@ export function Button({
 }
 
 // A row inside a card that opens something; the chevron says so.
-export function LinkRow({ label, detail, onPress }: { label: string; detail?: string; onPress: () => void }) {
+export function LinkRow({ label, detail, sub, onPress }: { label: string; detail?: string; sub?: string; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: Space.md,
-        gap: Space.sm,
-        opacity: pressed ? 0.6 : 1,
-      })}>
-      <T style={{ flex: 1 }}>{label}</T>
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', paddingVertical: Space.md, gap: Space.sm, opacity: pressed ? 0.6 : 1 })}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <T style={{ fontWeight: '600' }}>{label}</T>
+        {sub ? (
+          <T kind="small" muted>
+            {sub}
+          </T>
+        ) : null}
+      </View>
       {detail ? (
         <T kind="small" muted>
           {detail}
@@ -242,27 +310,36 @@ export function LinkRow({ label, detail, onPress }: { label: string; detail?: st
   );
 }
 
-export function Divider() {
+export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
   const c = useColors();
-  return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.line }} />;
+  return <View style={[{ height: StyleSheet.hairlineWidth, backgroundColor: c.line }, style]} />;
 }
 
-// Manager photo from the website, or their initials on their color.
+// The site's avatar: a navy circle with a red ring and the manager's initials (or their photo).
 export function Avatar({ id, size = 36 }: { id: string | null | undefined; size?: number }) {
   const { managers } = useLeague();
+  const c = useColors();
   const m = id ? managers[id] : undefined;
-  const bg = managerColor(managers, id);
-  const circle: ViewStyle = { width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg };
+  const ring = Math.max(2, Math.round(size / 22));
   return (
-    <View style={[circle, { alignItems: 'center', justifyContent: 'center' }]}>
-      <Text style={{ color: '#fff', fontWeight: '800', fontSize: size * 0.38 }}>{m ? initials(m.full || m.name) : '?'}</Text>
+    <View
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        overflow: 'hidden',
+        borderWidth: ring,
+        borderColor: c.accent,
+        backgroundColor: c.turf,
+        backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})`,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+      <Text style={{ color: c.onTurf, fontFamily: fontFor('display', 900), fontSize: size * 0.42 }}>
+        {m ? initials(m.full || m.name) : '?'}
+      </Text>
       {m?.photo ? (
-        <Image
-          source={{ uri: `${SITE_URL}${m.photo}` }}
-          style={[StyleSheet.absoluteFill, { borderRadius: size / 2 }]}
-          contentFit="cover"
-          transition={150}
-        />
+        <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
       ) : null}
     </View>
   );
@@ -285,14 +362,15 @@ export function Pill({ label, color, style }: { label: string; color?: string; s
       style={[
         {
           fontSize: 11,
-          fontWeight: '800',
+          fontFamily: fontFor('body', 700),
           color: '#fff',
           backgroundColor: color ?? c.turf,
-          paddingHorizontal: 6,
+          paddingHorizontal: 7,
           paddingVertical: 2,
           borderRadius: 6,
           overflow: 'hidden',
-          letterSpacing: 0.5,
+          letterSpacing: 0.6,
+          alignSelf: 'flex-start',
         },
         style,
       ]}>
@@ -320,19 +398,104 @@ export function Segments<K extends string>({
           <Pressable
             key={o.key}
             onPress={() => onChange(o.key)}
-            style={{
-              flex: 1,
-              paddingVertical: 7,
-              borderRadius: Radius.sm + 1,
-              alignItems: 'center',
-              backgroundColor: on ? c.surface : 'transparent',
-            }}>
+            style={{ flex: 1, paddingVertical: 8, borderRadius: Radius.sm, alignItems: 'center', backgroundColor: on ? c.surface : 'transparent' }}>
             <T kind="small" style={{ fontWeight: on ? '700' : '500' }}>
               {o.label}
             </T>
           </Pressable>
         );
       })}
+    </View>
+  );
+}
+
+// The site's round chip pickers (weeks, seasons).
+export function Chips<K extends string | number>({
+  options,
+  value,
+  onChange,
+  round,
+}: {
+  options: { key: K; label: string }[];
+  value: K;
+  onChange: (k: K) => void;
+  round?: boolean;
+}) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {options.map((o) => {
+        const on = o.key === value;
+        return (
+          <Pressable
+            key={String(o.key)}
+            onPress={() => onChange(o.key)}
+            style={({ pressed }) => ({
+              minWidth: round ? 40 : undefined,
+              height: 40,
+              paddingHorizontal: round ? 10 : 15,
+              borderRadius: 20,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderWidth: 1,
+              borderColor: on ? c.turf : c.line,
+              backgroundColor: on ? c.turf : c.surface,
+              opacity: pressed ? 0.7 : 1,
+            })}>
+            <T style={{ fontWeight: '600' }} color={on ? c.onTurf : c.text}>
+              {o.label}
+            </T>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+// A number with a small label under it ("9-4 / Record").
+export function Stat({
+  value,
+  label,
+  color,
+  big,
+  align = 'flex-start',
+}: {
+  value: string;
+  label: string;
+  color?: string;
+  big?: boolean;
+  align?: 'flex-start' | 'center' | 'flex-end';
+}) {
+  return (
+    <View style={{ alignItems: align, gap: 1 }}>
+      <T kind={big ? 'display' : 'num'} color={color} style={big ? { fontSize: 26, lineHeight: 28 } : { fontSize: 16 }}>
+        {value}
+      </T>
+      <T muted style={{ fontSize: 11.5, fontWeight: '600' }}>
+        {label}
+      </T>
+    </View>
+  );
+}
+
+// A titled block within a page: optional kicker, headline, a "more →" link under it.
+export function Section({
+  title,
+  kicker,
+  lede,
+  action,
+  children,
+}: {
+  title: string;
+  kicker?: string;
+  lede?: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <View style={{ gap: Space.md }}>
+      <Heading kicker={kicker} title={title} lede={lede} action={action} />
+      {children}
     </View>
   );
 }
