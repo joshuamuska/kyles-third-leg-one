@@ -12,6 +12,7 @@ SUPABASE_SERVICE_KEY repository secret. Without that secret this script does not
 It never fails the workflow: any problem is printed and skipped.
 """
 
+import datetime
 import json
 import os
 import pathlib
@@ -188,6 +189,10 @@ def save_pickem_lock(season, key):
     """Pick'em closes at the week's first kickoff (update.py saves it as the week's "kickoff")."""
     w = current_week(season)
     if not w or w.get("final") or not w.get("kickoff"):
+        return
+    # A week that's already under way when pick'em first sees it never opens (nobody could pick).
+    kick = datetime.datetime.fromisoformat(w["kickoff"].replace("Z", "+00:00"))
+    if kick <= datetime.datetime.now(datetime.timezone.utc):
         return
     body = {"season": season["season"], "week": w["week"], "lock_at": w["kickoff"]}
     h = supabase_headers(key)
