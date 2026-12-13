@@ -13,6 +13,7 @@ import { fontFor, Palette, Space } from '@/lib/theme';
 // same sections as the site's nav in a row you scroll sideways. The gear opens Settings.
 export type Section =
   | 'home'
+  | 'team'
   | 'articles'
   | 'rankings'
   | 'seasons'
@@ -25,6 +26,7 @@ export type Section =
 
 export const SECTIONS: { key: Section; label: string; path: string }[] = [
   { key: 'home', label: 'Home', path: '/' },
+  { key: 'team', label: 'My team', path: '/team' },
   { key: 'articles', label: 'Articles', path: '/articles' },
   { key: 'rankings', label: 'Power rankings', path: '/rankings' },
   { key: 'seasons', label: 'Seasons', path: '/seasons' },

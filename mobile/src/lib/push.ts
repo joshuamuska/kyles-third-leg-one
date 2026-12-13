@@ -80,8 +80,11 @@ function useNotificationRoutingNative() {
     if (!last || last.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
     const url = last.notification.request.content.data?.url;
     if (typeof url === 'string' && url.startsWith('/')) {
+      // A notification that launches the app would otherwise open its screen with nothing behind
+      // it (no back button). Put Home underneath first, then open the screen on top.
+      if (!router.canGoBack()) router.replace('/');
       // Typed routes can't know a URL built on the server, so it's passed through as a plain href.
-      router.push(url as never);
+      setTimeout(() => router.push(url as never), 0);
     }
     Notifications.clearLastNotificationResponse();
   }, [last]);

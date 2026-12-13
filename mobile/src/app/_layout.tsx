@@ -12,6 +12,10 @@ import { fontFor, Palette, ThemeModeProvider, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+// Any screen opened directly (a notification, a link) gets Home underneath it, so there's always a
+// way back into the app.
+export const unstable_settings = { initialRouteName: 'index' };
+
 // Only the weights the app uses (importing the packages' index would bundle every weight).
 const FONTS = {
   Barlow_400Regular: require('@expo-google-fonts/barlow/400Regular/Barlow_400Regular.ttf'),
@@ -25,7 +29,7 @@ const FONTS = {
 };
 
 // Main pages swap like the website's sections; detail pages slide in with a back button.
-const SECTIONS = ['index', 'articles', 'rankings', 'seasons', 'managers', 'ledger', 'live', 'rosters', 'rules', 'forum'];
+const SECTIONS = ['index', 'team', 'articles', 'rankings', 'seasons', 'managers', 'ledger', 'live', 'rosters', 'rules', 'forum'];
 
 function Shell() {
   const scheme = useScheme();
