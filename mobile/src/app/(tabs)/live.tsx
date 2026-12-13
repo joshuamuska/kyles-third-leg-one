@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameCard, Table } from '@/components/cards';
@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/site-header';
 import { Avatar, Card, Chips, Divider, Empty, Heading, Kicker, LinkRow, Loading, Page, Stat, T } from '@/components/ui';
 import { f2, managerName, ord, rec, standingsSort } from '@/lib/format';
 import { meetings, nextWeek } from '@/lib/next';
+import { playoffOdds } from '@/lib/odds';
 import type { Season, Team } from '@/lib/types';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -111,6 +112,66 @@ function NextWeekCard({ season }: { season: Season }) {
           {nw.note}
         </T>
       ) : null}
+    </View>
+  );
+}
+
+// Playoff, bye and title chances from simulating the rest of the season and the bracket.
+function OddsCard({ season }: { season: Season }) {
+  const { managers } = useLeague();
+  const me = useMe();
+  const c = useColors();
+  const odds = useMemo(() => playoffOdds(season), [season]);
+  if (!odds) return null;
+  const pct = (x: number) => (x >= 0.9995 ? '✓' : x <= 0.0005 ? '–' : x < 0.01 ? '<1%' : x > 0.99 ? '>99%' : `${Math.round(x * 100)}%`);
+  const head = (label: string) => (
+    <T kind="small" muted style={{ width: 62, textAlign: 'right', fontWeight: '700' }}>
+      {label}
+    </T>
+  );
+  return (
+    <View style={{ gap: Space.md }}>
+      <Heading title="Playoff odds" lede="Chances from simulating the rest of the season and the bracket 4,000 times, using each team’s scoring and live scores." />
+      <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
+          <View style={{ flex: 1 }} />
+          {head('Playoffs')}
+          {head('Bye')}
+          {head('Title')}
+        </View>
+        {odds.map((o) => {
+          const mine = o.team.manager === me.id;
+          return (
+            <View
+              key={o.team.espnId}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingVertical: 9,
+                borderTopWidth: StyleSheet.hairlineWidth,
+                borderTopColor: c.line,
+                backgroundColor: mine ? c.accentSoft : 'transparent',
+                marginHorizontal: -Space.lg,
+                paddingHorizontal: Space.lg,
+              }}>
+              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: Space.sm }}>
+                <Avatar id={o.team.manager} size={28} />
+                <View>
+                  <T style={{ fontWeight: '600' }}>{managerName(managers, o.team.manager, o.team.owner)}</T>
+                  <T kind="small" muted>
+                    {rec(o.team)}
+                  </T>
+                </View>
+              </View>
+              {[o.playoffs, o.bye, o.title].map((x, k) => (
+                <T key={k} kind="num" style={{ width: 62, textAlign: 'right', fontSize: 15 }} color={k === 2 && x >= 0.2 ? c.accentText : undefined}>
+                  {pct(x)}
+                </T>
+              ))}
+            </View>
+          );
+        })}
+      </Card>
     </View>
   );
 }
@@ -227,6 +288,8 @@ export default function Live() {
           />
         </View>
       </ScrollView>
+
+      <OddsCard season={season} />
 
       <View style={{ gap: Space.lg }}>
         <T kind="h2" style={{ fontSize: 36, lineHeight: 36 }}>
