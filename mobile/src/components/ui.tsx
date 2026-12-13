@@ -41,10 +41,12 @@ export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
   const k = KINDS[kind];
   const flat = StyleSheet.flatten([k.style, style]) as TextStyle;
   const { fontWeight, ...without } = flat;
-  // iOS clips the tops of tall letters (B, numbers) when a line is shorter than the font, so the
-  // big condensed headline font always gets a little breathing room.
-  if (k.family === 'display' && without.fontSize && (!without.lineHeight || without.lineHeight < without.fontSize * 1.12))
-    without.lineHeight = Math.ceil(without.fontSize * 1.12);
+  // iOS clips the tops of tall letters (B, numbers) when a line is shorter than the font, so every
+  // size gets a minimum line height: the condensed headline font needs less than the body font.
+  // (A kind's line height is set for its usual size; a bigger fontSize override needs more.)
+  const minRatio = k.family === 'display' ? 1.12 : 1.2;
+  if (without.fontSize && (!without.lineHeight || without.lineHeight < without.fontSize * minRatio))
+    without.lineHeight = Math.ceil(without.fontSize * minRatio);
   // The weight chooses the font file; passing fontWeight too would make iOS fake a bolder version.
   return (
     <Text
