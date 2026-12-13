@@ -38,11 +38,24 @@ export function SiteHeader({ title }: { active?: Section; title?: string }) {
       <YardLines />
       <View style={{ paddingHorizontal: Space.xl, flexDirection: 'row', alignItems: 'flex-start' }}>
         <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: fontFor('display', 900), fontSize: title ? 22 : 44, lineHeight: title ? 24 : 44, color: title ? FADED : P.onTurf }}>
-            Kyle’s 3rd Leg
-          </Text>
           {title ? (
-            <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 44, color: P.onTurf }}>{title}</Text>
+            <Text
+              style={{
+                fontFamily: fontFor('body', 700),
+                fontSize: 13,
+                letterSpacing: 1.6,
+                textTransform: 'uppercase',
+                color: FADED,
+                marginTop: 4,
+                marginBottom: 8,
+              }}>
+              Kyle’s 3rd Leg
+            </Text>
+          ) : (
+            <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 46, color: P.onTurf }}>Kyle’s 3rd Leg</Text>
+          )}
+          {title ? (
+            <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 46, color: P.onTurf }}>{title}</Text>
           ) : (
             <T style={{ marginTop: 6 }} color={FADED}>
               Established 2018{commissioner ? ` · Commissioner: ${commissioner.full || commissioner.name}` : ''}
