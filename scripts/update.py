@@ -442,21 +442,56 @@ def roster_rows(league):
 
 
 FA_POSITIONS = ["QB", "RB", "WR", "TE", "D/ST", "K"]
+# ESPN's lineup-slot ids (for the request filter) and default-position ids (in the response).
+FA_SLOT_IDS = {"QB": 0, "RB": 2, "WR": 4, "TE": 6, "D/ST": 16, "K": 17}
+DEFAULT_POS = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "D/ST"}
 
 
 def free_agent_rows(league, per_position=15):
     """The best available free agents and waiver players at each position, for the app's
-    upgrade suggestions. Sorted by ESPN's ownership, so the names people are adding come first."""
+    upgrade suggestions, most-rostered first. Reads ESPN's player feed directly: espn_api's own
+    free_agents() fails on the current response format."""
+    from espn_api.football.constant import PRO_TEAM_MAP
+    week, year = league.current_week, league.year
     out = []
     for pos in FA_POSITIONS:
-        for p in league.free_agents(size=per_position, position=pos):
-            injury = getattr(p, "injuryStatus", None)
-            row = {"id": p.playerId, "name": p.name, "pos": p.position or pos, "nfl": nfl_team(p),
-                   "injury": None if injury in INJURY_OK else injury, "pts": round(p.total_points or 0, 2),
-                   "owned": getattr(p, "percent_owned", None), "bye": bool(getattr(p, "on_bye_week", False)),
-                   **player_quality(p, league.current_week)}
-            if row["pts"] > 0 or row["projAvg"] > 0:
-                out.append(row)
+        filters = {"players": {"filterStatus": {"value": ["FREEAGENT", "WAIVERS"]},
+                               "filterSlotIds": {"value": [FA_SLOT_IDS[pos]]}, "limit": per_position,
+                               "sortPercOwned": {"sortPriority": 1, "sortAsc": False}}}
+        data = league.espn_request.league_get(params={"view": "kona_player_info", "scoringPeriodId": week},
+                                              headers={"x-fantasy-filter": json.dumps(filters)})
+        for entry in data.get("players", []):
+            try:
+                p = entry.get("player") or {}
+                total = avg = proj_avg = 0.0
+                proj_week = None
+                games = 0
+                for st in p.get("stats", []) or []:
+                    if st.get("seasonId") != year or st.get("statSplitTypeId") == 2:
+                        continue
+                    period, source = st.get("scoringPeriodId"), st.get("statSourceId")
+                    if period == 0 and source == 0:
+                        total, avg = st.get("appliedTotal") or 0, st.get("appliedAverage") or 0
+                    elif period == 0 and source == 1:
+                        proj_avg = st.get("appliedAverage") or 0
+                    elif period == week and source == 1:
+                        proj_week = st.get("appliedTotal") or 0
+                    elif source == 0 and period and period < week and (st.get("stats") or {}):
+                        games += 1
+                injury = p.get("injuryStatus")
+                team = PRO_TEAM_MAP.get(p.get("proTeamId"), "FA")
+                row = {"id": p.get("id"), "name": p.get("fullName"), "pos": DEFAULT_POS.get(p.get("defaultPositionId"), pos),
+                       "nfl": team if team and team != "None" else "FA",
+                       "injury": None if injury in INJURY_OK else injury, "pts": round(total, 2),
+                       "avg": round(avg, 2), "projAvg": round(proj_avg, 2),
+                       "gp": games or (round(total / avg) if avg else 0),
+                       "projWeek": None if proj_week is None else round(proj_week, 2),
+                       "owned": round((p.get("ownership") or {}).get("percentOwned", -1), 1),
+                       "bye": proj_week == 0 and injury in INJURY_OK}
+                if row["id"] and row["name"] and (row["pts"] > 0 or row["projAvg"] > 0):
+                    out.append(row)
+            except Exception as e:  # one odd player shouldn't drop the whole list
+                print(f"::warning::Skipped a free agent ({e}).")
     return out
 
 
