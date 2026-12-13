@@ -7,7 +7,7 @@ import { Avatar, Button, Card, Divider, Heading, Kicker, Loading, More, Page, Pi
 import { f1, f2, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, thisWeekHoles, type Rated } from '@/lib/needs';
+import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, type Rated } from '@/lib/needs';
 import { Space, useColors } from '@/lib/theme';
 import type { Side } from '@/lib/types';
 
@@ -125,10 +125,12 @@ export default function MyTeam() {
       }
     }
   }
+  // Starters in the ESPN lineup who can't play and that no bench swap covers.
+  const swapped = new Set(swaps.map((x) => x.out.id));
+  const stuck = game && !game.final ? starters.filter((x) => !playsNow(x.p) && !locked(x.p) && !swapped.has(x.p.id)) : [];
   const power = articles?.weeks.at(-1)?.rankings.find((r) => r.espnId === team.espnId);
   const pfRank = [...season.teams].sort((a, b) => b.pf - a.pf).indexOf(team) + 1;
   const need = teamNeeds(league, team.espnId, 1)[0];
-  const holes = thisWeekHoles(league, team.espnId);
   const moves = (season.transactions ?? [])
     .filter((x) => x.moves.some((m) => m.team === team.espnId || (m as { to?: number }).to === team.espnId))
     .slice(0, 6);
@@ -193,7 +195,7 @@ export default function MyTeam() {
 
       <View style={{ gap: Space.md }}>
         <Heading title="Your lineup" lede="As it's set on ESPN right now. Change it in the ESPN app." />
-        {swaps.length || (holes.holes.length && game && !game.final) ? (
+        {swaps.length || stuck.length ? (
           <Card style={{ gap: Space.sm, borderColor: c.accent }}>
             <Kicker label="Lineup check" />
             {swaps.map((s) => (
@@ -203,11 +205,13 @@ export default function MyTeam() {
                 {f1(s.gain)} more points this week.
               </T>
             ))}
-            {!swaps.length ? (
-              <T kind="small" muted>
-                Some starters can’t play this week and nobody on your bench is a better option. See Team needs for waiver fills.
+            {stuck.map((s) => (
+              <T key={s.p.id} style={{ fontSize: 15, lineHeight: 21 }}>
+                <T style={{ fontWeight: '700', fontSize: 15 }}>{s.p.name}</T> ({slotName(s.slot)}) is{' '}
+                {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()} and nobody on your bench can fill in. Team needs has
+                waiver options.
               </T>
-            ) : null}
+            ))}
           </Card>
         ) : null}
         <Card style={{ gap: 0, paddingVertical: Space.xs }}>
