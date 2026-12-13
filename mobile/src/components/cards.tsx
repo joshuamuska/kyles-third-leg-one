@@ -290,15 +290,9 @@ export function Table({
   );
 }
 
-// First paragraph with a big red first letter, like the site's articles.
+// The opening paragraph of a roundup, set a touch larger like the site's lead paragraph.
+// (The site's big red drop cap isn't used: on iOS one oversized letter stretches the spacing of
+// every line in the paragraph.)
 export function DropCap({ text }: { text: string }) {
-  const c = useColors();
-  return (
-    <T style={{ fontSize: 16.5, lineHeight: 25 }}>
-      <T kind="display" color={c.accent} style={{ fontSize: 46, lineHeight: 46, fontWeight: '900' }}>
-        {text.charAt(0)}
-      </T>
-      {text.slice(1)}
-    </T>
-  );
+  return <T style={{ fontSize: 17.5, lineHeight: 26 }}>{text}</T>;
 }
