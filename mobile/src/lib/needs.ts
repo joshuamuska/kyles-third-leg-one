@@ -4,14 +4,18 @@
 // running back room. Steps:
 //  1. Quality: each player's expected points per game, blending his season average, ESPN's
 //     rest-of-season projection and his last three games (from the weekly lineups).
-//  2. Availability: players who are out, on IR, suspended or doubtful can't fill a lineup spot;
-//     questionable players can, with a flag; a bye this week is flagged but doesn't count against
-//     the rest of the season.
-//  3. Each team's best available lineup (QB, RB, WR, TE, FLEX, D/ST, K from the league settings).
-//  4. Every lineup spot is compared with the league average for that same spot (your RB2 against
-//     every team's RB2), and position groups are ranked across the league.
-//  5. The biggest shortfalls are the needs. Upgrades: free agents who improve your best lineup, and
-//     trades where one of their players for one of yours makes both teams' best lineups better.
+//  2. Two lineups per team, each the best one it can field. The lineup ignores where a manager
+//     actually slotted players on ESPN: WR1 is simply the best receiver, FLEX the best RB/WR/TE left.
+//      - Full strength: everyone except players on IR or suspended. Short injuries (out, doubtful)
+//        and byes don't count against the rest of the season.
+//      - This week: only players who can play now (healthy or questionable, not on bye).
+//  3. Needs come from the full-strength lineup: each spot against the league average for that same
+//     spot (your RB2 against every team's RB2), with the average also taken from full-strength
+//     lineups so one team's injuries don't lower the bar for everyone.
+//  4. Upgrades are measured on the full-strength lineup: free agents who'd improve it, and trades
+//     where one of their players for one of yours makes both teams' lineups better.
+//  5. This week's holes (a starter who's out, doubtful or on bye) are listed separately, with the
+//     best free agent to fill each one just for this week.
 import type { FreeAgent, Managers, RosterPlayer, Season, Team } from '@/lib/types';
 
 export type Avail = 'ok' | 'questionable' | 'doubtful' | 'out' | 'ir' | 'suspended';
@@ -35,8 +39,6 @@ export const AVAIL_LABEL: Record<Avail, string> = {
   suspended: 'Suspended',
 };
 
-const canStart = (a: Avail) => a === 'ok' || a === 'questionable';
-
 export type Rated = {
   id: number;
   name: string;
@@ -52,6 +54,13 @@ export type Rated = {
   owned?: number | null;
   team?: number; // ESPN team id, for rostered players
 };
+
+// Long-term unavailable: not counted at full strength.
+export const longTermOut = (p: Rated) => p.avail === 'ir' || p.avail === 'suspended';
+const fullStrength = (p: Rated) => !longTermOut(p);
+const playsNow = (p: Rated) => (p.avail === 'ok' || p.avail === 'questionable') && !p.byeThisWeek;
+// For pickups and trade pieces: healthy enough to help right away.
+const healthy = (p: Rated) => p.avail === 'ok' || p.avail === 'questionable';
 
 type GameLog = Map<number, { week: number; pts: number }[]>;
 
@@ -72,9 +81,19 @@ function gameLogs(season: Season): GameLog {
   return log;
 }
 
+// This week's byes, straight from the current week's matchups (ESPN marks each player's status).
+function currentByes(season: Season): Set<number> {
+  const w = season.weeks.find((x) => x.week === season.currentWeek);
+  const ids = new Set<number>();
+  for (const m of w?.matchups ?? [])
+    for (const side of [m.home, m.away])
+      for (const p of [...(side?.starters ?? []), ...(side?.bench ?? [])]) if (p.status === 'bye' && p.id != null) ids.add(p.id);
+  return ids;
+}
+
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
-function rate(p: RosterPlayer | FreeAgent, log: GameLog, team?: number): Rated {
+function rate(p: RosterPlayer | FreeAgent, log: GameLog, byes: Set<number>, team?: number): Rated {
   const games = (log.get(p.id) ?? []).sort((a, b) => a.week - b.week);
   const recent = games.length >= 2 ? mean(games.slice(-3).map((g) => g.pts)) : null;
   const avg = p.avg && p.avg > 0 ? p.avg : games.length ? mean(games.map((g) => g.pts)) : null;
@@ -100,7 +119,8 @@ function rate(p: RosterPlayer | FreeAgent, log: GameLog, team?: number): Rated {
     proj,
     recent,
     games: p.gp ?? games.length,
-    byeThisWeek: ('bye' in p && !!p.bye) || (avail === 'ok' && p.projWeek === 0),
+    // Rostered players: the matchup data says who's on bye. Free agents: the ESPN pull flags it.
+    byeThisWeek: byes.has(p.id) || ('bye' in p && !!p.bye),
     owned: 'owned' in p ? p.owned : undefined,
     team,
   };
@@ -108,10 +128,11 @@ function rate(p: RosterPlayer | FreeAgent, log: GameLog, team?: number): Rated {
 
 export type SlotKey = string; // "QB1", "RB2", "FLEX1", "D/ST", "K"
 export type LineupSpot = { slot: SlotKey; group: string; eligible: string[]; player: Rated | null };
+type Plan = { group: string; count: number; eligible: string[] }[];
 
 const FLEX_POS = ['RB', 'WR', 'TE'];
 
-function slotPlan(season: Season): { group: string; count: number; eligible: string[] }[] {
+function slotPlan(season: Season): Plan {
   const counts = new Map((season.settings?.slots ?? []).map((s) => [s.slot, s.count]));
   const n = (k: string, d: number) => counts.get(k) ?? d;
   return [
@@ -125,9 +146,9 @@ function slotPlan(season: Season): { group: string; count: number; eligible: str
   ].filter((g) => g.count > 0);
 }
 
-// Best lineup from players who can play: dedicated spots first, then FLEX from what's left.
-function bestLineup(players: Rated[], plan: ReturnType<typeof slotPlan>): { spots: LineupSpot[]; bench: Rated[] } {
-  const pool = players.filter((p) => canStart(p.avail)).sort((a, b) => b.q - a.q);
+// Best lineup from the players `can` allows: dedicated spots first, then FLEX from what's left.
+function bestLineup(players: Rated[], plan: Plan, can: (p: Rated) => boolean): { spots: LineupSpot[]; bench: Rated[] } {
+  const pool = players.filter(can).sort((a, b) => b.q - a.q);
   const used = new Set<number>();
   const spots: LineupSpot[] = [];
   for (const g of plan) {
@@ -141,15 +162,21 @@ function bestLineup(players: Rated[], plan: ReturnType<typeof slotPlan>): { spot
   return { spots, bench: players.filter((p) => !used.has(p.id)) };
 }
 
+const total = (spots: LineupSpot[]) => spots.reduce((a, s) => a + (s.player?.q ?? 0), 0);
+const fullTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, fullStrength).spots);
+const nowTotal = (players: Rated[], plan: Plan) => total(bestLineup(players, plan, playsNow).spots);
+
 export type TeamAnalysis = {
   team: Team;
   players: Rated[];
-  spots: (LineupSpot & { leagueAvg: number; gap: number })[];
-  bench: Rated[];
-  unavailable: Rated[]; // out, IR, suspended, doubtful
+  spots: (LineupSpot & { leagueAvg: number; gap: number })[]; // full strength
+  bench: Rated[]; // full strength
+  now: LineupSpot[]; // this week
+  longTerm: Rated[]; // IR and suspended
   groups: { group: string; gap: number; rank: number }[];
-  total: number; // expected points per game from the best lineup
+  total: number; // full-strength expected points per game
   totalRank: number;
+  nowTotal: number;
 };
 
 export type Upgrade = {
@@ -167,8 +194,16 @@ export type Need = {
   trades: Upgrade[];
 };
 
+export type Hole = {
+  slot: SlotKey;
+  starter: Rated; // who'd start at full strength
+  reason: string; // Out, Doubtful, Bye
+  loss: number; // this week's lineup vs full strength, for this spot's share
+  pickups: Upgrade[]; // free agents who'd help this week only
+};
+
 export type LeagueNeeds = {
-  plan: ReturnType<typeof slotPlan>;
+  plan: Plan;
   ready: boolean; // false until the rosters carry per-game numbers or weekly logs
   hasFreeAgents: boolean;
   teams: TeamAnalysis[];
@@ -178,24 +213,25 @@ export type LeagueNeeds = {
 export function analyzeLeague(season: Season | null): LeagueNeeds {
   if (!season?.rosters?.length) return { plan: [], ready: false, hasFreeAgents: false, teams: [], freeAgents: [] };
   const log = gameLogs(season);
+  const byes = season.seasonOver ? new Set<number>() : currentByes(season);
   const plan = slotPlan(season);
-  const rated = new Map(season.rosters.map((r) => [r.espnId, r.players.map((p) => rate(p, log, r.espnId))]));
+  const rated = new Map(season.rosters.map((r) => [r.espnId, r.players.map((p) => rate(p, log, byes, r.espnId))]));
 
   const built = season.teams.map((team) => {
     const players = rated.get(team.espnId) ?? [];
-    const { spots, bench } = bestLineup(players, plan);
-    return { team, players, spots, bench, unavailable: players.filter((p) => !canStart(p.avail)) };
+    const full = bestLineup(players, plan, fullStrength);
+    const now = bestLineup(players, plan, playsNow);
+    return { team, players, full, now };
   });
 
-  // League average for each lineup spot (every team's RB2, every team's FLEX1...).
+  // League average for each spot, from full-strength lineups (every team's RB2, FLEX1...).
   const slotAvg = new Map<string, number>();
-  for (const s of built[0]?.spots ?? []) {
-    const qs = built.map((b) => b.spots.find((x) => x.slot === s.slot)?.player?.q ?? 0);
-    slotAvg.set(s.slot, mean(qs) ?? 0);
+  for (const s of built[0]?.full.spots ?? []) {
+    slotAvg.set(s.slot, mean(built.map((b) => b.full.spots.find((x) => x.slot === s.slot)?.player?.q ?? 0)) ?? 0);
   }
 
   const teams: TeamAnalysis[] = built.map((b) => {
-    const spots = b.spots.map((s) => {
+    const spots = b.full.spots.map((s) => {
       const leagueAvg = slotAvg.get(s.slot) ?? 0;
       return { ...s, leagueAvg, gap: (s.player?.q ?? 0) - leagueAvg };
     });
@@ -203,11 +239,13 @@ export function analyzeLeague(season: Season | null): LeagueNeeds {
       team: b.team,
       players: b.players,
       spots,
-      bench: b.bench,
-      unavailable: b.unavailable,
+      bench: b.full.bench,
+      now: b.now.spots,
+      longTerm: b.players.filter(longTermOut),
       groups: [],
-      total: spots.reduce((a, s) => a + (s.player?.q ?? 0), 0),
+      total: total(spots),
       totalRank: 0,
+      nowTotal: total(b.now.spots),
     };
   });
 
@@ -223,17 +261,14 @@ export function analyzeLeague(season: Season | null): LeagueNeeds {
     t.totalRank = 1 + teams.filter((o) => o.total > t.total + 1e-9).length;
   }
 
-  const freeAgents = (season.freeAgents ?? []).map((p) => rate(p, log));
+  const freeAgents = (season.freeAgents ?? []).map((p) => rate(p, log, byes));
   const ready = season.rosters.some((r) => r.players.some((p) => p.avg != null)) || log.size > 0;
   return { plan, ready, hasFreeAgents: freeAgents.length > 0, teams, freeAgents };
 }
 
-const lineupTotal = (players: Rated[], plan: LeagueNeeds['plan']) =>
-  bestLineup(players, plan).spots.reduce((a, s) => a + (s.player?.q ?? 0), 0);
-
-// The biggest shortfalls for one team, with ways to fix each. Every upgrade is measured by how
-// much the team's whole best lineup improves, so a new back who bumps your RB2 into the FLEX
-// counts that too, and a trade counts the player you give up.
+// The biggest full-strength shortfalls for one team, with ways to fix each. Every upgrade is
+// measured by how much the team's whole best lineup improves, so a new back who bumps your RB2
+// into the FLEX counts that too, and a trade counts the player you give up.
 export function teamNeeds(league: LeagueNeeds, espnId: number, max = 3): Need[] {
   const me = league.teams.find((t) => t.team.espnId === espnId);
   if (!me) return [];
@@ -241,43 +276,61 @@ export function teamNeeds(league: LeagueNeeds, espnId: number, max = 3): Need[] 
   const weakest = [...me.spots].filter((s) => s.gap < -0.5 || !s.player).sort((a, b) => a.gap - b.gap).slice(0, max);
 
   return weakest.map((spot) => {
-    const backups = me.bench.filter((p) => canStart(p.avail) && spot.eligible.includes(p.pos));
+    const backups = me.bench.filter((p) => healthy(p) && spot.eligible.includes(p.pos));
     const waivers: Upgrade[] = league.freeAgents
-      .filter((p) => canStart(p.avail) && spot.eligible.includes(p.pos))
-      .map((p) => ({ player: p, gain: lineupTotal([...me.players, p], league.plan) - base, from: 'waivers' as const }))
+      .filter((p) => healthy(p) && spot.eligible.includes(p.pos))
+      .map((p) => ({ player: p, gain: fullTotal([...me.players, p], league.plan) - base, from: 'waivers' as const }))
       .filter((u) => u.gain > 0.5)
       .sort((a, b) => b.gain - a.gain)
       .slice(0, 3);
 
     // Win-win swaps: one of their players who fits this spot for one of yours, kept only when
-    // both teams' best lineups get better. Their starters count too; plenty of fair trades are
-    // a starter for a starter at a position the other team has to spare.
+    // both teams' full-strength lineups get better. Kickers and defenses are left out (they're
+    // streamed off waivers), and so is anyone hurt right now.
+    const tradable = (x: Rated) => healthy(x) && x.pos !== 'K' && x.pos !== 'D/ST';
     const trades: Upgrade[] = [];
-    // Kickers and defenses get streamed off waivers, so they're never part of a trade idea.
-    const tradable = (x: Rated) => canStart(x.avail) && x.pos !== 'K' && x.pos !== 'D/ST';
-    for (const other of league.teams) {
-      if (!spot.eligible.some((pos) => pos !== 'K' && pos !== 'D/ST')) break;
-      if (other.team.espnId === espnId) continue;
-      const theirBase = other.total;
-      for (const p of other.players) {
-        if (!tradable(p) || !spot.eligible.includes(p.pos)) continue;
-        let best: Upgrade | null = null;
-        for (const give of me.players) {
-          if (!tradable(give) || give.pos === p.pos) continue;
-          const gain = lineupTotal([...me.players.filter((x) => x.id !== give.id), p], league.plan) - base;
-          if (gain <= 1) continue;
-          const theirGain = lineupTotal([...other.players.filter((x) => x.id !== p.id), give], league.plan) - theirBase;
-          if (theirGain <= 0.3) continue;
-          // Prefer the deal that's best for both: rank by the smaller of the two gains.
-          if (!best || Math.min(gain, theirGain) > Math.min(best.gain, best.offer!.theirGain))
-            best = { player: p, gain, from: 'trade', owner: other.team, offer: { player: give, theirGain } };
+    if (spot.eligible.some((pos) => pos !== 'K' && pos !== 'D/ST')) {
+      for (const other of league.teams) {
+        if (other.team.espnId === espnId) continue;
+        for (const p of other.players) {
+          if (!tradable(p) || !spot.eligible.includes(p.pos)) continue;
+          let best: Upgrade | null = null;
+          for (const give of me.players) {
+            if (!tradable(give) || give.pos === p.pos) continue;
+            const gain = fullTotal([...me.players.filter((x) => x.id !== give.id), p], league.plan) - base;
+            if (gain <= 1) continue;
+            const theirGain = fullTotal([...other.players.filter((x) => x.id !== p.id), give], league.plan) - other.total;
+            if (theirGain <= 0.3) continue;
+            // Prefer the deal that's best for both: rank by the smaller of the two gains.
+            if (!best || Math.min(gain, theirGain) > Math.min(best.gain, best.offer!.theirGain))
+              best = { player: p, gain, from: 'trade', owner: other.team, offer: { player: give, theirGain } };
+          }
+          if (best) trades.push(best);
         }
-        if (best) trades.push(best);
       }
     }
     trades.sort((a, b) => Math.min(b.gain, b.offer!.theirGain) - Math.min(a.gain, a.offer!.theirGain));
     return { spot, thin: backups.length === 0, waivers, trades: trades.slice(0, 3) };
   });
+}
+
+// This week's holes: full-strength starters who can't play this week (out, doubtful, bye), and
+// free agents who'd help just for this week (measured on this week's lineup).
+export function thisWeekHoles(league: LeagueNeeds, espnId: number): { holes: Hole[]; drop: number } {
+  const me = league.teams.find((t) => t.team.espnId === espnId);
+  if (!me) return { holes: [], drop: 0 };
+  const missing = me.spots.filter((s) => s.player && !playsNow(s.player));
+  const holes = missing.map((s) => {
+    const p = s.player!;
+    const pickups = league.freeAgents
+      .filter((f) => playsNow(f) && s.eligible.includes(f.pos))
+      .map((f) => ({ player: f, gain: nowTotal([...me.players, f], league.plan) - me.nowTotal, from: 'waivers' as const }))
+      .filter((u) => u.gain > 0.5)
+      .sort((a, b) => b.gain - a.gain)
+      .slice(0, 2);
+    return { slot: s.slot, starter: p, reason: p.byeThisWeek ? 'Bye' : AVAIL_LABEL[p.avail], loss: p.q, pickups };
+  });
+  return { holes, drop: me.total - me.nowTotal };
 }
 
 export const ownerName = (managers: Managers, t: Team) => (t.manager && managers[t.manager]?.name) || t.owner;

@@ -6,7 +6,7 @@ import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pil
 import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { analyzeLeague, AVAIL_LABEL, teamNeeds, type Need, type Rated, type TeamAnalysis, type Upgrade } from '@/lib/needs';
+import { analyzeLeague, AVAIL_LABEL, teamNeeds, thisWeekHoles, type Hole, type Need, type Rated, type TeamAnalysis, type Upgrade } from '@/lib/needs';
 import { Space, useColors } from '@/lib/theme';
 
 const ppg = (n: number) => `${f1(n)}`;
@@ -186,6 +186,29 @@ function NeedCard({ n, hasFreeAgents }: { n: Need; hasFreeAgents: boolean }) {
   );
 }
 
+function HoleCard({ h, hasFreeAgents }: { h: Hole; hasFreeAgents: boolean }) {
+  return (
+    <Card style={{ gap: Space.sm }}>
+      <Kicker label={`${h.slot} · ${h.reason}`} />
+      <PlayerLine p={h.starter} sub={`${ppg(h.starter.q)} a game when he plays`} />
+      {h.pickups.length ? (
+        <>
+          <T kind="kicker" muted style={{ fontSize: 11 }}>
+            This week only, on waivers
+          </T>
+          {h.pickups.map((u) => (
+            <UpgradeRow key={u.player.id} u={u} />
+          ))}
+        </>
+      ) : (
+        <T kind="small" muted>
+          {hasFreeAgents ? 'Your bench covers this one; no free agent would do better.' : 'Free agents show up after the next ESPN update.'}
+        </T>
+      )}
+    </Card>
+  );
+}
+
 export default function Needs() {
   const { season, managers } = useLeague();
   const me = useMe();
@@ -196,6 +219,7 @@ export default function Needs() {
   const id = picked ?? defaultId;
   const t = league.teams.find((x) => x.team.manager === id) ?? league.teams[0];
   const needs = useMemo(() => (t ? teamNeeds(league, t.team.espnId) : []), [league, t]);
+  const week = useMemo(() => (t ? thisWeekHoles(league, t.team.espnId) : { holes: [], drop: 0 }), [league, t]);
 
   if (!season) {
     return (
@@ -213,8 +237,8 @@ export default function Needs() {
   }
 
   const name = managerName(managers, t.team.manager, t.team.owner);
-  const out = t.unavailable;
-  const risky = t.spots.filter((s) => s.player && (s.player.avail !== 'ok' || s.player.byeThisWeek));
+  const longTerm = t.longTerm;
+  const questionable = t.spots.filter((s) => s.player?.avail === 'questionable');
 
   return (
     <Page footnote={false}>
@@ -238,16 +262,21 @@ export default function Needs() {
         big
         kicker="Upgrade finder"
         title={`${name}’s team`}
-        lede={`Best healthy lineup: ${f1(t.total)} expected points a game, ${ord(t.totalRank)} of ${league.teams.length}.`}
+        lede={`At full strength: ${f1(t.total)} expected points a game, ${ord(t.totalRank)} of ${league.teams.length}.${
+          week.holes.length ? ` This week: ${f1(t.nowTotal)}, with ${week.holes.length} starter${week.holes.length === 1 ? '' : 's'} hurt or on bye.` : ''
+        }`}
       />
 
       <View style={{ gap: Space.md }}>
-        <Heading title="By position" lede="Each group's lineup spots against the league average for the same spots." />
+        <Heading
+          title="By position"
+          lede="Each group at full strength against the league average for the same spots. Short injuries and byes don't count against it; IR and suspensions do."
+        />
         <GroupStrip t={t} teams={league.teams.length} />
       </View>
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Biggest needs" />
+        <Heading title="Biggest needs" lede="The full-strength spots furthest below the league average, and who could fix them for the rest of the season." />
         {needs.length ? (
           needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} />)
         ) : (
@@ -257,30 +286,46 @@ export default function Needs() {
         )}
       </View>
 
-      {risky.length || out.length ? (
+      {week.holes.length ? (
+        <View style={{ gap: Space.md }}>
+          <Heading
+            title="This week"
+            lede={`Starters who can't play this week cost about ${f1(week.drop)} expected points. Short-term fills, if you want one:`}
+          />
+          {week.holes.map((h) => (
+            <HoleCard key={h.slot} h={h} hasFreeAgents={league.hasFreeAgents} />
+          ))}
+        </View>
+      ) : null}
+
+      {longTerm.length || questionable.length ? (
         <View style={{ gap: Space.md }}>
           <Heading title="Injuries and availability" />
           <Card style={{ gap: 0, paddingVertical: Space.xs }}>
-            {risky.map((s) => (
-              <PlayerLine key={`r${s.player!.id}`} p={s.player!} sub={`Starting at ${s.slot}`} />
+            {questionable.map((s) => (
+              <PlayerLine key={`q${s.player!.id}`} p={s.player!} sub={`Starts at ${s.slot} if he plays`} />
             ))}
-            {out.map((p) => (
-              <PlayerLine key={`o${p.id}`} p={p} sub="Can’t fill a lineup spot right now" />
+            {longTerm.map((p) => (
+              <PlayerLine key={`l${p.id}`} p={p} sub="Not counted until he's back" />
             ))}
           </Card>
         </View>
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Best healthy lineup" lede="Expected points per game, and how each spot compares with the league's average for that spot." />
+        <Heading
+          title="Full-strength lineup"
+          lede="Who'd start with everyone back except IR and suspensions: expected points per game, and each spot against the league's average for it."
+        />
         <Lineup t={t} />
       </View>
 
       <Note>
         Expected points per game blend the season average (40%), ESPN’s rest-of-season projection (35%) and the last three games
-        (25%). Players who are out, on IR, suspended or doubtful can’t fill a spot; questionable players can, flagged. Upgrades count
-        how much the whole best lineup improves, so a player who pushes yours into the FLEX counts that too. Trade ideas only list
-        swaps that make both teams’ lineups better.
+        (25%). Lineups ignore where players sit on ESPN: WR1 is the best receiver, FLEX the best RB, WR or TE left. Needs and the
+        league averages use full-strength lineups, where only IR and suspensions are missing; this week’s injuries and byes are
+        shown separately. Upgrades count how much the whole lineup improves, and trade ideas only list swaps that make both teams’
+        lineups better.
       </Note>
     </Page>
   );
