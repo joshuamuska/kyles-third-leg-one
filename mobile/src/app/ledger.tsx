@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { SiteHeader } from '@/components/site-header';
 import { Card, Divider, Heading, LinkRow, Page } from '@/components/ui';
 import { Space } from '@/lib/theme';
 
@@ -17,7 +16,7 @@ const PAGES: [string, string, string][] = [
 
 export default function Ledger() {
   return (
-    <Page header={<SiteHeader active="ledger" />} footnote>
+    <Page footnote>
       <Heading big title="The Ledger" lede="Head-to-head, rivalries, trophies, records, brackets and the draft." />
       <Card style={{ paddingVertical: Space.xs, gap: 0 }}>
         {PAGES.map(([label, sub, path], i) => (

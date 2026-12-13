@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Table } from '@/components/cards';
-import { goSection, SiteHeader } from '@/components/site-header';
+import { goSection } from '@/components/site-header';
 import { Avatar, Card, Chips, Heading, Kicker, More, Page, T } from '@/components/ui';
 import { managerName, ord } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
@@ -25,7 +25,7 @@ export default function Seasons() {
   const P = Palette.dark;
 
   return (
-    <Page header={<SiteHeader active="seasons" />} footnote>
+    <Page footnote>
       <Heading big title={`${year} season`} lede={year === live ? 'In progress.' : 'Final standings.'} />
       <Chips options={[...years].reverse().map((y) => ({ key: y, label: String(y) }))} value={year} onChange={setPicked} />
 

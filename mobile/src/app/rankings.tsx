@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { RankRow } from '@/components/cards';
-import { SiteHeader } from '@/components/site-header';
 import { Chips, Empty, Heading, Page, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space } from '@/lib/theme';
@@ -15,7 +14,7 @@ export default function Rankings() {
   const a = weeks.find((w) => w.week === picked) ?? weeks.at(-1);
 
   return (
-    <Page header={<SiteHeader active="rankings" />} footnote>
+    <Page footnote>
       {a ? (
         <>
           <Heading

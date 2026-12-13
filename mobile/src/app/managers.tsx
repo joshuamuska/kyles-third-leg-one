@@ -2,7 +2,6 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { SiteHeader } from '@/components/site-header';
 import { Heading, Page, T, YardLines } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
 import { initials, rec } from '@/lib/format';
@@ -83,7 +82,7 @@ export default function Managers() {
   const active = ids.filter((id) => managers[id].status !== 'former');
   const former = ids.filter((id) => managers[id].status === 'former');
   return (
-    <Page header={<SiteHeader active="managers" />} footnote>
+    <Page footnote>
       <Heading big title="Managers" lede="Current team names, career records and titles. Pick a manager for their full history." />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Space.md }}>
         {active.map((id) => (

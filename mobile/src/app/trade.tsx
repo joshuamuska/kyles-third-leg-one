@@ -7,10 +7,11 @@ import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, type TeamAnalysis } from '@/lib/needs';
-import { evaluateTrade, type Side } from '@/lib/trade';
+import { evaluateTrade, suggestTrades, type Side, type Suggestion } from '@/lib/trade';
 import { Space, useColors } from '@/lib/theme';
 
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
+const sameSet = (x: number[], y: number[]) => x.length === y.length && x.every((v) => y.includes(v));
 const ids = (s?: string) => (s ? s.split(',').map(Number).filter(Boolean) : []);
 
 function TeamPicker({
@@ -114,6 +115,42 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
   );
 }
 
+// One suggested deal: who goes where, and what it does for each lineup. Tap to load it below.
+function SuggestionRow({ s, on, first, onPress }: { s: Suggestion; on: boolean; first: boolean; onPress: () => void }) {
+  const { managers } = useLeague();
+  const c = useColors();
+  const { a, b, fairness } = s.result;
+  const them = managerName(managers, s.partner.team.manager, s.partner.team.owner);
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: Space.md,
+        paddingVertical: 12,
+        marginHorizontal: -Space.lg,
+        paddingHorizontal: Space.lg,
+        borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
+        borderTopColor: c.line,
+        backgroundColor: on ? c.accentSoft : 'transparent',
+        opacity: pressed ? 0.6 : 1,
+      })}>
+      <Avatar id={s.partner.team.manager} size={36} />
+      <View style={{ flex: 1, gap: 3 }}>
+        <T style={{ fontSize: 15, lineHeight: 20 }}>
+          <T style={{ fontWeight: '700', fontSize: 15 }}>Get {b.gives.map((p) => p.name).join(' + ')}</T>
+          {'\n'}for {a.gives.map((p) => p.name).join(' + ')}
+        </T>
+        <T kind="small" muted>
+          with {them} · you {signed(a.perGame)}, {them} {signed(b.perGame)} a game · {fairness.label.toLowerCase()}
+        </T>
+      </View>
+      <T muted>›</T>
+    </Pressable>
+  );
+}
+
 function SideCard({ s }: { s: Side }) {
   const { managers } = useLeague();
   const c = useColors();
@@ -204,6 +241,10 @@ export default function TradeCalculator() {
     [season, league, managers, A, B, giveKey, getKey],
   );
   const [now] = useState(() => Date.now());
+  const suggestions = useMemo(
+    () => (season && league.ready ? suggestTrades(season, league, (t) => managerName(managers, t.team.manager, t.team.owner), A) : []),
+    [season, league, managers, A],
+  );
 
   if (!season) {
     return (
@@ -265,6 +306,39 @@ export default function TradeCalculator() {
           setBGives([]);
         }}
       />
+
+      <View style={{ gap: Space.md }}>
+        <Heading
+          title="Suggested trades"
+          lede={`Deals that make both lineups better, found by trying every one-for-one, two-for-one and one-for-two swap for ${nameOf(tA)}. Tap one to see the full breakdown.`}
+        />
+        <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          {suggestions.length ? (
+            suggestions.map((sg, i) => {
+              const sGive = sg.result.a.gives.map((p) => p.id);
+              const sGet = sg.result.b.gives.map((p) => p.id);
+              const on = B === sg.partner.team.espnId && sameSet(give, sGive) && sameSet(get, sGet);
+              return (
+                <SuggestionRow
+                  key={i}
+                  s={sg}
+                  first={i === 0}
+                  on={on}
+                  onPress={() => {
+                    setTeamB(sg.partner.team.espnId);
+                    setAGives(sGive);
+                    setBGives(sGet);
+                  }}
+                />
+              );
+            })
+          ) : (
+            <T muted style={{ paddingVertical: Space.md }}>
+              No trade makes both lineups better by enough to suggest. Build your own below.
+            </T>
+          )}
+        </Card>
+      </View>
 
       {result ? (
         <View style={{ gap: Space.md }}>

@@ -14,7 +14,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 // Any screen opened directly (a notification, a link) gets Home underneath it, so there's always a
 // way back into the app.
-export const unstable_settings = { initialRouteName: 'index' };
+export const unstable_settings = { initialRouteName: '(tabs)' };
 
 // Only the weights the app uses (importing the packages' index would bundle every weight).
 const FONTS = {
@@ -28,8 +28,16 @@ const FONTS = {
   BigShouldersDisplay_900Black: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_900Black.ttf'),
 };
 
-// Main pages swap like the website's sections; detail pages slide in with a back button.
-const SECTIONS = ['index', 'team', 'articles', 'rankings', 'seasons', 'managers', 'ledger', 'live', 'rosters', 'rules', 'forum'];
+// The five tabs live in (tabs); everything else slides in on top with a back button.
+const PAGES: [string, string][] = [
+  ['articles', 'Weekly roundups'],
+  ['rankings', 'Power rankings'],
+  ['rosters', 'Rosters'],
+  ['seasons', 'Seasons'],
+  ['managers', 'Managers'],
+  ['ledger', 'The Ledger'],
+  ['rules', 'Rules'],
+];
 
 function Shell() {
   const scheme = useScheme();
@@ -68,8 +76,9 @@ function Shell() {
           headerShadowVisible: false,
           contentStyle: { backgroundColor: p.bg },
         }}>
-        {SECTIONS.map((name) => (
-          <Stack.Screen key={name} name={name} options={{ headerShown: false, animation: 'none', title: 'Back' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
+        {PAGES.map(([name, title]) => (
+          <Stack.Screen key={name} name={name} options={{ title }} />
         ))}
         <Stack.Screen name="matchup/[key]" options={{ title: 'Matchup' }} />
         <Stack.Screen name="week/[week]" options={{ headerShown: false }} />

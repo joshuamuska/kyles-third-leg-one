@@ -75,7 +75,7 @@ export default function MyTeam() {
 
   if (!season) {
     return (
-      <Page header={<SiteHeader active="team" />}>
+      <Page header={<SiteHeader active="team" title="My team" />}>
         <Loading />
       </Page>
     );
@@ -83,7 +83,7 @@ export default function MyTeam() {
   const mine = me.id ? league.teams.find((t) => t.team.manager === me.id) : undefined;
   if (!me.id || !mine) {
     return (
-      <Page header={<SiteHeader active="team" />}>
+      <Page header={<SiteHeader active="team" title="My team" />}>
         <Heading big title="My team" lede="Tell the app who you are and this page becomes your team: your game, your lineup, your roster and your moves." />
         <Button label="Pick your team" onPress={() => router.push('/settings')} />
       </Page>
@@ -135,7 +135,7 @@ export default function MyTeam() {
   const name = managerName(managers, me.id, team.owner);
 
   return (
-    <Page header={<SiteHeader active="team" />} footnote>
+    <Page header={<SiteHeader active="team" title="My team" />} footnote>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.lg }}>
         <Avatar id={me.id} size={72} />
         <View style={{ flex: 1 }}>

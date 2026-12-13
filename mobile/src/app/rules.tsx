@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { SiteHeader } from '@/components/site-header';
 import { Card, Empty, Heading, LinkRow, Page, Section, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space } from '@/lib/theme';
@@ -13,13 +12,13 @@ export default function Rules() {
   const { rules } = useLeague();
   if (!rules) {
     return (
-      <Page header={<SiteHeader active="rules" />}>
+      <Page>
         <Empty title="Rules didn't load" body="Pull down to try again." />
       </Page>
     );
   }
   return (
-    <Page header={<SiteHeader active="rules" />} footnote>
+    <Page footnote>
       <Heading big kicker={real(rules.updated) ? `Agreed ${rules.updated}` : 'House rules'} title="Rules" />
       {rules.buyIn || rules.payouts?.length ? (
         <Section title="Money">

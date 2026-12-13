@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { SiteHeader } from '@/components/site-header';
 import { Card, Empty, Heading, Kicker, Page, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
@@ -11,7 +10,7 @@ export default function Articles() {
   const c = useColors();
   const list = (articles?.weeks ?? []).filter((a) => a.headline).reverse();
   return (
-    <Page header={<SiteHeader active="articles" />} footnote>
+    <Page footnote>
       <Heading
         big
         title="Articles"

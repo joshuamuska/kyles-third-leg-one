@@ -284,4 +284,71 @@ export function evaluateTrade(
   return { a, b, weeksLeft: weeks, deadlinePassed, deadline, fairness, notes };
 }
 
+
+
+// Suggested trades for one team: deals where both lineups get better, found by trying every
+// 1-for-1, 2-for-1 and 1-for-2 swap with every other team, then checking the best ones with the
+// full calculator (roster limits, waiver pickups, fairness). Kickers, defenses and anyone hurt are
+// left out: those get streamed or wait, they aren't traded for.
+export type Suggestion = { result: TradeResult; partner: TeamAnalysis; score: number };
+
+export function suggestTrades(
+  season: Season,
+  league: LeagueNeeds,
+  nameOf: (t: TeamAnalysis) => string,
+  teamA: number,
+  max = 5,
+): Suggestion[] {
+  const me = league.teams.find((t) => t.team.espnId === teamA);
+  if (!me) return [];
+  const tradable = (p: Rated) => healthy(p) && p.pos !== 'K' && p.pos !== 'D/ST';
+  const pairs = <T,>(xs: T[]) => xs.flatMap((x, i) => xs.slice(i + 1).map((y) => [x, y]));
+  const without = (ps: Rated[], out: Rated[]) => ps.filter((p) => !out.some((o) => o.id === p.id));
+  const mine = me.players.filter(tradable);
+
+  type Cand = { partner: TeamAnalysis; give: Rated[]; get: Rated[]; quick: number };
+  const cands: Cand[] = [];
+  for (const other of league.teams) {
+    if (other.team.espnId === teamA) continue;
+    const theirs = other.players.filter(tradable);
+    // Only bother with their players who'd actually improve my lineup on their own.
+    const wanted = theirs.filter((p) => fullTotal([...me.players, p], league.plan) - me.total > 0.5);
+    if (!wanted.length) continue;
+    const tryDeal = (give: Rated[], get: Rated[]) => {
+      const myGain = fullTotal([...without(me.players, give), ...get], league.plan) - me.total;
+      if (myGain <= 1) return;
+      const theirGain = fullTotal([...without(other.players, get), ...give], league.plan) - other.total;
+      if (theirGain <= 0.3) return;
+      cands.push({ partner: other, give, get, quick: Math.min(myGain, theirGain) });
+    };
+    for (const p of wanted) {
+      for (const g of mine) tryDeal([g], [p]);
+      for (const gg of pairs(mine)) tryDeal(gg, [p]);
+    }
+    for (const [p, q] of pairs(theirs)) {
+      if (!wanted.includes(p) && !wanted.includes(q)) continue;
+      for (const g of mine) tryDeal([g], [p, q]);
+    }
+  }
+
+  cands.sort((x, y) => y.quick - x.quick);
+  const out: Suggestion[] = [];
+  const perTeam = new Map<number, number>();
+  const usedGet = new Set<number>();
+  const usedGive = new Map<number, number>();
+  for (const c of cands.slice(0, 80)) {
+    if (out.length >= max) break;
+    const pid = c.partner.team.espnId;
+    if ((perTeam.get(pid) ?? 0) >= 2) continue;
+    if (c.get.some((p) => usedGet.has(p.id))) continue;
+    if (c.give.some((p) => (usedGive.get(p.id) ?? 0) >= 2)) continue;
+    const r = evaluateTrade(season, league, nameOf, teamA, c.give.map((p) => p.id), pid, c.get.map((p) => p.id));
+    if (!r || r.a.perGame <= 1 || r.b.perGame <= 0.3 || r.fairness.lopsided) continue;
+    out.push({ result: r, partner: c.partner, score: Math.min(r.a.perGame, r.b.perGame) });
+    perTeam.set(pid, (perTeam.get(pid) ?? 0) + 1);
+    c.get.forEach((p) => usedGet.add(p.id));
+    c.give.forEach((p) => usedGive.set(p.id, (usedGive.get(p.id) ?? 0) + 1));
+  }
+  return out;
+}
 export { analyzeLeague };

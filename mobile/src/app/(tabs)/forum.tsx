@@ -31,7 +31,7 @@ export default function Forum() {
   );
 
   return (
-    <Page header={<SiteHeader active="forum" />} onRefresh={load}>
+    <Page header={<SiteHeader active="forum" title="Chat" />} onRefresh={load}>
       <Heading big title="Forum" lede="Trash talk goes here. Anyone with the link can read it. Posting takes the league passcode." />
       <Composer placeholder="Start a thread" onPosted={load} />
       {error ? (

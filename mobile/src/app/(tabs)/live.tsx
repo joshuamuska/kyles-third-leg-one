@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { GameCard, Table } from '@/components/cards';
 import { SiteHeader } from '@/components/site-header';
-import { Chips, Empty, Heading, Loading, Page, T } from '@/components/ui';
+import { Card, Chips, Divider, Empty, Heading, LinkRow, Loading, Page, T } from '@/components/ui';
 import { f2, managerName, rec, standingsSort } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -20,7 +20,7 @@ export default function Live() {
 
   if (!season) {
     return (
-      <Page header={<SiteHeader active="live" />}>
+      <Page header={<SiteHeader active="live" title="Season" />}>
         <Loading />
       </Page>
     );
@@ -33,7 +33,7 @@ export default function Live() {
   const updated = new Date(season.updated.replace(/\+00:00$/, 'Z'));
 
   return (
-    <Page header={<SiteHeader active="live" />} footnote>
+    <Page header={<SiteHeader active="live" title="Season" />} footnote>
       <Heading
         big
         title={`${season.season} season`}
@@ -49,6 +49,14 @@ export default function Live() {
           </T>
         }
       />
+
+      <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <LinkRow label="Weekly roundups" sub="The recap of every week, with the lineup calls that decided games" onPress={() => router.push('/articles')} />
+        <Divider />
+        <LinkRow label="Power rankings" sub="Where every team stands, updated each week" onPress={() => router.push('/rankings')} />
+        <Divider />
+        <LinkRow label="Rosters and moves" sub="Every roster, plus adds, drops and trades" onPress={() => router.push('/rosters')} />
+      </Card>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl }}>
         <View style={{ width: 560 }}>
