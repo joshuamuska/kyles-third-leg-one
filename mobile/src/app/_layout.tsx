@@ -38,6 +38,7 @@ const PAGES: [string, string][] = [
   ['ledger', 'The Ledger'],
   ['rules', 'Rules'],
   ['pickem', 'Pick’em'],
+  ['draft', 'Draft'],
 ];
 
 function Shell() {

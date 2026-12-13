@@ -13,6 +13,7 @@ export default function League() {
   const rows: [string, string, string][] = [
     ['Seasons', 'Every season’s final standings, back to 2021', '/seasons'],
     ['Managers', 'Career records, titles and each manager’s history', '/managers'],
+    ['Draft recap', 'Report cards, best values, biggest busts and the full board', '/draft'],
     ['The Ledger', 'Head-to-head, rivalries, trophies, records and the draft', '/ledger'],
     ['Rules', 'House rules, scoring and the payout', '/rules'],
   ];

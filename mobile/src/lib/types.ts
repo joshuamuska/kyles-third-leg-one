@@ -68,6 +68,32 @@ export type Week = {
   awards?: Partial<Record<AwardKey, number[]>>;
 };
 
+export type DraftPick = {
+  overall: number;
+  round: number;
+  pick: number;
+  espnId: number;
+  manager: string | null;
+  player: string;
+  playerId: number;
+  pos: string;
+  nfl: string;
+  pts: number;
+  kept: boolean;
+  posDraft?: number; // drafted as the Nth player at his position
+  posFinish?: number; // ranks Nth at his position in points
+  value?: number;
+};
+
+export type Draft = {
+  rounds: number;
+  picks: DraftPick[];
+  teams: { espnId: number; manager: string | null; rank: number; total: number; grade: string; best: number; worst: number }[];
+  values: number[]; // overall pick numbers
+  busts: number[];
+  roasts?: Record<string, string>; // per-team write-up (by ESPN team id)
+};
+
 export type Season = {
   season: number;
   updated: string;
@@ -82,6 +108,7 @@ export type Season = {
   transactions?: Transaction[];
   rosters?: Roster[];
   freeAgents?: FreeAgent[];
+  draft?: Draft | null;
   settings?: {
     slots?: { slot: string; count: number }[];
     tradeDeadline?: number | null; // ms since epoch

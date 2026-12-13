@@ -1,0 +1,168 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Avatar, Card, Chips, Empty, Heading, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
+import { f1, managerName } from '@/lib/format';
+import { useLeague } from '@/lib/league';
+import { useMe } from '@/lib/me';
+import { Space, useColors } from '@/lib/theme';
+import type { DraftPick } from '@/lib/types';
+
+// The draft, looked back on: report cards (points from drafted players), the best values and
+// biggest busts by where each player went at his position vs. where he ranks now, and the board.
+
+function PickRow({ p, first, showTeam = true }: { p: DraftPick; first?: boolean; showTeam?: boolean }) {
+  const { managers } = useLeague();
+  const c = useColors();
+  const moved = p.posDraft && p.posFinish ? `${p.pos}${p.posDraft} → ${p.pos}${p.posFinish}` : p.pos;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 9, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.line }}>
+      <T kind="small" muted style={{ width: 42 }}>
+        {p.round}.{String(p.pick).padStart(2, '0')}
+      </T>
+      <PlayerImage p={{ id: p.playerId, pos: p.pos, nfl: p.nfl }} size={30} />
+      <View style={{ flex: 1 }}>
+        <T style={{ fontWeight: '600' }} numberOfLines={1}>
+          {p.player}
+        </T>
+        <T kind="small" muted numberOfLines={1}>
+          {moved}
+          {showTeam ? ` · ${managerName(managers, p.manager, '')}` : ''}
+          {!p.kept ? ' · gone' : ''}
+        </T>
+      </View>
+      <T kind="num" style={{ fontSize: 15 }}>
+        {f1(p.pts)}
+      </T>
+    </View>
+  );
+}
+
+export default function DraftScreen() {
+  const { season, managers } = useLeague();
+  const me = useMe();
+  const c = useColors();
+  const [view, setView] = useState<'cards' | 'board'>('cards');
+  const [round, setRound] = useState(1);
+  const [open, setOpen] = useState<number | null>(null);
+
+  if (!season) {
+    return (
+      <Page>
+        <Loading />
+      </Page>
+    );
+  }
+  const d = season.draft;
+  if (!d?.picks.length) {
+    return (
+      <Page>
+        <Empty title="No draft yet" body="The draft shows up here once ESPN has it." />
+      </Page>
+    );
+  }
+  const byOverall = new Map(d.picks.map((p) => [p.overall, p]));
+  const teams = [...d.teams].sort((a, b) => a.rank - b.rank);
+
+  return (
+    <Page footnote={false}>
+      <Heading
+        big
+        kicker={`${season.season} draft`}
+        title="Draft recap"
+        lede="Report cards count the points every drafted player has scored for the team that drafted him. Values and busts compare where a player went at his position with where he ranks now."
+      />
+      <Segments
+        options={[
+          { key: 'cards', label: 'Report cards' },
+          { key: 'board', label: 'Draft board' },
+        ]}
+        value={view}
+        onChange={setView}
+      />
+
+      {view === 'cards' ? (
+        <>
+          <View style={{ gap: Space.md }}>
+            {teams.map((t) => {
+              const best = byOverall.get(t.best);
+              const worst = byOverall.get(t.worst);
+              const blurb = d.roasts?.[String(t.espnId)];
+              const expanded = open === t.espnId;
+              const mine = t.manager === me.id;
+              return (
+                <Card key={t.espnId} onPress={() => setOpen(expanded ? null : t.espnId)} style={{ gap: Space.sm, borderColor: mine ? c.accent : c.line }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
+                    <T kind="num" muted style={{ width: 20 }}>
+                      {t.rank}
+                    </T>
+                    <Avatar id={t.manager} size={40} />
+                    <View style={{ flex: 1 }}>
+                      <T style={{ fontWeight: '700', fontSize: 17 }}>{managerName(managers, t.manager, '')}</T>
+                      <T kind="small" muted>
+                        {f1(t.total)} points from the draft
+                      </T>
+                    </View>
+                    <T kind="display" style={{ fontSize: 34, lineHeight: 36 }} color={t.grade.startsWith('A') ? c.up : t.grade.startsWith('D') || t.grade.startsWith('F') ? c.down : undefined}>
+                      {t.grade}
+                    </T>
+                  </View>
+                  {blurb ? <T style={{ fontSize: 15, lineHeight: 21 }}>{blurb}</T> : null}
+                  {best ? (
+                    <T kind="small" muted>
+                      Best pick: {best.player} ({best.round}.{String(best.pick).padStart(2, '0')}) · Worst: {worst?.player ?? '–'}
+                    </T>
+                  ) : null}
+                  {expanded ? (
+                    <View>
+                      {d.picks
+                        .filter((p) => p.espnId === t.espnId)
+                        .map((p, i) => (
+                          <PickRow key={p.overall} p={p} first={i === 0} showTeam={false} />
+                        ))}
+                    </View>
+                  ) : (
+                    <T kind="small" color={c.accentText} style={{ fontWeight: '700' }}>
+                      Every pick ›
+                    </T>
+                  )}
+                </Card>
+              );
+            })}
+          </View>
+
+          <View style={{ gap: Space.md }}>
+            <Heading title="Best values" />
+            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+              {d.values.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} first={i === 0} />)}
+            </Card>
+          </View>
+          <View style={{ gap: Space.md }}>
+            <Heading title="Biggest busts" />
+            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+              {d.busts.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} first={i === 0} />)}
+            </Card>
+          </View>
+        </>
+      ) : (
+        <View style={{ gap: Space.md }}>
+          <Kicker label="Round" />
+          <Chips round options={Array.from({ length: d.rounds }, (_, i) => ({ key: i + 1, label: String(i + 1) }))} value={round} onChange={setRound} />
+          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+            {d.picks
+              .filter((p) => p.round === round)
+              .map((p, i) => (
+                <Pressable key={p.overall} onPress={() => p.manager && router.push({ pathname: '/manager/[id]', params: { id: p.manager } })}>
+                  <PickRow p={p} first={i === 0} />
+                </Pressable>
+              ))}
+          </Card>
+          <T kind="small" muted>
+            Points are season totals. “Gone” means he’s no longer on the team that drafted him.
+          </T>
+        </View>
+      )}
+    </Page>
+  );
+}
