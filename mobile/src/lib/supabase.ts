@@ -85,3 +85,34 @@ export async function loadLive(): Promise<LiveRow | null> {
   const rows = await sb<{ data: LiveRow }[]>('live_scores?select=data&id=eq.1');
   return rows[0]?.data ?? null;
 }
+
+// League bank (supabase/bank.sql): bookkeeping only; reading and writing take the passcode.
+export type BankKind = 'charge' | 'payment' | 'payout' | 'paid_out';
+export type BankEntry = {
+  id: number;
+  season: number;
+  manager: string;
+  kind: BankKind;
+  amount: number;
+  note: string;
+  created_by: string;
+  created_at: string;
+  removed_by: string | null;
+  removed_at: string | null;
+};
+
+export const bankList = async (season: number, passcode: string) =>
+  (await sb<BankEntry[]>('rpc/bank_list', { p_season: season, p_passcode: passcode })).map((e) => ({ ...e, amount: Number(e.amount) }));
+
+export const bankAdd = (season: number, manager: string, kind: BankKind, amount: number, note: string, by: string, passcode: string) =>
+  sb<number>('rpc/bank_add', {
+    p_season: season,
+    p_manager: manager,
+    p_kind: kind,
+    p_amount: amount,
+    p_note: note,
+    p_by: by,
+    p_passcode: passcode,
+  });
+
+export const bankRemove = (id: number, by: string, passcode: string) => sb<null>('rpc/bank_remove', { p_id: id, p_by: by, p_passcode: passcode });

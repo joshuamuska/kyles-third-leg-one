@@ -183,6 +183,7 @@ export type RuleItem = { title: string; text: string | string[] };
 export type Rules = {
   updated?: string;
   buyIn?: { amount: string; due?: string };
+  bank?: { payTo?: string; venmo?: string; cashApp?: string }; // the app's League bank page
   payouts?: { place: string; amount: string }[];
   lastPlace?: { title: string; text: string };
   rules?: RuleItem[];

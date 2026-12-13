@@ -33,6 +33,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `supabase/forum.sql`: the forum's database setup, run once in the Supabase SQL Editor.
 - `supabase/push.sql`: push notifications for the iPhone app (device list and forum alerts), run once after `forum.sql`.
 - `supabase/live.sql`: the one-row table the near-live scores go in.
+- `supabase/bank.sql`: the app's League bank (dues, pots, payouts; bookkeeping only, no money moves through the app). Run once after `push.sql`. Who collects, and the Venmo or Cash App handles for the Pay buttons, go under `bank` in `rules.json`.
 - `supabase/pickem.sql`: the app's pick'em (picks, and when each week locks), run once after `push.sql`. `scripts/notify.py` writes each week's lock time from the week's `kickoff` in the season file.
 - `scripts/live.py` and `.github/workflows/live.yml`: near-live scores for the app. During NFL games one run stays going and saves the league's scores from ESPN to Supabase's `live_scores` table once a minute (needs `supabase/live.sql`, run once, and the `SUPABASE_SERVICE_KEY` secret). The app reads it every 30 seconds during games.
 - `scripts/game_time.py`: run by the workflow every 10 minutes to decide whether to update: yes on the hourly schedule, and from 2.5 hours before to 4 hours after any NFL kickoff in the current week (the week's `gameTimes`, saved by `update.py`).

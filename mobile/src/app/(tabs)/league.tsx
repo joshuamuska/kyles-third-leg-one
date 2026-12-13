@@ -30,6 +30,8 @@ export default function League() {
       </Card>
       <Heading title="More" />
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <LinkRow label="League bank" sub="Dues, pick’em pots and payouts: who’s paid and who owes" onPress={go('/bank')} />
+        <Divider />
         <LinkRow label="League website" sub="The full site, in the app" onPress={go('/site')} />
         <Divider />
         <LinkRow
