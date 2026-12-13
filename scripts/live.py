@@ -4,6 +4,8 @@ Run by .github/workflows/live.yml while NFL games are on. It stays running and, 
 pulls this week's league games from ESPN (scores, ESPN's live projected totals, each player's
 points) and saves one small JSON row to Supabase's live_scores table (see supabase/live.sql).
 The app reads that row every 30 seconds during games and lays it over the hourly season file.
+Each minute it also checks lineups and sends a lineup alert as soon as a starter is ruled out or
+inactive before his game (each player once a week, shared with notify.py's alerts).
 
 It stops when no game is near any more (scripts/game_time.py's window) or after about 5.75
 hours, GitHub's limit being 6; the next scheduled run picks up from there.
@@ -23,8 +25,11 @@ from espn_api.football import League
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import game_time  # noqa: E402
+import notify  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+INJURY_OK = {None, "", "ACTIVE", "NORMAL"}  # same as update.py
+BENCH = {"BE", "IR"}
 CFG = json.loads((ROOT / "league.json").read_text())
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://uppbazlahrfbjjxpfuzl.supabase.co")
 EVERY = 60  # seconds between ESPN pulls
@@ -60,6 +65,53 @@ def snapshot(league, season, week):
     }
 
 
+def status(p):
+    """bye, or ESPN's injury tag in update.py's words ("out", "doubtful", "injury reserve"...)."""
+    if getattr(p, "on_bye_week", False):
+        return "bye"
+    tag = getattr(p, "injuryStatus", None)
+    return None if tag in INJURY_OK else str(tag).replace("_", " ").lower()
+
+
+def not_started(p, now):
+    gd = getattr(p, "game_date", None)
+    return gd is not None and gd.astimezone(datetime.timezone.utc) > now
+
+
+def lineup_alerts(league, season, week, managers, now):
+    """Starters who are out, doubtful, on IR, suspended or on bye before their game starts, checked
+    every minute so a late inactive reaches the manager while there's still time to swap.
+    The best bench option has to be healthy and not have played yet."""
+    alerts = []
+    for b in league.box_scores(week):
+        for team, lineup in ((b.home_team, b.home_lineup), (b.away_team, b.away_lineup)):
+            tid = getattr(team, "team_id", team)
+            manager = managers.get(tid)
+            if not team or not manager:
+                continue
+            for p in lineup:
+                st = status(p)
+                if p.slot_position in BENCH or not st or not any(st.startswith(u) for u in notify.UNAVAILABLE):
+                    continue
+                if st != "bye" and not not_started(p, now):
+                    continue  # his game has started; nothing to do now
+                fits = notify.FLEX.get(p.slot_position, {p.position})
+                bench = [x for x in lineup if x.slot_position == "BE" and x.position in fits and not_started(x, now)
+                         and not any((status(x) or "").startswith(u) for u in notify.UNAVAILABLE)]
+                best = max(bench, key=lambda x: x.projected_points or 0, default=None)
+                why = "on bye" if st == "bye" else "out" if st == "out" else f"listed {st}"
+                tip = (f"Best bench option: {best.name} ({best.projected_points or 0:.1f} projected)."
+                       if best and best.projected_points else "Nobody on your bench who hasn't played fits that spot; check waivers.")
+                alerts.append({
+                    "manager": manager,
+                    "claim": f"{season}-{week}-{tid}-{p.playerId}",
+                    "title": f"Lineup alert: {p.name} is {why}",
+                    "body": f"He's in your week {week} lineup. {tip} Lineups are set in the ESPN app.",
+                    "url": "/team",
+                })
+    return alerts
+
+
 def save(row, key):
     headers = {"apikey": key, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"}
     if key.startswith("eyJ"):  # legacy JWT service_role key
@@ -79,6 +131,11 @@ def main():
     season = int(CFG["season"])
     league = League(league_id=int(CFG["leagueId"]), year=season, espn_s2=s2, swid=swid)
     week = league.current_week
+    try:
+        teams = json.loads((ROOT / f"data/{season}.json").read_text())["teams"]
+        managers = {t["espnId"]: t.get("manager") for t in teams}
+    except (OSError, KeyError, json.JSONDecodeError):
+        managers = {}
     started = datetime.datetime.now(datetime.timezone.utc)
     fails = 0
     while True:
@@ -95,6 +152,9 @@ def main():
             save(row, key)
             fails = 0
             print(f"live: {row['updated']} saved {len(row['games'])} games")
+            alerts = lineup_alerts(league, season, week, managers, now)
+            if alerts:
+                notify.send(alerts, key)  # skips any already sent (lineup_alerts_sent)
         except urllib.error.HTTPError as e:
             fails += 1
             print(f"live: Supabase said {e.code} ({e.read()[:200]!r}); has supabase/live.sql been run?")

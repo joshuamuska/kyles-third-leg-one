@@ -12,3 +12,13 @@ alter table public.live_scores enable row level security;
 grant select on public.live_scores to anon, authenticated;
 drop policy if exists "anyone can read live scores" on public.live_scores;
 create policy "anyone can read live scores" on public.live_scores for select to anon, authenticated using (true);
+
+-- Lineup alerts already sent, so the once-a-minute live job (scripts/live.py) and the regular
+-- update (scripts/notify.py) never send the same alert twice. One row per player per week.
+-- Only the league bot's service key touches it.
+create table if not exists public.lineup_alerts_sent (
+  key text primary key,          -- season-week-team-player
+  sent_at timestamptz not null default now()
+);
+alter table public.lineup_alerts_sent enable row level security;
+revoke all on public.lineup_alerts_sent from anon, authenticated;

@@ -133,6 +133,7 @@ def lineup_alerts(old_season, new_season):
                        if best and best.get("proj") else "Nobody on your bench fits that spot; check waivers.")
                 alerts.append({
                     "manager": s["manager"],
+                    "claim": f"{new_season['season']}-{new_w['week']}-{s['espnId']}-{p['id']}",
                     "title": f"Lineup alert: {p['name']} is {why}",
                     "body": f"He's in your week {new_w['week']} lineup. {tip} Lineups are set in the ESPN app.",
                     "url": "/team",
@@ -157,7 +158,29 @@ def supabase_headers(key):
     return h
 
 
+def claim(alerts, key):
+    """Keep only alerts nobody has sent yet. Lineup alerts carry a "claim" key; the first script to
+    record it in lineup_alerts_sent (supabase/live.sql) sends it. Others pass straight through.
+    If the table isn't there yet, everything goes out as before."""
+    keyed = [a for a in alerts if a.get("claim")]
+    if not keyed:
+        return alerts
+    h = supabase_headers(key)
+    h["Prefer"] = "resolution=ignore-duplicates,return=representation"
+    try:
+        rows = http(f"{SUPABASE_URL}/rest/v1/lineup_alerts_sent?on_conflict=key", "POST",
+                    [{"key": a["claim"]} for a in keyed], h) or []
+    except urllib.error.HTTPError as e:
+        print(f"notify: couldn't check sent lineup alerts ({e.code}); sending anyway")
+        return alerts
+    new = {r["key"] for r in rows}
+    return [a for a in alerts if not a.get("claim") or a["claim"] in new]
+
+
 def send(alerts, key):
+    alerts = claim(alerts, key)
+    if not alerts:
+        return
     devices = http(f"{SUPABASE_URL}/rest/v1/push_devices?select=token,manager&recaps=is.true", headers=supabase_headers(key))
     devices = devices or []
     print(f"notify: {len(alerts)} alert(s) for {len(devices)} phone(s)")
