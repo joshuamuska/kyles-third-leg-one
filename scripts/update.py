@@ -1039,9 +1039,12 @@ def main():
         done = season_over or wk < current
         matchups = []
         kickoff = None  # the week's first NFL game among league lineups (closes pick'em)
+        starts = set()  # every NFL kickoff this week with a league player in it
         for b in league.box_scores(wk, player_team_cache=cache):
             for p in list(b.home_lineup or []) + list(b.away_lineup or []):
                 gd = getattr(p, "game_date", None)
+                if gd:
+                    starts.add(gd)
                 if gd and (kickoff is None or gd < kickoff):
                     kickoff = gd
             if not b.home_team or not b.away_team:
@@ -1081,9 +1084,13 @@ def main():
             else:
                 m["recap"], m["recapBy"] = base, "auto"
         week = {"week": wk, "final": done, "playoff": any(m["playoff"] for m in matchups), "matchups": matchups}
+        utc = lambda d: d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if kickoff:
             # espn_api gives naive local times (UTC on GitHub's runners); store UTC ISO.
-            week["kickoff"] = kickoff.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            week["kickoff"] = utc(kickoff)
+        if not done and starts:
+            # The workflow checks these to run every 10 minutes around games (scripts/game_time.py).
+            week["gameTimes"] = sorted(utc(d) for d in starts)
         if done:
             week["awards"] = week_awards(week)
         weeks.append(week)
