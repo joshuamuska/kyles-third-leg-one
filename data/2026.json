@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-13T03:45+00:00",
+ "updated": "2026-12-13T04:48+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23625,7 +23625,7 @@
         "projLive": 5.27
        }
       ],
-      "projLive": 136.78
+      "projLive": 136.77
      },
      "playoff": false,
      "type": "NONE",
@@ -23826,7 +23826,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 144.87
+      "projLive": 144.86
      },
      "away": {
       "espnId": 8,
@@ -24009,7 +24009,7 @@
         "projLive": 9.8
        }
       ],
-      "projLive": 125.98
+      "projLive": 125.99
      },
      "playoff": false,
      "type": "NONE",
@@ -24199,7 +24199,7 @@
         "projLive": 8.39
        }
       ],
-      "projLive": 138.9
+      "projLive": 138.91
      },
      "away": {
       "espnId": 10,
@@ -24384,7 +24384,7 @@
         "projLive": 13.36
        }
       ],
-      "projLive": 121.05
+      "projLive": 121.06
      },
      "playoff": false,
      "type": "NONE",
@@ -24771,7 +24771,7 @@
         "projLive": 10.25
        }
       ],
-      "projLive": 127.99
+      "projLive": 128.0
      },
      "playoff": false,
      "type": "NONE",
@@ -24954,7 +24954,7 @@
         "projLive": 0
        }
       ],
-      "projLive": 120.91
+      "projLive": 120.9
      },
      "away": {
       "espnId": 7,
@@ -25142,7 +25142,7 @@
         "projLive": 0
        }
       ],
-      "projLive": 128.52
+      "projLive": 128.53
      },
      "playoff": false,
      "type": "NONE",
@@ -27575,7 +27575,7 @@
    "projAvg": 16.17,
    "gp": 8,
    "projWeek": 12.58,
-   "owned": 28.1,
+   "owned": 28.0,
    "bye": false
   },
   {
@@ -27589,7 +27589,7 @@
    "projAvg": 15.4,
    "gp": 6,
    "projWeek": 16.8,
-   "owned": 26.2,
+   "owned": 26.3,
    "bye": false
   },
   {
@@ -27673,7 +27673,7 @@
    "projAvg": 5.55,
    "gp": 12,
    "projWeek": 6.46,
-   "owned": 47.1,
+   "owned": 47.0,
    "bye": false
   },
   {
@@ -27687,7 +27687,7 @@
    "projAvg": 9.85,
    "gp": 12,
    "projWeek": 10.25,
-   "owned": 42.9,
+   "owned": 43.0,
    "bye": false
   },
   {
@@ -27771,7 +27771,7 @@
    "projAvg": 5.96,
    "gp": 10,
    "projWeek": 11.86,
-   "owned": 23.4,
+   "owned": 23.6,
    "bye": false
   },
   {
@@ -27967,7 +27967,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 31.2,
+   "owned": 31.1,
    "bye": false
   },
   {
@@ -28205,7 +28205,7 @@
    "projAvg": 4.48,
    "gp": 11,
    "projWeek": 4.59,
-   "owned": 23.7,
+   "owned": 23.6,
    "bye": false
   },
   {
@@ -28387,7 +28387,7 @@
    "projAvg": 1.35,
    "gp": 12,
    "projWeek": 3.94,
-   "owned": 36.6,
+   "owned": 36.5,
    "bye": false
   },
   {
@@ -28555,7 +28555,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 33.7,
+   "owned": 33.6,
    "bye": true
   },
   {
@@ -38786,7 +38786,10 @@
     "total": 2320.96,
     "grade": "A+",
     "best": 66,
-    "worst": 55
+    "worst": 55,
+    "keepers": [
+     6
+    ]
    },
    {
     "espnId": 6,
@@ -38795,7 +38798,10 @@
     "total": 2137.34,
     "grade": "A",
     "best": 133,
-    "worst": 28
+    "worst": 28,
+    "keepers": [
+     33
+    ]
    },
    {
     "espnId": 9,
@@ -38804,7 +38810,10 @@
     "total": 2093.28,
     "grade": "A-",
     "best": 96,
-    "worst": 36
+    "worst": 36,
+    "keepers": [
+     5
+    ]
    },
    {
     "espnId": 5,
@@ -38813,7 +38822,11 @@
     "total": 2054.92,
     "grade": "A-",
     "best": 109,
-    "worst": 49
+    "worst": 49,
+    "keepers": [
+     32,
+     92
+    ]
    },
    {
     "espnId": 2,
@@ -38822,7 +38835,10 @@
     "total": 1970.02,
     "grade": "B+",
     "best": 122,
-    "worst": 19
+    "worst": 19,
+    "keepers": [
+     22
+    ]
    },
    {
     "espnId": 1,
@@ -38831,7 +38847,11 @@
     "total": 1960.9,
     "grade": "B+",
     "best": 71,
-    "worst": 31
+    "worst": 31,
+    "keepers": [
+     11,
+     91
+    ]
    },
    {
     "espnId": 8,
@@ -38840,7 +38860,11 @@
     "total": 1896.58,
     "grade": "B",
     "best": 98,
-    "worst": 58
+    "worst": 58,
+    "keepers": [
+     18,
+     83
+    ]
    },
    {
     "espnId": 7,
@@ -38849,7 +38873,8 @@
     "total": 1707.72,
     "grade": "C",
     "best": 104,
-    "worst": 24
+    "worst": 24,
+    "keepers": []
    },
    {
     "espnId": 10,
@@ -38858,7 +38883,8 @@
     "total": 1625.4,
     "grade": "C",
     "best": 40,
-    "worst": 41
+    "worst": 41,
+    "keepers": []
    },
    {
     "espnId": 4,
@@ -38866,8 +38892,12 @@
     "rank": 10,
     "total": 1446.9,
     "grade": "F",
-    "best": 87,
-    "worst": 14
+    "best": 127,
+    "worst": 14,
+    "keepers": [
+     87,
+     94
+    ]
    }
   ],
   "values": [
@@ -38875,7 +38905,7 @@
    71,
    66,
    133,
-   87
+   122
   ],
   "busts": [
    28,
