@@ -414,8 +414,21 @@ def nfl_team(p):
     return team if team and team != "None" else "FA"
 
 
+def player_quality(p, week):
+    """Per-game numbers the app's team-needs tool uses: season average, ESPN's rest-of-season
+    projected average, games played, and this week's projection (0 usually means a bye)."""
+    total = p.total_points or 0
+    avg = getattr(p, "avg_points", 0) or 0
+    proj_week = (getattr(p, "stats", {}) or {}).get(week, {}).get("projected_points")
+    if proj_week is None:
+        proj_week = getattr(p, "projected_points", None)
+    return {"avg": round(avg, 2), "projAvg": round(getattr(p, "projected_avg_points", 0) or 0, 2),
+            "gp": round(total / avg) if avg else 0,
+            "projWeek": None if proj_week is None else round(proj_week, 2)}
+
+
 def roster_rows(league):
-    """Each team's current roster: lineup slot, NFL team, injury and season points per player."""
+    """Each team's current roster: lineup slot, NFL team, injury, season points and per-game numbers."""
     out = []
     for t in league.teams:
         players = []
@@ -423,8 +436,27 @@ def roster_rows(league):
             injury = getattr(p, "injuryStatus", None)
             players.append({"id": p.playerId, "name": p.name, "pos": p.position, "slot": p.lineupSlot,
                             "nfl": nfl_team(p), "injury": None if injury in INJURY_OK else injury,
-                            "pts": round(p.total_points or 0, 2)})
+                            "pts": round(p.total_points or 0, 2), **player_quality(p, league.current_week)})
         out.append({"espnId": t.team_id, "players": players})
+    return out
+
+
+FA_POSITIONS = ["QB", "RB", "WR", "TE", "D/ST", "K"]
+
+
+def free_agent_rows(league, per_position=15):
+    """The best available free agents and waiver players at each position, for the app's
+    upgrade suggestions. Sorted by ESPN's ownership, so the names people are adding come first."""
+    out = []
+    for pos in FA_POSITIONS:
+        for p in league.free_agents(size=per_position, position=pos):
+            injury = getattr(p, "injuryStatus", None)
+            row = {"id": p.playerId, "name": p.name, "pos": p.position or pos, "nfl": nfl_team(p),
+                   "injury": None if injury in INJURY_OK else injury, "pts": round(p.total_points or 0, 2),
+                   "owned": getattr(p, "percent_owned", None), "bye": bool(getattr(p, "on_bye_week", False)),
+                   **player_quality(p, league.current_week)}
+            if row["pts"] > 0 or row["projAvg"] > 0:
+                out.append(row)
     return out
 
 
@@ -982,6 +1014,11 @@ def main():
         rosters = roster_rows(league)
     except Exception as e:
         print(f"::warning::Couldn't read rosters ({e}); keeping the last saved ones.")
+    free_agents = saved.get("freeAgents", [])
+    try:
+        free_agents = free_agent_rows(league)
+    except Exception as e:
+        print(f"::warning::Couldn't read free agents ({e}); keeping the last saved ones.")
     try:
         faab, transactions = transaction_rows(league, set(by_id), last)
     except Exception as e:
@@ -1033,6 +1070,7 @@ def main():
         "weeks": weeks,
         "faab": faab,
         "rosters": rosters,
+        "freeAgents": free_agents,
         "transactions": transactions,
         "settings": settings,
         "draft": draft,

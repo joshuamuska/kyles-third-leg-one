@@ -77,7 +77,27 @@ export type Season = {
   teams: Team[];
   weeks: Week[];
   transactions?: Transaction[];
+  rosters?: Roster[];
+  freeAgents?: FreeAgent[];
+  settings?: { slots?: { slot: string; count: number }[] };
 };
+
+// Current rosters. avg / projAvg / gp / projWeek arrived with the team-needs tool, so older data lacks them.
+export type RosterPlayer = {
+  id: number;
+  name: string;
+  pos: string;
+  slot: string;
+  nfl: string;
+  injury: string | null;
+  pts: number;
+  avg?: number; // season points per game
+  projAvg?: number; // ESPN's rest-of-season projected points per game
+  gp?: number; // games played
+  projWeek?: number | null; // this week's projection (0 for a healthy player usually means a bye)
+};
+export type Roster = { espnId: number; players: RosterPlayer[] };
+export type FreeAgent = Omit<RosterPlayer, 'slot'> & { owned?: number | null; bye?: boolean };
 
 export type Move = {
   player: number;

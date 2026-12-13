@@ -74,6 +74,7 @@ function Shell() {
         <Stack.Screen name="thread/[id]" options={{ title: 'Thread' }} />
         <Stack.Screen name="site" options={{ title: 'League website' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="needs" options={{ title: 'Team needs' }} />
         <Stack.Screen name="welcome" options={{ presentation: 'modal', headerShown: false, gestureEnabled: true }} />
       </Stack>
     </ThemeProvider>

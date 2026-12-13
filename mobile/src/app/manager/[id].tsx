@@ -127,6 +127,18 @@ export default function ManagerScreen() {
         </Section>
       ) : null}
 
+      {live ? (
+        <Card onPress={() => router.push({ pathname: '/needs', params: { team: id } })} style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <T style={{ fontWeight: '700' }}>Team needs and upgrades</T>
+            <T kind="small" muted>
+              Weakest spots, waiver pickups and trade ideas
+            </T>
+          </View>
+          <T muted>›</T>
+        </Card>
+      ) : null}
+
       <Section title="Career">
         <Card style={{ padding: Space.sm }}>
           <Stats

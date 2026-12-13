@@ -1,0 +1,287 @@
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { f1, managerName, ord } from '@/lib/format';
+import { useLeague } from '@/lib/league';
+import { useMe } from '@/lib/me';
+import { analyzeLeague, AVAIL_LABEL, teamNeeds, type Need, type Rated, type TeamAnalysis, type Upgrade } from '@/lib/needs';
+import { Space, useColors } from '@/lib/theme';
+
+const ppg = (n: number) => `${f1(n)}`;
+const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
+
+// Small tags after a player's name: injury, suspension, bye.
+function Flags({ p }: { p: Rated }) {
+  const c = useColors();
+  const tags: [string, string][] = [];
+  if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail].toUpperCase(), p.avail === 'questionable' ? c.champ : c.accent]);
+  if (p.byeThisWeek) tags.push(['BYE THIS WEEK', c.muted]);
+  if (!tags.length) return null;
+  return (
+    <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap', marginTop: 2 }}>
+      {tags.map(([t, col]) => (
+        <Pill key={t} label={t} color={col} style={{ fontSize: 9.5 }} />
+      ))}
+    </View>
+  );
+}
+
+function PlayerLine({ p, right, sub }: { p: Rated; right?: ReactNode; sub?: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 8 }}>
+      <PlayerImage p={p} size={34} />
+      <View style={{ flex: 1 }}>
+        <T style={{ fontWeight: '700' }} numberOfLines={1}>
+          {p.name}
+        </T>
+        <T kind="small" muted numberOfLines={1}>
+          {p.pos} · {p.nfl}
+          {sub ? ` · ${sub}` : ''}
+        </T>
+        <Flags p={p} />
+      </View>
+      {right}
+    </View>
+  );
+}
+
+// "8th of 10" chips for each position group, colored by how the group ranks.
+function GroupStrip({ t, teams }: { t: TeamAnalysis; teams: number }) {
+  const c = useColors();
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: 8 }}>
+      {t.groups.map((g) => {
+        const good = g.rank <= Math.ceil(teams / 3);
+        const bad = g.rank > teams - Math.ceil(teams / 3);
+        const col = good ? c.up : bad ? c.down : c.muted;
+        return (
+          <View
+            key={g.group}
+            style={{ borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, alignItems: 'center', minWidth: 70 }}>
+            <T kind="small" muted style={{ fontWeight: '700' }}>
+              {g.group}
+            </T>
+            <T kind="display" color={col} style={{ fontSize: 24, lineHeight: 26 }}>
+              {ord(g.rank)}
+            </T>
+            <T muted style={{ fontSize: 11 }}>
+              {signed(g.gap)}/gm
+            </T>
+          </View>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+function Lineup({ t }: { t: TeamAnalysis }) {
+  const c = useColors();
+  return (
+    <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+      {t.spots.map((s, i) => (
+        <View key={s.slot} style={{ borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line, flexDirection: 'row', alignItems: 'center', gap: Space.sm }}>
+          <T kind="small" muted style={{ width: 44, fontWeight: '700' }}>
+            {s.slot}
+          </T>
+          <View style={{ flex: 1 }}>
+            {s.player ? (
+              <PlayerLine
+                p={s.player}
+                right={
+                  <View style={{ alignItems: 'flex-end' }}>
+                    <T kind="num" style={{ fontSize: 16 }}>
+                      {ppg(s.player.q)}
+                    </T>
+                    <T style={{ fontSize: 11.5, fontWeight: '700' }} color={s.gap >= 0 ? c.up : c.down}>
+                      {signed(s.gap)} vs avg
+                    </T>
+                  </View>
+                }
+              />
+            ) : (
+              <T muted style={{ paddingVertical: 14 }}>
+                Nobody healthy to start here
+              </T>
+            )}
+          </View>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+function UpgradeRow({ u }: { u: Upgrade }) {
+  const { managers } = useLeague();
+  const c = useColors();
+  const sub =
+    u.from === 'waivers'
+      ? `${u.player.owned != null && u.player.owned >= 0 ? `${Math.round(u.player.owned)}% owned` : 'Free agent'}`
+      : `${u.owner?.manager ? managers[u.owner.manager]?.name : u.owner?.owner}'s team`;
+  return (
+    <View>
+      <PlayerLine
+        p={u.player}
+        sub={sub}
+        right={
+          <View style={{ alignItems: 'flex-end' }}>
+            <T kind="num" color={c.up} style={{ fontSize: 16 }}>
+              {signed(u.gain)}
+            </T>
+            <T muted style={{ fontSize: 11 }}>
+              pts/gm
+            </T>
+          </View>
+        }
+      />
+      {u.from === 'trade' && u.offer ? (
+        <T kind="small" muted style={{ marginLeft: 46, marginTop: -2, marginBottom: 6 }}>
+          Offer {u.offer.player.name} ({u.offer.player.pos}). Their lineup goes up {f1(u.offer.theirGain)} too
+          {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.
+        </T>
+      ) : null}
+    </View>
+  );
+}
+
+function NeedCard({ n, hasFreeAgents }: { n: Need; hasFreeAgents: boolean }) {
+  const p = n.spot.player;
+  return (
+    <Card style={{ padding: Space.lg, gap: Space.md }}>
+      <View style={{ gap: 4 }}>
+        <Kicker label={`${n.spot.slot}${n.thin ? ' · no healthy backup' : ''}`} />
+        <T kind="display" style={{ fontSize: 24, lineHeight: 26 }}>
+          {p ? `${p.name}: ${ppg(p.q)} a game` : 'Empty spot'}
+        </T>
+        <T kind="small" muted>
+          {f1(Math.abs(n.spot.gap))} below the league’s average {n.spot.slot} ({ppg(n.spot.leagueAvg)}).
+        </T>
+      </View>
+
+      <Divider />
+      <T kind="kicker" muted style={{ fontSize: 11 }}>
+        On waivers
+      </T>
+      {n.waivers.length ? (
+        n.waivers.map((u) => <UpgradeRow key={u.player.id} u={u} />)
+      ) : (
+        <T kind="small" muted>
+          {hasFreeAgents ? 'Nobody available who’d improve your lineup.' : 'Free agents show up after the next ESPN update.'}
+        </T>
+      )}
+
+      <Divider />
+      <T kind="kicker" muted style={{ fontSize: 11 }}>
+        Trade ideas
+      </T>
+      {n.trades.length ? (
+        n.trades.map((u) => <UpgradeRow key={`${u.player.id}-${u.offer?.player.id}`} u={u} />)
+      ) : (
+        <T kind="small" muted>
+          No trade that makes both lineups better.
+        </T>
+      )}
+    </Card>
+  );
+}
+
+export default function Needs() {
+  const { season, managers } = useLeague();
+  const me = useMe();
+  const params = useLocalSearchParams<{ team?: string }>();
+  const league = useMemo(() => analyzeLeague(season), [season]);
+  const defaultId = params.team ?? me.id ?? season?.teams[0]?.manager ?? null;
+  const [picked, setPicked] = useState<string | null>(null);
+  const id = picked ?? defaultId;
+  const t = league.teams.find((x) => x.team.manager === id) ?? league.teams[0];
+  const needs = useMemo(() => (t ? teamNeeds(league, t.team.espnId) : []), [league, t]);
+
+  if (!season) {
+    return (
+      <Page>
+        <Loading />
+      </Page>
+    );
+  }
+  if (!t || !league.ready) {
+    return (
+      <Page>
+        <Empty title="Not enough data yet" body="Rosters and weekly scores load with the ESPN update." />
+      </Page>
+    );
+  }
+
+  const name = managerName(managers, t.team.manager, t.team.owner);
+  const out = t.unavailable;
+  const risky = t.spots.filter((s) => s.player && (s.player.avail !== 'ok' || s.player.byeThisWeek));
+
+  return (
+    <Page footnote={false}>
+      <Stack.Screen options={{ title: 'Team needs' }} />
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: 10 }}>
+        {league.teams.map((x) => {
+          const on = x === t;
+          return (
+            <Pressable key={x.team.espnId} onPress={() => setPicked(x.team.manager)} style={{ alignItems: 'center', gap: 4, opacity: on ? 1 : 0.55 }}>
+              <Avatar id={x.team.manager} size={44} />
+              <T kind="small" style={{ fontWeight: on ? '700' : '500' }}>
+                {managerName(managers, x.team.manager, x.team.owner)}
+              </T>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      <Heading
+        big
+        kicker="Upgrade finder"
+        title={`${name}’s team`}
+        lede={`Best healthy lineup: ${f1(t.total)} expected points a game, ${ord(t.totalRank)} of ${league.teams.length}.`}
+      />
+
+      <View style={{ gap: Space.md }}>
+        <Heading title="By position" lede="Each group's lineup spots against the league average for the same spots." />
+        <GroupStrip t={t} teams={league.teams.length} />
+      </View>
+
+      <View style={{ gap: Space.md }}>
+        <Heading title="Biggest needs" />
+        {needs.length ? (
+          needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} />)
+        ) : (
+          <Card>
+            <T>No lineup spot is meaningfully below the league average. Nice roster.</T>
+          </Card>
+        )}
+      </View>
+
+      {risky.length || out.length ? (
+        <View style={{ gap: Space.md }}>
+          <Heading title="Injuries and availability" />
+          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+            {risky.map((s) => (
+              <PlayerLine key={`r${s.player!.id}`} p={s.player!} sub={`Starting at ${s.slot}`} />
+            ))}
+            {out.map((p) => (
+              <PlayerLine key={`o${p.id}`} p={p} sub="Can’t fill a lineup spot right now" />
+            ))}
+          </Card>
+        </View>
+      ) : null}
+
+      <View style={{ gap: Space.md }}>
+        <Heading title="Best healthy lineup" lede="Expected points per game, and how each spot compares with the league's average for that spot." />
+        <Lineup t={t} />
+      </View>
+
+      <Note>
+        Expected points per game blend the season average (40%), ESPN’s rest-of-season projection (35%) and the last three games
+        (25%). Players who are out, on IR, suspended or doubtful can’t fill a spot; questionable players can, flagged. Upgrades count
+        how much the whole best lineup improves, so a player who pushes yours into the FLEX counts that too. Trade ideas only list
+        swaps that make both teams’ lineups better.
+      </Note>
+    </Page>
+  );
+}

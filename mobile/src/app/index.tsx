@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Banner, DropCap, RankTopCard, Table } from '@/components/cards';
@@ -9,6 +9,7 @@ import { f1, f2, managerName } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
+import { analyzeLeague, teamNeeds } from '@/lib/needs';
 import { allTimeRows, firstSentence, fmtPct, inProgress, lastFinal, wireReport, type AllTime } from '@/lib/stats';
 import { Palette, Space, useColors } from '@/lib/theme';
 import type { Matchup, Side } from '@/lib/types';
@@ -55,6 +56,33 @@ function YourGame({ m, myId }: { m: Matchup; myId: string }) {
       ) : (
         <T muted>Bye week</T>
       )}
+    </Card>
+  );
+}
+
+// App-only: the signed-in manager's weakest lineup spot, linking to the upgrade finder.
+function NeedsTeaser({ myId }: { myId: string }) {
+  const { season } = useLeague();
+  const c = useColors();
+  const league = useMemo(() => analyzeLeague(season), [season]);
+  const mine = league.teams.find((t) => t.team.manager === myId);
+  if (!league.ready || !mine) return null;
+  const top = teamNeeds(league, mine.team.espnId, 1)[0];
+  return (
+    <Card onPress={() => router.push({ pathname: '/needs', params: { team: myId } })} style={{ gap: 6 }}>
+      <Kicker label="Upgrade finder" />
+      {top ? (
+        <T style={{ fontSize: 16, lineHeight: 23 }}>
+          Your weakest spot is <T style={{ fontWeight: '700' }}>{top.spot.slot}</T>
+          {top.spot.player ? ` (${top.spot.player.name})` : ''}, {f1(Math.abs(top.spot.gap))} points a game below the league
+          average.
+        </T>
+      ) : (
+        <T>Every spot in your lineup is at or above the league average.</T>
+      )}
+      <T color={c.accentText} style={{ fontWeight: '700' }}>
+        See your needs and upgrades →
+      </T>
     </Card>
   );
 }
@@ -281,7 +309,12 @@ export default function Home() {
 
   return (
     <Page header={<SiteHeader active="home" />} footnote>
-      {me.id && mine ? <YourGame m={mine} myId={me.id} /> : null}
+      {me.id && (mine || season) ? (
+        <View style={{ gap: Space.md }}>
+          {mine ? <YourGame m={mine} myId={me.id} /> : null}
+          <NeedsTeaser myId={me.id} />
+        </View>
+      ) : null}
 
       <View style={{ gap: Space.lg }}>
         <Feature />
