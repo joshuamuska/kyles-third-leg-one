@@ -298,6 +298,7 @@ export function suggestTrades(
   nameOf: (t: TeamAnalysis) => string,
   teamA: number,
   max = 5,
+  partner?: number, // only deals with this team
 ): Suggestion[] {
   const me = league.teams.find((t) => t.team.espnId === teamA);
   if (!me) return [];
@@ -309,7 +310,7 @@ export function suggestTrades(
   type Cand = { partner: TeamAnalysis; give: Rated[]; get: Rated[]; quick: number };
   const cands: Cand[] = [];
   for (const other of league.teams) {
-    if (other.team.espnId === teamA) continue;
+    if (other.team.espnId === teamA || (partner && other.team.espnId !== partner)) continue;
     const theirs = other.players.filter(tradable);
     // Only bother with their players who'd actually improve my lineup on their own.
     const wanted = theirs.filter((p) => fullTotal([...me.players, p], league.plan) - me.total > 0.5);
@@ -339,7 +340,7 @@ export function suggestTrades(
   for (const c of cands.slice(0, 80)) {
     if (out.length >= max) break;
     const pid = c.partner.team.espnId;
-    if ((perTeam.get(pid) ?? 0) >= 2) continue;
+    if (!partner && (perTeam.get(pid) ?? 0) >= 2) continue;
     if (c.get.some((p) => usedGet.has(p.id))) continue;
     if (c.give.some((p) => (usedGive.get(p.id) ?? 0) >= 2)) continue;
     const r = evaluateTrade(season, league, nameOf, teamA, c.give.map((p) => p.id), pid, c.get.map((p) => p.id));

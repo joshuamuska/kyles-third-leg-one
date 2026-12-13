@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -241,9 +241,14 @@ export default function TradeCalculator() {
     [season, league, managers, A, B, giveKey, getKey],
   );
   const [now] = useState(() => Date.now());
+  // Suggestions: the best deals with anyone, or only with the team picked under "Trading with".
+  const [mode, setMode] = useState<'all' | 'team'>(params.b ? 'team' : 'all');
   const suggestions = useMemo(
-    () => (season && league.ready ? suggestTrades(season, league, (t) => managerName(managers, t.team.manager, t.team.owner), A) : []),
-    [season, league, managers, A],
+    () =>
+      season && league.ready
+        ? suggestTrades(season, league, (t) => managerName(managers, t.team.manager, t.team.owner), A, 5, mode === 'team' ? B : undefined)
+        : [],
+    [season, league, managers, A, B, mode],
   );
 
   if (!season) {
@@ -304,6 +309,7 @@ export default function TradeCalculator() {
         onChange={(id) => {
           setTeamB(id);
           setBGives([]);
+          setMode('team');
         }}
       />
 
@@ -311,6 +317,14 @@ export default function TradeCalculator() {
         <Heading
           title="Suggested trades"
           lede={`Deals that make both lineups better, found by trying every one-for-one, two-for-one and one-for-two swap for ${nameOf(tA)}. Tap one to see the full breakdown.`}
+        />
+        <Segments
+          options={[
+            { key: 'all', label: 'Best with anyone' },
+            { key: 'team', label: `With ${nameOf(tB)}` },
+          ]}
+          value={mode}
+          onChange={setMode}
         />
         <Card style={{ gap: 0, paddingVertical: Space.xs }}>
           {suggestions.length ? (
@@ -334,7 +348,9 @@ export default function TradeCalculator() {
             })
           ) : (
             <T muted style={{ paddingVertical: Space.md }}>
-              No trade makes both lineups better by enough to suggest. Build your own below.
+              {mode === 'team'
+                ? `No trade with ${nameOf(tB)} makes both lineups better by enough to suggest. Build your own below.`
+                : 'No trade makes both lineups better by enough to suggest. Build your own below.'}
             </T>
           )}
         </Card>
