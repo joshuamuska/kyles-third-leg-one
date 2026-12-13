@@ -140,9 +140,9 @@ export default function MyTeam() {
     <Page header={<SiteHeader active="team" title="My team" />} footnote>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.lg }}>
         <Avatar id={me.id} size={72} />
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, gap: 8 }}>
           <Kicker label={`${name}'s team`} />
-          <T kind="title" style={{ fontSize: 38, lineHeight: 38 }}>
+          <T kind="title" style={{ fontSize: 38, lineHeight: 42 }}>
             {team.name.trim()}
           </T>
         </View>
