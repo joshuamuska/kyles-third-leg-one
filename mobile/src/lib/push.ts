@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
-import { router } from 'expo-router';
+import { router, useRootNavigationState } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
@@ -72,20 +72,24 @@ export async function disablePush() {
 
 // Opens the screen a tapped notification points at, including one that launched the app.
 // (Notifications don't exist in the web preview, so there it does nothing.)
-export const useNotificationRouting = Platform.OS === 'web' ? () => {} : useNotificationRoutingNative;
+export const useNotificationRouting: (ready: boolean) => void = Platform.OS === 'web' ? () => {} : useNotificationRoutingNative;
 
-function useNotificationRoutingNative() {
+function useNotificationRoutingNative(ready: boolean) {
   const last = Notifications.useLastNotificationResponse();
+  // A tap that launches the app arrives before the screens exist. Navigating then left the thread
+  // as the only screen, with no way back, so wait until the app has drawn its tabs.
+  const navReady = !!useRootNavigationState()?.key;
   useEffect(() => {
+    if (!ready || !navReady) return;
     if (!last || last.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
     const url = last.notification.request.content.data?.url;
     if (typeof url === 'string' && url.startsWith('/')) {
       // A notification that launches the app would otherwise open its screen with nothing behind
       // it (no back button). Put Home underneath first, then open the screen on top.
-      if (!router.canGoBack()) router.replace('/');
+      if (!router.canGoBack()) router.navigate('/');
       // Typed routes can't know a URL built on the server, so it's passed through as a plain href.
-      setTimeout(() => router.push(url as never), 0);
+      setTimeout(() => router.push(url as never), 50);
     }
     Notifications.clearLastNotificationResponse();
-  }, [last]);
+  }, [last, ready, navReady]);
 }

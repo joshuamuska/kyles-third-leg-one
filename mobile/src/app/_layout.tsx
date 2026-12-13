@@ -45,7 +45,7 @@ function Shell() {
   const me = useMe();
   const [fontsLoaded, fontError] = useFonts(FONTS);
   const ready = me.ready && (fontsLoaded || !!fontError);
-  useNotificationRouting();
+  useNotificationRouting(ready);
 
   useEffect(() => {
     if (!ready) return;
