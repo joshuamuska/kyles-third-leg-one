@@ -15,12 +15,7 @@ def walk(x, path):
     elif isinstance(x, list):
         for i, v in enumerate(x[:40]):
             walk(v, f"{path}[{i}]")
-for view in ["mTeam", "mStandings", "mStatus", "mSettings", "mNav", "mPendingTransactions", "mMatchupScore", "kona_playercard"]:
-    try:
-        data = lg.espn_request.league_get(params={"view": view})
-    except Exception as e:
-        print(view, "error", e); continue
-    seen.clear(); walk(data, view)
-    print(f"== {view}: top keys {sorted(data.keys())[:30]}")
-    for k, v in seen.items():
-        print(f"   {k}: {v[:12]}")
+data = lg.espn_request.league_get(params={"view": "mStandings"})
+for t in data["teams"][:2]:
+    print("SIM", t["id"], json.dumps(t.get("currentSimulationResults"))[:1500])
+    print("TEAMKEYS", sorted(t.keys()))
