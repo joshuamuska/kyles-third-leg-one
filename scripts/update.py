@@ -828,7 +828,7 @@ def draft_roasts(draft, by_id, week):
               "picks": [line(p) for p in draft["picks"] if p["espnId"] == t["espnId"]]}
              for t in draft["teams"]]
     text = ask_claude(DRAFT_STYLE.format(week=week) + "\n\n" + json.dumps(facts),
-                      "draft roasts", max_tokens=3000)
+                      "draft roasts", max_tokens=6000)
     if not text:
         return None
     try:
