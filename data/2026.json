@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-13T03:29+00:00",
+ "updated": "2026-12-13T03:45+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -25150,7 +25150,15 @@
      "recap": null
     }
    ],
-   "kickoff": "2026-12-11T01:15:00Z"
+   "kickoff": "2026-12-11T01:15:00Z",
+   "gameTimes": [
+    "2026-12-11T01:15:00Z",
+    "2026-12-13T18:00:00Z",
+    "2026-12-13T21:05:00Z",
+    "2026-12-13T21:25:00Z",
+    "2026-12-14T01:20:00Z",
+    "2026-12-15T01:15:00Z"
+   ]
   }
  ],
  "upcoming": [],
@@ -27483,7 +27491,7 @@
    "projAvg": 17.0,
    "gp": 12,
    "projWeek": 16.4,
-   "owned": 52.9,
+   "owned": 53.0,
    "bye": false
   },
   {
@@ -27497,7 +27505,7 @@
    "projAvg": 16.31,
    "gp": 6,
    "projWeek": 18.01,
-   "owned": 45.7,
+   "owned": 45.8,
    "bye": false
   },
   {
@@ -27763,7 +27771,7 @@
    "projAvg": 5.96,
    "gp": 10,
    "projWeek": 11.86,
-   "owned": 23.3,
+   "owned": 23.4,
    "bye": false
   },
   {
@@ -27903,7 +27911,7 @@
    "projAvg": 10.46,
    "gp": 12,
    "projWeek": 9.49,
-   "owned": 42.3,
+   "owned": 42.2,
    "bye": false
   },
   {
@@ -27945,7 +27953,7 @@
    "projAvg": 4.46,
    "gp": 12,
    "projWeek": 5.97,
-   "owned": 32.2,
+   "owned": 32.1,
    "bye": false
   },
   {
@@ -28113,7 +28121,7 @@
    "projAvg": 7.9,
    "gp": 11,
    "projWeek": 7.8,
-   "owned": 43.9,
+   "owned": 44.0,
    "bye": false
   },
   {
@@ -28183,7 +28191,7 @@
    "projAvg": 7.45,
    "gp": 12,
    "projWeek": 7.67,
-   "owned": 26.3,
+   "owned": 26.4,
    "bye": false
   },
   {
@@ -28295,7 +28303,7 @@
    "projAvg": 1.7,
    "gp": 12,
    "projWeek": 5.42,
-   "owned": 75.8,
+   "owned": 75.7,
    "bye": false
   },
   {
@@ -28323,7 +28331,7 @@
    "projAvg": 1.86,
    "gp": 12,
    "projWeek": 5.65,
-   "owned": 61.3,
+   "owned": 61.2,
    "bye": false
   },
   {
@@ -28393,7 +28401,7 @@
    "projAvg": 1.63,
    "gp": 12,
    "projWeek": 3.36,
-   "owned": 33.7,
+   "owned": 33.6,
    "bye": false
   },
   {
@@ -28421,7 +28429,7 @@
    "projAvg": 1.45,
    "gp": 12,
    "projWeek": 6.46,
-   "owned": 23.3,
+   "owned": 23.4,
    "bye": false
   },
   {
@@ -28435,7 +28443,7 @@
    "projAvg": 1.02,
    "gp": 12,
    "projWeek": 6.16,
-   "owned": 18.9,
+   "owned": 19.0,
    "bye": false
   },
   {
@@ -28673,7 +28681,7 @@
    "projAvg": 9.88,
    "gp": 1,
    "projWeek": 9.22,
-   "owned": 8.6,
+   "owned": 8.7,
    "bye": false
   },
   {
