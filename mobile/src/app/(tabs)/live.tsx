@@ -131,7 +131,14 @@ function OddsCard({ season }: { season: Season }) {
   );
   return (
     <View style={{ gap: Space.md }}>
-      <Heading title="Playoff odds" lede="Chances from simulating the rest of the season and the bracket 4,000 times, using each team’s scoring and live scores." />
+      <Heading
+        title="Playoff odds"
+        lede={
+          season.espnOdds && Object.keys(season.espnOdds).length
+            ? 'Playoff chances are ESPN’s own. Bye and title chances come from simulating the rest of the season and the bracket 4,000 times, tuned to be as cautious as ESPN.'
+            : 'Chances from simulating the rest of the season and the bracket 4,000 times, tuned to be as cautious as ESPN’s.'
+        }
+      />
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
           <View style={{ flex: 1 }} />
@@ -160,6 +167,7 @@ function OddsCard({ season }: { season: Season }) {
                   <T style={{ fontWeight: '600' }}>{managerName(managers, o.team.manager, o.team.owner)}</T>
                   <T kind="small" muted>
                     {rec(o.team)}
+                    {o.clinch === 'TOP_SEED_BYE' ? ' · clinched a bye' : o.clinch === 'ELIMINATED' ? ' · eliminated' : o.clinch && o.clinch !== 'UNKNOWN' ? ' · clinched' : ''}
                   </T>
                 </View>
               </View>

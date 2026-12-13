@@ -463,6 +463,20 @@ def upcoming_rows(league, current):
     return sorted(rows, key=lambda r: (r["week"], r["home"]))
 
 
+def espn_odds(league):
+    """ESPN's own playoff simulation, per team: the chance to make the playoffs and whether a team has
+    clinched (PLAYOFFS, TOP_SEED_BYE ...) or been ELIMINATED. ESPN doesn't publish bye or title odds."""
+    data = league.espn_request.league_get(params={"view": "mStandings"})
+    out = {}
+    for t in data.get("teams", []):
+        sim = t.get("currentSimulationResults") or {}
+        if "playoffPct" in sim:
+            out[str(t["id"])] = {"playoffPct": round(sim["playoffPct"], 4),
+                                 "clinch": t.get("playoffClinchType") or sim.get("playoffClinchType") or "UNKNOWN",
+                                 "projRank": sim.get("rank")}
+    return out
+
+
 def free_agent_rows(league, per_position=15):
     """The best available free agents and waiver players at each position, for the app's
     upgrade suggestions, most-rostered first. Reads ESPN's player feed directly: espn_api's own
@@ -1123,6 +1137,11 @@ def main():
         upcoming = [] if season_over else upcoming_rows(league, current)
     except Exception as e:
         print(f"::warning::Couldn't read upcoming matchups ({e}).")
+    odds = saved.get("espnOdds", {})
+    try:
+        odds = {} if season_over else espn_odds(league)
+    except Exception as e:
+        print(f"::warning::Couldn't read ESPN's playoff odds ({e}); keeping the last saved ones.")
     free_agents = saved.get("freeAgents", [])
     try:
         free_agents = free_agent_rows(league)
@@ -1178,6 +1197,7 @@ def main():
         "teams": teams,
         "weeks": weeks,
         "upcoming": upcoming,
+        "espnOdds": odds,
         "faab": faab,
         "rosters": rosters,
         "freeAgents": free_agents,

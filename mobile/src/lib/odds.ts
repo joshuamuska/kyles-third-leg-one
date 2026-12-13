@@ -7,10 +7,14 @@ import type { Matchup, Season, Side, Team } from '@/lib/types';
 // the projections of starters who haven't played. Seeding follows record, then points for.
 // The bracket is ESPN's fixed one (no reseeding); finished playoff games use the real result.
 
-export type Odds = { team: Team; playoffs: number; bye: number; title: number; seed: number };
+export type Odds = { team: Team; playoffs: number; bye: number; title: number; seed: number; clinch?: string };
 
 const SIMS = 4000;
 const SHRINK = 3; // games of league-average scoring blended into each team's average
+// As cautious as ESPN's own simulation: a wider week-to-week spread, and games in progress treated
+// as still wide open. Tuned so our playoff chances line up with ESPN's (within a few points).
+const SPREAD = 2.5;
+const LIVE_FLOOR = 1;
 
 function rng(seed: number) {
   // mulberry32: the same numbers every time, so the odds don't wobble between screens.
@@ -35,7 +39,7 @@ function bracketOrder(size: number): number[] {
 
 const out = (p: { status?: string }) => /^(out|bye|doubtful|injury reserve|suspen)/.test(p.status ?? '');
 
-export function playoffOdds(season: Season | null): Odds[] | null {
+export function playoffOdds(season: Season | null, tune: { shrink?: number; liveFloor?: number; spread?: number } = {}): Odds[] | null {
   if (!season || season.seasonOver || !season.teams.length) return null;
   const reg = season.regularSeasonWeeks;
   const P = Math.min(season.playoffTeams || 6, season.teams.length);
@@ -52,10 +56,12 @@ export function playoffOdds(season: Season | null): Odds[] | null {
   if (all.length < 4) return null;
   const leagueMean = all.reduce((a, b) => a + b, 0) / all.length;
   const sd = Math.sqrt(all.reduce((a, b) => a + (b - leagueMean) ** 2, 0) / all.length);
+  const sdW = sd * (tune.spread ?? SPREAD);
   const mu = new Map(
     season.teams.map((t) => {
       const xs = scores.get(t.espnId) ?? [];
-      return [t.espnId, (xs.reduce((a, b) => a + b, 0) + SHRINK * leagueMean) / (xs.length + SHRINK)];
+      const k = tune.shrink ?? SHRINK;
+      return [t.espnId, (xs.reduce((a, b) => a + b, 0) + k * leagueMean) / (xs.length + k)];
     }),
   );
 
@@ -66,7 +72,7 @@ export function playoffOdds(season: Season | null): Odds[] | null {
         ? Math.max(0, s.projLive - s.score)
         : s.starters.filter((p) => !p.pts && !out(p)).reduce((a, p) => a + (p.proj || 0), 0);
     const total = s.starters.reduce((a, p) => a + (p.proj || 0), 0) || 1;
-    return { mean: s.score + left, sd: sd * Math.sqrt(Math.min(1, left / total)) };
+    return { mean: s.score + left, sd: sdW * Math.max(tune.liveFloor ?? LIVE_FLOOR, Math.sqrt(Math.min(1, left / total))) };
   };
 
   const cur = season.weeks.find((w) => w.week === season.currentWeek);
@@ -82,7 +88,7 @@ export function playoffOdds(season: Season | null): Odds[] | null {
     const u = Math.max(1e-12, rand());
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
   };
-  const draw = (id: number) => (mu.get(id) ?? leagueMean) + sd * normal();
+  const draw = (id: number) => (mu.get(id) ?? leagueMean) + sdW * normal();
 
   const tally = new Map(season.teams.map((t) => [t.espnId, { playoffs: 0, bye: 0, title: 0, seed: 0 }]));
   const byId = new Map(season.teams.map((t) => [t.espnId, t]));
@@ -147,11 +153,14 @@ export function playoffOdds(season: Season | null): Odds[] | null {
     if (field[0] != null) tally.get(field[0])!.title++;
   }
 
+  // Where ESPN publishes its own playoff chance (and clinch / elimination), that's the one shown.
+  const espn = season.espnOdds ?? {};
   return [...tally.entries()]
     .map(([id, r]) => ({
       team: byId.get(id)!,
-      playoffs: r.playoffs / SIMS,
-      bye: r.bye / SIMS,
+      clinch: espn[String(id)]?.clinch,
+      playoffs: espn[String(id)]?.playoffPct ?? r.playoffs / SIMS,
+      bye: espn[String(id)]?.clinch === 'TOP_SEED_BYE' ? 1 : r.bye / SIMS,
       title: r.title / SIMS,
       seed: r.playoffs ? r.seed / r.playoffs : 0,
     }))

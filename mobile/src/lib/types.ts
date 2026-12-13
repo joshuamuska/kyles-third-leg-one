@@ -111,6 +111,8 @@ export type Season = {
   rosters?: Roster[];
   freeAgents?: FreeAgent[];
   draft?: Draft | null;
+  // ESPN's own playoff simulation by ESPN team id: chance to make it, and clinched / eliminated.
+  espnOdds?: Record<string, { playoffPct: number; clinch: string; projRank?: number }>;
   liveUpdated?: string; // set in the app when near-live scores (Supabase) are newer than this file
   settings?: {
     slots?: { slot: string; count: number }[];
