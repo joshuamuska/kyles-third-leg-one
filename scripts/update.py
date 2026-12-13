@@ -757,9 +757,12 @@ def draft_rows(league, by_id, last_week):
             p["posFinish"] = i
             p["value"] = p["posDraft"] - i
     rounds = max(p["round"] for p in picks)
-    values = sorted((p for p in picks if p["value"] > 0 and p["round"] > 2 and p["pts"] > 0),
+    # Keepers count toward each team's grade (keeping them was a decision too), but they weren't
+    # available to anyone else, so they're never steals, busts, or a team's best or worst pick.
+    drafted = [p for p in picks if not p["keeper"]]
+    values = sorted((p for p in drafted if p["value"] > 0 and p["round"] > 2 and p["pts"] > 0),
                     key=lambda p: (-p["value"], -p["pts"]))[:5]
-    busts = sorted((p for p in picks if p["value"] < 0 and p["round"] <= max(1, rounds // 2)),
+    busts = sorted((p for p in drafted if p["value"] < 0 and p["round"] <= max(1, rounds // 2)),
                    key=lambda p: (p["value"], p["overall"]))[:5]
 
     totals = {}
@@ -771,11 +774,13 @@ def draft_rows(league, by_id, last_week):
     for rank, (tid, total) in enumerate(sorted(totals.items(), key=lambda kv: -kv[1]), 1):
         z = (total - mean) / sd if sd else 0
         mine = [p for p in picks if p["espnId"] == tid]
+        picked = [p for p in mine if not p["keeper"]] or mine
         teams.append({"espnId": tid, "manager": by_id.get(tid, {}).get("manager"), "rank": rank,
                       "total": round(total, 2), "grade": next((g for cut, g in GRADES if z >= cut), "F"),
-                      "best": max(mine, key=lambda p: (p["value"], p["pts"]))["overall"],
-                      "worst": min((p for p in mine if p["round"] <= max(1, rounds // 2)),
-                                   key=lambda p: (p["value"], p["overall"]), default=mine[0])["overall"]})
+                      "best": max(picked, key=lambda p: (p["value"], p["pts"]))["overall"],
+                      "worst": min((p for p in picked if p["round"] <= max(1, rounds // 2)),
+                                   key=lambda p: (p["value"], p["overall"]), default=picked[0])["overall"],
+                      "keepers": [p["overall"] for p in mine if p["keeper"]]})
     return {"rounds": rounds, "picks": picks, "teams": teams,
             "values": [p["overall"] for p in values], "busts": [p["overall"] for p in busts]}
 
@@ -786,6 +791,13 @@ DRAFT_STYLE = (
     "fantasy points its picks have scored so far this season (week {week}). Write a one-sentence analysis "
     "of every team's draft, using its grade, its best and worst picks, and players it already moved on from "
     "(kept: false means the player is no longer on that team). "
+    "Lead with the team's biggest steal when it has one: a pick from the middle or late rounds who became one "
+    "of the top players at his position deserves real excitement, with the numbers behind it (where he went, "
+    "how many at his position went before him, where he ranks now). "
+    "Keepers (keeper: true) are different: the team kept them from last season in that round's slot, so no "
+    "other team could have drafted them. They count toward the grade, and keeping a player who produced is "
+    "a good decision worth crediting as a keeper, but never call a keeper a draft pick, a steal, a reach or "
+    "a bust, and never suggest other teams passed on him. "
     "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
     "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
     "every manager the same. Refer to people by manager name, and use team names only as names, never "
@@ -805,12 +817,14 @@ def draft_roasts(draft, by_id, week):
     def line(p):
         return {"round": p["round"], "overall_pick": p["overall"], "player": p["player"], "pos": p["pos"],
                 "points_so_far": p["pts"], "position_drafted": f"{p['pos']}{p['posDraft']}",
-                "position_rank_now": f"{p['pos']}{p['posFinish']}", "kept": p["kept"]}
+                "position_rank_now": f"{p['pos']}{p['posFinish']}", "kept": p["kept"],
+                "keeper": p["keeper"]}
 
     facts = [{"id": t["espnId"], "manager": who(by_id.get(t["espnId"], {})),
               "team_name": by_id.get(t["espnId"], {}).get("name"), "grade": t["grade"],
               "rank_by_points": t["rank"], "drafted_points_total": t["total"],
               "best_pick": line(pick[t["best"]]), "worst_early_pick": line(pick[t["worst"]]),
+              "keepers": [line(pick[n]) for n in t.get("keepers", [])],
               "picks": [line(p) for p in draft["picks"] if p["espnId"] == t["espnId"]]}
              for t in draft["teams"]]
     text = ask_claude(DRAFT_STYLE.format(week=week) + "\n\n" + json.dumps(facts),

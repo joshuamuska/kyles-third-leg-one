@@ -81,6 +81,7 @@ export type DraftPick = {
   nfl: string;
   pts: number;
   kept: boolean;
+  keeper?: boolean; // kept from last season in this round's slot, not drafted
   posDraft?: number; // drafted as the Nth player at his position
   posFinish?: number; // ranks Nth at his position in points
   value?: number;
@@ -89,7 +90,7 @@ export type DraftPick = {
 export type Draft = {
   rounds: number;
   picks: DraftPick[];
-  teams: { espnId: number; manager: string | null; rank: number; total: number; grade: string; best: number; worst: number }[];
+  teams: { espnId: number; manager: string | null; rank: number; total: number; grade: string; best: number; worst: number; keepers?: number[] }[];
   values: number[]; // overall pick numbers
   busts: number[];
   roasts?: Record<string, string>; // per-team write-up (by ESPN team id)

@@ -29,6 +29,7 @@ function PickRow({ p, first, showTeam = true }: { p: DraftPick; first?: boolean;
         <T kind="small" muted numberOfLines={1}>
           {moved}
           {showTeam ? ` · ${managerName(managers, p.manager, '')}` : ''}
+          {p.keeper ? ' · keeper' : ''}
           {!p.kept ? ' · gone' : ''}
         </T>
       </View>
@@ -71,7 +72,7 @@ export default function DraftScreen() {
         big
         kicker={`${season.season} draft`}
         title="Draft recap"
-        lede="Report cards count the points every drafted player has scored for the team that drafted him. Values and busts compare where a player went at his position with where he ranks now."
+        lede="Report cards count the points every drafted player and keeper has scored. Values and busts compare where a player went at his position with where he ranks now; keepers aren’t in those lists, since nobody else could draft them."
       />
       <Segments
         options={[
@@ -112,6 +113,16 @@ export default function DraftScreen() {
                   {best ? (
                     <T kind="small" muted>
                       Best pick: {best.player} ({best.round}.{String(best.pick).padStart(2, '0')}) · Worst: {worst?.player ?? '–'}
+                    </T>
+                  ) : null}
+                  {t.keepers?.length ? (
+                    <T kind="small" muted>
+                      Keepers:{' '}
+                      {t.keepers
+                        .map((n) => byOverall.get(n))
+                        .filter(Boolean)
+                        .map((k) => `${k!.player} (${k!.pos}${k!.posFinish ?? ''})`)
+                        .join(', ')}
                     </T>
                   ) : null}
                   {expanded ? (

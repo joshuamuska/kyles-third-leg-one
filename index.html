@@ -2066,7 +2066,7 @@ function draftBoard(d){
   const dir=r=>{const p=dr.picks.find(p=>p.round===r&&p.pick===1); return p&&order.indexOf(p.espnId)>order.length/2?"←":"→";};
   const cell=p=>p?`<td class="bc">${pimg(pickPlayer(p))}<span class="ov" title="Overall pick">#${p.overall}</span>
       <b class="pn">${esc(p.player)}</b><span class="bm">${esc([p.pos,p.nfl].filter(Boolean).join(" · "))}</span>
-      ${vals.has(p.overall)?`<span class="res w">Value</span>`:busts.has(p.overall)?`<span class="res bust">Bust</span>`:""}</td>`:`<td class="bc empty-cell"></td>`;
+      ${p.keeper?`<span class="res">Keeper</span>`:vals.has(p.overall)?`<span class="res w">Value</span>`:busts.has(p.overall)?`<span class="res bust">Bust</span>`:""}</td>`:`<td class="bc empty-cell"></td>`;
   return `<div class="scroll"><table class="board" style="--cols:${order.length}"><caption class="sr-only">The ${d.season} draft by team and round</caption>
     <thead><tr><th class="rd" scope="col"><span class="sr-only">Round</span></th>${order.map(id=>{const T=tm(id);
       return `<th class="bh" scope="col" style="--c:${teamColor(T)}">${face(T)}<div class="n">${who(T)}</div><div class="t">${esc(T.name||"")}</div></th>`;}).join("")}</tr></thead>
@@ -2095,6 +2095,7 @@ function draftPage(y){
       <div class="dg-body"><div class="dg-st"><b>${t.total.toFixed(1)}</b> pts from drafted players · ${ord(t.rank)} of ${dr.teams.length}</div>
         ${b?`<p><span class="lbl">Best pick</span><span class="plyr">${pimg(pickPlayer(b))}<span>${esc(b.player)}, round ${b.round} · ${b.pts.toFixed(1)} pts</span></span></p>`:""}
         ${w&&w!==b?`<p><span class="lbl">Worst early pick</span><span class="plyr">${pimg(pickPlayer(w))}<span>${esc(w.player)}, round ${w.round} · ${w.pts.toFixed(1)} pts</span></span></p>`:""}
+        ${(t.keepers||[]).length?`<p><span class="lbl">Keepers</span><span>${t.keepers.map(n=>pk[n]).filter(Boolean).map(k=>`${esc(k.player)} (round ${k.round}, now ${posRank(k,"posFinish")})`).join(", ")}</span></p>`:""}
         ${roast(t)?`<p class="roast">${esc(roast(t))}</p>`:""}</div></div>`;}).join("");
   return `<section>${head}
     <div class="strip">
@@ -2105,12 +2106,12 @@ function draftPage(y){
       ${top&&top.pts?`<div><b>${top.pts.toFixed(1)}</b><span>Top scorer: ${esc(top.player)}</span></div>`:""}
     </div>
     ${draftBoard(d)}
-    <p class="note">Columns run in first-round order; arrows show which way each round snaked. Value and Bust tags match the lists below.</p></section>
+    <p class="note">Columns run in first-round order; arrows show which way each round snaked. Value and Bust tags match the lists below; Keeper marks a player kept from last season in that round's slot.</p></section>
   <section class="ledger-sec"><h2>Report cards</h2>
-    <p class="lede">Graded on the points every drafted player has scored so far, wherever he plays now, against the league average.${dr.roastWeek?` Roasts were last written in week ${dr.roastWeek} and get rewritten once a week.`:""}</p>
+    <p class="lede">Graded on the points every drafted player and keeper has scored so far, wherever he plays now, against the league average.${dr.roastWeek?` Roasts were last written in week ${dr.roastWeek} and get rewritten once a week.`:""}</p>
     <div class="dgs">${grades}</div></section>
   <section class="ledger-sec"><h2>Steals and busts</h2>
-    <p class="lede">Where a player was drafted at his position against where he ranks there in points now. Steals come from round 3 on; busts from the first half of the draft.</p>
+    <p class="lede">Where a player was drafted at his position against where he ranks there in points now. Steals come from round 3 on; busts from the first half of the draft. Keepers aren't included: nobody else could draft them.</p>
     <div class="pairs-grid"><div><h3>Best value picks</h3>${dr.values.length?`<ol class="dps">${dr.values.map(n=>row(pk[n],"up")).join("")}</ol>`:`<p class="note">Nobody has outplayed his draft spot yet.</p>`}</div>
       <div><h3>Biggest busts</h3>${dr.busts.length?`<ol class="dps">${dr.busts.map(n=>row(pk[n],"down")).join("")}</ol>`:`<p class="note">No busts yet. Give it time.</p>`}</div></div></section>`;
 }
