@@ -187,9 +187,12 @@ export default function MyTeam() {
             </View>
             {!game.final ? (
               <T kind="small" muted style={{ textAlign: 'center' }}>
-                Scores from ESPN as of{' '}
-                {new Date(season.updated.replace(/\+00:00$/, 'Z')).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}; they update
-                every 10 minutes during games.
+                {season.liveUpdated ? 'Live from ESPN as of ' : 'Scores from ESPN as of '}
+                {new Date(season.liveUpdated ?? season.updated.replace(/\+00:00$/, 'Z')).toLocaleTimeString(undefined, {
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })}
+                {season.liveUpdated ? '; updates every minute during games.' : '.'}
               </T>
             ) : null}
             <T kind="small" color={c.accentText} style={{ textAlign: 'center', fontWeight: '700' }}>

@@ -1,0 +1,43 @@
+name: Live scores
+
+# During NFL games, keeps scripts/live.py running: it saves the league's scores from ESPN to
+# Supabase once a minute for the iPhone app. Wakes every 10 minutes; only one copy runs at a time,
+# and it stops on its own when no game is near (scripts/game_time.py).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: live-scores
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        # Same window as the 10-minute updates; a run started by hand still checks for games.
+        run: python3 scripts/game_time.py
+        env:
+          EVENT: schedule
+
+  live:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/live.py
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

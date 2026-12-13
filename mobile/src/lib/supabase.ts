@@ -76,3 +76,12 @@ export const pickemMine = (season: number, manager: string, passcode: string) =>
 
 export const pickemSet = (season: number, week: number, key: string, pick: number, manager: string, passcode: string) =>
   sb<null>('rpc/pickem_set', { p_season: season, p_week: week, p_key: key, p_pick: pick, p_manager: manager, p_passcode: passcode });
+
+// Near-live scores (supabase/live.sql), written once a minute during games by scripts/live.py.
+export type LiveSide = { espnId: number; score: number; projLive: number | null; pts: Record<string, number> };
+export type LiveRow = { season: number; week: number; updated: string; games: { key: string; home: LiveSide; away: LiveSide }[] };
+
+export async function loadLive(): Promise<LiveRow | null> {
+  const rows = await sb<{ data: LiveRow }[]>('live_scores?select=data&id=eq.1');
+  return rows[0]?.data ?? null;
+}

@@ -4,6 +4,8 @@ import { AppState } from 'react-native';
 
 import historyRows from '@/data/history.json';
 import { SITE_URL } from '@/lib/config';
+import { withLive } from '@/lib/live';
+import { loadLive, type LiveRow } from '@/lib/supabase';
 import type { Articles, HistoryRow, Managers, Rules, Season } from '@/lib/types';
 
 // Everything the app shows comes from these files on the website. The last good copy is kept on the
@@ -64,11 +66,13 @@ function gameTime(): boolean {
   }
 }
 const LIVE_POLL = 3 * 60 * 1000;
+const SCORES_POLL = 30 * 1000;
 
 export function LeagueProvider({ children }: { children: ReactNode }) {
   const [snap, setSnap] = useState<Snapshot>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [liveRow, setLiveRow] = useState<LiveRow | null>(null);
 
   const lastFetch = useRef(0);
   const refresh = useCallback(async (force = false) => {
@@ -115,16 +119,31 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
         )
         .catch(() => {});
     }, LIVE_POLL);
+    // Near-live scores: during games, read the once-a-minute ESPN scores from Supabase.
+    const pullScores = () => {
+      if (AppState.currentState !== 'active' || !gameTime()) return;
+      loadLive()
+        .then((row) => row && setLiveRow(row))
+        .catch(() => {});
+    };
+    pullScores();
+    const scores = setInterval(pullScores, SCORES_POLL);
+    const sub2 = AppState.addEventListener('change', (s) => {
+      if (s === 'active') pullScores();
+    });
     return () => {
       sub.remove();
+      sub2.remove();
       clearInterval(live);
+      clearInterval(scores);
     };
   }, [refresh]);
 
-  const value = useMemo<League>(
-    () => ({ ...snap, history: historyRows as HistoryRow[], loading, error, refresh }),
-    [snap, loading, error, refresh],
-  );
+  const value = useMemo<League>(() => {
+    const season = withLive(snap.season, liveRow);
+    const seasons = season && season !== snap.season ? [season, ...snap.seasons.slice(1)] : snap.seasons;
+    return { ...snap, season, seasons, history: historyRows as HistoryRow[], loading, error, refresh };
+  }, [snap, liveRow, loading, error, refresh]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

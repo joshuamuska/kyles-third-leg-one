@@ -1014,7 +1014,7 @@ def main():
             return pts
         return pts + proj * max(0.0, 1 - elapsed / 3.25)
 
-    def side(team, score, lineup, latest=False, done=True):
+    def side(team, score, lineup, latest=False, done=True, espn_proj=-1):
         tid = getattr(team, "team_id", team)
         info = by_id.get(tid, {})
         starters, bench = [], []
@@ -1031,7 +1031,8 @@ def main():
         out = {"espnId": tid, "manager": info.get("manager"), "name": info.get("name"),
                "score": round(score or 0, 2), "starters": starters, "bench": bench}
         if not done:
-            out["projLive"] = round(sum(r["projLive"] for r in starters), 2)
+            # ESPN's own live projected total when it has one; otherwise the same sum ESPN uses.
+            out["projLive"] = round(espn_proj if espn_proj and espn_proj > 0 else sum(r["projLive"] for r in starters), 2)
         return out
 
     weeks, cache = [], {}
@@ -1050,8 +1051,8 @@ def main():
             if not b.home_team or not b.away_team:
                 continue  # bye week
             latest = wk >= current - 1
-            h = side(b.home_team, b.home_score, b.home_lineup, latest, done)
-            a = side(b.away_team, b.away_score, b.away_lineup, latest, done)
+            h = side(b.home_team, b.home_score, b.home_lineup, latest, done, getattr(b, "home_projected", -1))
+            a = side(b.away_team, b.away_score, b.away_lineup, latest, done, getattr(b, "away_projected", -1))
             ids = sorted([h["espnId"], a["espnId"]])
             matchups.append({"key": f"{season}-{wk}-{ids[0]}-{ids[1]}", "home": h, "away": a,
                              "playoff": b.is_playoff, "type": b.matchup_type, "final": done})

@@ -110,6 +110,7 @@ export type Season = {
   rosters?: Roster[];
   freeAgents?: FreeAgent[];
   draft?: Draft | null;
+  liveUpdated?: string; // set in the app when near-live scores (Supabase) are newer than this file
   settings?: {
     slots?: { slot: string; count: number }[];
     tradeDeadline?: number | null; // ms since epoch
