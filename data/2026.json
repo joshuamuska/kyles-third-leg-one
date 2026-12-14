@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-14T23:42+00:00",
+ "updated": "2026-12-14T23:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -21583,7 +21583,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4696981,
@@ -22046,7 +22046,8 @@
         "nfl": "JAX",
         "slot": "RB/WR/TE",
         "pts": 3.2,
-        "proj": 12.56
+        "proj": 12.56,
+        "status": "out"
        },
        {
         "id": -16009,
@@ -23960,7 +23961,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 12.32,
-        "status": "questionable",
         "projLive": 12.32
        },
        {
@@ -26896,7 +26896,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "JAX",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 155.8,
      "avg": 15.58,
      "projAvg": 22.09,
@@ -27757,14 +27757,14 @@
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
    "nfl": "JAX",
-   "injury": null,
+   "injury": "OUT",
    "pts": 85.0,
    "avg": 7.08,
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
    "owned": 43.2,
-   "bye": true
+   "bye": false
   },
   {
    "id": 4697815,
@@ -42604,7 +42604,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "JAX",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 155.8,
      "avg": 15.58,
      "projAvg": 22.09,
