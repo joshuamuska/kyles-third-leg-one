@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-14T05:18+00:00",
+ "updated": "2026-12-14T08:36+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -22391,7 +22391,7 @@
         "slot": "RB/WR/TE",
         "pts": 3.7,
         "proj": 9.41,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4361050,
@@ -23773,7 +23773,7 @@
         "slot": "BE",
         "pts": 8.7,
         "proj": 7.76,
-        "status": "out",
+        "status": "questionable",
         "projLive": 8.7
        },
        {
@@ -25172,12 +25172,12 @@
  "upcoming": [],
  "espnOdds": {
   "1": {
-   "playoffPct": 0.8,
+   "playoffPct": 0.873,
    "clinch": "UNKNOWN",
    "projRank": 5
   },
   "2": {
-   "playoffPct": 0.929,
+   "playoffPct": 0.9127,
    "clinch": "UNKNOWN",
    "projRank": 4
   },
@@ -25187,12 +25187,12 @@
    "projRank": 2
   },
   "4": {
-   "playoffPct": 0.4452,
+   "playoffPct": 0.349,
    "clinch": "UNKNOWN",
    "projRank": 7
   },
   "5": {
-   "playoffPct": 0.7535,
+   "playoffPct": 0.7815,
    "clinch": "UNKNOWN",
    "projRank": 6
   },
@@ -25217,7 +25217,7 @@
    "projRank": 3
   },
   "10": {
-   "playoffPct": 0.0722,
+   "playoffPct": 0.0838,
    "clinch": "UNKNOWN",
    "projRank": 8
   }
@@ -25776,7 +25776,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "GB",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 109.1,
      "avg": 8.39,
      "projAvg": 8.19,
@@ -27788,7 +27788,7 @@
    "projAvg": 4.82,
    "gp": 10,
    "projWeek": 3.44,
-   "owned": 40.4,
+   "owned": 40.5,
    "bye": false
   },
   {
@@ -28082,7 +28082,7 @@
    "projAvg": 5.96,
    "gp": 12,
    "projWeek": 9.49,
-   "owned": 28.8,
+   "owned": 28.9,
    "bye": false
   },
   {
@@ -41302,7 +41302,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "GB",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 109.1,
      "avg": 8.39,
      "projAvg": 8.19,
