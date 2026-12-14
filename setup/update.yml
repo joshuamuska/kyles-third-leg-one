@@ -5,6 +5,11 @@ on:
     - cron: "17 * * * *"    # every hour, so rosters, free agents and waivers stay current; saved recaps are reused
     - cron: "*/10 * * * *"  # every 10 minutes, but only goes ahead around NFL games (scripts/game_time.py)
   workflow_dispatch:       # adds a "Run workflow" button
+    inputs:
+      schedule:
+        description: "Leave empty. Supabase's timer (supabase/timer.sql) fills it in to act like a scheduled run."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -25,8 +30,10 @@ jobs:
       - id: check
         run: python3 scripts/game_time.py
         env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
+          # Supabase's timer starts runs by hand but passes the schedule it stands in for, so those
+          # are checked like scheduled runs.
+          EVENT: ${{ inputs.schedule != '' && 'schedule' || github.event_name }}
+          SCHEDULE: ${{ github.event.schedule || inputs.schedule }}
 
   update:
     needs: gate
