@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-14T04:37+00:00",
+ "updated": "2026-12-14T04:47+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23626,7 +23626,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 164.75
+      "projLive": 164.69
      },
      "playoff": false,
      "type": "NONE",
@@ -23829,7 +23829,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 133.29
+      "projLive": 133.2
      },
      "away": {
       "espnId": 8,
@@ -23988,9 +23988,9 @@
         "pos": "QB",
         "nfl": "GB",
         "slot": "BE",
-        "pts": 28.36,
+        "pts": 29.28,
         "proj": 15.75,
-        "projLive": 28.36
+        "projLive": 29.28
        },
        {
         "id": 4427095,
@@ -24387,7 +24387,7 @@
         "projLive": 16.1
        }
       ],
-      "projLive": 135.55
+      "projLive": 135.44
      },
      "playoff": false,
      "type": "NONE",
@@ -24956,7 +24956,7 @@
         "projLive": 9.7
        }
       ],
-      "projLive": 135.4
+      "projLive": 135.15
      },
      "away": {
       "espnId": 7,
@@ -25150,7 +25150,7 @@
         "projLive": 0
        }
       ],
-      "projLive": 92.78
+      "projLive": 92.56
      },
      "playoff": false,
      "type": "NONE",
@@ -26972,8 +26972,8 @@
      "slot": "BE",
      "nfl": "GB",
      "injury": null,
-     "pts": 256.56,
-     "avg": 19.74,
+     "pts": 257.48,
+     "avg": 19.81,
      "projAvg": 16.97,
      "gp": 13,
      "projWeek": 15.75
@@ -28399,8 +28399,8 @@
    "pos": "D/ST",
    "nfl": "BUF",
    "injury": null,
-   "pts": 68.0,
-   "avg": 5.23,
+   "pts": 66.0,
+   "avg": 5.08,
    "projAvg": 1.69,
    "gp": 13,
    "projWeek": 5.65,
@@ -29043,7 +29043,7 @@
      "name": "Bills D/ST",
      "pos": "D/ST",
      "nfl": "BUF",
-     "since": -4.0
+     "since": -6.0
     }
    ]
   },
@@ -29907,7 +29907,7 @@
      "name": "Bills D/ST",
      "pos": "D/ST",
      "nfl": "BUF",
-     "since": 7.0
+     "since": 5.0
     }
    ]
   },
@@ -32724,7 +32724,7 @@
      "name": "Jordan Love",
      "pos": "QB",
      "nfl": "GB",
-     "since": 146.2
+     "since": 147.12
     }
    ]
   },
@@ -33798,7 +33798,7 @@
      "name": "Bills D/ST",
      "pos": "D/ST",
      "nfl": "BUF",
-     "since": 55.0
+     "since": 53.0
     },
     {
      "player": -16007,
@@ -42690,8 +42690,8 @@
      "slot": "BE",
      "nfl": "GB",
      "injury": null,
-     "pts": 256.56,
-     "avg": 19.74,
+     "pts": 257.48,
+     "avg": 19.81,
      "projAvg": 16.97,
      "gp": 13,
      "projWeek": 15.75,
