@@ -28,9 +28,9 @@ export function Composer({
   if (!me.id || !me.passcode) {
     return (
       <Card onPress={() => router.push('/settings')}>
-        <T kind="h3">Pick your name to post</T>
+        <T kind="h3">Sign in to post</T>
         <T kind="small" muted>
-          Set your name and the league passcode once, and you can post and reply from here.
+          Sign in once with the league passcode and your PIN, and you can post and reply from here.
         </T>
       </Card>
     );

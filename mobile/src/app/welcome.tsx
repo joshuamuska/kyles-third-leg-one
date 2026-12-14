@@ -17,13 +17,13 @@ export default function Welcome() {
   return (
     <Page kicker="Welcome to" title="Kyle's 3rd Leg" refresh={false} contentStyle={{ paddingTop: 48 }}>
       <T muted>
-        Scores, recaps, power rankings and the forum, straight from the league site. Tell it who you are so your game
-        shows first and you can post.
+        Scores, recaps, power rankings and the chat, straight from the league. Sign in with the league passcode and your
+        own PIN (Josh texts everyone theirs) so your team shows first and you can chat and make picks.
       </T>
       <IdentityForm doneLabel="Let's go" onDone={close} />
       <Button kind="plain" label="Skip for now" onPress={close} />
       <T kind="small" muted style={{ textAlign: 'center' }} color={c.muted}>
-        You can change this any time under League › You & notifications.
+        You can sign in any time from Settings (the gear at the top).
       </T>
     </Page>
   );

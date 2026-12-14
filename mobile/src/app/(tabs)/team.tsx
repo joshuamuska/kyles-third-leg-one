@@ -84,7 +84,7 @@ export default function MyTeam() {
     return (
       <Page header={<SiteHeader active="team" title="My team" />}>
         <Heading big title="My team" lede="Tell the app who you are and this page becomes your team: your game, your lineup, your roster and your moves." />
-        <Button label="Pick your team" onPress={() => router.push('/settings')} />
+        <Button label="Sign in" onPress={() => router.push('/settings')} />
       </Page>
     );
   }

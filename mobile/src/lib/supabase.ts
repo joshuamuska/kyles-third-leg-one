@@ -47,8 +47,12 @@ export async function loadThread(id: number): Promise<Thread | null> {
 export const post = (author: string, body: string, passcode: string, parentId: number | null = null) =>
   sb<ForumPost>('rpc/forum_post', { p_author: author, p_body: body, p_passcode: passcode, p_parent_id: parentId });
 
-// From supabase/push.sql. Returns true when the passcode is right.
-export const checkPasscode = (passcode: string) => sb<boolean>('rpc/league_check_passcode', { p_passcode: passcode });
+// Signing in (supabase/pins.sql): the league passcode and your 6-digit PIN travel together as one
+// credential, "passcode#PIN", in the p_passcode field every function takes. The PIN says who you are.
+export const credential = (passcode: string, pin: string) => `${passcode}#${pin}`;
+export const isCredential = (s: string) => /#\d{6}$/.test(s);
+export const memberSignIn = (cred: string) => sb<string>('rpc/member_sign_in', { p_cred: cred });
+export const changePin = (cred: string, newPin: string) => sb<null>('rpc/member_change_pin', { p_cred: cred, p_new_pin: newPin });
 
 export type PushPrefs = { recaps: boolean; forum: boolean };
 

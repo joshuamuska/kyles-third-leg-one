@@ -206,7 +206,7 @@ export default function Pickem() {
       {err ? <Note tone="warn">{err}</Note> : null}
       {!me.id ? (
         <Card style={{ gap: Space.md }}>
-          <T>Pick your team in Settings to make picks.</T>
+          <T>Sign in from Settings (league passcode and your PIN) to make picks.</T>
           <Button label="Open Settings" onPress={() => router.push('/settings')} />
         </Card>
       ) : null}

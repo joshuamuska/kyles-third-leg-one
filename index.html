@@ -2574,11 +2574,11 @@ const footHtml=label=>`<div class="form-foot"><span class="count">0/${FORUM.max}
 
 function forum(){
   return `<section class="forum"><h2>Forum</h2>
-    <p class="lede">Trash talk goes here. Anyone with the link can read it. Posting takes the league passcode.</p>
+    <p class="lede">Trash talk goes here. Anyone with the link can read it. Posting takes the league passcode and your own 6-digit PIN (Josh sends everyone theirs).</p>
     ${FORUM.key?`<form class="compose" id="f-new">
       <div class="who-row">
-        <label>Posting as<select id="f-name"><option value="">Pick your name</option>${posters().map(id=>`<option value="${id}">${esc(M[id].name)}</option>`).join("")}</select></label>
         <label>League passcode<input id="f-pass" type="password" autocomplete="current-password"></label>
+        <label>Your PIN<input id="f-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
       </div>
       <label class="sr-only" for="f-body">New thread</label>
       <textarea id="f-body" name="body" rows="3" placeholder="Start a thread"></textarea>
@@ -2613,8 +2613,8 @@ async function loadThreads(){
 
 function setupForum(){
   const form=document.getElementById("f-new"); if(!form) return;
-  const name=document.getElementById("f-name"), pass=document.getElementById("f-pass");
-  name.value=store.get("forum-name"); pass.value=store.get("forum-pass");
+  const pin=document.getElementById("f-pin"), pass=document.getElementById("f-pass");
+  pin.value=store.get("forum-pin"); pass.value=store.get("forum-pass");
   const app=form.closest(".forum");
   app.addEventListener("input",e=>{
     const f=e.target.closest("form"); if(!f||e.target.name!=="body") return;
@@ -2630,15 +2630,18 @@ function setupForum(){
     e.preventDefault();
     const ta=f.querySelector("[name=body]"), msg=f.querySelector(".msg"), btn=f.querySelector("button[type=submit]");
     const say=t=>{msg.textContent=t;};
-    if(!name.value){ say(f===form?"Pick your name.":"Pick your name at the top first."); name.focus(); return; }
     if(!pass.value){ say(f===form?"Enter the league passcode.":"Enter the passcode at the top first."); pass.focus(); return; }
+    if(!/^\d{6}$/.test(pin.value)){ say(f===form?"Enter your 6-digit PIN.":"Enter your PIN at the top first."); pin.focus(); return; }
     const n=clen(ta.value);
     if(!n){ say("Write something first."); ta.focus(); return; }
     if(n>FORUM.max){ say(`Keep it under ${FORUM.max} characters.`); ta.focus(); return; }
     btn.disabled=true; say("");
     try{
-      await sb("rpc/forum_post",{p_author:name.value,p_body:ta.value,p_passcode:pass.value,p_parent_id:f.dataset.parent?+f.dataset.parent:null});
-      store.set("forum-name",name.value); store.set("forum-pass",pass.value);
+      // The passcode and PIN travel together; the PIN says who's posting (supabase/pins.sql).
+      const cred=`${pass.value}#${pin.value}`;
+      const author=await sb("rpc/member_sign_in",{p_cred:cred});
+      await sb("rpc/forum_post",{p_author:author,p_body:ta.value,p_passcode:cred,p_parent_id:f.dataset.parent?+f.dataset.parent:null});
+      store.set("forum-pin",pin.value); store.set("forum-pass",pass.value);
       ta.value=""; ta.dispatchEvent(new Event("input",{bubbles:true}));
       await loadThreads();
     }catch(err){ say(err.message); }

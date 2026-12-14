@@ -36,7 +36,7 @@ export default function League() {
         <Divider />
         <LinkRow
           label="Settings"
-          sub={me.id ? 'Light or dark mode, notifications, your team' : 'Pick your team to post and get notifications'}
+          sub={me.id ? 'Notifications, your PIN, light or dark mode' : 'Sign in with the league passcode and your PIN'}
           onPress={go('/settings')}
         />
       </Card>

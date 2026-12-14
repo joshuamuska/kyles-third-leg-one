@@ -1,21 +1,69 @@
 import { useEffect, useState } from 'react';
-import { Pressable, Switch, TextInput, View } from 'react-native';
+import { Switch, TextInput, View } from 'react-native';
 
-import { Avatar, Button, Card, Note, T } from '@/components/ui';
-import { useLeague } from '@/lib/league';
+import { Button, Card, Note, T } from '@/components/ui';
 import { useMe } from '@/lib/me';
 import { DEFAULT_PREFS, disablePush, enablePush, loadPrefs } from '@/lib/push';
-import { checkPasscode, type PushPrefs } from '@/lib/supabase';
+import { changePin, credential, memberSignIn, type PushPrefs } from '@/lib/supabase';
 import { Radius, Space, useColors } from '@/lib/theme';
 
-// Pick your manager, enter the league passcode, choose notifications. Used by the first-launch
-// welcome screen and by Settings.
-export function IdentityForm({ onDone, doneLabel = 'Save' }: { onDone?: () => void; doneLabel?: string }) {
-  const { managers } = useLeague();
+function useInputStyle() {
+  const c = useColors();
+  return {
+    color: c.text,
+    fontSize: 16,
+    backgroundColor: c.surface,
+    borderWidth: 1,
+    borderColor: c.line,
+    borderRadius: Radius.md,
+    padding: Space.md,
+  } as const;
+}
+
+function NotificationSwitches({ prefs, setPrefs }: { prefs: PushPrefs; setPrefs: (f: (p: PushPrefs) => PushPrefs) => void }) {
+  return (
+    <Card style={{ gap: Space.md }}>
+      <T kind="h3">Notifications</T>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
+        <View style={{ flex: 1 }}>
+          <T>Recaps, roundups & lineup alerts</T>
+          <T kind="small" muted>
+            New recaps and power rankings, and a heads-up when one of your starters is ruled out
+          </T>
+        </View>
+        <Switch value={prefs.recaps} onValueChange={(v) => setPrefs((p) => ({ ...p, recaps: v }))} />
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
+        <View style={{ flex: 1 }}>
+          <T>Chat</T>
+          <T kind="small" muted>
+            New threads and replies from the rest of the league
+          </T>
+        </View>
+        <Switch value={prefs.forum} onValueChange={(v) => setPrefs((p) => ({ ...p, forum: v }))} />
+      </View>
+    </Card>
+  );
+}
+
+async function applyPush(id: string, cred: string, prefs: PushPrefs): Promise<string | null> {
+  if (prefs.recaps || prefs.forum) {
+    const r = await enablePush(id, cred, prefs);
+    return r.ok ? null : `Notifications aren't on: ${r.reason}`;
+  }
+  await disablePush();
+  return null;
+}
+
+// Signed out: the league passcode and your own PIN (Josh texts everyone theirs). The PIN says who
+// you are, so there's no list of names to pick from. Signed in: just your notification choices.
+// Used by the first-launch welcome screen and by Settings.
+export function IdentityForm({ onDone, doneLabel }: { onDone?: () => void; doneLabel?: string }) {
   const me = useMe();
   const c = useColors();
-  const [id, setId] = useState<string | null>(me.id);
-  const [pass, setPass] = useState(me.passcode);
+  const input = useInputStyle();
+  const [pass, setPass] = useState('');
+  const [pin, setPin] = useState('');
   const [prefs, setPrefs] = useState<PushPrefs>(DEFAULT_PREFS);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -24,37 +72,32 @@ export function IdentityForm({ onDone, doneLabel = 'Save' }: { onDone?: () => vo
     loadPrefs().then(setPrefs);
   }, []);
 
-  const active = Object.entries(managers).filter(([, m]) => m.status !== 'former');
-
-  const save = async () => {
-    if (!id) return setMsg('Pick your name.');
+  const signIn = async () => {
     if (!pass) return setMsg('Enter the league passcode.');
+    if (!/^\d{6}$/.test(pin)) return setMsg('Your PIN is 6 digits.');
     setBusy(true);
     setMsg('');
     try {
-      let ok = true;
-      try {
-        ok = await checkPasscode(pass);
-      } catch (e) {
-        // Before supabase/push.sql is run the check doesn't exist yet; the forum still checks on post.
-        if (!(e instanceof Error && /function|schema cache/i.test(e.message))) throw e;
-      }
-      if (!ok) {
-        setMsg('Wrong passcode.');
-        return;
-      }
-      await me.save(id, pass);
-      if (prefs.recaps || prefs.forum) {
-        const r = await enablePush(id, pass, prefs);
-        if (!r.ok) {
-          setMsg(`Saved. Notifications aren't on: ${r.reason}`);
-          return;
-        }
-      } else {
-        await disablePush();
-      }
+      const cred = credential(pass, pin);
+      const id = await memberSignIn(cred);
+      await me.save(id, cred);
+      const note = await applyPush(id, cred, prefs);
+      if (note) setMsg(`Signed in. ${note}`);
       onDone?.();
-      setMsg('Saved.');
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Couldn’t sign in.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const savePrefs = async () => {
+    if (!me.id) return;
+    setBusy(true);
+    setMsg('');
+    try {
+      setMsg((await applyPush(me.id, me.passcode, prefs)) ?? 'Saved.');
+      onDone?.();
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Couldn’t save.');
     } finally {
@@ -62,38 +105,18 @@ export function IdentityForm({ onDone, doneLabel = 'Save' }: { onDone?: () => vo
     }
   };
 
+  if (me.id) {
+    return (
+      <View style={{ gap: Space.lg }}>
+        <NotificationSwitches prefs={prefs} setPrefs={setPrefs} />
+        {msg ? <Note tone={msg === 'Saved.' ? undefined : 'warn'}>{msg}</Note> : null}
+        <Button label={busy ? 'Saving…' : (doneLabel ?? 'Save notifications')} onPress={savePrefs} disabled={busy} />
+      </View>
+    );
+  }
+
   return (
     <View style={{ gap: Space.lg }}>
-      <View style={{ gap: Space.sm }}>
-        <T kind="h3">Who are you?</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Space.sm }}>
-          {active.map(([mid, m]) => {
-            const on = mid === id;
-            return (
-              <Pressable
-                key={mid}
-                onPress={() => setId(mid)}
-                style={{
-                  width: '30%',
-                  flexGrow: 1,
-                  alignItems: 'center',
-                  gap: 4,
-                  padding: Space.sm,
-                  borderRadius: Radius.md,
-                  borderWidth: 2,
-                  borderColor: on ? c.accent : c.line,
-                  backgroundColor: c.surface,
-                }}>
-                <Avatar id={mid} size={40} />
-                <T kind="small" style={{ fontWeight: on ? '800' : '500' }}>
-                  {m.name}
-                </T>
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
-
       <View style={{ gap: Space.sm }}>
         <T kind="h3">League passcode</T>
         <TextInput
@@ -103,44 +126,81 @@ export function IdentityForm({ onDone, doneLabel = 'Save' }: { onDone?: () => vo
           autoCapitalize="none"
           autoCorrect={false}
           textContentType="password"
-          placeholder="Same one the website's forum uses"
+          placeholder="Same one the website's chat uses"
           placeholderTextColor={c.muted}
-          style={{
-            color: c.text,
-            fontSize: 16,
-            backgroundColor: c.surface,
-            borderWidth: 1,
-            borderColor: c.line,
-            borderRadius: Radius.md,
-            padding: Space.md,
-          }}
+          style={input}
         />
       </View>
-
-      <Card style={{ gap: Space.md }}>
-        <T kind="h3">Notifications</T>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-          <View style={{ flex: 1 }}>
-            <T>Recaps & weekly roundup</T>
-            <T kind="small" muted>
-              When a week’s recaps or the power rankings article are published
-            </T>
-          </View>
-          <Switch value={prefs.recaps} onValueChange={(v) => setPrefs((p) => ({ ...p, recaps: v }))} />
-        </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-          <View style={{ flex: 1 }}>
-            <T>Forum posts</T>
-            <T kind="small" muted>
-              New threads and replies from the rest of the league
-            </T>
-          </View>
-          <Switch value={prefs.forum} onValueChange={(v) => setPrefs((p) => ({ ...p, forum: v }))} />
-        </View>
-      </Card>
-
-      {msg ? <Note tone={msg === 'Saved.' ? undefined : 'warn'}>{msg}</Note> : null}
-      <Button label={busy ? 'Saving…' : doneLabel} onPress={save} disabled={busy} />
+      <View style={{ gap: Space.sm }}>
+        <T kind="h3">Your PIN</T>
+        <TextInput
+          value={pin}
+          onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 6))}
+          secureTextEntry
+          keyboardType="number-pad"
+          textContentType="oneTimeCode"
+          maxLength={6}
+          placeholder="6 digits, from Josh"
+          placeholderTextColor={c.muted}
+          style={input}
+        />
+      </View>
+      <NotificationSwitches prefs={prefs} setPrefs={setPrefs} />
+      {msg ? <Note tone="warn">{msg}</Note> : null}
+      <Button label={busy ? 'Signing in…' : (doneLabel ?? 'Sign in')} onPress={signIn} disabled={busy} />
     </View>
+  );
+}
+
+// Change your PIN to one you'll remember. The new credential replaces the saved one.
+export function ChangePin() {
+  const me = useMe();
+  const input = useInputStyle();
+  const c = useColors();
+  const [pin, setPin] = useState('');
+  const [again, setAgain] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  if (!me.id) return null;
+  const pass = me.passcode.replace(/#\d{6}$/, '');
+
+  const save = async () => {
+    if (!/^\d{6}$/.test(pin)) return setMsg('A PIN is 6 digits.');
+    if (pin !== again) return setMsg('The two PINs don’t match.');
+    setBusy(true);
+    setMsg('');
+    try {
+      await changePin(me.passcode, pin);
+      await me.save(me.id!, credential(pass, pin));
+      setPin('');
+      setAgain('');
+      setMsg('PIN changed. Use the new one on the website’s chat too.');
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Couldn’t change it.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const field = (value: string, set: (s: string) => void, placeholder: string) => (
+    <TextInput
+      value={value}
+      onChangeText={(t) => set(t.replace(/\D/g, '').slice(0, 6))}
+      secureTextEntry
+      keyboardType="number-pad"
+      maxLength={6}
+      placeholder={placeholder}
+      placeholderTextColor={c.muted}
+      style={input}
+    />
+  );
+  return (
+    <Card style={{ gap: Space.md }}>
+      <T kind="h3">Change your PIN</T>
+      {field(pin, setPin, 'New 6-digit PIN')}
+      {field(again, setAgain, 'Same PIN again')}
+      {msg ? <Note tone={msg.startsWith('PIN changed') ? undefined : 'warn'}>{msg}</Note> : null}
+      <Button kind="plain" label={busy ? 'Saving…' : 'Change PIN'} onPress={save} disabled={busy} />
+    </Card>
   );
 }

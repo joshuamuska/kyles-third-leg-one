@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { Platform } from 'react-native';
 
 // Who's using the phone: their manager ID (so their matchup shows first and forum posts are theirs)
-// and the league passcode (the same one the website's forum uses). The passcode sits in the iOS Keychain.
+// and their credential, the league passcode plus their own PIN ("passcode#PIN", see supabase/pins.sql).
+// The credential sits in the iOS Keychain. A passcode saved before PINs existed counts as signed out.
 type Me = {
   ready: boolean;
   id: string | null;
@@ -32,8 +33,9 @@ export function MeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     Promise.all([AsyncStorage.getItem(ID_KEY), secure.get(PASS_KEY)])
       .then(([i, p]) => {
-        setId(i);
-        setPasscode(p ?? '');
+        const ok = !!p && /#\d{6}$/.test(p);
+        setId(ok ? i : null);
+        setPasscode(ok ? p! : '');
       })
       .catch(() => {})
       .finally(() => setReady(true));

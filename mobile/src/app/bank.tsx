@@ -98,7 +98,7 @@ export default function Bank() {
   if (!signedIn) {
     return (
       <Page>
-        <Heading big title="League bank" lede="Dues, pots and payouts. Only league members can see it: pick your team and enter the league passcode in Settings." />
+        <Heading big title="League bank" lede="Dues, pots and payouts. Only league members can see it: sign in from Settings with the league passcode and your PIN." />
         <Button label="Open Settings" onPress={() => router.push('/settings')} />
       </Page>
     );
