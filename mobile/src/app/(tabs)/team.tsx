@@ -83,7 +83,7 @@ export default function MyTeam() {
   if (!me.id || !mine) {
     return (
       <Page header={<SiteHeader active="team" title="My team" />}>
-        <Heading big title="My team" lede="Tell the app who you are and this page becomes your team: your game, your lineup, your roster and your moves." />
+        <Heading big title="My team" lede="Sign in to see your team." />
         <Button label="Sign in" onPress={() => router.push('/settings')} />
       </Page>
     );
@@ -203,7 +203,7 @@ export default function MyTeam() {
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Your lineup" lede="As it's set on ESPN. Lineup changes happen in ESPN: the button opens your team there." />
+        <Heading title="Your lineup" />
         <EspnButton kind="primary" label="Set lineup in ESPN" url={espnLinks.team(team.espnId, season.season)} />
         {swaps.length || stuck.length ? (
           <Card style={{ gap: Space.sm, borderColor: c.accent }}>

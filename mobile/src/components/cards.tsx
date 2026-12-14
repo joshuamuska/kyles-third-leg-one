@@ -131,7 +131,7 @@ export function GameCard({ m }: { m: Matchup }) {
         <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.recap}</T>
       ) : !m.final ? (
         <T kind="small" muted>
-          In progress. The recap is written once the week is final.
+          Recap after the games are final.
         </T>
       ) : null}
       {m.away ? (

@@ -58,12 +58,11 @@ export default function Seasons() {
             onPressRow={(i) => router.push({ pathname: '/manager/[id]', params: { id: rows[i].id } })}
           />
           <T kind="small" muted>
-            PO = made the playoffs. Tap a manager for their full history.
+            PO = made the playoffs.
           </T>
           {year < 2026 ? (
             <T kind="small" muted>
-              Points, matchups and playoff brackets weren’t saved for {year}; only the final standings survived the move from
-              NFL.com.
+              Only final standings exist for {year}.
             </T>
           ) : null}
         </>

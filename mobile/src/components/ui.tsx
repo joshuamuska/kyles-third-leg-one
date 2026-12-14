@@ -258,6 +258,24 @@ export function Empty({ title, body }: { title: string; body?: string }) {
   );
 }
 
+// The method behind a number, kept out of the way: a small link that opens the explanation.
+export function HowItWorks({ children, label = 'How it’s calculated' }: { children: ReactNode; label?: string }) {
+  const c = useColors();
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={{ gap: 6 }}>
+      <T kind="small" color={c.muted} onPress={() => setOpen(!open)} style={{ fontWeight: '600' }}>
+        {label} {open ? '▾' : '›'}
+      </T>
+      {open ? (
+        <T kind="small" muted>
+          {children}
+        </T>
+      ) : null}
+    </View>
+  );
+}
+
 // A button that leaves the app for ESPN Fantasy, marked with an arrow so it's clear it goes elsewhere.
 export function EspnButton({ label, url, kind = 'plain' }: { label: string; url: string; kind?: 'primary' | 'plain' }) {
   return <Button label={`${label} ↗`} kind={kind} onPress={() => openEspn(url)} />;

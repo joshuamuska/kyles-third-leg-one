@@ -74,15 +74,12 @@ export default function MatchupScreen() {
         </Section>
       ) : !m.final ? (
         <T kind="small" muted>
-          The recap is written once the week’s games are final.
+          Recap after the games are final.
         </T>
       ) : null}
 
       {away ? (
         <Section title="Lineups">
-          <T kind="small" muted>
-            Points, with ESPN’s projection underneath.
-          </T>
           <Lineups m={m} />
         </Section>
       ) : null}

@@ -14,7 +14,7 @@ export default function Articles() {
       <Heading
         big
         title="Articles"
-        lede="A roundup after every week: the results, the lineup calls that decided games, and the new power rankings."
+
       />
       {list.length ? (
         <View style={{ gap: Space.lg }}>

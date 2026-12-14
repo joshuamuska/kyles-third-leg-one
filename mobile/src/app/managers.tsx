@@ -83,7 +83,7 @@ export default function Managers() {
   const former = ids.filter((id) => managers[id].status === 'former');
   return (
     <Page footnote>
-      <Heading big title="Managers" lede="Current team names, career records and titles. Pick a manager for their full history." />
+      <Heading big title="Managers" />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Space.md }}>
         {active.map((id) => (
           <ManagerCard key={id} id={id} />
@@ -91,7 +91,7 @@ export default function Managers() {
       </View>
       {former.length ? (
         <>
-          <Heading title="Former managers" lede="Their seasons still count in the all-time stats." />
+          <Heading title="Former managers" />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Space.md }}>
             {former.map((id) => (
               <ManagerCard key={id} id={id} />

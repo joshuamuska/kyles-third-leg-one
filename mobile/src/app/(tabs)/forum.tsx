@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Composer } from '@/components/composer';
 import { PostView } from '@/components/post';
 import { SiteHeader } from '@/components/site-header';
-import { Card, Empty, Heading, Loading, Page, T } from '@/components/ui';
+import { Card, Empty, Loading, Page, T } from '@/components/ui';
 import { loadThreads, type Thread } from '@/lib/supabase';
 import { Space, useColors } from '@/lib/theme';
 
@@ -32,7 +32,6 @@ export default function Forum() {
 
   return (
     <Page header={<SiteHeader active="forum" title="Chat" />} onRefresh={load}>
-      <Heading big title="Forum" lede="Trash talk goes here. Anyone with the link can read it. Posting takes the league passcode." />
       <Composer placeholder="Start a thread" onPosted={load} />
       {error ? (
         <Empty title="Couldn’t load posts" body={error} />

@@ -30,7 +30,7 @@ export function Composer({
       <Card onPress={() => router.push('/settings')}>
         <T kind="h3">Sign in to post</T>
         <T kind="small" muted>
-          Sign in once with the league passcode and your PIN, and you can post and reply from here.
+          League passcode and your PIN.
         </T>
       </Card>
     );

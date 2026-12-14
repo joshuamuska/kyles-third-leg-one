@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Chips, Empty, Heading, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -59,7 +59,7 @@ export default function DraftScreen() {
   if (!d?.picks.length) {
     return (
       <Page>
-        <Empty title="No draft yet" body="The draft shows up here once ESPN has it." />
+        <Empty title="No draft yet" />
       </Page>
     );
   }
@@ -72,7 +72,7 @@ export default function DraftScreen() {
         big
         kicker={`${season.season} draft`}
         title="Draft recap"
-        lede="Report cards count the points every drafted player and keeper has scored. Values and busts compare where a player went at his position with where he ranks now; keepers aren’t in those lists, since nobody else could draft them."
+
       />
       <Segments
         options={[
@@ -155,6 +155,10 @@ export default function DraftScreen() {
               {d.busts.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} first={i === 0} />)}
             </Card>
           </View>
+          <HowItWorks>
+            Grades count the points every drafted player and keeper has scored, against the league average. Values and busts compare
+            where a player went at his position with where he ranks now. Keepers count toward grades but not values or busts.
+          </HowItWorks>
         </>
       ) : (
         <View style={{ gap: Space.md }}>
@@ -170,7 +174,7 @@ export default function DraftScreen() {
               ))}
           </Card>
           <T kind="small" muted>
-            Points are season totals. “Gone” means he’s no longer on the team that drafted him.
+            Season points. “Gone” = no longer on the team.
           </T>
         </View>
       )}

@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { GameCard, Table } from '@/components/cards';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Card, Chips, Divider, Empty, Heading, Kicker, LinkRow, Loading, Page, Stat, T } from '@/components/ui';
+import { Avatar, Card, Chips, Divider, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, Page, Stat, T } from '@/components/ui';
 import { f2, managerName, ord, rec, standingsSort } from '@/lib/format';
 import { meetings, nextWeek } from '@/lib/next';
 import { playoffOdds } from '@/lib/odds';
@@ -131,14 +131,7 @@ function OddsCard({ season }: { season: Season }) {
   );
   return (
     <View style={{ gap: Space.md }}>
-      <Heading
-        title="Playoff odds"
-        lede={
-          season.espnOdds && Object.keys(season.espnOdds).length
-            ? 'Playoff chances are ESPN’s own. Bye and title chances come from simulating the rest of the season and the bracket 4,000 times, tuned to be as cautious as ESPN.'
-            : 'Chances from simulating the rest of the season and the bracket 4,000 times, tuned to be as cautious as ESPN’s.'
-        }
-      />
+      <Heading title="Playoff odds" />
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
           <View style={{ flex: 1 }} />
@@ -180,6 +173,10 @@ function OddsCard({ season }: { season: Season }) {
           );
         })}
       </Card>
+      <HowItWorks>
+        {season.espnOdds && Object.keys(season.espnOdds).length ? 'Playoff chances come from ESPN. ' : ''}
+        Bye and title chances come from playing out the rest of the season and the bracket 4,000 times, based on each team’s scoring.
+      </HowItWorks>
     </View>
   );
 }
@@ -240,11 +237,11 @@ export default function Live() {
         lede={
           season.seasonOver
             ? 'Final standings.'
-            : `Standings after week ${done?.week ?? 0}. Top ${season.playoffTeams} make the playoffs.`
+            : `Through week ${done?.week ?? 0}. Top ${season.playoffTeams} make the playoffs.`
         }
         action={
           <T kind="small" muted>
-            Last updated from ESPN{' '}
+            Updated{' '}
             {updated.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
           </T>
         }
@@ -253,21 +250,16 @@ export default function Live() {
       <NextWeekCard season={season} />
 
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
-        <LinkRow label="Pick’em" sub="Pick every game before kickoff; season leaderboard" onPress={() => router.push('/pickem')} />
+        <LinkRow label="Pick’em" onPress={() => router.push('/pickem')} />
         <Divider />
-        <LinkRow label="Weekly roundups" sub="The recap of every week, with the lineup calls that decided games" onPress={() => router.push('/articles')} />
+        <LinkRow label="Weekly roundups" onPress={() => router.push('/articles')} />
         <Divider />
-        <LinkRow label="Power rankings" sub="Where every team stands, updated each week" onPress={() => router.push('/rankings')} />
+        <LinkRow label="Power rankings" onPress={() => router.push('/rankings')} />
         <Divider />
-        <LinkRow label="Rosters and moves" sub="Every roster, plus adds, drops and trades" onPress={() => router.push('/rosters')} />
+        <LinkRow label="Rosters and moves" onPress={() => router.push('/rosters')} />
       </Card>
 
-      <View style={{ gap: Space.sm }}>
-        <Heading title="Standings" />
-        <T kind="small" muted>
-          Tap a column to sort by it; tap again to flip.
-        </T>
-      </View>
+      <Heading title="Standings" />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl }}>
         <View style={{ width: 590 }}>
           <Table

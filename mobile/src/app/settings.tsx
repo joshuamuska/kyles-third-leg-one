@@ -72,7 +72,7 @@ export default function Settings() {
           <View style={{ gap: Space.md }}>
             <Heading
               title="Sign in"
-              lede="The league passcode and your own 6-digit PIN (Josh sends everyone theirs). Signing in lets you chat, make picks, see the bank, put your team first and get notifications."
+              lede="League passcode and your 6-digit PIN."
             />
             <IdentityForm />
           </View>

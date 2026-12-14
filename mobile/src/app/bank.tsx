@@ -98,7 +98,7 @@ export default function Bank() {
   if (!signedIn) {
     return (
       <Page>
-        <Heading big title="League bank" lede="Dues, pots and payouts. Only league members can see it: sign in from Settings with the league passcode and your PIN." />
+        <Heading big title="League bank" lede="Sign in to see the bank." />
         <Button label="Open Settings" onPress={() => router.push('/settings')} />
       </Page>
     );
@@ -188,7 +188,7 @@ export default function Bank() {
         big
         kicker={`${season.season} season`}
         title="League bank"
-        lede={`Bookkeeping only: money goes to ${payTo} by Venmo or Cash App, and anyone in the league records it here.`}
+
       />
       {err ? <Note tone="warn">{err}</Note> : null}
 
@@ -343,7 +343,7 @@ export default function Bank() {
               ))}
           </Card>
         ) : (
-          <Empty title="Nothing recorded yet" body="Start with “Charge dues to everyone,” then record payments as they come in." />
+          <Empty title="Nothing recorded yet" />
         )}
         <T kind="small" muted>
           Press and hold an entry to remove it.{' '}

@@ -201,7 +201,7 @@ export default function Pickem() {
         big
         kicker={wk ? `Week ${wk.week}` : 'Pick’em'}
         title="Pick’em"
-        lede="Pick the winner of every league game before the week’s first kickoff. Nobody sees your picks until then."
+        lede="Picks lock at the week’s first kickoff."
       />
       {err ? <Note tone="warn">{err}</Note> : null}
       {!me.id ? (
@@ -234,7 +234,7 @@ export default function Pickem() {
           ))}
           <T kind="small" muted>
             {isLocked
-              ? 'Small faces show who picked each side.'
+              ? ''
               : whoPicked.length
                 ? `Picked so far: ${whoPicked.map((id) => managers[id]?.name ?? id).join(', ')}.`
                 : 'Nobody has picked yet.'}

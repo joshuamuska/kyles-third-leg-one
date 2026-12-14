@@ -17,7 +17,7 @@ const PAGES: [string, string, string][] = [
 export default function Ledger() {
   return (
     <Page footnote>
-      <Heading big title="The Ledger" lede="Head-to-head, rivalries, trophies, records, brackets and the draft." />
+      <Heading big title="The Ledger" />
       <Card style={{ paddingVertical: Space.xs, gap: 0 }}>
         {PAGES.map(([label, sub, path], i) => (
           <View key={path}>

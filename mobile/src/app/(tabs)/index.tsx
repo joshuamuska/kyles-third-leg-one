@@ -10,7 +10,7 @@ import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, teamNeeds } from '@/lib/needs';
-import { allTimeRows, firstSentence, fmtPct, inProgress, lastFinal, wireReport, type AllTime } from '@/lib/stats';
+import { allTimeRows, firstSentence, fmtPct, lastFinal, wireReport, type AllTime } from '@/lib/stats';
 import { Palette, Space, useColors } from '@/lib/theme';
 import type { Matchup, Side } from '@/lib/types';
 
@@ -294,7 +294,7 @@ function AllTimeTable() {
 }
 
 export default function Home() {
-  const { season, articles, history } = useLeague();
+  const { season, articles } = useLeague();
   const me = useMe();
   const all = useAllHistory();
   const c = useColors();
@@ -312,7 +312,6 @@ export default function Home() {
   const ranked = articles?.weeks.at(-1);
   const years = [...new Set(all.map((r) => r.year))].sort((a, b) => a - b);
   const champs = years.map((y) => all.find((r) => r.year === y && r.place === 1)).filter(Boolean) as typeof all;
-  const going = inProgress(season, history);
 
   return (
     <Page header={<SiteHeader active="home" />} footnote>
@@ -346,7 +345,7 @@ export default function Home() {
         <Heading
           kicker="Banners in the rafters"
           title="Hall of Champions"
-          lede="Every title since 2021. Seasons before that were lost in the move from NFL.com."
+
         />
         <View style={{ marginHorizontal: -Space.xl }}>
           <View style={{ height: 6, backgroundColor: c.accent, marginHorizontal: Space.xl }} />
@@ -362,9 +361,7 @@ export default function Home() {
         <Heading
           kicker="The record books"
           title="All-time standings"
-          lede={`Regular-season records, ${years[0]}–${years.at(-1)}${
-            going ? `, plus the ${season.season} season so far (titles, playoffs and finishes count once it's over)` : ''
-          }. Tap a column to sort.`}
+          lede={`Regular season, ${years[0]}–${years.at(-1)}.`}
         />
         <AllTimeTable />
       </View>

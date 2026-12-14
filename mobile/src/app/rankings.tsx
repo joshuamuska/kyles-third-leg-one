@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { RankRow } from '@/components/cards';
-import { Chips, Empty, Heading, Page, T } from '@/components/ui';
+import { Chips, Empty, Heading, HowItWorks, More, Page } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space } from '@/lib/theme';
 
@@ -21,24 +21,10 @@ export default function Rankings() {
             big
             kicker={`${season?.season ?? ''} season`}
             title={`Power rankings after week ${a.week}`}
-            lede={
-              <T muted>
-                Built from every week so far: 40% all-play record (each week’s score against every other team), 35% points
-                per week and 25% average over the last three weeks.
-                {a.headline ? (
-                  <>
-                    {' '}
-                    Read the{' '}
-                    <T
-                      muted
-                      style={{ textDecorationLine: 'underline' }}
-                      onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })}>
-                      week {a.week} roundup
-                    </T>
-                    .
-                  </>
-                ) : null}
-              </T>
+            action={
+              a.headline ? (
+                <More label={`Week ${a.week} roundup`} onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })} />
+              ) : undefined
             }
           />
           <Chips
@@ -51,9 +37,10 @@ export default function Rankings() {
               <RankRow key={r.espnId} r={r} blurb={a.roasts?.[String(r.espnId)]} />
             ))}
           </View>
-          <T kind="small" muted>
-            Movement compares with the week before. Score is out of 100.
-          </T>
+          <HowItWorks>
+            Score is out of 100: 40% all-play record (each week’s score against every other team), 35% points per week and 25% the
+            last three weeks. Arrows compare with the week before.
+          </HowItWorks>
         </>
       ) : (
         <>

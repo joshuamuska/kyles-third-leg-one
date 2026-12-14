@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Empty, Heading, Kicker, Loading, More, Note, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, Heading, HowItWorks, Kicker, Loading, More, Page, Pill, PlayerImage, T } from '@/components/ui';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -283,32 +283,29 @@ export default function Needs() {
         big
         kicker="Upgrade finder"
         title={`${name}’s team`}
-        lede={`At full strength: ${f1(t.total)} expected points a game, ${ord(t.totalRank)} of ${league.teams.length}.${
-          week.holes.length ? ` This week: ${f1(t.nowTotal)}, with ${week.holes.length} starter${week.holes.length === 1 ? '' : 's'} hurt or on bye.` : ''
-        }`}
+        lede={`${f1(t.total)} points a game at full strength (${ord(t.totalRank)}).${week.holes.length ? ` This week: ${f1(t.nowTotal)}.` : ''}`}
         action={<More label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: t.team.manager ?? '' } })} />}
       />
 
       <View style={{ gap: Space.md }}>
-        <Heading
-          title="By position"
-          lede="Each group at full strength against the league average for the same spots. Short injuries and byes don't count against it; IR and suspensions do."
-        />
+        <Heading title="By position" lede="Compared with the league average." />
         <GroupStrip t={t} teams={league.teams.length} />
       </View>
 
       <View style={{ gap: Space.md }}>
         <Heading
           title="Biggest needs"
-          lede={`The full-strength spots furthest below the league average, and who could fix them for the rest of the season. Rosters and the waiver wire are from ESPN as of ${new Date(
-            season.updated.replace(/\+00:00$/, 'Z'),
-          ).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} and refresh every hour.`}
+          lede={`Waiver wire as of ${new Date(season.updated.replace(/\+00:00$/, 'Z')).toLocaleString(undefined, {
+            weekday: 'short',
+            hour: 'numeric',
+            minute: '2-digit',
+          })}.`}
         />
         {needs.length ? (
           needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} mine={t.team.manager} />)
         ) : (
           <Card>
-            <T>No lineup spot is meaningfully below the league average. Nice roster.</T>
+            <T>No spot is well below the league average.</T>
           </Card>
         )}
       </View>
@@ -317,7 +314,7 @@ export default function Needs() {
         <View style={{ gap: Space.md }}>
           <Heading
             title="This week"
-            lede={`Starters who can't play this week cost about ${f1(week.drop)} expected points. Short-term fills, if you want one:`}
+            lede={`Out or on bye: about ${f1(week.drop)} points lost.`}
           />
           {week.holes.map((h) => (
             <HoleCard key={h.slot} h={h} hasFreeAgents={league.hasFreeAgents} />
@@ -340,20 +337,16 @@ export default function Needs() {
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading
-          title="Full-strength lineup"
-          lede="Who'd start with everyone back except IR and suspensions: expected points per game, and each spot against the league's average for it."
-        />
+        <Heading title="Full-strength lineup" lede="Everyone healthy except IR and suspensions." />
         <Lineup t={t} />
       </View>
 
-      <Note>
+      <HowItWorks>
         Expected points per game blend the season average (40%), ESPN’s rest-of-season projection (35%) and the last three games
-        (25%). Lineups ignore where players sit on ESPN: WR1 is the best receiver, FLEX the best RB, WR or TE left. Needs and the
-        league averages use full-strength lineups, where only IR and suspensions are missing; this week’s injuries and byes are
-        shown separately. Upgrades count how much the whole lineup improves, and trade ideas only list swaps that make both teams’
-        lineups better.
-      </Note>
+        (25%). Lineups use each team’s best players regardless of ESPN slots: WR1 is the best receiver, FLEX the best RB, WR or TE
+        left. Needs compare full-strength lineups (only IR and suspensions missing) with the league average. Trade ideas only list
+        swaps that make both lineups better.
+      </HowItWorks>
     </Page>
   );
 }

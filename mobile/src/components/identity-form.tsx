@@ -28,7 +28,7 @@ function NotificationSwitches({ prefs, setPrefs }: { prefs: PushPrefs; setPrefs:
         <View style={{ flex: 1 }}>
           <T>Recaps, roundups & lineup alerts</T>
           <T kind="small" muted>
-            New recaps and power rankings, and a heads-up when one of your starters is ruled out
+            Including when a starter is ruled out
           </T>
         </View>
         <Switch value={prefs.recaps} onValueChange={(v) => setPrefs((p) => ({ ...p, recaps: v }))} />
@@ -37,7 +37,7 @@ function NotificationSwitches({ prefs, setPrefs }: { prefs: PushPrefs; setPrefs:
         <View style={{ flex: 1 }}>
           <T>Chat</T>
           <T kind="small" muted>
-            New threads and replies from the rest of the league
+            New posts and replies
           </T>
         </View>
         <Switch value={prefs.forum} onValueChange={(v) => setPrefs((p) => ({ ...p, forum: v }))} />
@@ -126,7 +126,7 @@ export function IdentityForm({ onDone, doneLabel }: { onDone?: () => void; doneL
           autoCapitalize="none"
           autoCorrect={false}
           textContentType="password"
-          placeholder="Same one the website's chat uses"
+          placeholder="League passcode"
           placeholderTextColor={c.muted}
           style={input}
         />
@@ -140,7 +140,7 @@ export function IdentityForm({ onDone, doneLabel }: { onDone?: () => void; doneL
           keyboardType="number-pad"
           textContentType="oneTimeCode"
           maxLength={6}
-          placeholder="6 digits, from Josh"
+          placeholder="6 digits"
           placeholderTextColor={c.muted}
           style={input}
         />

@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Empty, EspnButton, Heading, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, EspnButton, Heading, HowItWorks, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { espnLinks } from '@/lib/espn';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -280,12 +280,10 @@ export default function TradeCalculator() {
         big
         kicker="Trade calculator"
         title="Who wins the deal?"
-        lede="Pick two teams and tap players on each side. It checks both full lineups before and after, the rest of the season, the waiver wire, roster limits and injuries."
       />
       {dl && now > dl.getTime() && !season.seasonOver ? (
         <Note tone="warn">
-          The {season.season} trade deadline passed on {dl.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. You can
-          still run the numbers, but no trade can go through until next season.
+          The trade deadline passed {dl.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.
         </Note>
       ) : null}
 
@@ -315,10 +313,7 @@ export default function TradeCalculator() {
       />
 
       <View style={{ gap: Space.md }}>
-        <Heading
-          title="Suggested trades"
-          lede={`Deals that make both lineups better, found by trying every one-for-one, two-for-one and one-for-two swap for ${nameOf(tA)}. Tap one to see the full breakdown.`}
-        />
+        <Heading title="Suggested trades" />
         <Segments
           options={[
             { key: 'all', label: 'Best with anyone' },
@@ -349,9 +344,7 @@ export default function TradeCalculator() {
             })
           ) : (
             <T muted style={{ paddingVertical: Space.md }}>
-              {mode === 'team'
-                ? `No trade with ${nameOf(tB)} makes both lineups better by enough to suggest. Build your own below.`
-                : 'No trade makes both lineups better by enough to suggest. Build your own below.'}
+              {mode === 'team' ? `Nothing that helps both you and ${nameOf(tB)}.` : 'Nothing that helps both sides.'}
             </T>
           )}
         </Card>
@@ -377,7 +370,7 @@ export default function TradeCalculator() {
             url={espnLinks.otherTeam(tB.team.espnId, season.season)}
           />
           <T kind="small" muted>
-            Opens {nameOf(tB)}’s team in ESPN, where “Propose trade” sets it up. Pick the same players there.
+            Use “Propose trade” there and pick the same players.
           </T>
           {result.notes.map((n, i) => (
             <T key={i} kind="small" muted>
@@ -400,12 +393,12 @@ export default function TradeCalculator() {
         <RosterPick t={tB} picked={get} onToggle={(id) => toggle(get, setBGives, id)} />
       </View>
 
-      <Note>
-        Numbers are expected points per game (the same ones Team needs uses). Grades come from how much each team’s best
-        full-strength lineup changes. Fairness compares what each side gives up above the best free agent at that position on this
-        league’s waiver wire. Uneven trades drop the least useful player from the team over the 16-man limit, or use the open spot on
-        the best free agent.
-      </Note>
+      <HowItWorks>
+        Numbers are expected points per game, the same ones Team needs uses. Grades come from how much each team’s best lineup
+        changes. Fairness compares what each side gives up against the best free agent at that position. Suggested trades try every
+        one-for-one, two-for-one and one-for-two swap and keep the ones that help both teams. Uneven trades drop the least useful
+        player over the roster limit, or fill the open spot from waivers.
+      </HowItWorks>
     </Page>
   );
 }
