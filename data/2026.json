@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-14T22:50+00:00",
+ "updated": "2026-12-14T23:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -22289,7 +22289,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4685720,
@@ -22603,7 +22603,8 @@
         "nfl": "SF",
         "slot": "WR",
         "pts": 9.4,
-        "proj": 14.77
+        "proj": 14.77,
+        "status": "questionable"
        },
        {
         "id": 4035538,
@@ -24739,6 +24740,7 @@
         "slot": "BE",
         "pts": 14.2,
         "proj": 12.28,
+        "status": "questionable",
         "projLive": 14.2
        },
        {
@@ -25042,6 +25044,7 @@
         "slot": "WR",
         "pts": 2.8,
         "proj": 14.42,
+        "status": "questionable",
         "projLive": 2.8
        },
        {
@@ -25589,7 +25592,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 125.1,
      "avg": 13.9,
      "projAvg": 14.12,
@@ -26797,7 +26800,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 130.0,
      "avg": 13.0,
      "projAvg": 14.16,
@@ -41083,7 +41086,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 125.1,
      "avg": 13.9,
      "projAvg": 14.12,
@@ -42494,7 +42497,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 130.0,
      "avg": 13.0,
      "projAvg": 14.16,
