@@ -304,7 +304,44 @@ ARTICLE_STYLE = (
 ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
 
 
-def ai_article(wk, weeks, rankings):
+# Bumped when the facts given to the roundup change in a way the last regular-season week and the
+# playoff weeks need: those roundups are rewritten once (earlier weeks are left alone).
+ARTICLE_FACTS = "season-context-1"
+
+
+def season_context(n, reg, playoff_teams, order_after, names):
+    """Where week n sits in the season, so the roundup never guesses how many weeks are left:
+    regular-season weeks remaining, the playoff format, and once the regular season is over the
+    seeds, byes and first-round games (from the final standings, which settle the seeds)."""
+    if not reg:
+        return None
+    P = min(playoff_teams or 6, len(order_after))
+    size = 1
+    while size < P:
+        size *= 2
+    byes = size - P
+    ctx = {"regular_season_weeks": reg, "playoff_teams": P, "first_round_byes": byes}
+    if n < reg:
+        ctx["phase"] = "regular season"
+        ctx["regular_season_weeks_left"] = reg - n
+        ctx["playoff_line"] = (f"places 1-{P} make the playoffs; place {P} right now: {names.get(order_after[P - 1])}, "
+                               f"place {P + 1}: {names.get(order_after[P])}") if len(order_after) > P else None
+        return ctx
+    ctx["regular_season_weeks_left"] = 0
+    if n == reg:
+        ctx["phase"] = "final week of the regular season; the playoffs start next week"
+        seeds = order_after[:P]
+        ctx["playoff_seeds"] = [{"seed": i + 1, "manager": names.get(t), "first_round_bye": i < byes}
+                                for i, t in enumerate(seeds)]
+        ctx["first_round_games"] = [f"{i + 1} {names.get(seeds[i])} vs {P - (i - byes)} {names.get(seeds[P - 1 - (i - byes)])}"
+                                    for i in range(byes, byes + (P - byes) // 2)]
+        ctx["out_of_the_playoffs"] = [names.get(t) for t in order_after[P:]]
+    else:
+        ctx["phase"] = f"playoffs, round {n - reg}"
+    return ctx
+
+
+def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None):
     """Claude's roundup and power-ranking roasts for a finished week, or None."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not rankings:
         return None
@@ -339,6 +376,9 @@ def ai_article(wk, weeks, rankings):
 
     facts = {
         "week": n,
+        "season_context": season_context(n, reg, playoff_teams, order_after, names),
+        "note": "season_context is the source for how many weeks are left and the playoff picture; "
+                "don't count weeks or project a race the season no longer has.",
         "games": games,
         "standings": [{"id": t, "manager": names.get(t), "place_now": i + 1,
                        "place_last_week": order_before.index(t) + 1 if t in before else None,
@@ -365,10 +405,11 @@ def ai_article(wk, weeks, rankings):
         return None
     return {"headline": str(got["headline"]).strip(), "subtitle": str(got.get("subtitle") or "").strip(),
             "paragraphs": paragraphs, "roasts": roasts, "by": "claude", "style": ARTICLE_STYLE_ID,
+            "facts": ARTICLE_FACTS,
             "written": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")}
 
 
-def update_articles(season, weeks):
+def update_articles(season, weeks, reg=None, playoff_teams=None):
     """Power rankings and Claude's roundup for each finished week, saved to data/articles/.
     Both are written once per week and redone only when ARTICLE_STYLE changes, so reruns don't
     spend API credits."""
@@ -394,9 +435,10 @@ def update_articles(season, weeks):
         if not entry:
             entry = saved[wk["week"]] = {"week": wk["week"], "rankings": power_rankings(weeks, wk["week"], prev)}
             save()
-        if not entry.get("headline") or entry.get("style") != ARTICLE_STYLE_ID:
+        stale_facts = bool(reg) and wk["week"] >= reg and entry.get("facts") != ARTICLE_FACTS
+        if not entry.get("headline") or entry.get("style") != ARTICLE_STYLE_ID or stale_facts:
             # Old-style articles stay up until a rewrite succeeds.
-            got = ai_article(wk, weeks, entry["rankings"])
+            got = ai_article(wk, weeks, entry["rankings"], reg, playoff_teams)
             if got:
                 entry.update(got)
                 wrote += 1
@@ -1210,7 +1252,7 @@ def main():
     out_path.parent.mkdir(exist_ok=True)
     out_path.write_text(json.dumps(data, indent=1))
     try:
-        update_articles(season, weeks)
+        update_articles(season, weeks, league.settings.reg_season_count, league.settings.playoff_team_count)
     except Exception as e:  # articles are extras: never let them break the update
         print(f"::warning::Couldn't update the weekly articles ({e}).")
     seasons = sorted(int(f.stem) for f in out_path.parent.glob("*.json") if f.stem.isdigit())

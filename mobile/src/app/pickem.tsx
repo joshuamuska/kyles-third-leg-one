@@ -219,6 +219,12 @@ export default function Pickem() {
       ) : (
         <View style={{ gap: Space.md }}>
           <Kicker label={isLocked ? 'Locked: everyone’s picks' : `Locks ${lockText}`} />
+          {open && me.id ? (
+            <T kind="small" muted>
+              {games.filter((m) => mine.has(m.key)).length} of {games.length} picked. Picks save when you tap; change them any
+              time before the lock.
+            </T>
+          ) : null}
           {games.map((m) => (
             <Card key={m.key} style={{ gap: Space.sm }}>
               <View style={{ flexDirection: 'row', gap: Space.md, alignItems: 'stretch' }}>
@@ -230,6 +236,11 @@ export default function Pickem() {
                 </View>
                 {teamButton(m, m.away!)}
               </View>
+              {open && me.id ? (
+                <T kind="small" style={{ textAlign: 'center' }} color={mine.has(m.key) ? c.up : c.muted}>
+                  {saving === m.key ? 'Saving…' : mine.has(m.key) ? '✓ Saved' : 'Tap a team to pick'}
+                </T>
+              ) : null}
             </Card>
           ))}
           <T kind="small" muted>
