@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T02:36+00:00",
+ "updated": "2026-12-15T02:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23457,7 +23457,7 @@
         "slot": "QB",
         "pts": 0.68,
         "proj": 15.39,
-        "projLive": 9.68
+        "projLive": 9.33
        },
        {
         "id": 3040151,
@@ -23627,7 +23627,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 157.96
+      "projLive": 157.91
      },
      "playoff": false,
      "type": "NONE",
@@ -23690,7 +23690,7 @@
         "slot": "RB",
         "pts": 5.7,
         "proj": 12.92,
-        "projLive": 13.26
+        "projLive": 12.96
        },
        {
         "id": 4361050,
@@ -23806,7 +23806,7 @@
         "slot": "BE",
         "pts": 6.0,
         "proj": 6.03,
-        "projLive": 9.53
+        "projLive": 9.39
        },
        {
         "id": 4426515,
@@ -23830,7 +23830,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 132.68
+      "projLive": 132.64
      },
      "away": {
       "espnId": 8,
@@ -23960,7 +23960,7 @@
         "slot": "BE",
         "pts": 11.9,
         "proj": 12.32,
-        "projLive": 19.1
+        "projLive": 18.83
        },
        {
         "id": 4696981,
@@ -24159,7 +24159,7 @@
         "slot": "BE",
         "pts": 6.4,
         "proj": 9.9,
-        "projLive": 12.19
+        "projLive": 11.97
        },
        {
         "id": 4870795,
@@ -24400,7 +24400,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 105.86,
+      "score": 106.86,
       "starters": [
        {
         "id": 4428331,
@@ -24448,9 +24448,9 @@
         "pos": "K",
         "nfl": "JAX",
         "slot": "K",
-        "pts": 4.0,
+        "pts": 5.0,
         "proj": 10.41,
-        "projLive": 10.09
+        "projLive": 10.85
        },
        {
         "id": 4597500,
@@ -24578,7 +24578,7 @@
         "projLive": 8.3
        }
       ],
-      "projLive": 111.26
+      "projLive": 112.22
      },
      "away": {
       "espnId": 2,
@@ -24857,7 +24857,7 @@
         "slot": "K",
         "pts": 6.0,
         "proj": 8.73,
-        "projLive": 11.11
+        "projLive": 10.91
        },
        {
         "id": 3139477,
@@ -24930,9 +24930,9 @@
         "pos": "RB",
         "nfl": "PIT",
         "slot": "BE",
-        "pts": 0.5,
+        "pts": 1.6,
         "proj": 7.08,
-        "projLive": 4.64
+        "projLive": 5.58
        },
        {
         "id": 4723086,
@@ -24956,7 +24956,7 @@
         "projLive": 9.7
        }
       ],
-      "projLive": 136.95
+      "projLive": 136.92
      },
      "away": {
       "espnId": 7,
@@ -25096,7 +25096,7 @@
         "slot": "BE",
         "pts": 10.5,
         "proj": 12.54,
-        "projLive": 17.83
+        "projLive": 17.55
        },
        {
         "id": 4366031,
@@ -25127,7 +25127,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.05,
-        "projLive": 3.54
+        "projLive": 3.4
        },
        {
         "id": 4035538,
@@ -25313,8 +25313,8 @@
      "slot": "BE",
      "nfl": "PIT",
      "injury": null,
-     "pts": 64.6,
-     "avg": 6.46,
+     "pts": 65.7,
+     "avg": 6.57,
      "projAvg": 11.12,
      "gp": 10,
      "projWeek": 7.08
@@ -26030,8 +26030,8 @@
      "slot": "K",
      "nfl": "JAX",
      "injury": null,
-     "pts": 133.0,
-     "avg": 10.23,
+     "pts": 134.0,
+     "avg": 10.31,
      "projAvg": 11.0,
      "gp": 13,
      "projWeek": 10.41
@@ -28204,8 +28204,8 @@
    "pos": "TE",
    "nfl": "PIT",
    "injury": null,
-   "pts": 116.6,
-   "avg": 8.97,
+   "pts": 118.3,
+   "avg": 9.1,
    "projAvg": 7.59,
    "gp": 13,
    "projWeek": 6.63,
@@ -32331,7 +32331,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "nfl": "PIT",
-     "since": 49.2
+     "since": 50.9
     }
    ]
   },
@@ -32645,7 +32645,7 @@
      "name": "Cam Little",
      "pos": "K",
      "nfl": "JAX",
-     "since": 77.0
+     "since": 78.0
     },
     {
      "player": 3046439,
@@ -32930,7 +32930,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "nfl": "PIT",
-     "since": 53.2
+     "since": 54.9
     },
     {
      "player": 4586312,
@@ -37375,7 +37375,7 @@
     "playerId": 4038815,
     "pos": "RB",
     "nfl": "PIT",
-    "pts": 64.6,
+    "pts": 65.7,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -38887,7 +38887,7 @@
     "playerId": 4686361,
     "pos": "K",
     "nfl": "JAX",
-    "pts": 133.0,
+    "pts": 134.0,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -39070,7 +39070,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 6,
-    "total": 2107.18,
+    "total": 2108.28,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -39116,7 +39116,7 @@
     "espnId": 4,
     "manager": "brandon",
     "rank": 10,
-    "total": 1529.1,
+    "total": 1530.1,
     "grade": "F",
     "best": 127,
     "worst": 14,
@@ -40754,8 +40754,8 @@
      "slot": "BE",
      "nfl": "PIT",
      "injury": null,
-     "pts": 64.6,
-     "avg": 6.46,
+     "pts": 65.7,
+     "avg": 6.57,
      "projAvg": 11.12,
      "gp": 10,
      "projWeek": 7.08,
@@ -41601,8 +41601,8 @@
      "slot": "K",
      "nfl": "JAX",
      "injury": null,
-     "pts": 133.0,
-     "avg": 10.23,
+     "pts": 134.0,
+     "avg": 10.31,
      "projAvg": 11.0,
      "gp": 13,
      "projWeek": 10.41,
