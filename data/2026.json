@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T11:17+00:00",
+ "updated": "2026-12-15T12:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23359,7 +23359,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "doubtful"
        },
        {
         "id": 4710855,
@@ -23509,7 +23509,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4432620,
@@ -23519,7 +23519,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4832955,
@@ -23694,7 +23694,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4685512,
@@ -24218,7 +24218,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "doubtful"
        },
        {
         "id": 4569603,
@@ -24248,7 +24248,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 3068267,
@@ -24748,7 +24748,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4432708,
@@ -25332,7 +25332,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 13.42,
-        "status": "out",
+        "status": "questionable",
         "projLive": 13.42
        },
        {
@@ -25523,7 +25523,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 13.06,
-        "status": "out",
+        "status": "doubtful",
         "projLive": 13.06
        },
        {
@@ -26248,7 +26248,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.96,
-        "status": "out",
+        "status": "doubtful",
         "projLive": 6.96
        },
        {
@@ -26280,7 +26280,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.06,
-        "status": "out",
+        "status": "questionable",
         "projLive": 7.06
        },
        {
@@ -26635,7 +26635,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "avg": 11.56,
      "projAvg": 17.81,
@@ -27035,7 +27035,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 352.9,
      "avg": 29.41,
      "projAvg": 32.57,
@@ -27765,7 +27765,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 198.4,
      "avg": 16.53,
      "projAvg": 19.08,
@@ -27778,7 +27778,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "JAX",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 156.1,
      "avg": 15.61,
      "projAvg": 21.34,
@@ -28534,7 +28534,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 127.7,
      "avg": 10.64,
      "projAvg": 17.82,
@@ -28708,7 +28708,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.8,
@@ -28773,7 +28773,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 9.23,
@@ -29104,14 +29104,14 @@
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
    "nfl": "JAX",
-   "injury": "OUT",
+   "injury": null,
    "pts": 85.0,
    "avg": 7.08,
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 42.8,
-   "bye": false
+   "owned": 42.7,
+   "bye": true
   },
   {
    "id": 4697815,
@@ -29356,7 +29356,7 @@
    "name": "Chris Godwin Jr.",
    "pos": "WR",
    "nfl": "TB",
-   "injury": "OUT",
+   "injury": "QUESTIONABLE",
    "pts": 76.5,
    "avg": 6.38,
    "projAvg": 10.94,
@@ -29468,7 +29468,7 @@
    "name": "Antonio Williams",
    "pos": "WR",
    "nfl": "WSH",
-   "injury": "OUT",
+   "injury": "QUESTIONABLE",
    "pts": 101.0,
    "avg": 9.18,
    "projAvg": 8.97,
@@ -29608,7 +29608,7 @@
    "name": "Jake Ferguson",
    "pos": "TE",
    "nfl": "DAL",
-   "injury": "OUT",
+   "injury": "QUESTIONABLE",
    "pts": 54.6,
    "avg": 6.07,
    "projAvg": 6.42,
@@ -29838,7 +29838,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.85,
-   "owned": 25.7,
+   "owned": 25.6,
    "bye": false
   },
   {
@@ -42070,7 +42070,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "avg": 11.56,
      "projAvg": 17.81,
@@ -42540,7 +42540,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 352.9,
      "avg": 29.41,
      "projAvg": 32.57,
@@ -43401,7 +43401,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 198.4,
      "avg": 16.53,
      "projAvg": 19.08,
@@ -43417,7 +43417,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "JAX",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 156.1,
      "avg": 15.61,
      "projAvg": 21.34,
@@ -44282,7 +44282,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 127.7,
      "avg": 10.64,
      "projAvg": 17.82,
@@ -44477,7 +44477,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.8,
@@ -44549,7 +44549,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 9.23,
