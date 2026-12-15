@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T13:17+00:00",
+ "updated": "2026-12-15T14:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -27763,7 +27763,7 @@
      "id": 4259545,
      "name": "D'Andre Swift",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CHI",
      "injury": "QUESTIONABLE",
      "pts": 198.4,
@@ -27776,7 +27776,7 @@
      "id": 4432620,
      "name": "Parker Washington",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "JAX",
      "injury": "QUESTIONABLE",
      "pts": 156.1,
@@ -27802,7 +27802,7 @@
      "id": 3040151,
      "name": "George Kittle",
      "pos": "TE",
-     "slot": "RB/WR/TE",
+     "slot": "TE",
      "nfl": "SF",
      "injury": null,
      "pts": 185.4,
@@ -27815,7 +27815,7 @@
      "id": 4880281,
      "name": "Jordyn Tyson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "NO",
      "injury": null,
      "pts": 50.2,
@@ -27841,7 +27841,7 @@
      "id": 5083076,
      "name": "Harold Fannin Jr.",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "RB/WR/TE",
      "nfl": "CLE",
      "injury": null,
      "pts": 156.9,
@@ -27893,7 +27893,7 @@
      "id": 4596448,
      "name": "Bucky Irving",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "RB/WR/TE",
      "nfl": "TB",
      "injury": null,
      "pts": 238.4,
@@ -27958,7 +27958,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 146.6,
@@ -28914,7 +28914,7 @@
    "projAvg": 17.38,
    "gp": 13,
    "projWeek": 18.37,
-   "owned": 53.4,
+   "owned": 53.5,
    "bye": false
   },
   {
@@ -28928,7 +28928,7 @@
    "projAvg": 16.49,
    "gp": 7,
    "projWeek": 14.64,
-   "owned": 47.4,
+   "owned": 47.5,
    "bye": false
   },
   {
@@ -28988,6 +28988,20 @@
    "bye": false
   },
   {
+   "id": 4433970,
+   "name": "J.J. McCarthy",
+   "pos": "QB",
+   "nfl": "NYG",
+   "injury": null,
+   "pts": 104.1,
+   "avg": 11.57,
+   "projAvg": 16.26,
+   "gp": 9,
+   "projWeek": 13.9,
+   "owned": 27.4,
+   "bye": false
+  },
+  {
    "id": 4432762,
    "name": "Shedeur Sanders",
    "pos": "QB",
@@ -28999,20 +29013,6 @@
    "gp": 7,
    "projWeek": 15.61,
    "owned": 27.4,
-   "bye": false
-  },
-  {
-   "id": 4433970,
-   "name": "J.J. McCarthy",
-   "pos": "QB",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 104.1,
-   "avg": 11.57,
-   "projAvg": 16.26,
-   "gp": 9,
-   "projWeek": 13.9,
-   "owned": 27.3,
    "bye": false
   },
   {
@@ -29054,7 +29054,7 @@
    "projAvg": 14.67,
    "gp": 13,
    "projWeek": 16.64,
-   "owned": 13.8,
+   "owned": 13.9,
    "bye": false
   },
   {
@@ -29068,7 +29068,7 @@
    "projAvg": 15.81,
    "gp": 5,
    "projWeek": 19.57,
-   "owned": 11.7,
+   "owned": 11.8,
    "bye": false
   },
   {
@@ -29096,7 +29096,7 @@
    "projAvg": 8.3,
    "gp": 13,
    "projWeek": 9.73,
-   "owned": 65.5,
+   "owned": 65.6,
    "bye": false
   },
   {
@@ -29110,7 +29110,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 42.6,
+   "owned": 42.5,
    "bye": true
   },
   {
@@ -29334,7 +29334,7 @@
    "projAvg": 9.12,
    "gp": 13,
    "projWeek": 8.26,
-   "owned": 40.7,
+   "owned": 40.8,
    "bye": false
   },
   {
@@ -29390,7 +29390,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 30.7,
+   "owned": 30.6,
    "bye": false
   },
   {
@@ -29404,7 +29404,7 @@
    "projAvg": 5.21,
    "gp": 6,
    "projWeek": 5.05,
-   "owned": 30.3,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -29418,7 +29418,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 30.0,
+   "owned": 29.9,
    "bye": false
   },
   {
@@ -29460,7 +29460,7 @@
    "projAvg": 8.27,
    "gp": 7,
    "projWeek": 8.7,
-   "owned": 24.9,
+   "owned": 25.0,
    "bye": false
   },
   {
@@ -29516,7 +29516,7 @@
    "projAvg": 7.64,
    "gp": 13,
    "projWeek": 6.98,
-   "owned": 47.8,
+   "owned": 47.9,
    "bye": false
   },
   {
@@ -29796,7 +29796,7 @@
    "projAvg": 1.19,
    "gp": 13,
    "projWeek": 7.36,
-   "owned": 34.6,
+   "owned": 34.7,
    "bye": false
   },
   {
@@ -29824,7 +29824,7 @@
    "projAvg": 1.1,
    "gp": 13,
    "projWeek": 2.84,
-   "owned": 27.0,
+   "owned": 26.9,
    "bye": false
   },
   {
@@ -29950,7 +29950,7 @@
    "projAvg": 8.28,
    "gp": 13,
    "projWeek": 8.79,
-   "owned": 54.4,
+   "owned": 54.3,
    "bye": false
   },
   {
@@ -29964,7 +29964,7 @@
    "projAvg": 10.24,
    "gp": 13,
    "projWeek": 10.75,
-   "owned": 42.9,
+   "owned": 43.0,
    "bye": false
   },
   {
@@ -30006,7 +30006,7 @@
    "projAvg": 8.16,
    "gp": 13,
    "projWeek": 8.33,
-   "owned": 30.4,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -30020,7 +30020,7 @@
    "projAvg": 8.55,
    "gp": 13,
    "projWeek": 8.68,
-   "owned": 23.3,
+   "owned": 23.4,
    "bye": false
   },
   {
@@ -30034,7 +30034,7 @@
    "projAvg": 9.7,
    "gp": 13,
    "projWeek": 9.44,
-   "owned": 21.2,
+   "owned": 21.3,
    "bye": false
   },
   {
@@ -30048,7 +30048,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 14.9,
+   "owned": 14.8,
    "bye": true
   },
   {
@@ -30062,7 +30062,7 @@
    "projAvg": 7.29,
    "gp": 8,
    "projWeek": 6.86,
-   "owned": 14.5,
+   "owned": 14.4,
    "bye": false
   },
   {
@@ -43399,7 +43399,7 @@
      "id": 4259545,
      "name": "D'Andre Swift",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CHI",
      "injury": "QUESTIONABLE",
      "pts": 198.4,
@@ -43415,7 +43415,7 @@
      "id": 4432620,
      "name": "Parker Washington",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "JAX",
      "injury": "QUESTIONABLE",
      "pts": 156.1,
@@ -43447,7 +43447,7 @@
      "id": 3040151,
      "name": "George Kittle",
      "pos": "TE",
-     "slot": "RB/WR/TE",
+     "slot": "TE",
      "nfl": "SF",
      "injury": null,
      "pts": 185.4,
@@ -43463,7 +43463,7 @@
      "id": 4880281,
      "name": "Jordyn Tyson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "NO",
      "injury": null,
      "pts": 50.2,
@@ -43493,7 +43493,7 @@
      "id": 5083076,
      "name": "Harold Fannin Jr.",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "RB/WR/TE",
      "nfl": "CLE",
      "injury": null,
      "pts": 156.9,
@@ -43551,7 +43551,7 @@
      "id": 4596448,
      "name": "Bucky Irving",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "RB/WR/TE",
      "nfl": "TB",
      "injury": null,
      "pts": 238.4,
@@ -43621,7 +43621,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 146.6,
