@@ -34,9 +34,8 @@ CFG = json.loads((ROOT / "league.json").read_text())
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://uppbazlahrfbjjxpfuzl.supabase.co")
 EVERY = 60  # seconds between ESPN pulls
 MAX_RUN = datetime.timedelta(hours=5, minutes=45)
-UPDATE_EVERY = datetime.timedelta(minutes=10)
-# GitHub's own schedule drops runs when it's busy, so while games are on this job keeps the regular
-# update going itself, and hands off to a fresh copy of itself before GitHub's 6-hour limit.
+# Supabase's timer (supabase/timer.sql) starts the regular update; this job only hands off to a
+# fresh copy of itself before GitHub's 6-hour limit.
 REPO = os.environ.get("GITHUB_REPOSITORY", "joshuamuska/kyles-third-leg-one")
 
 
@@ -157,7 +156,6 @@ def main():
     except (OSError, KeyError, json.JSONDecodeError):
         managers = {}
     started = datetime.datetime.now(datetime.timezone.utc)
-    last_update = started - UPDATE_EVERY  # start one right away
     fails = 0
     while True:
         now = datetime.datetime.now(datetime.timezone.utc)
@@ -169,9 +167,6 @@ def main():
             print("live: stopping before GitHub's 6-hour limit; handing off to a fresh run")
             dispatch("live.yml")
             return
-        if now - last_update >= UPDATE_EVERY:
-            dispatch("update.yml")  # the full update (recaps, rosters, alerts) every 10 minutes
-            last_update = now
         try:
             row = snapshot(league, season, week)
             save(row, key)
