@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T02:20+00:00",
+ "updated": "2026-12-15T02:25+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23427,7 +23427,7 @@
       "espnId": 6,
       "manager": "keith",
       "name": " Taylor Swift",
-      "score": 147.58,
+      "score": 148.54,
       "starters": [
        {
         "id": 4362238,
@@ -23455,9 +23455,9 @@
         "pos": "QB",
         "nfl": "JAX",
         "slot": "QB",
-        "pts": -1.72,
+        "pts": -0.76,
         "proj": 15.39,
-        "projLive": 8.51
+        "projLive": 9.05
        },
        {
         "id": 3040151,
@@ -23627,7 +23627,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 156.98
+      "projLive": 157.73
      },
      "playoff": false,
      "type": "NONE",
@@ -23640,7 +23640,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 124.58,
+      "score": 125.98,
       "starters": [
        {
         "id": 3929630,
@@ -23688,9 +23688,9 @@
         "pos": "RB",
         "nfl": "PIT",
         "slot": "RB",
-        "pts": 4.3,
+        "pts": 5.7,
         "proj": 12.92,
-        "projLive": 12.89
+        "projLive": 13.94
        },
        {
         "id": 4361050,
@@ -23806,7 +23806,7 @@
         "slot": "BE",
         "pts": 8.0,
         "proj": 6.03,
-        "projLive": 12.01
+        "projLive": 11.84
        },
        {
         "id": 4426515,
@@ -23830,7 +23830,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 132.48
+      "projLive": 133.7
      },
      "away": {
       "espnId": 8,
@@ -23960,7 +23960,7 @@
         "slot": "BE",
         "pts": 4.0,
         "proj": 12.32,
-        "projLive": 12.19
+        "projLive": 11.85
        },
        {
         "id": 4696981,
@@ -24159,7 +24159,7 @@
         "slot": "BE",
         "pts": 6.4,
         "proj": 9.9,
-        "projLive": 12.98
+        "projLive": 12.71
        },
        {
         "id": 4870795,
@@ -24450,7 +24450,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 10.41,
-        "projLive": 10.92
+        "projLive": 10.64
        },
        {
         "id": 4597500,
@@ -24578,7 +24578,7 @@
         "projLive": 8.3
        }
       ],
-      "projLive": 112.22
+      "projLive": 112.07
      },
      "away": {
       "espnId": 2,
@@ -24857,7 +24857,7 @@
         "slot": "K",
         "pts": 6.0,
         "proj": 8.73,
-        "projLive": 11.81
+        "projLive": 11.56
        },
        {
         "id": 3139477,
@@ -24932,7 +24932,7 @@
         "slot": "BE",
         "pts": 0.5,
         "proj": 7.08,
-        "projLive": 5.21
+        "projLive": 5.01
        },
        {
         "id": 4723086,
@@ -24956,7 +24956,7 @@
         "projLive": 9.7
        }
       ],
-      "projLive": 137.75
+      "projLive": 137.63
      },
      "away": {
       "espnId": 7,
@@ -25094,9 +25094,9 @@
         "pos": "WR",
         "nfl": "JAX",
         "slot": "BE",
-        "pts": 5.2,
+        "pts": 8.6,
         "proj": 12.54,
-        "projLive": 13.54
+        "projLive": 16.59
        },
        {
         "id": 4366031,
@@ -25127,7 +25127,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.05,
-        "projLive": 4.02
+        "projLive": 3.86
        },
        {
         "id": 4035538,
@@ -25765,8 +25765,8 @@
      "slot": "RB",
      "nfl": "PIT",
      "injury": null,
-     "pts": 176.4,
-     "avg": 13.57,
+     "pts": 177.8,
+     "avg": 13.68,
      "projAvg": 15.12,
      "gp": 13,
      "projWeek": 12.92
@@ -26443,8 +26443,8 @@
      "slot": "QB",
      "nfl": "JAX",
      "injury": null,
-     "pts": 211.96,
-     "avg": 16.3,
+     "pts": 212.92,
+     "avg": 16.38,
      "projAvg": 18.78,
      "gp": 13,
      "projWeek": 15.39
@@ -37290,8 +37290,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 33,
-    "posFinish": 29,
-    "value": 4
+    "posFinish": 30,
+    "value": 3
    },
    {
     "overall": 66,
@@ -37465,7 +37465,7 @@
     "playerId": 4569987,
     "pos": "RB",
     "nfl": "PIT",
-    "pts": 176.4,
+    "pts": 177.8,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -37699,7 +37699,7 @@
     "playerId": 4360310,
     "pos": "QB",
     "nfl": "JAX",
-    "pts": 211.96,
+    "pts": 212.92,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -37987,13 +37987,13 @@
     "playerId": 3916433,
     "pos": "WR",
     "nfl": "JAX",
-    "pts": 129.0,
+    "pts": 132.4,
     "kept": true,
     "keeper": false,
     "bid": null,
     "posDraft": 48,
-    "posFinish": 30,
-    "value": 18
+    "posFinish": 29,
+    "value": 19
    },
    {
     "overall": 105,
@@ -39009,7 +39009,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2462.0,
+    "total": 2463.4,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -39021,7 +39021,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2302.92,
+    "total": 2303.88,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -39096,7 +39096,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 1818.42,
+    "total": 1821.82,
     "grade": "C",
     "best": 104,
     "worst": 24,
@@ -41288,8 +41288,8 @@
      "slot": "RB",
      "nfl": "PIT",
      "injury": null,
-     "pts": 176.4,
-     "avg": 13.57,
+     "pts": 177.8,
+     "avg": 13.68,
      "projAvg": 15.12,
      "gp": 13,
      "projWeek": 12.92,
@@ -42085,8 +42085,8 @@
      "slot": "QB",
      "nfl": "JAX",
      "injury": null,
-     "pts": 211.96,
-     "avg": 16.3,
+     "pts": 212.92,
+     "avg": 16.38,
      "projAvg": 18.78,
      "gp": 13,
      "projWeek": 15.39,
