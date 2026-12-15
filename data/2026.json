@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T01:20+00:00",
+ "updated": "2026-12-15T01:24+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23457,7 +23457,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 15.39,
-        "projLive": 14.97
+        "projLive": 14.66
        },
        {
         "id": 3040151,
@@ -23627,7 +23627,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 164.45
+      "projLive": 163.87
      },
      "playoff": false,
      "type": "NONE",
@@ -23690,7 +23690,7 @@
         "slot": "RB",
         "pts": 0.6,
         "proj": 12.92,
-        "projLive": 13.16
+        "projLive": 12.91
        },
        {
         "id": 4361050,
@@ -23806,7 +23806,7 @@
         "slot": "BE",
         "pts": 10.0,
         "proj": 6.03,
-        "projLive": 15.86
+        "projLive": 15.74
        },
        {
         "id": 4426515,
@@ -23830,7 +23830,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 133.6
+      "projLive": 133.12
      },
      "away": {
       "espnId": 8,
@@ -23960,7 +23960,7 @@
         "slot": "BE",
         "pts": 0.5,
         "proj": 12.32,
-        "projLive": 12.48
+        "projLive": 12.24
        },
        {
         "id": 4696981,
@@ -24159,7 +24159,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.9,
-        "projLive": 9.63
+        "projLive": 9.43
        },
        {
         "id": 4870795,
@@ -24450,7 +24450,7 @@
         "slot": "K",
         "pts": 0,
         "proj": 10.41,
-        "projLive": 10.12
+        "projLive": 9.92
        },
        {
         "id": 4597500,
@@ -24578,7 +24578,7 @@
         "projLive": 8.3
        }
       ],
-      "projLive": 112.11
+      "projLive": 111.72
      },
      "away": {
       "espnId": 2,
@@ -24857,7 +24857,7 @@
         "slot": "K",
         "pts": 0,
         "proj": 8.73,
-        "projLive": 8.49
+        "projLive": 8.32
        },
        {
         "id": 3139477,
@@ -24932,7 +24932,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.08,
-        "projLive": 6.89
+        "projLive": 6.74
        },
        {
         "id": 4723086,
@@ -24956,7 +24956,7 @@
         "projLive": 9.7
        }
       ],
-      "projLive": 135.02
+      "projLive": 134.69
      },
      "away": {
       "espnId": 7,
@@ -25096,7 +25096,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 12.54,
-        "projLive": 12.19
+        "projLive": 11.94
        },
        {
         "id": 4366031,
@@ -25127,7 +25127,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.05,
-        "projLive": 5.88
+        "projLive": 5.76
        },
        {
         "id": 4035538,
@@ -28386,8 +28386,8 @@
    "pos": "D/ST",
    "nfl": "JAX",
    "injury": null,
-   "pts": 88.0,
-   "avg": 6.77,
+   "pts": 89.0,
+   "avg": 6.85,
    "projAvg": 1.69,
    "gp": 13,
    "projWeek": 6.81,
@@ -29616,7 +29616,7 @@
      "name": "Jaguars D/ST",
      "pos": "D/ST",
      "nfl": "JAX",
-     "since": 11.0
+     "since": 12.0
     },
     {
      "player": -16002,
@@ -32626,7 +32626,7 @@
      "name": "Jaguars D/ST",
      "pos": "D/ST",
      "nfl": "JAX",
-     "since": 54.0
+     "since": 55.0
     }
    ]
   },
@@ -33559,7 +33559,7 @@
      "name": "Jaguars D/ST",
      "pos": "D/ST",
      "nfl": "JAX",
-     "since": 52.0
+     "since": 53.0
     },
     {
      "player": -16014,
