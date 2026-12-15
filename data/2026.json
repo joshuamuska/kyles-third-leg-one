@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T05:00+00:00",
+ "updated": "2026-12-15T05:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -22001,7 +22001,8 @@
         "nfl": "JAX",
         "slot": "QB",
         "pts": 10.56,
-        "proj": 17.18
+        "proj": 17.18,
+        "status": "questionable"
        },
        {
         "id": 3040151,
@@ -23457,6 +23458,7 @@
         "slot": "QB",
         "pts": 7.2,
         "proj": 15.39,
+        "status": "questionable",
         "projLive": 7.2
        },
        {
@@ -26442,7 +26444,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "JAX",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 220.88,
      "avg": 16.99,
      "projAvg": 18.78,
@@ -42084,7 +42086,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "JAX",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 220.88,
      "avg": 16.99,
      "projAvg": 18.78,
