@@ -2,10 +2,12 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { BracketGameCard } from '@/components/bracket';
 import { Banner, DropCap, RankTopCard, Table } from '@/components/cards';
 import { goSection, SiteHeader } from '@/components/site-header';
 import { Avatar, Card, Heading, Kicker, Loading, More, Page, Pill, T, YardLines } from '@/components/ui';
 import { f1, f2, managerName, projTotal } from '@/lib/format';
+import { buildBracket } from '@/lib/bracket';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -17,6 +19,29 @@ import type { Matchup, Side } from '@/lib/types';
 const P = Palette.dark;
 
 // App-only extra above the site's front page: your game this week.
+// During the playoffs (and once they're over): this round's bracket games, one tap from the bracket.
+function PlayoffsPanel() {
+  const { season } = useLeague();
+  const b = useMemo(() => buildBracket(season), [season]);
+  if (!season || !b || b.projected) return null;
+  const reg = season.regularSeasonWeeks;
+  const rw = season.settings?.playoffRoundWeeks || 1;
+  const r = season.seasonOver ? b.rounds.length - 1 : Math.min(b.rounds.length - 1, Math.max(0, Math.floor((season.currentWeek - reg - 1) / rw)));
+  const games = b.rounds[r].filter((g) => g.a && g.b);
+  return (
+    <View style={{ gap: Space.md }}>
+      <Heading
+        kicker={`${season.season} playoffs`}
+        title={b.champion ? `${b.champion.team.name.trim()} wins it all` : b.names[r]}
+        action={<More label="Full bracket" onPress={() => router.push('/bracket')} />}
+      />
+      {games.map((g, i) => (
+        <BracketGameCard key={i} g={g} />
+      ))}
+    </View>
+  );
+}
+
 function YourGame({ m, myId }: { m: Matchup; myId: string }) {
   const { managers } = useLeague();
   const c = useColors();
@@ -321,6 +346,8 @@ export default function Home() {
           <NeedsTeaser myId={me.id} />
         </View>
       ) : null}
+
+      <PlayoffsPanel />
 
       <View style={{ gap: Space.lg }}>
         <Feature />

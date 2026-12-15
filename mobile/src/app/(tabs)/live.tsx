@@ -250,6 +250,8 @@ export default function Live() {
       <NextWeekCard season={season} />
 
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <LinkRow label="Playoff bracket" onPress={() => router.push('/bracket')} />
+        <Divider />
         <LinkRow label="Pick’em" onPress={() => router.push('/pickem')} />
         <Divider />
         <LinkRow label="Weekly roundups" onPress={() => router.push('/articles')} />

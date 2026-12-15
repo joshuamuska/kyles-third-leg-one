@@ -41,6 +41,7 @@ const PAGES: [string, string][] = [
   ['pickem', 'Pick’em'],
   ['draft', 'Draft'],
   ['bank', 'League bank'],
+  ['bracket', 'Playoffs'],
 ];
 
 function Shell() {

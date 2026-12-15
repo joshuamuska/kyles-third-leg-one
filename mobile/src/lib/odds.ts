@@ -28,7 +28,7 @@ function rng(seed: number) {
 }
 
 // Standard bracket order (1 v 8, 4 v 5, 3 v 6, 2 v 7 ...); seeds past the field are byes.
-function bracketOrder(size: number): number[] {
+export function bracketOrder(size: number): number[] {
   let order = [1];
   while (order.length < size) {
     const n = order.length * 2;
