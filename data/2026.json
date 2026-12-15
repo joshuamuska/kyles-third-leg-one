@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T01:40+00:00",
+ "updated": "2026-12-15T01:44+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 14,
@@ -23427,7 +23427,7 @@
       "espnId": 6,
       "manager": "keith",
       "name": " Taylor Swift",
-      "score": 145.62,
+      "score": 146.1,
       "starters": [
        {
         "id": 4362238,
@@ -23455,9 +23455,9 @@
         "pos": "QB",
         "nfl": "JAX",
         "slot": "QB",
-        "pts": -3.68,
+        "pts": -3.2,
         "proj": 15.39,
-        "projLive": 9.7
+        "projLive": 9.84
        },
        {
         "id": 3040151,
@@ -23627,7 +23627,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 158.98
+      "projLive": 158.7
      },
      "playoff": false,
      "type": "NONE",
@@ -23690,7 +23690,7 @@
         "slot": "RB",
         "pts": 0.6,
         "proj": 12.92,
-        "projLive": 11.84
+        "projLive": 11.55
        },
        {
         "id": 4361050,
@@ -23806,7 +23806,7 @@
         "slot": "BE",
         "pts": 12.0,
         "proj": 6.03,
-        "projLive": 17.24
+        "projLive": 17.11
        },
        {
         "id": 4426515,
@@ -23830,7 +23830,7 @@
         "projLive": 4.54
        }
       ],
-      "projLive": 132.1
+      "projLive": 131.46
      },
      "away": {
       "espnId": 8,
@@ -23958,9 +23958,9 @@
         "pos": "RB",
         "nfl": "JAX",
         "slot": "BE",
-        "pts": 1.2,
+        "pts": 1.6,
         "proj": 12.32,
-        "projLive": 11.91
+        "projLive": 12.04
        },
        {
         "id": 4696981,
@@ -24159,7 +24159,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.9,
-        "projLive": 8.61
+        "projLive": 8.39
        },
        {
         "id": 4870795,
@@ -24450,7 +24450,7 @@
         "slot": "K",
         "pts": 0,
         "proj": 10.41,
-        "projLive": 9.05
+        "projLive": 8.82
        },
        {
         "id": 4597500,
@@ -24578,7 +24578,7 @@
         "projLive": 8.3
        }
       ],
-      "projLive": 110.9
+      "projLive": 110.38
      },
      "away": {
       "espnId": 2,
@@ -24857,7 +24857,7 @@
         "slot": "K",
         "pts": 3.0,
         "proj": 8.73,
-        "projLive": 10.59
+        "projLive": 10.4
        },
        {
         "id": 3139477,
@@ -24932,7 +24932,7 @@
         "slot": "BE",
         "pts": -0.2,
         "proj": 7.08,
-        "projLive": 5.96
+        "projLive": 5.8
        },
        {
         "id": 4723086,
@@ -24956,7 +24956,7 @@
         "projLive": 9.7
        }
       ],
-      "projLive": 137.0
+      "projLive": 136.57
      },
      "away": {
       "espnId": 7,
@@ -25096,7 +25096,7 @@
         "slot": "BE",
         "pts": 1.8,
         "proj": 12.54,
-        "projLive": 12.71
+        "projLive": 12.43
        },
        {
         "id": 4366031,
@@ -25127,7 +25127,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.05,
-        "projLive": 5.26
+        "projLive": 5.13
        },
        {
         "id": 4035538,
@@ -26443,8 +26443,8 @@
      "slot": "QB",
      "nfl": "JAX",
      "injury": null,
-     "pts": 210.0,
-     "avg": 16.15,
+     "pts": 210.48,
+     "avg": 16.19,
      "projAvg": 18.78,
      "gp": 13,
      "projWeek": 15.39
@@ -26895,8 +26895,8 @@
      "slot": "BE",
      "nfl": "JAX",
      "injury": null,
-     "pts": 157.0,
-     "avg": 14.27,
+     "pts": 157.4,
+     "avg": 14.31,
      "projAvg": 22.09,
      "gp": 11,
      "projWeek": 12.32
@@ -27784,10 +27784,10 @@
    "pos": "RB",
    "nfl": "JAX",
    "injury": null,
-   "pts": 62.5,
-   "avg": 6.25,
+   "pts": 64.8,
+   "avg": 5.89,
    "projAvg": 4.78,
-   "gp": 10,
+   "gp": 11,
    "projWeek": 3.44,
    "owned": 40.6,
    "bye": false
@@ -29017,7 +29017,7 @@
      "name": "J.K. Dobbins",
      "pos": "RB",
      "nfl": "JAX",
-     "since": 0.0
+     "since": 2.3
     }
    ]
   },
@@ -29454,7 +29454,7 @@
      "name": "J.K. Dobbins",
      "pos": "RB",
      "nfl": "JAX",
-     "since": 0.0
+     "since": 2.3
     }
    ]
   },
@@ -30819,7 +30819,7 @@
      "name": "J.K. Dobbins",
      "pos": "RB",
      "nfl": "JAX",
-     "since": 0.0
+     "since": 2.3
     }
    ]
   },
@@ -36889,7 +36889,7 @@
     "playerId": 4882093,
     "pos": "RB",
     "nfl": "JAX",
-    "pts": 157.0,
+    "pts": 157.4,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -37213,13 +37213,13 @@
     "playerId": 4241985,
     "pos": "RB",
     "nfl": "JAX",
-    "pts": 62.5,
+    "pts": 64.8,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 26,
-    "posFinish": 42,
-    "value": -16
+    "posFinish": 41,
+    "value": -15
    },
    {
     "overall": 62,
@@ -37380,8 +37380,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 27,
-    "posFinish": 41,
-    "value": -14
+    "posFinish": 42,
+    "value": -15
    },
    {
     "overall": 71,
@@ -37699,7 +37699,7 @@
     "playerId": 4360310,
     "pos": "QB",
     "nfl": "JAX",
-    "pts": 210.0,
+    "pts": 210.48,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -39021,7 +39021,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2300.96,
+    "total": 2301.44,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -39083,7 +39083,7 @@
     "espnId": 8,
     "manager": "noah",
     "rank": 7,
-    "total": 1988.28,
+    "total": 1988.68,
     "grade": "B-",
     "best": 98,
     "worst": 58,
@@ -39106,7 +39106,7 @@
     "espnId": 10,
     "manager": "reis",
     "rank": 9,
-    "total": 1731.54,
+    "total": 1733.84,
     "grade": "C",
     "best": 40,
     "worst": 41,
@@ -42085,8 +42085,8 @@
      "slot": "QB",
      "nfl": "JAX",
      "injury": null,
-     "pts": 210.0,
-     "avg": 16.15,
+     "pts": 210.48,
+     "avg": 16.19,
      "projAvg": 18.78,
      "gp": 13,
      "projWeek": 15.39,
@@ -42603,8 +42603,8 @@
      "slot": "BE",
      "nfl": "JAX",
      "injury": null,
-     "pts": 157.0,
-     "avg": 14.27,
+     "pts": 157.4,
+     "avg": 14.31,
      "projAvg": 22.09,
      "gp": 11,
      "projWeek": 12.32,
