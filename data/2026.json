@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15T12:17+00:00",
+ "updated": "2026-12-15T13:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25433,6 +25433,16 @@
         "projLive": 14.6
        },
        {
+        "id": 4431299,
+        "name": "Rome Odunze",
+        "pos": "WR",
+        "nfl": "CHI",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 12.55,
+        "projLive": 12.55
+       },
+       {
         "id": 3915511,
         "name": "Joe Burrow",
         "pos": "QB",
@@ -25473,17 +25483,6 @@
         "projLive": 21.77
        },
        {
-        "id": 4912274,
-        "name": "Sione Vaki",
-        "pos": "RB",
-        "nfl": "DET",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 2.52,
-        "status": "questionable",
-        "projLive": 2.52
-       },
-       {
         "id": -16005,
         "name": "Browns D/ST",
         "pos": "D/ST",
@@ -25495,16 +25494,6 @@
        }
       ],
       "bench": [
-       {
-        "id": 4431299,
-        "name": "Rome Odunze",
-        "pos": "WR",
-        "nfl": "CHI",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 12.55,
-        "projLive": 12.55
-       },
        {
         "id": 2976212,
         "name": "Stefon Diggs",
@@ -25556,9 +25545,20 @@
         "proj": 0,
         "status": "bye",
         "projLive": 0
+       },
+       {
+        "id": 4912274,
+        "name": "Sione Vaki",
+        "pos": "RB",
+        "nfl": "DET",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 2.52,
+        "status": "questionable",
+        "projLive": 2.52
        }
       ],
-      "projLive": 141.58
+      "projLive": 151.61
      },
      "away": {
       "espnId": 5,
@@ -28493,7 +28493,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 164.2,
@@ -28623,7 +28623,7 @@
      "id": 4912274,
      "name": "Sione Vaki",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "DET",
      "injury": "QUESTIONABLE",
      "pts": 50.3,
@@ -28928,7 +28928,7 @@
    "projAvg": 16.49,
    "gp": 7,
    "projWeek": 14.64,
-   "owned": 47.5,
+   "owned": 47.4,
    "bye": false
   },
   {
@@ -29110,7 +29110,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 42.7,
+   "owned": 42.6,
    "bye": true
   },
   {
@@ -29222,7 +29222,7 @@
    "projAvg": 5.66,
    "gp": 6,
    "projWeek": 5.01,
-   "owned": 17.4,
+   "owned": 17.3,
    "bye": false
   },
   {
@@ -29334,7 +29334,7 @@
    "projAvg": 9.12,
    "gp": 13,
    "projWeek": 8.26,
-   "owned": 40.8,
+   "owned": 40.7,
    "bye": false
   },
   {
@@ -29348,7 +29348,7 @@
    "projAvg": 10.47,
    "gp": 8,
    "projWeek": 9.41,
-   "owned": 36.8,
+   "owned": 36.7,
    "bye": false
   },
   {
@@ -29436,20 +29436,6 @@
    "bye": false
   },
   {
-   "id": 4723820,
-   "name": "Omar Cooper Jr.",
-   "pos": "WR",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 67.5,
-   "avg": 9.64,
-   "projAvg": 8.27,
-   "gp": 7,
-   "projWeek": 8.7,
-   "owned": 25.0,
-   "bye": false
-  },
-  {
    "id": 4686422,
    "name": "Xavier Hutchinson",
    "pos": "WR",
@@ -29461,6 +29447,20 @@
    "gp": 13,
    "projWeek": 8.27,
    "owned": 25.0,
+   "bye": false
+  },
+  {
+   "id": 4723820,
+   "name": "Omar Cooper Jr.",
+   "pos": "WR",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 67.5,
+   "avg": 9.64,
+   "projAvg": 8.27,
+   "gp": 7,
+   "projWeek": 8.7,
+   "owned": 24.9,
    "bye": false
   },
   {
@@ -29684,7 +29684,7 @@
    "projAvg": 6.53,
    "gp": 12,
    "projWeek": 5.96,
-   "owned": 6.9,
+   "owned": 6.8,
    "bye": false
   },
   {
@@ -29852,7 +29852,7 @@
    "projAvg": 0.73,
    "gp": 13,
    "projWeek": 3.58,
-   "owned": 21.8,
+   "owned": 21.7,
    "bye": false
   },
   {
@@ -44232,7 +44232,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 164.2,
@@ -44378,7 +44378,7 @@
      "id": 4912274,
      "name": "Sione Vaki",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "DET",
      "injury": "QUESTIONABLE",
      "pts": 50.3,
