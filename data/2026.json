@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T06:17+00:00",
+ "updated": "2026-12-16T07:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28956,7 +28956,7 @@
    "projAvg": 8.11,
    "gp": 11,
    "projWeek": 0,
-   "owned": 32.9,
+   "owned": 32.8,
    "bye": false
   },
   {
@@ -29110,22 +29110,8 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 41.2,
+   "owned": 41.1,
    "bye": true
-  },
-  {
-   "id": 4241985,
-   "name": "J.K. Dobbins",
-   "pos": "RB",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 73.2,
-   "avg": 6.65,
-   "projAvg": 5.24,
-   "gp": 11,
-   "projWeek": 4.78,
-   "owned": 40.6,
-   "bye": false
   },
   {
    "id": 4697815,
@@ -29138,6 +29124,20 @@
    "projAvg": 3.23,
    "gp": 12,
    "projWeek": 3.56,
+   "owned": 40.5,
+   "bye": false
+  },
+  {
+   "id": 4241985,
+   "name": "J.K. Dobbins",
+   "pos": "RB",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 73.2,
+   "avg": 6.65,
+   "projAvg": 5.24,
+   "gp": 11,
+   "projWeek": 4.78,
    "owned": 40.5,
    "bye": false
   },
@@ -29642,7 +29642,7 @@
    "projAvg": 6.47,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 21.6,
+   "owned": 21.5,
    "bye": false
   },
   {
