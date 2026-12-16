@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T18:17+00:00",
+ "updated": "2026-12-16T19:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24153,7 +24153,8 @@
         "nfl": "MIN",
         "slot": "TE",
         "pts": 9.8,
-        "proj": 11.57
+        "proj": 11.57,
+        "status": "questionable"
        },
        {
         "id": 4870653,
@@ -26176,6 +26177,7 @@
         "slot": "TE",
         "pts": 0,
         "proj": 11.66,
+        "status": "questionable",
         "projLive": 11.66
        },
        {
@@ -28747,7 +28749,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "MIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 136.2,
      "avg": 11.35,
      "projAvg": 11.54,
@@ -28886,7 +28888,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 67.8,
+   "owned": 67.9,
    "bye": false
   },
   {
@@ -28900,7 +28902,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 60.9,
+   "owned": 60.8,
    "bye": false
   },
   {
@@ -28914,7 +28916,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 41.1,
+   "owned": 41.0,
    "bye": false
   },
   {
@@ -28942,7 +28944,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.92,
-   "owned": 36.2,
+   "owned": 36.9,
    "bye": false
   },
   {
@@ -28956,7 +28958,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 33.8,
+   "owned": 33.9,
    "bye": false
   },
   {
@@ -28970,7 +28972,7 @@
    "projAvg": 13.98,
    "gp": 12,
    "projWeek": 14.16,
-   "owned": 32.6,
+   "owned": 32.7,
    "bye": false
   },
   {
@@ -29012,7 +29014,7 @@
    "projAvg": 16.29,
    "gp": 9,
    "projWeek": 14.11,
-   "owned": 26.5,
+   "owned": 26.4,
    "bye": false
   },
   {
@@ -29040,7 +29042,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 19.5,
+   "owned": 19.4,
    "bye": true
   },
   {
@@ -29054,7 +29056,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 14.5,
+   "owned": 14.6,
    "bye": false
   },
   {
@@ -29110,7 +29112,7 @@
    "projAvg": 5.24,
    "gp": 11,
    "projWeek": 4.78,
-   "owned": 43.7,
+   "owned": 43.8,
    "bye": false
   },
   {
@@ -29124,7 +29126,7 @@
    "projAvg": 3.23,
    "gp": 12,
    "projWeek": 3.56,
-   "owned": 40.0,
+   "owned": 39.9,
    "bye": false
   },
   {
@@ -29152,7 +29154,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 35.6,
+   "owned": 35.4,
    "bye": true
   },
   {
@@ -29222,7 +29224,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 21.7,
+   "owned": 21.6,
    "bye": true
   },
   {
@@ -29250,7 +29252,7 @@
    "projAvg": 5.77,
    "gp": 6,
    "projWeek": 5.13,
-   "owned": 14.6,
+   "owned": 14.5,
    "bye": false
   },
   {
@@ -29334,7 +29336,7 @@
    "projAvg": 9.19,
    "gp": 13,
    "projWeek": 8.36,
-   "owned": 36.4,
+   "owned": 36.3,
    "bye": false
   },
   {
@@ -29342,7 +29344,7 @@
    "name": "Chris Godwin Jr.",
    "pos": "WR",
    "nfl": "TB",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 76.5,
    "avg": 6.38,
    "projAvg": 11.31,
@@ -29432,7 +29434,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 25.4,
+   "owned": 25.3,
    "bye": false
   },
   {
@@ -29446,7 +29448,7 @@
    "projAvg": 8.29,
    "gp": 7,
    "projWeek": 8.8,
-   "owned": 23.7,
+   "owned": 23.6,
    "bye": false
   },
   {
@@ -29474,7 +29476,7 @@
    "projAvg": 7.91,
    "gp": 12,
    "projWeek": 8.11,
-   "owned": 22.3,
+   "owned": 22.4,
    "bye": false
   },
   {
@@ -29516,7 +29518,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 60.1,
+   "owned": 60.0,
    "bye": false
   },
   {
@@ -29558,7 +29560,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 43.1,
+   "owned": 43.0,
    "bye": false
   },
   {
@@ -29600,7 +29602,7 @@
    "projAvg": 6.48,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 27.3,
+   "owned": 27.2,
    "bye": false
   },
   {
@@ -29670,7 +29672,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 10.5,
+   "owned": 10.6,
    "bye": false
   },
   {
@@ -29684,7 +29686,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 7.2,
+   "owned": 7.3,
    "bye": false
   },
   {
@@ -29726,7 +29728,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 72.9,
+   "owned": 72.8,
    "bye": false
   },
   {
@@ -29740,7 +29742,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 68.1,
+   "owned": 67.9,
    "bye": false
   },
   {
@@ -29754,7 +29756,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 65.9,
+   "owned": 65.5,
    "bye": false
   },
   {
@@ -29768,7 +29770,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 55.8,
+   "owned": 55.7,
    "bye": false
   },
   {
@@ -29796,7 +29798,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 42.9,
+   "owned": 43.2,
    "bye": false
   },
   {
@@ -29852,7 +29854,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 23.9,
+   "owned": 24.1,
    "bye": false
   },
   {
@@ -29866,7 +29868,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 22.5,
+   "owned": 22.9,
    "bye": false
   },
   {
@@ -29880,7 +29882,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 20.5,
+   "owned": 20.3,
    "bye": false
   },
   {
@@ -29894,7 +29896,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 15.3,
+   "owned": 15.1,
    "bye": false
   },
   {
@@ -29936,7 +29938,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 76.8,
+   "owned": 76.7,
    "bye": false
   },
   {
@@ -30076,7 +30078,7 @@
    "projAvg": 7.37,
    "gp": 8,
    "projWeek": 6.99,
-   "owned": 14.4,
+   "owned": 14.3,
    "bye": false
   },
   {
@@ -44710,7 +44712,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "MIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 136.2,
      "avg": 11.35,
      "projAvg": 11.54,
