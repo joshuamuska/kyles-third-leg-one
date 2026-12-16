@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T00:17+00:00",
+ "updated": "2026-12-16T01:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23509,7 +23509,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4432620,
@@ -24218,7 +24218,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful"
+        "status": "questionable"
        },
        {
         "id": 4569603,
@@ -26248,7 +26248,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.9,
-        "status": "doubtful",
+        "status": "questionable",
         "projLive": 6.9
        },
        {
@@ -27765,7 +27765,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 198.4,
      "avg": 16.53,
      "projAvg": 19.2,
@@ -28708,7 +28708,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "DOUBTFUL",
+     "injury": "QUESTIONABLE",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.78,
@@ -28988,20 +28988,6 @@
    "bye": false
   },
   {
-   "id": 4433970,
-   "name": "J.J. McCarthy",
-   "pos": "QB",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 104.1,
-   "avg": 11.57,
-   "projAvg": 16.28,
-   "gp": 9,
-   "projWeek": 14.11,
-   "owned": 27.3,
-   "bye": false
-  },
-  {
    "id": 4432762,
    "name": "Shedeur Sanders",
    "pos": "QB",
@@ -29012,6 +28998,20 @@
    "projAvg": 16.08,
    "gp": 7,
    "projWeek": 16.42,
+   "owned": 27.3,
+   "bye": false
+  },
+  {
+   "id": 4433970,
+   "name": "J.J. McCarthy",
+   "pos": "QB",
+   "nfl": "NYG",
+   "injury": null,
+   "pts": 104.1,
+   "avg": 11.57,
+   "projAvg": 16.28,
+   "gp": 9,
+   "projWeek": 14.11,
    "owned": 27.3,
    "bye": false
   },
@@ -29110,7 +29110,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 41.6,
+   "owned": 41.5,
    "bye": true
   },
   {
@@ -29278,7 +29278,7 @@
    "projAvg": 0.03,
    "gp": 13,
    "projWeek": 0.03,
-   "owned": 9.5,
+   "owned": 9.4,
    "bye": false
   },
   {
@@ -29306,7 +29306,7 @@
    "projAvg": 5.44,
    "gp": 13,
    "projWeek": 5.33,
-   "owned": 49.8,
+   "owned": 49.7,
    "bye": false
   },
   {
@@ -29334,7 +29334,7 @@
    "projAvg": 9.18,
    "gp": 13,
    "projWeek": 8.36,
-   "owned": 40.5,
+   "owned": 40.4,
    "bye": false
   },
   {
@@ -29404,7 +29404,7 @@
    "projAvg": 3.99,
    "gp": 6,
    "projWeek": 3.88,
-   "owned": 30.2,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -43401,7 +43401,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "CHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 198.4,
      "avg": 16.53,
      "projAvg": 19.2,
@@ -44477,7 +44477,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "DOUBTFUL",
+     "injury": "QUESTIONABLE",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.78,
