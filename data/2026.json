@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T17:17+00:00",
+ "updated": "2026-12-16T18:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -26317,7 +26317,7 @@
         "name": "Brock Bowers",
         "pos": "TE",
         "nfl": "LV",
-        "slot": "RB/WR/TE",
+        "slot": "TE",
         "pts": 0,
         "proj": 13.42,
         "projLive": 13.42
@@ -26353,14 +26353,24 @@
         "projLive": 12.98
        },
        {
-        "id": 4430027,
-        "name": "Sam LaPorta",
-        "pos": "TE",
-        "nfl": "DET",
-        "slot": "TE",
+        "id": 2577417,
+        "name": "Dak Prescott",
+        "pos": "QB",
+        "nfl": "DAL",
+        "slot": "QB",
         "pts": 0,
-        "proj": 9.55,
-        "projLive": 9.55
+        "proj": 16.6,
+        "projLive": 16.6
+       },
+       {
+        "id": 3916433,
+        "name": "Jakobi Meyers",
+        "pos": "WR",
+        "nfl": "JAX",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 10.26,
+        "projLive": 10.26
        },
        {
         "id": -16012,
@@ -26402,29 +26412,9 @@
         "pts": 0,
         "proj": 13.81,
         "projLive": 13.81
-       },
-       {
-        "id": 4360698,
-        "name": "Joe Milton III",
-        "pos": "QB",
-        "nfl": "PHI",
-        "slot": "QB",
-        "pts": 0,
-        "proj": 10.84,
-        "projLive": 10.84
        }
       ],
       "bench": [
-       {
-        "id": 2577417,
-        "name": "Dak Prescott",
-        "pos": "QB",
-        "nfl": "DAL",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 16.6,
-        "projLive": 16.6
-       },
        {
         "id": 4429205,
         "name": "Jordan Addison",
@@ -26436,14 +26426,14 @@
         "projLive": 9.14
        },
        {
-        "id": 3916433,
-        "name": "Jakobi Meyers",
-        "pos": "WR",
-        "nfl": "JAX",
+        "id": 4430027,
+        "name": "Sam LaPorta",
+        "pos": "TE",
+        "nfl": "DET",
         "slot": "BE",
         "pts": 0,
-        "proj": 10.26,
-        "projLive": 10.26
+        "proj": 9.55,
+        "projLive": 9.55
        },
        {
         "id": 4366031,
@@ -26488,6 +26478,16 @@
         "projLive": 0
        },
        {
+        "id": 4360698,
+        "name": "Joe Milton III",
+        "pos": "QB",
+        "nfl": "PHI",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 10.84,
+        "projLive": 10.84
+       },
+       {
         "id": 4596334,
         "name": "Keaton Mitchell",
         "pos": "RB",
@@ -26498,7 +26498,7 @@
         "projLive": 2.68
        }
       ],
-      "projLive": 124.45
+      "projLive": 130.91
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27976,7 +27976,7 @@
      "id": 4432665,
      "name": "Brock Bowers",
      "pos": "TE",
-     "slot": "RB/WR/TE",
+     "slot": "TE",
      "nfl": "LV",
      "injury": null,
      "pts": 158.3,
@@ -28028,7 +28028,7 @@
      "id": 2577417,
      "name": "Dak Prescott",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "DAL",
      "injury": null,
      "pts": 271.12,
@@ -28054,7 +28054,7 @@
      "id": 4430027,
      "name": "Sam LaPorta",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 130.4,
@@ -28067,7 +28067,7 @@
      "id": 3916433,
      "name": "Jakobi Meyers",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "JAX",
      "injury": null,
      "pts": 147.6,
@@ -28184,7 +28184,7 @@
      "id": 4360698,
      "name": "Joe Milton III",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "PHI",
      "injury": null,
      "pts": 62.0,
@@ -28914,7 +28914,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 41.4,
+   "owned": 41.1,
    "bye": false
   },
   {
@@ -28942,7 +28942,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.92,
-   "owned": 35.5,
+   "owned": 36.2,
    "bye": false
   },
   {
@@ -28956,7 +28956,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 33.5,
+   "owned": 33.8,
    "bye": false
   },
   {
@@ -29152,7 +29152,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 35.8,
+   "owned": 35.6,
    "bye": true
   },
   {
@@ -29166,7 +29166,7 @@
    "projAvg": 7.04,
    "gp": 10,
    "projWeek": 7.6,
-   "owned": 29.2,
+   "owned": 29.1,
    "bye": false
   },
   {
@@ -29222,7 +29222,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 21.8,
+   "owned": 21.7,
    "bye": true
   },
   {
@@ -29250,7 +29250,7 @@
    "projAvg": 5.77,
    "gp": 6,
    "projWeek": 5.13,
-   "owned": 14.7,
+   "owned": 14.6,
    "bye": false
   },
   {
@@ -29334,7 +29334,7 @@
    "projAvg": 9.19,
    "gp": 13,
    "projWeek": 8.36,
-   "owned": 36.6,
+   "owned": 36.4,
    "bye": false
   },
   {
@@ -29362,7 +29362,7 @@
    "projAvg": 4.93,
    "gp": 13,
    "projWeek": 4.67,
-   "owned": 31.1,
+   "owned": 31.0,
    "bye": false
   },
   {
@@ -29390,7 +29390,7 @@
    "projAvg": 3.99,
    "gp": 6,
    "projWeek": 3.88,
-   "owned": 29.8,
+   "owned": 29.7,
    "bye": false
   },
   {
@@ -29432,7 +29432,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 25.6,
+   "owned": 25.4,
    "bye": false
   },
   {
@@ -29464,20 +29464,6 @@
    "bye": false
   },
   {
-   "id": 4685415,
-   "name": "Travis Hunter",
-   "pos": "WR",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 31.2,
-   "avg": 2.4,
-   "projAvg": 2.92,
-   "gp": 13,
-   "projWeek": 2.75,
-   "owned": 22.2,
-   "bye": false
-  },
-  {
    "id": 4429025,
    "name": "Quentin Johnston",
    "pos": "WR",
@@ -29488,6 +29474,20 @@
    "projAvg": 7.91,
    "gp": 12,
    "projWeek": 8.11,
+   "owned": 22.3,
+   "bye": false
+  },
+  {
+   "id": 4685415,
+   "name": "Travis Hunter",
+   "pos": "WR",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 31.2,
+   "avg": 2.4,
+   "projAvg": 2.92,
+   "gp": 13,
+   "projWeek": 2.75,
    "owned": 22.2,
    "bye": false
   },
@@ -29516,7 +29516,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 60.2,
+   "owned": 60.1,
    "bye": false
   },
   {
@@ -29530,7 +29530,7 @@
    "projAvg": 7.59,
    "gp": 13,
    "projWeek": 6.95,
-   "owned": 47.6,
+   "owned": 47.5,
    "bye": false
   },
   {
@@ -29558,7 +29558,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 43.2,
+   "owned": 43.1,
    "bye": false
   },
   {
@@ -29572,7 +29572,7 @@
    "projAvg": 7.82,
    "gp": 13,
    "projWeek": 7.62,
-   "owned": 39.8,
+   "owned": 39.9,
    "bye": false
   },
   {
@@ -29586,7 +29586,7 @@
    "projAvg": 6.61,
    "gp": 13,
    "projWeek": 6.87,
-   "owned": 33.0,
+   "owned": 32.9,
    "bye": false
   },
   {
@@ -29628,7 +29628,7 @@
    "projAvg": 7.04,
    "gp": 12,
    "projWeek": 6.68,
-   "owned": 23.7,
+   "owned": 23.8,
    "bye": false
   },
   {
@@ -29642,7 +29642,7 @@
    "projAvg": 6.47,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 20.6,
+   "owned": 20.5,
    "bye": false
   },
   {
@@ -29670,7 +29670,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 10.4,
+   "owned": 10.5,
    "bye": false
   },
   {
@@ -29684,7 +29684,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 7.0,
+   "owned": 7.2,
    "bye": false
   },
   {
@@ -29726,7 +29726,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 73.0,
+   "owned": 72.9,
    "bye": false
   },
   {
@@ -29740,7 +29740,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 68.2,
+   "owned": 68.1,
    "bye": false
   },
   {
@@ -29754,7 +29754,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 66.4,
+   "owned": 65.9,
    "bye": false
   },
   {
@@ -29768,7 +29768,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 56.0,
+   "owned": 55.8,
    "bye": false
   },
   {
@@ -29796,7 +29796,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 42.6,
+   "owned": 42.9,
    "bye": false
   },
   {
@@ -29852,7 +29852,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 23.8,
+   "owned": 23.9,
    "bye": false
   },
   {
@@ -29866,7 +29866,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 22.1,
+   "owned": 22.5,
    "bye": false
   },
   {
@@ -29880,7 +29880,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 20.7,
+   "owned": 20.5,
    "bye": false
   },
   {
@@ -29894,7 +29894,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 15.5,
+   "owned": 15.3,
    "bye": false
   },
   {
@@ -29936,7 +29936,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 77.0,
+   "owned": 76.8,
    "bye": false
   },
   {
@@ -29950,7 +29950,7 @@
    "projAvg": 8.37,
    "gp": 13,
    "projWeek": 8.55,
-   "owned": 58.9,
+   "owned": 58.8,
    "bye": false
   },
   {
@@ -29964,7 +29964,7 @@
    "projAvg": 8.34,
    "gp": 13,
    "projWeek": 8.75,
-   "owned": 53.8,
+   "owned": 53.7,
    "bye": false
   },
   {
@@ -43829,7 +43829,7 @@
      "id": 4432665,
      "name": "Brock Bowers",
      "pos": "TE",
-     "slot": "RB/WR/TE",
+     "slot": "TE",
      "nfl": "LV",
      "injury": null,
      "pts": 158.3,
@@ -43893,7 +43893,7 @@
      "id": 2577417,
      "name": "Dak Prescott",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "DAL",
      "injury": null,
      "pts": 271.12,
@@ -43925,7 +43925,7 @@
      "id": 4430027,
      "name": "Sam LaPorta",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 130.4,
@@ -43941,7 +43941,7 @@
      "id": 3916433,
      "name": "Jakobi Meyers",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "JAX",
      "injury": null,
      "pts": 147.6,
@@ -44073,7 +44073,7 @@
      "id": 4360698,
      "name": "Joe Milton III",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "PHI",
      "injury": null,
      "pts": 62.0,
