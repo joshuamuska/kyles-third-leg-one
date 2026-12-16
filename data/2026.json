@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T12:17+00:00",
+ "updated": "2026-12-16T13:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28885,7 +28885,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 67.3,
+   "owned": 67.4,
    "bye": false
   },
   {
@@ -28913,7 +28913,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 42.5,
+   "owned": 42.3,
    "bye": false
   },
   {
@@ -28941,7 +28941,7 @@
    "projAvg": 16.34,
    "gp": 10,
    "projWeek": 18.04,
-   "owned": 32.4,
+   "owned": 32.6,
    "bye": false
   },
   {
@@ -28969,7 +28969,7 @@
    "projAvg": 8.11,
    "gp": 11,
    "projWeek": 0,
-   "owned": 32.4,
+   "owned": 32.3,
    "bye": false
   },
   {
@@ -28983,7 +28983,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.92,
-   "owned": 31.5,
+   "owned": 32.1,
    "bye": false
   },
   {
@@ -29039,7 +29039,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 19.6,
+   "owned": 19.5,
    "bye": true
   },
   {
@@ -29053,7 +29053,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 14.2,
+   "owned": 14.3,
    "bye": false
   },
   {
@@ -29095,7 +29095,7 @@
    "projAvg": 8.28,
    "gp": 13,
    "projWeek": 9.68,
-   "owned": 65.9,
+   "owned": 66.0,
    "bye": false
   },
   {
@@ -29109,7 +29109,7 @@
    "projAvg": 5.24,
    "gp": 11,
    "projWeek": 4.78,
-   "owned": 43.3,
+   "owned": 43.4,
    "bye": false
   },
   {
@@ -29151,7 +29151,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 37.2,
+   "owned": 37.0,
    "bye": true
   },
   {
@@ -29221,7 +29221,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 22.3,
+   "owned": 22.2,
    "bye": true
   },
   {
@@ -29249,7 +29249,7 @@
    "projAvg": 5.77,
    "gp": 6,
    "projWeek": 5.13,
-   "owned": 15.2,
+   "owned": 15.1,
    "bye": false
   },
   {
@@ -29319,7 +29319,7 @@
    "projAvg": 9.18,
    "gp": 13,
    "projWeek": 8.36,
-   "owned": 37.5,
+   "owned": 37.3,
    "bye": false
   },
   {
@@ -29347,7 +29347,7 @@
    "projAvg": 11.3,
    "gp": 12,
    "projWeek": 8.82,
-   "owned": 33.0,
+   "owned": 32.9,
    "bye": false
   },
   {
@@ -29417,7 +29417,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 26.3,
+   "owned": 26.2,
    "bye": false
   },
   {
@@ -29487,7 +29487,7 @@
    "projAvg": 7.91,
    "gp": 12,
    "projWeek": 8.11,
-   "owned": 21.7,
+   "owned": 21.8,
    "bye": false
   },
   {
@@ -29515,7 +29515,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 60.7,
+   "owned": 60.6,
    "bye": false
   },
   {
@@ -29529,7 +29529,7 @@
    "projAvg": 7.59,
    "gp": 13,
    "projWeek": 6.95,
-   "owned": 47.7,
+   "owned": 47.6,
    "bye": false
   },
   {
@@ -29557,7 +29557,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 43.8,
+   "owned": 43.7,
    "bye": false
   },
   {
@@ -29669,7 +29669,21 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 9.7,
+   "owned": 9.8,
+   "bye": false
+  },
+  {
+   "id": 4372780,
+   "name": "Tommy Tremble",
+   "pos": "TE",
+   "nfl": "CAR",
+   "injury": null,
+   "pts": 103.7,
+   "avg": 7.98,
+   "projAvg": 6.38,
+   "gp": 13,
+   "projWeek": 6.51,
+   "owned": 6.3,
    "bye": false
   },
   {
@@ -29687,20 +29701,6 @@
    "bye": false
   },
   {
-   "id": 4372780,
-   "name": "Tommy Tremble",
-   "pos": "TE",
-   "nfl": "CAR",
-   "injury": null,
-   "pts": 103.7,
-   "avg": 7.98,
-   "projAvg": 6.38,
-   "gp": 13,
-   "projWeek": 6.51,
-   "owned": 6.2,
-   "bye": false
-  },
-  {
    "id": 4367209,
    "name": "Greg Dulcich",
    "pos": "TE",
@@ -29711,7 +29711,7 @@
    "projAvg": 6.92,
    "gp": 13,
    "projWeek": 6.9,
-   "owned": 6.0,
+   "owned": 5.9,
    "bye": false
   },
   {
@@ -29725,21 +29725,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 73.5,
-   "bye": false
-  },
-  {
-   "id": -16003,
-   "name": "Bears D/ST",
-   "pos": "D/ST",
-   "nfl": "CHI",
-   "injury": null,
-   "pts": 94.0,
-   "avg": 7.23,
-   "projAvg": 1.17,
-   "gp": 13,
-   "projWeek": 4.14,
-   "owned": 69.3,
+   "owned": 73.4,
    "bye": false
   },
   {
@@ -29753,7 +29739,21 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 69.0,
+   "owned": 68.8,
+   "bye": false
+  },
+  {
+   "id": -16003,
+   "name": "Bears D/ST",
+   "pos": "D/ST",
+   "nfl": "CHI",
+   "injury": null,
+   "pts": 94.0,
+   "avg": 7.23,
+   "projAvg": 1.17,
+   "gp": 13,
+   "projWeek": 4.14,
+   "owned": 68.8,
    "bye": false
   },
   {
@@ -29767,7 +29767,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 56.8,
+   "owned": 56.7,
    "bye": false
   },
   {
@@ -29795,7 +29795,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 40.9,
+   "owned": 41.2,
    "bye": false
   },
   {
@@ -29823,7 +29823,7 @@
    "projAvg": 1.42,
    "gp": 13,
    "projWeek": 4.85,
-   "owned": 31.8,
+   "owned": 31.9,
    "bye": false
   },
   {
@@ -29851,7 +29851,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 22.8,
+   "owned": 22.9,
    "bye": false
   },
   {
@@ -29865,7 +29865,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.8,
-   "owned": 21.8,
+   "owned": 21.6,
    "bye": false
   },
   {
@@ -29879,7 +29879,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 19.6,
+   "owned": 20.1,
    "bye": false
   },
   {
@@ -29893,7 +29893,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 16.8,
+   "owned": 16.6,
    "bye": false
   },
   {
@@ -29935,7 +29935,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 77.9,
+   "owned": 77.8,
    "bye": false
   },
   {
@@ -30047,7 +30047,7 @@
    "projAvg": 9.73,
    "gp": 13,
    "projWeek": 9.38,
-   "owned": 21.2,
+   "owned": 21.1,
    "bye": false
   },
   {
