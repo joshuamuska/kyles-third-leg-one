@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16T04:17+00:00",
+ "updated": "2026-12-16T05:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28900,7 +28900,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 61.8,
+   "owned": 61.7,
    "bye": false
   },
   {
@@ -29110,22 +29110,8 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 41.3,
+   "owned": 41.2,
    "bye": true
-  },
-  {
-   "id": 4697815,
-   "name": "Rachaad White",
-   "pos": "RB",
-   "nfl": "WSH",
-   "injury": null,
-   "pts": 82.0,
-   "avg": 6.83,
-   "projAvg": 3.23,
-   "gp": 12,
-   "projWeek": 3.56,
-   "owned": 40.6,
-   "bye": false
   },
   {
    "id": 4241985,
@@ -29139,6 +29125,20 @@
    "gp": 11,
    "projWeek": 4.78,
    "owned": 40.6,
+   "bye": false
+  },
+  {
+   "id": 4697815,
+   "name": "Rachaad White",
+   "pos": "RB",
+   "nfl": "WSH",
+   "injury": null,
+   "pts": 82.0,
+   "avg": 6.83,
+   "projAvg": 3.23,
+   "gp": 12,
+   "projWeek": 3.56,
+   "owned": 40.5,
    "bye": false
   },
   {
@@ -29292,7 +29292,7 @@
    "projAvg": 3.07,
    "gp": 13,
    "projWeek": 2.5,
-   "owned": 9.2,
+   "owned": 9.1,
    "bye": false
   },
   {
@@ -29460,7 +29460,7 @@
    "projAvg": 8.29,
    "gp": 7,
    "projWeek": 8.8,
-   "owned": 24.8,
+   "owned": 24.7,
    "bye": false
   },
   {
@@ -29544,7 +29544,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 45.8,
+   "owned": 45.7,
    "bye": false
   },
   {
@@ -29754,7 +29754,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 59.1,
+   "owned": 59.0,
    "bye": false
   },
   {
@@ -29978,7 +29978,7 @@
    "projAvg": 9.67,
    "gp": 13,
    "projWeek": 9.44,
-   "owned": 35.7,
+   "owned": 35.6,
    "bye": false
   },
   {
