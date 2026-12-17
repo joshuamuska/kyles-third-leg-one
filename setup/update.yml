@@ -2,8 +2,9 @@ name: Daily ESPN update
 
 on:
   schedule:
-    - cron: "17 * * * *"    # every hour, so rosters, free agents and waivers stay current; saved recaps are reused
-    - cron: "*/10 * * * *"  # every 10 minutes, but only goes ahead around NFL games (scripts/game_time.py)
+    # Supabase's timer (supabase/timer.sql) starts this every hour and every 10 minutes around games.
+    # This is only a backup in case the timer stops; it's off the timer's minutes so they don't collide.
+    - cron: "47 */3 * * *"
   workflow_dispatch:       # adds a "Run workflow" button
     inputs:
       schedule:

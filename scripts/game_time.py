@@ -34,14 +34,15 @@ def game_times():
     return out
 
 
-HOURLY = "17 * * * *"  # must match the hourly cron in update.yml
+HOURLY = "17 * * * *"  # the hourly run Supabase's timer starts (supabase/timer.sql)
+BACKUP = "47 */3 * * *"  # GitHub's own backup schedule in update.yml
 
 
 def should_run(now, event, schedule=""):
     if event != "schedule":
         return True, "started by hand"
-    if schedule.strip() == HOURLY:
-        return True, "hourly update"
+    if schedule.strip() in (HOURLY, BACKUP):
+        return True, "hourly update" if schedule.strip() == HOURLY else "backup update"
     for k in game_times():
         if k - BEFORE <= now <= k + AFTER:
             return True, f"NFL game at {k:%a %H:%M} UTC"

@@ -4,8 +4,7 @@ name: Live scores
 # Supabase once a minute for the iPhone app. Wakes every 10 minutes; only one copy runs at a time,
 # and it stops on its own when no game is near (scripts/game_time.py).
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # Supabase's timer (supabase/timer.sql) starts this every 10 minutes; it goes ahead only around games.
   workflow_dispatch:
 
 concurrency:
