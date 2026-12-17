@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-17T01:17+00:00",
+ "updated": "2026-12-17T02:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28950,7 +28950,21 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 40.2,
+   "owned": 40.1,
+   "bye": false
+  },
+  {
+   "id": 4429084,
+   "name": "Anthony Richardson Sr.",
+   "pos": "QB",
+   "nfl": "IND",
+   "injury": null,
+   "pts": 44.84,
+   "avg": 8.97,
+   "projAvg": 15.79,
+   "gp": 5,
+   "projWeek": 19.92,
+   "owned": 40.1,
    "bye": false
   },
   {
@@ -28968,20 +28982,6 @@
    "bye": false
   },
   {
-   "id": 4429084,
-   "name": "Anthony Richardson Sr.",
-   "pos": "QB",
-   "nfl": "IND",
-   "injury": null,
-   "pts": 44.84,
-   "avg": 8.97,
-   "projAvg": 15.79,
-   "gp": 5,
-   "projWeek": 19.92,
-   "owned": 39.7,
-   "bye": false
-  },
-  {
    "id": 3052587,
    "name": "Baker Mayfield",
    "pos": "QB",
@@ -28992,7 +28992,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 34.6,
+   "owned": 34.8,
    "bye": false
   },
   {
@@ -29174,7 +29174,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 34.5,
+   "owned": 34.4,
    "bye": true
   },
   {
@@ -29272,7 +29272,7 @@
    "projAvg": 5.77,
    "gp": 6,
    "projWeek": 5.13,
-   "owned": 14.3,
+   "owned": 14.2,
    "bye": false
   },
   {
@@ -29328,7 +29328,7 @@
    "projAvg": 3.07,
    "gp": 13,
    "projWeek": 2.5,
-   "owned": 8.6,
+   "owned": 8.5,
    "bye": false
   },
   {
@@ -29468,7 +29468,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 24.9,
+   "owned": 24.8,
    "bye": false
   },
   {
@@ -29594,7 +29594,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 42.7,
+   "owned": 42.6,
    "bye": false
   },
   {
@@ -29608,7 +29608,7 @@
    "projAvg": 7.82,
    "gp": 13,
    "projWeek": 7.62,
-   "owned": 40.1,
+   "owned": 40.2,
    "bye": false
   },
   {
@@ -29706,7 +29706,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 11.2,
+   "owned": 11.3,
    "bye": false
   },
   {
@@ -29720,7 +29720,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 7.8,
+   "owned": 7.9,
    "bye": false
   },
   {
@@ -29762,7 +29762,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 72.4,
+   "owned": 72.3,
    "bye": false
   },
   {
@@ -29776,7 +29776,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 67.4,
+   "owned": 67.3,
    "bye": false
   },
   {
@@ -29790,7 +29790,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 63.6,
+   "owned": 63.4,
    "bye": false
   },
   {
@@ -29804,7 +29804,21 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 55.1,
+   "owned": 55.0,
+   "bye": false
+  },
+  {
+   "id": -16009,
+   "name": "Packers D/ST",
+   "pos": "D/ST",
+   "nfl": "GB",
+   "injury": null,
+   "pts": 83.0,
+   "avg": 6.38,
+   "projAvg": 1.08,
+   "gp": 13,
+   "projWeek": 6.94,
+   "owned": 44.4,
    "bye": false
   },
   {
@@ -29819,20 +29833,6 @@
    "gp": 13,
    "projWeek": 6.0,
    "owned": 44.3,
-   "bye": false
-  },
-  {
-   "id": -16009,
-   "name": "Packers D/ST",
-   "pos": "D/ST",
-   "nfl": "GB",
-   "injury": null,
-   "pts": 83.0,
-   "avg": 6.38,
-   "projAvg": 1.08,
-   "gp": 13,
-   "projWeek": 6.94,
-   "owned": 44.2,
    "bye": false
   },
   {
@@ -29888,7 +29888,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 24.6,
+   "owned": 24.7,
    "bye": false
   },
   {
@@ -29902,7 +29902,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 24.4,
+   "owned": 24.6,
    "bye": false
   },
   {
@@ -29916,7 +29916,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 19.6,
+   "owned": 19.5,
    "bye": false
   },
   {
@@ -29944,7 +29944,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 14.3,
+   "owned": 14.2,
    "bye": false
   },
   {
@@ -29972,7 +29972,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 76.0,
+   "owned": 75.9,
    "bye": false
   },
   {
@@ -30028,7 +30028,7 @@
    "projAvg": 9.67,
    "gp": 13,
    "projWeek": 9.44,
-   "owned": 34.7,
+   "owned": 34.6,
    "bye": false
   },
   {
