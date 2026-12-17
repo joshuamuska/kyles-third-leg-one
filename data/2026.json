@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-17T17:17+00:00",
+ "updated": "2026-12-17T18:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23631,7 +23631,8 @@
         "nfl": "GB",
         "slot": "WR",
         "pts": 16.8,
-        "proj": 14.35
+        "proj": 14.35,
+        "status": "questionable"
        },
        {
         "id": 4569987,
@@ -27124,7 +27125,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 237.2,
      "avg": 18.25,
      "projAvg": 16.02,
@@ -28923,7 +28924,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 68.7,
+   "owned": 68.8,
    "bye": false
   },
   {
@@ -28937,7 +28938,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 60.3,
+   "owned": 60.2,
    "bye": false
   },
   {
@@ -28951,7 +28952,7 @@
    "projAvg": 15.8,
    "gp": 5,
    "projWeek": 19.95,
-   "owned": 43.9,
+   "owned": 44.4,
    "bye": false
   },
   {
@@ -28965,7 +28966,7 @@
    "projAvg": 13.7,
    "gp": 10,
    "projWeek": 15.14,
-   "owned": 40.0,
+   "owned": 40.1,
    "bye": false
   },
   {
@@ -28979,7 +28980,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 39.2,
+   "owned": 39.0,
    "bye": false
   },
   {
@@ -28993,7 +28994,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 35.8,
+   "owned": 36.0,
    "bye": false
   },
   {
@@ -29035,7 +29036,7 @@
    "projAvg": 16.08,
    "gp": 7,
    "projWeek": 16.43,
-   "owned": 28.1,
+   "owned": 28.2,
    "bye": false
   },
   {
@@ -29091,21 +29092,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 14.9,
-   "bye": false
-  },
-  {
-   "id": 3122840,
-   "name": "Deshaun Watson",
-   "pos": "QB",
-   "nfl": "CLE",
-   "injury": "INJURY_RESERVE",
-   "pts": 156.72,
-   "avg": 15.67,
-   "projAvg": 0,
-   "gp": 10,
-   "projWeek": 0,
-   "owned": 8.9,
+   "owned": 15.0,
    "bye": false
   },
   {
@@ -29123,6 +29110,20 @@
    "bye": false
   },
   {
+   "id": 3122840,
+   "name": "Deshaun Watson",
+   "pos": "QB",
+   "nfl": "CLE",
+   "injury": "INJURY_RESERVE",
+   "pts": 156.72,
+   "avg": 15.67,
+   "projAvg": 0,
+   "gp": 10,
+   "projWeek": 0,
+   "owned": 8.9,
+   "bye": false
+  },
+  {
    "id": 4241985,
    "name": "J.K. Dobbins",
    "pos": "RB",
@@ -29133,7 +29134,7 @@
    "projAvg": 5.24,
    "gp": 11,
    "projWeek": 4.78,
-   "owned": 44.2,
+   "owned": 44.3,
    "bye": false
   },
   {
@@ -29147,7 +29148,7 @@
    "projAvg": 4.31,
    "gp": 12,
    "projWeek": 3.56,
-   "owned": 39.6,
+   "owned": 39.5,
    "bye": false
   },
   {
@@ -29175,7 +29176,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 33.3,
+   "owned": 33.1,
    "bye": true
   },
   {
@@ -29245,7 +29246,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 20.7,
+   "owned": 20.6,
    "bye": true
   },
   {
@@ -29263,20 +29264,6 @@
    "bye": true
   },
   {
-   "id": 4569682,
-   "name": "Audric Estime",
-   "pos": "RB",
-   "nfl": "NO",
-   "injury": null,
-   "pts": 38.2,
-   "avg": 6.37,
-   "projAvg": 5.77,
-   "gp": 6,
-   "projWeek": 5.13,
-   "owned": 13.9,
-   "bye": false
-  },
-  {
    "id": 4428557,
    "name": "Tyjae Spears",
    "pos": "RB",
@@ -29288,6 +29275,20 @@
    "gp": 7,
    "projWeek": 0,
    "owned": 13.9,
+   "bye": false
+  },
+  {
+   "id": 4569682,
+   "name": "Audric Estime",
+   "pos": "RB",
+   "nfl": "NO",
+   "injury": null,
+   "pts": 38.2,
+   "avg": 6.37,
+   "projAvg": 5.77,
+   "gp": 6,
+   "projWeek": 5.13,
+   "owned": 13.8,
    "bye": false
   },
   {
@@ -29371,7 +29372,7 @@
    "projAvg": 9.18,
    "gp": 13,
    "projWeek": 8.35,
-   "owned": 35.0,
+   "owned": 34.9,
    "bye": false
   },
   {
@@ -29469,7 +29470,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 24.2,
+   "owned": 24.1,
    "bye": false
   },
   {
@@ -29497,7 +29498,7 @@
    "projAvg": 8.03,
    "gp": 12,
    "projWeek": 8.61,
-   "owned": 23.2,
+   "owned": 23.3,
    "bye": false
   },
   {
@@ -29529,17 +29530,17 @@
    "bye": false
   },
   {
-   "id": 4362249,
-   "name": "Jayden Reed",
+   "id": 5220680,
+   "name": "Ted Hurst III",
    "pos": "WR",
-   "nfl": "GB",
-   "injury": "INJURY_RESERVE",
-   "pts": 6.4,
-   "avg": 3.2,
-   "projAvg": 0,
-   "gp": 2,
-   "projWeek": 0,
-   "owned": 15.5,
+   "nfl": "TB",
+   "injury": null,
+   "pts": 95.2,
+   "avg": 7.32,
+   "projAvg": 8.83,
+   "gp": 13,
+   "projWeek": 9.19,
+   "owned": 15.6,
    "bye": false
   },
   {
@@ -29595,7 +29596,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 42.2,
+   "owned": 42.1,
    "bye": false
   },
   {
@@ -29609,7 +29610,7 @@
    "projAvg": 7.82,
    "gp": 13,
    "projWeek": 7.62,
-   "owned": 40.6,
+   "owned": 40.7,
    "bye": false
   },
   {
@@ -29707,7 +29708,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 12.1,
+   "owned": 12.3,
    "bye": false
   },
   {
@@ -29721,7 +29722,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 8.8,
+   "owned": 8.9,
    "bye": false
   },
   {
@@ -29763,7 +29764,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 71.8,
+   "owned": 71.7,
    "bye": false
   },
   {
@@ -29777,7 +29778,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 66.7,
+   "owned": 66.6,
    "bye": false
   },
   {
@@ -29791,7 +29792,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 61.0,
+   "owned": 60.7,
    "bye": false
   },
   {
@@ -29805,7 +29806,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 54.1,
+   "owned": 54.0,
    "bye": false
   },
   {
@@ -29819,7 +29820,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 46.0,
+   "owned": 46.2,
    "bye": false
   },
   {
@@ -29865,6 +29866,20 @@
    "bye": false
   },
   {
+   "id": -16020,
+   "name": "Jets D/ST",
+   "pos": "D/ST",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 69.0,
+   "avg": 5.31,
+   "projAvg": 1.45,
+   "gp": 13,
+   "projWeek": 7.61,
+   "owned": 27.1,
+   "bye": false
+  },
+  {
    "id": -16017,
    "name": "Patriots D/ST",
    "pos": "D/ST",
@@ -29879,20 +29894,6 @@
    "bye": false
   },
   {
-   "id": -16020,
-   "name": "Jets D/ST",
-   "pos": "D/ST",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 69.0,
-   "avg": 5.31,
-   "projAvg": 1.45,
-   "gp": 13,
-   "projWeek": 7.61,
-   "owned": 26.8,
-   "bye": false
-  },
-  {
    "id": -16028,
    "name": "Commanders D/ST",
    "pos": "D/ST",
@@ -29903,7 +29904,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 25.4,
+   "owned": 25.6,
    "bye": false
   },
   {
@@ -29917,7 +29918,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 18.5,
+   "owned": 18.3,
    "bye": false
   },
   {
@@ -29945,7 +29946,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 13.0,
+   "owned": 12.8,
    "bye": false
   },
   {
@@ -29973,7 +29974,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 75.1,
+   "owned": 75.0,
    "bye": false
   },
   {
@@ -30015,7 +30016,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 43.0,
+   "owned": 43.1,
    "bye": false
   },
   {
@@ -42863,7 +42864,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 237.2,
      "avg": 18.25,
      "projAvg": 16.02,
