@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-17T02:17+00:00",
+ "updated": "2026-12-17T03:16+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28922,7 +28922,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 68.2,
+   "owned": 68.3,
    "bye": false
   },
   {
@@ -28936,21 +28936,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 60.6,
-   "bye": false
-  },
-  {
-   "id": 4837248,
-   "name": "Fernando Mendoza",
-   "pos": "QB",
-   "nfl": "LV",
-   "injury": null,
-   "pts": 61.32,
-   "avg": 8.76,
-   "projAvg": 16.66,
-   "gp": 7,
-   "projWeek": 14.4,
-   "owned": 40.1,
+   "owned": 60.5,
    "bye": false
   },
   {
@@ -28964,7 +28950,21 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.92,
-   "owned": 40.1,
+   "owned": 40.5,
+   "bye": false
+  },
+  {
+   "id": 4837248,
+   "name": "Fernando Mendoza",
+   "pos": "QB",
+   "nfl": "LV",
+   "injury": null,
+   "pts": 61.32,
+   "avg": 8.76,
+   "projAvg": 16.66,
+   "gp": 7,
+   "projWeek": 14.4,
+   "owned": 40.0,
    "bye": false
   },
   {
@@ -28992,7 +28992,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 34.8,
+   "owned": 34.9,
    "bye": false
   },
   {
@@ -29020,7 +29020,7 @@
    "projAvg": 8.11,
    "gp": 11,
    "projWeek": 0,
-   "owned": 31.9,
+   "owned": 31.8,
    "bye": false
   },
   {
@@ -29048,7 +29048,7 @@
    "projAvg": 16.29,
    "gp": 9,
    "projWeek": 14.11,
-   "owned": 26.3,
+   "owned": 26.2,
    "bye": false
   },
   {
@@ -29146,7 +29146,7 @@
    "projAvg": 3.23,
    "gp": 12,
    "projWeek": 3.56,
-   "owned": 39.8,
+   "owned": 39.7,
    "bye": false
   },
   {
@@ -29174,7 +29174,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 34.4,
+   "owned": 34.3,
    "bye": true
   },
   {
@@ -29230,7 +29230,7 @@
    "projAvg": 5.42,
    "gp": 4,
    "projWeek": 5.76,
-   "owned": 24.9,
+   "owned": 25.0,
    "bye": false
   },
   {
@@ -29244,7 +29244,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 21.2,
+   "owned": 21.1,
    "bye": true
   },
   {
@@ -29370,7 +29370,7 @@
    "projAvg": 9.19,
    "gp": 13,
    "projWeek": 8.36,
-   "owned": 35.7,
+   "owned": 35.6,
    "bye": false
   },
   {
@@ -29580,7 +29580,7 @@
    "projAvg": 4.61,
    "gp": 13,
    "projWeek": 4.49,
-   "owned": 45.2,
+   "owned": 45.1,
    "bye": false
   },
   {
@@ -29636,7 +29636,7 @@
    "projAvg": 6.48,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 27.1,
+   "owned": 27.0,
    "bye": false
   },
   {
@@ -29706,7 +29706,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 11.3,
+   "owned": 11.4,
    "bye": false
   },
   {
@@ -29720,7 +29720,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 7.9,
+   "owned": 8.0,
    "bye": false
   },
   {
@@ -29776,7 +29776,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 67.3,
+   "owned": 67.2,
    "bye": false
   },
   {
@@ -29790,7 +29790,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 63.4,
+   "owned": 63.1,
    "bye": false
   },
   {
@@ -29804,7 +29804,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 55.0,
+   "owned": 54.9,
    "bye": false
   },
   {
@@ -29818,7 +29818,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 44.4,
+   "owned": 44.5,
    "bye": false
   },
   {
@@ -29878,6 +29878,20 @@
    "bye": false
   },
   {
+   "id": -16020,
+   "name": "Jets D/ST",
+   "pos": "D/ST",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 69.0,
+   "avg": 5.31,
+   "projAvg": 1.45,
+   "gp": 13,
+   "projWeek": 7.61,
+   "owned": 24.8,
+   "bye": false
+  },
+  {
    "id": -16028,
    "name": "Commanders D/ST",
    "pos": "D/ST",
@@ -29892,20 +29906,6 @@
    "bye": false
   },
   {
-   "id": -16020,
-   "name": "Jets D/ST",
-   "pos": "D/ST",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 69.0,
-   "avg": 5.31,
-   "projAvg": 1.45,
-   "gp": 13,
-   "projWeek": 7.61,
-   "owned": 24.6,
-   "bye": false
-  },
-  {
    "id": -16029,
    "name": "Panthers D/ST",
    "pos": "D/ST",
@@ -29916,7 +29916,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 19.5,
+   "owned": 19.4,
    "bye": false
   },
   {
@@ -29944,7 +29944,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 14.2,
+   "owned": 14.1,
    "bye": false
   },
   {
@@ -29972,7 +29972,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 75.9,
+   "owned": 75.8,
    "bye": false
   },
   {
@@ -29986,7 +29986,7 @@
    "projAvg": 8.37,
    "gp": 13,
    "projWeek": 8.55,
-   "owned": 58.5,
+   "owned": 58.4,
    "bye": false
   },
   {
@@ -30042,7 +30042,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 31.4,
+   "owned": 31.3,
    "bye": true
   },
   {
@@ -30168,7 +30168,7 @@
    "projAvg": 8.18,
    "gp": 13,
    "projWeek": 8.3,
-   "owned": 7.6,
+   "owned": 7.5,
    "bye": false
   }
  ],
