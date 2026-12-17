@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-17T20:17+00:00",
+ "updated": "2026-12-17T21:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23283,7 +23283,8 @@
         "nfl": "CIN",
         "slot": "QB",
         "pts": 14.68,
-        "proj": 18.57
+        "proj": 18.57,
+        "status": "questionable"
        },
        {
         "id": 4567104,
@@ -23560,7 +23561,8 @@
         "nfl": "CIN",
         "slot": "BE",
         "pts": 3.1,
-        "proj": 7.86
+        "proj": 7.86,
+        "status": "questionable"
        },
        {
         "id": 4887558,
@@ -24226,7 +24228,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4569603,
@@ -24318,8 +24320,7 @@
         "nfl": "TEN",
         "slot": "RB",
         "pts": 24.8,
-        "proj": 16.99,
-        "status": "questionable"
+        "proj": 16.99
        },
        {
         "id": 4431459,
@@ -25465,6 +25466,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 21.88,
+        "status": "questionable",
         "projLive": 21.88
        },
        {
@@ -25800,7 +25802,6 @@
         "slot": "RB",
         "pts": 0,
         "proj": 19.95,
-        "status": "questionable",
         "projLive": 19.95
        },
        {
@@ -26269,7 +26270,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.9,
-        "status": "questionable",
+        "status": "out",
         "projLive": 6.9
        },
        {
@@ -27351,7 +27352,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "TEN",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 202.1,
      "avg": 15.55,
      "projAvg": 25.05,
@@ -28546,7 +28547,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 296.26,
      "avg": 22.79,
      "projAvg": 20.63,
@@ -28746,7 +28747,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.78,
@@ -28938,7 +28939,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 60.2,
+   "owned": 60.1,
    "bye": false
   },
   {
@@ -28952,7 +28953,7 @@
    "projAvg": 15.8,
    "gp": 5,
    "projWeek": 19.95,
-   "owned": 44.9,
+   "owned": 45.1,
    "bye": false
   },
   {
@@ -28994,7 +28995,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 36.1,
+   "owned": 36.2,
    "bye": false
   },
   {
@@ -29022,7 +29023,7 @@
    "projAvg": 8.11,
    "gp": 11,
    "projWeek": 0,
-   "owned": 31.6,
+   "owned": 31.5,
    "bye": false
   },
   {
@@ -29120,7 +29121,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 8.9,
+   "owned": 8.8,
    "bye": false
   },
   {
@@ -29142,7 +29143,7 @@
    "name": "Rachaad White",
    "pos": "RB",
    "nfl": "WSH",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 82.0,
    "avg": 6.83,
    "projAvg": 4.31,
@@ -29176,7 +29177,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 33.0,
+   "owned": 32.9,
    "bye": true
   },
   {
@@ -29198,7 +29199,7 @@
    "name": "Samaje Perine",
    "pos": "RB",
    "nfl": "CIN",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 87.7,
    "avg": 6.75,
    "projAvg": 8.4,
@@ -29246,7 +29247,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 20.6,
+   "owned": 20.5,
    "bye": true
   },
   {
@@ -29470,7 +29471,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 24.0,
+   "owned": 23.9,
    "bye": false
   },
   {
@@ -29540,7 +29541,7 @@
    "projAvg": 8.83,
    "gp": 13,
    "projWeek": 9.19,
-   "owned": 15.8,
+   "owned": 15.9,
    "bye": false
   },
   {
@@ -29568,7 +29569,7 @@
    "projAvg": 7.59,
    "gp": 13,
    "projWeek": 6.95,
-   "owned": 47.3,
+   "owned": 47.2,
    "bye": false
   },
   {
@@ -29610,7 +29611,7 @@
    "projAvg": 7.82,
    "gp": 13,
    "projWeek": 7.62,
-   "owned": 40.7,
+   "owned": 40.8,
    "bye": false
   },
   {
@@ -29684,20 +29685,6 @@
    "bye": false
   },
   {
-   "id": 5083315,
-   "name": "Kenyon Sadiq",
-   "pos": "TE",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 69.4,
-   "avg": 5.34,
-   "projAvg": 4.37,
-   "gp": 13,
-   "projWeek": 4.61,
-   "owned": 12.5,
-   "bye": false
-  },
-  {
    "id": 2573401,
    "name": "Tyler Higbee",
    "pos": "TE",
@@ -29708,6 +29695,20 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
+   "owned": 12.5,
+   "bye": false
+  },
+  {
+   "id": 5083315,
+   "name": "Kenyon Sadiq",
+   "pos": "TE",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 69.4,
+   "avg": 5.34,
+   "projAvg": 4.37,
+   "gp": 13,
+   "projWeek": 4.61,
    "owned": 12.5,
    "bye": false
   },
@@ -29764,7 +29765,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 71.7,
+   "owned": 71.6,
    "bye": false
   },
   {
@@ -29778,7 +29779,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 66.5,
+   "owned": 66.4,
    "bye": false
   },
   {
@@ -29792,7 +29793,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 60.3,
+   "owned": 60.2,
    "bye": false
   },
   {
@@ -29820,7 +29821,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 46.5,
+   "owned": 46.6,
    "bye": false
   },
   {
@@ -29876,7 +29877,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 27.5,
+   "owned": 27.6,
    "bye": false
   },
   {
@@ -29904,7 +29905,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 25.7,
+   "owned": 25.8,
    "bye": false
   },
   {
@@ -29946,7 +29947,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 12.7,
+   "owned": 12.6,
    "bye": false
   },
   {
@@ -30044,7 +30045,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 31.1,
+   "owned": 31.0,
    "bye": true
   },
   {
@@ -30058,7 +30059,7 @@
    "projAvg": 8.14,
    "gp": 13,
    "projWeek": 8.16,
-   "owned": 30.2,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -43129,7 +43130,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "TEN",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 202.1,
      "avg": 15.55,
      "projAvg": 25.05,
@@ -44508,7 +44509,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 296.26,
      "avg": 22.79,
      "projAvg": 20.63,
@@ -44735,7 +44736,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 9.78,
