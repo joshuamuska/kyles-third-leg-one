@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-17T18:17+00:00",
+ "updated": "2026-12-17T19:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25967,14 +25967,35 @@
         "projLive": 15.15
        },
        {
+        "id": 4882093,
+        "name": "Bhayshul Tuten",
+        "pos": "RB",
+        "nfl": "JAX",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 15.15,
+        "status": "questionable",
+        "projLive": 15.15
+       },
+       {
         "id": 4702555,
         "name": "Jonah Coleman",
         "pos": "RB",
         "nfl": "DEN",
-        "slot": "RB",
+        "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 18.25,
         "projLive": 18.25
+       },
+       {
+        "id": 4685247,
+        "name": "Braelon Allen",
+        "pos": "RB",
+        "nfl": "NYJ",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 11.01,
+        "projLive": 11.01
        },
        {
         "id": 4571557,
@@ -25997,6 +26018,16 @@
         "projLive": 15.12
        },
        {
+        "id": 4036378,
+        "name": "Jordan Love",
+        "pos": "QB",
+        "nfl": "GB",
+        "slot": "QB",
+        "pts": 0,
+        "proj": 20.3,
+        "projLive": 20.3
+       },
+       {
         "id": 15847,
         "name": "Travis Kelce",
         "pos": "TE",
@@ -26007,27 +26038,6 @@
         "projLive": 11.58
        },
        {
-        "id": 3046779,
-        "name": "Jared Goff",
-        "pos": "QB",
-        "nfl": "DET",
-        "slot": "QB",
-        "pts": 0,
-        "proj": 15.02,
-        "projLive": 15.02
-       },
-       {
-        "id": 4869645,
-        "name": "Caleb Douglas",
-        "pos": "WR",
-        "nfl": "MIA",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 10.89,
-        "status": "questionable",
-        "projLive": 10.89
-       },
-       {
         "id": 4258173,
         "name": "Nico Collins",
         "pos": "WR",
@@ -26036,16 +26046,6 @@
         "pts": 0,
         "proj": 12.25,
         "projLive": 12.25
-       },
-       {
-        "id": 4361529,
-        "name": "Isiah Pacheco",
-        "pos": "RB",
-        "nfl": "DET",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 1.82,
-        "projLive": 1.82
        },
        {
         "id": -16027,
@@ -26071,17 +26071,6 @@
         "projLive": 0
        },
        {
-        "id": 4882093,
-        "name": "Bhayshul Tuten",
-        "pos": "RB",
-        "nfl": "JAX",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 15.15,
-        "status": "questionable",
-        "projLive": 15.15
-       },
-       {
         "id": 4696981,
         "name": "Cam Skattebo",
         "pos": "RB",
@@ -26092,24 +26081,14 @@
         "projLive": 9.93
        },
        {
-        "id": 4685247,
-        "name": "Braelon Allen",
-        "pos": "RB",
-        "nfl": "NYJ",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 11.01,
-        "projLive": 11.01
-       },
-       {
-        "id": 4036378,
-        "name": "Jordan Love",
+        "id": 3046779,
+        "name": "Jared Goff",
         "pos": "QB",
-        "nfl": "GB",
+        "nfl": "DET",
         "slot": "BE",
         "pts": 0,
-        "proj": 20.3,
-        "projLive": 20.3
+        "proj": 15.02,
+        "projLive": 15.02
        },
        {
         "id": 4427095,
@@ -26122,6 +26101,27 @@
         "projLive": 7.33
        },
        {
+        "id": 4869645,
+        "name": "Caleb Douglas",
+        "pos": "WR",
+        "nfl": "MIA",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 10.89,
+        "status": "questionable",
+        "projLive": 10.89
+       },
+       {
+        "id": 4361529,
+        "name": "Isiah Pacheco",
+        "pos": "RB",
+        "nfl": "DET",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 1.82,
+        "projLive": 1.82
+       },
+       {
         "id": 4038441,
         "name": "Justice Hill",
         "pos": "RB",
@@ -26132,7 +26132,7 @@
         "projLive": 8.14
        }
       ],
-      "projLive": 119.52
+      "projLive": 138.25
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28279,7 +28279,7 @@
      "id": 4882093,
      "name": "Bhayshul Tuten",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "JAX",
      "injury": "QUESTIONABLE",
      "pts": 169.7,
@@ -28305,7 +28305,7 @@
      "id": 4702555,
      "name": "Jonah Coleman",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "RB/WR/TE",
      "nfl": "DEN",
      "injury": null,
      "pts": 140.2,
@@ -28318,7 +28318,7 @@
      "id": 4685247,
      "name": "Braelon Allen",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "NYJ",
      "injury": null,
      "pts": 136.7,
@@ -28357,7 +28357,7 @@
      "id": 4036378,
      "name": "Jordan Love",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "GB",
      "injury": null,
      "pts": 257.48,
@@ -28383,7 +28383,7 @@
      "id": 3046779,
      "name": "Jared Goff",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 245.12,
@@ -28409,7 +28409,7 @@
      "id": 4869645,
      "name": "Caleb Douglas",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "MIA",
      "injury": "QUESTIONABLE",
      "pts": 107.0,
@@ -28435,7 +28435,7 @@
      "id": 4361529,
      "name": "Isiah Pacheco",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 8.7,
@@ -28952,7 +28952,7 @@
    "projAvg": 15.8,
    "gp": 5,
    "projWeek": 19.95,
-   "owned": 44.4,
+   "owned": 44.7,
    "bye": false
   },
   {
@@ -29050,7 +29050,7 @@
    "projAvg": 16.28,
    "gp": 9,
    "projWeek": 14.11,
-   "owned": 26.1,
+   "owned": 26.0,
    "bye": false
   },
   {
@@ -29078,7 +29078,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 19.3,
+   "owned": 19.2,
    "bye": true
   },
   {
@@ -29176,7 +29176,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 33.1,
+   "owned": 33.0,
    "bye": true
   },
   {
@@ -29470,21 +29470,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 24.1,
-   "bye": false
-  },
-  {
-   "id": 4723820,
-   "name": "Omar Cooper Jr.",
-   "pos": "WR",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 67.5,
-   "avg": 9.64,
-   "projAvg": 8.29,
-   "gp": 7,
-   "projWeek": 8.8,
-   "owned": 23.3,
+   "owned": 24.0,
    "bye": false
   },
   {
@@ -29498,6 +29484,20 @@
    "projAvg": 8.03,
    "gp": 12,
    "projWeek": 8.61,
+   "owned": 23.3,
+   "bye": false
+  },
+  {
+   "id": 4723820,
+   "name": "Omar Cooper Jr.",
+   "pos": "WR",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 67.5,
+   "avg": 9.64,
+   "projAvg": 8.29,
+   "gp": 7,
+   "projWeek": 8.8,
    "owned": 23.3,
    "bye": false
   },
@@ -29540,7 +29540,7 @@
    "projAvg": 8.83,
    "gp": 13,
    "projWeek": 9.19,
-   "owned": 15.6,
+   "owned": 15.8,
    "bye": false
   },
   {
@@ -29624,7 +29624,7 @@
    "projAvg": 6.61,
    "gp": 13,
    "projWeek": 6.87,
-   "owned": 32.3,
+   "owned": 32.2,
    "bye": false
   },
   {
@@ -29708,7 +29708,7 @@
    "projAvg": 6.9,
    "gp": 13,
    "projWeek": 8.34,
-   "owned": 12.3,
+   "owned": 12.4,
    "bye": false
   },
   {
@@ -29722,7 +29722,7 @@
    "projAvg": 6.38,
    "gp": 13,
    "projWeek": 6.51,
-   "owned": 8.9,
+   "owned": 9.0,
    "bye": false
   },
   {
@@ -29778,7 +29778,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 66.6,
+   "owned": 66.5,
    "bye": false
   },
   {
@@ -29792,7 +29792,7 @@
    "projAvg": 1.17,
    "gp": 13,
    "projWeek": 4.14,
-   "owned": 60.7,
+   "owned": 60.5,
    "bye": false
   },
   {
@@ -29806,7 +29806,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 54.0,
+   "owned": 53.9,
    "bye": false
   },
   {
@@ -29820,7 +29820,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 46.2,
+   "owned": 46.4,
    "bye": false
   },
   {
@@ -29862,7 +29862,7 @@
    "projAvg": 1.42,
    "gp": 13,
    "projWeek": 4.85,
-   "owned": 31.9,
+   "owned": 31.8,
    "bye": false
   },
   {
@@ -29876,7 +29876,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 27.1,
+   "owned": 27.3,
    "bye": false
   },
   {
@@ -29904,7 +29904,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 25.6,
+   "owned": 25.7,
    "bye": false
   },
   {
@@ -29918,7 +29918,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 18.3,
+   "owned": 18.2,
    "bye": false
   },
   {
@@ -29974,7 +29974,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 75.0,
+   "owned": 74.9,
    "bye": false
   },
   {
@@ -30156,7 +30156,7 @@
    "projAvg": 9.65,
    "gp": 2,
    "projWeek": 9.62,
-   "owned": 9.6,
+   "owned": 9.7,
    "bye": false
   },
   {
@@ -44207,7 +44207,7 @@
      "id": 4882093,
      "name": "Bhayshul Tuten",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "JAX",
      "injury": "QUESTIONABLE",
      "pts": 169.7,
@@ -44239,7 +44239,7 @@
      "id": 4702555,
      "name": "Jonah Coleman",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "RB/WR/TE",
      "nfl": "DEN",
      "injury": null,
      "pts": 140.2,
@@ -44253,7 +44253,7 @@
      "id": 4685247,
      "name": "Braelon Allen",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "NYJ",
      "injury": null,
      "pts": 136.7,
@@ -44295,7 +44295,7 @@
      "id": 4036378,
      "name": "Jordan Love",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "GB",
      "injury": null,
      "pts": 257.48,
@@ -44323,7 +44323,7 @@
      "id": 3046779,
      "name": "Jared Goff",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 245.12,
@@ -44351,7 +44351,7 @@
      "id": 4869645,
      "name": "Caleb Douglas",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "MIA",
      "injury": "QUESTIONABLE",
      "pts": 107.0,
@@ -44379,7 +44379,7 @@
      "id": 4361529,
      "name": "Isiah Pacheco",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "DET",
      "injury": null,
      "pts": 8.7,
