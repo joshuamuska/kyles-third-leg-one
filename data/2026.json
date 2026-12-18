@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T02:50+00:00",
+ "updated": "2026-12-18T03:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25098,7 +25098,7 @@
         "slot": "WR",
         "pts": 5.7,
         "proj": 14.32,
-        "projLive": 13.02
+        "projLive": 12.27
        },
        {
         "id": 4575131,
@@ -25215,7 +25215,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 149.81
+      "projLive": 149.77
      },
      "away": {
       "espnId": 1,
@@ -25261,7 +25261,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 12.92,
-        "projLive": 6.6
+        "projLive": 5.93
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 140.06
+      "projLive": 140.03
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25484,7 +25484,7 @@
         "slot": "RB",
         "pts": 24.0,
         "proj": 21.43,
-        "projLive": 34.95
+        "projLive": 33.84
        },
        {
         "id": -16005,
@@ -25571,7 +25571,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 164.87
+      "projLive": 164.82
      },
      "away": {
       "espnId": 5,
@@ -25597,7 +25597,7 @@
         "slot": "RB",
         "pts": 2.1,
         "proj": 11.61,
-        "projLive": 8.03
+        "projLive": 7.43
        },
        {
         "id": 4871023,
@@ -25751,10 +25751,10 @@
         "slot": "BE",
         "pts": 1.5,
         "proj": 7.53,
-        "projLive": 5.35
+        "projLive": 4.96
        }
       ],
-      "projLive": 132.25
+      "projLive": 132.22
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25837,7 +25837,7 @@
         "slot": "D/ST",
         "pts": 10.0,
         "proj": 8.85,
-        "projLive": 14.52
+        "projLive": 14.06
        },
        {
         "id": 4432577,
@@ -26328,7 +26328,7 @@
       "espnId": 7,
       "manager": "brad",
       "name": "Free Josh Jacobs",
-      "score": 8.3,
+      "score": 10.4,
       "starters": [
        {
         "id": 4432665,
@@ -26419,9 +26419,9 @@
         "pos": "WR",
         "nfl": "SF",
         "slot": "WR",
-        "pts": 8.3,
+        "pts": 10.4,
         "proj": 14.39,
-        "projLive": 15.65
+        "projLive": 17.01
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 1.91
+        "projLive": 1.72
        }
       ],
-      "projLive": 132.03
+      "projLive": 134.1
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27226,8 +27226,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 288.44,
-     "avg": 22.19,
+     "pts": 288.88,
+     "avg": 22.22,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99
@@ -28182,8 +28182,8 @@
      "slot": "WR",
      "nfl": "SF",
      "injury": null,
-     "pts": 138.3,
-     "avg": 12.57,
+     "pts": 140.4,
+     "avg": 12.76,
      "projAvg": 18.74,
      "gp": 11,
      "projWeek": 14.39
@@ -38874,7 +38874,7 @@
     "playerId": 16737,
     "pos": "WR",
     "nfl": "SF",
-    "pts": 138.3,
+    "pts": 140.4,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40622,7 +40622,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 3,
-    "total": 2254.86,
+    "total": 2256.96,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -42989,8 +42989,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 288.44,
-     "avg": 22.19,
+     "pts": 288.88,
+     "avg": 22.22,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99,
@@ -44099,8 +44099,8 @@
      "slot": "WR",
      "nfl": "SF",
      "injury": null,
-     "pts": 138.3,
-     "avg": 12.57,
+     "pts": 140.4,
+     "avg": 12.76,
      "projAvg": 18.74,
      "gp": 11,
      "projWeek": 14.39,
