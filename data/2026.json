@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T01:17+00:00",
+ "updated": "2026-12-18T01:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25098,7 +25098,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 14.32,
-        "projLive": 14.15
+        "projLive": 13.92
        },
        {
         "id": 4575131,
@@ -25215,7 +25215,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 151.27
+      "projLive": 150.82
      },
      "away": {
       "espnId": 1,
@@ -25261,7 +25261,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 12.92,
-        "projLive": 12.77
+        "projLive": 12.56
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 146.52
+      "projLive": 146.11
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25484,7 +25484,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 21.43,
-        "projLive": 21.18
+        "projLive": 20.83
        },
        {
         "id": -16005,
@@ -25571,13 +25571,13 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 151.58
+      "projLive": 150.91
      },
      "away": {
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 0,
+      "score": 1.8,
       "starters": [
        {
         "id": 3043078,
@@ -25595,9 +25595,9 @@
         "pos": "RB",
         "nfl": "LAC",
         "slot": "RB",
-        "pts": 0,
+        "pts": 1.8,
         "proj": 11.61,
-        "projLive": 11.47
+        "projLive": 13.08
        },
        {
         "id": 4871023,
@@ -25751,10 +25751,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.53,
-        "projLive": 7.44
+        "projLive": 7.32
        }
       ],
-      "projLive": 135.96
+      "projLive": 137.39
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25837,7 +25837,7 @@
         "slot": "D/ST",
         "pts": 10.0,
         "proj": 8.85,
-        "projLive": 18.75
+        "projLive": 18.6
        },
        {
         "id": 4432577,
@@ -25944,7 +25944,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 113.29
+      "projLive": 113.32
      },
      "away": {
       "espnId": 8,
@@ -26421,7 +26421,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 14.39,
-        "projLive": 14.22
+        "projLive": 13.98
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 3.7
+        "projLive": 3.63
        }
       ],
-      "projLive": 130.93
+      "projLive": 130.47
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27561,10 +27561,10 @@
      "slot": "RB",
      "nfl": "LAC",
      "injury": null,
-     "pts": 133.7,
-     "avg": 10.28,
+     "pts": 135.5,
+     "avg": 9.68,
      "projAvg": 11.41,
-     "gp": 13,
+     "gp": 14,
      "projWeek": 11.61
     },
     {
@@ -28999,10 +28999,10 @@
    "pos": "QB",
    "nfl": "LAC",
    "injury": null,
-   "pts": 156.88,
-   "avg": 13.07,
+   "pts": 157.64,
+   "avg": 12.13,
    "projAvg": 13.98,
-   "gp": 12,
+   "gp": 13,
    "projWeek": 14.16,
    "owned": 33.1,
    "bye": false
@@ -36448,7 +36448,7 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "nfl": "LAC",
-     "since": 135.74
+     "since": 136.5
     }
    ]
   },
@@ -38280,7 +38280,7 @@
     "playerId": 4685382,
     "pos": "RB",
     "nfl": "LAC",
-    "pts": 133.7,
+    "pts": 135.5,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -39324,7 +39324,7 @@
     "playerId": 4038941,
     "pos": "QB",
     "nfl": "LAC",
-    "pts": 156.88,
+    "pts": 157.64,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40622,7 +40622,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2249.2,
+    "total": 2251.0,
     "grade": "A-",
     "best": 109,
     "worst": 49,
@@ -40647,7 +40647,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2111.18,
+    "total": 2111.94,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -43371,10 +43371,10 @@
      "slot": "RB",
      "nfl": "LAC",
      "injury": null,
-     "pts": 133.7,
-     "avg": 10.28,
+     "pts": 135.5,
+     "avg": 9.68,
      "projAvg": 11.41,
-     "gp": 13,
+     "gp": 14,
      "projWeek": 11.61,
      "how": "draft",
      "round": 4,
