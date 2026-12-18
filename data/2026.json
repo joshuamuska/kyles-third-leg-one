@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T16:17+00:00",
+ "updated": "2026-12-18T17:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23481,7 +23481,7 @@
         "slot": "RB",
         "pts": 9.8,
         "proj": 20.28,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4373678,
@@ -27933,7 +27933,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "TB",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 238.4,
      "avg": 18.34,
      "projAvg": 19.76,
@@ -28924,7 +28924,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 69.7,
+   "owned": 69.8,
    "bye": false
   },
   {
@@ -28952,7 +28952,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 49.2,
+   "owned": 49.6,
    "bye": false
   },
   {
@@ -28966,7 +28966,7 @@
    "projAvg": 13.69,
    "gp": 10,
    "projWeek": 15.12,
-   "owned": 40.2,
+   "owned": 40.3,
    "bye": false
   },
   {
@@ -28994,7 +28994,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 37.5,
+   "owned": 37.7,
    "bye": false
   },
   {
@@ -29036,7 +29036,7 @@
    "projAvg": 16.1,
    "gp": 7,
    "projWeek": 16.48,
-   "owned": 28.7,
+   "owned": 28.8,
    "bye": false
   },
   {
@@ -29078,7 +29078,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 19.1,
+   "owned": 19.0,
    "bye": true
   },
   {
@@ -29092,7 +29092,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 15.4,
+   "owned": 15.5,
    "bye": false
   },
   {
@@ -29176,7 +29176,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 31.5,
+   "owned": 31.4,
    "bye": true
   },
   {
@@ -29474,20 +29474,6 @@
    "bye": false
   },
   {
-   "id": 4879194,
-   "name": "Josh Cameron",
-   "pos": "WR",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 80.6,
-   "avg": 6.2,
-   "projAvg": 5.64,
-   "gp": 13,
-   "projWeek": 5.44,
-   "owned": 23.1,
-   "bye": false
-  },
-  {
    "id": 4723820,
    "name": "Omar Cooper Jr.",
    "pos": "WR",
@@ -29498,6 +29484,20 @@
    "projAvg": 8.29,
    "gp": 7,
    "projWeek": 8.8,
+   "owned": 23.1,
+   "bye": false
+  },
+  {
+   "id": 4879194,
+   "name": "Josh Cameron",
+   "pos": "WR",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 80.6,
+   "avg": 6.2,
+   "projAvg": 5.64,
+   "gp": 13,
+   "projWeek": 5.44,
    "owned": 23.1,
    "bye": false
   },
@@ -29540,7 +29540,7 @@
    "projAvg": 8.83,
    "gp": 13,
    "projWeek": 9.19,
-   "owned": 16.8,
+   "owned": 16.9,
    "bye": false
   },
   {
@@ -29582,7 +29582,7 @@
    "projAvg": 4.61,
    "gp": 13,
    "projWeek": 4.49,
-   "owned": 44.5,
+   "owned": 44.4,
    "bye": false
   },
   {
@@ -29610,7 +29610,7 @@
    "projAvg": 7.82,
    "gp": 13,
    "projWeek": 7.62,
-   "owned": 41.0,
+   "owned": 41.1,
    "bye": false
   },
   {
@@ -29694,7 +29694,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 14.6,
+   "owned": 14.9,
    "bye": false
   },
   {
@@ -29750,7 +29750,7 @@
    "projAvg": 9.23,
    "gp": 13,
    "projWeek": 6.9,
-   "owned": 5.3,
+   "owned": 5.2,
    "bye": false
   },
   {
@@ -29764,7 +29764,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 70.8,
+   "owned": 70.9,
    "bye": false
   },
   {
@@ -29792,7 +29792,7 @@
    "projAvg": 1.16,
    "gp": 13,
    "projWeek": 4.1,
-   "owned": 57.2,
+   "owned": 57.1,
    "bye": false
   },
   {
@@ -29806,7 +29806,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 52.5,
+   "owned": 52.4,
    "bye": false
   },
   {
@@ -29820,7 +29820,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 48.8,
+   "owned": 48.9,
    "bye": false
   },
   {
@@ -29876,7 +29876,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 30.7,
+   "owned": 30.8,
    "bye": false
   },
   {
@@ -30016,7 +30016,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 44.3,
+   "owned": 44.4,
    "bye": false
   },
   {
@@ -43811,7 +43811,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "TB",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 238.4,
      "avg": 18.34,
      "projAvg": 19.76,
