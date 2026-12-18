@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T04:00+00:00",
+ "updated": "2026-12-18T04:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24879,7 +24879,7 @@
         "slot": "WR",
         "pts": 2.8,
         "proj": 14.42,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4427366,
@@ -25099,7 +25099,7 @@
         "slot": "WR",
         "pts": 9.5,
         "proj": 14.32,
-        "projLive": 11.67
+        "projLive": 10.94
        },
        {
         "id": 4575131,
@@ -25216,7 +25216,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 147.83
+      "projLive": 147.0
      },
      "away": {
       "espnId": 1,
@@ -25262,7 +25262,7 @@
         "slot": "WR",
         "pts": 3.2,
         "proj": 12.92,
-        "projLive": 5.16
+        "projLive": 4.5
        },
        {
         "id": 4701936,
@@ -25391,7 +25391,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 138.06
+      "projLive": 137.31
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25485,7 +25485,7 @@
         "slot": "RB",
         "pts": 28.2,
         "proj": 21.43,
-        "projLive": 31.45
+        "projLive": 30.36
        },
        {
         "id": -16005,
@@ -25572,7 +25572,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 160.43
+      "projLive": 159.19
      },
      "away": {
       "espnId": 5,
@@ -25598,7 +25598,7 @@
         "slot": "RB",
         "pts": 8.6,
         "proj": 11.61,
-        "projLive": 10.36
+        "projLive": 9.77
        },
        {
         "id": 4871023,
@@ -25752,10 +25752,10 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 7.53,
-        "projLive": 4.44
+        "projLive": 4.06
        }
       ],
-      "projLive": 134.07
+      "projLive": 133.4
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25768,7 +25768,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 13.0,
+      "score": 11.0,
       "starters": [
        {
         "id": 4428331,
@@ -25836,9 +25836,9 @@
         "pos": "D/ST",
         "nfl": "SF",
         "slot": "D/ST",
-        "pts": 13.0,
+        "pts": 11.0,
         "proj": 8.85,
-        "projLive": 14.34
+        "projLive": 11.89
        },
        {
         "id": 4432577,
@@ -25945,7 +25945,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 117.03
+      "projLive": 115.35
      },
      "away": {
       "espnId": 8,
@@ -26422,8 +26422,8 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "status": "questionable",
-        "projLive": 17.78
+        "status": "out",
+        "projLive": 17.05
        },
        {
         "id": 4427366,
@@ -26516,12 +26516,12 @@
         "pos": "RB",
         "nfl": "LAC",
         "slot": "BE",
-        "pts": 0,
+        "pts": 1.9,
         "proj": 3.74,
-        "projLive": 0.57
+        "projLive": 2.28
        }
       ],
-      "projLive": 133.53
+      "projLive": 132.14
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27441,8 +27441,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 128.0,
-     "avg": 9.14,
+     "pts": 126.0,
+     "avg": 9.0,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85
@@ -28183,7 +28183,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 18.74,
@@ -28236,8 +28236,8 @@
      "slot": "BE",
      "nfl": "LAC",
      "injury": null,
-     "pts": 53.9,
-     "avg": 4.15,
+     "pts": 55.8,
+     "avg": 4.29,
      "projAvg": 2.93,
      "gp": 13,
      "projWeek": 3.74
@@ -29001,8 +29001,8 @@
    "pos": "QB",
    "nfl": "LAC",
    "injury": null,
-   "pts": 171.04,
-   "avg": 13.16,
+   "pts": 172.72,
+   "avg": 13.29,
    "projAvg": 13.98,
    "gp": 13,
    "projWeek": 14.16,
@@ -29463,8 +29463,8 @@
    "pos": "WR",
    "nfl": "LAC",
    "injury": null,
-   "pts": 89.3,
-   "avg": 6.87,
+   "pts": 93.3,
+   "avg": 7.18,
    "projAvg": 8.03,
    "gp": 13,
    "projWeek": 8.6,
@@ -30051,8 +30051,8 @@
    "pos": "K",
    "nfl": "SF",
    "injury": null,
-   "pts": 92.0,
-   "avg": 6.57,
+   "pts": 95.0,
+   "avg": 6.79,
    "projAvg": 8.14,
    "gp": 14,
    "projWeek": 8.16,
@@ -33360,7 +33360,7 @@
      "name": "Eddy Pineiro",
      "pos": "K",
      "nfl": "SF",
-     "since": 51.0
+     "since": 54.0
     },
     {
      "player": 16339,
@@ -33537,7 +33537,7 @@
      "name": "49ers D/ST",
      "pos": "D/ST",
      "nfl": "SF",
-     "since": 79.0
+     "since": 77.0
     }
    ]
   },
@@ -34263,7 +34263,7 @@
      "name": "Keaton Mitchell",
      "pos": "RB",
      "nfl": "LAC",
-     "since": 16.8
+     "since": 18.7
     },
     {
      "player": 4373626,
@@ -36052,7 +36052,7 @@
      "name": "Quentin Johnston",
      "pos": "WR",
      "nfl": "LAC",
-     "since": 76.2
+     "since": 80.2
     },
     {
      "player": 4682745,
@@ -36450,7 +36450,7 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "nfl": "LAC",
-     "since": 149.9
+     "since": 151.58
     }
    ]
   },
@@ -36938,7 +36938,7 @@
      "name": "Keaton Mitchell",
      "pos": "RB",
      "nfl": "LAC",
-     "since": 53.9
+     "since": 55.8
     }
    ]
   },
@@ -37136,7 +37136,7 @@
      "name": "Keaton Mitchell",
      "pos": "RB",
      "nfl": "LAC",
-     "since": 53.9
+     "since": 55.8
     },
     {
      "player": 4697815,
@@ -39326,7 +39326,7 @@
     "playerId": 4038941,
     "pos": "QB",
     "nfl": "LAC",
-    "pts": 171.04,
+    "pts": 172.72,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -39380,7 +39380,7 @@
     "playerId": 4429025,
     "pos": "WR",
     "nfl": "LAC",
-    "pts": 89.3,
+    "pts": 93.3,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40612,7 +40612,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2333.84,
+    "total": 2337.84,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -40649,7 +40649,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2128.54,
+    "total": 2130.22,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -43236,8 +43236,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 128.0,
-     "avg": 9.14,
+     "pts": 126.0,
+     "avg": 9.0,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85,
@@ -44100,7 +44100,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 18.74,
@@ -44157,8 +44157,8 @@
      "slot": "BE",
      "nfl": "LAC",
      "injury": null,
-     "pts": 53.9,
-     "avg": 4.15,
+     "pts": 55.8,
+     "avg": 4.29,
      "projAvg": 2.93,
      "gp": 13,
      "projWeek": 3.74,
