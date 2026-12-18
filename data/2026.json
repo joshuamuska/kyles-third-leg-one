@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T21:17+00:00",
+ "updated": "2026-12-18T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23460,8 +23460,7 @@
         "nfl": "CLE",
         "slot": "TE",
         "pts": 16.5,
-        "proj": 11.14,
-        "status": "questionable"
+        "proj": 11.14
        },
        {
         "id": 3150744,
@@ -24809,8 +24808,7 @@
         "nfl": "LV",
         "slot": "RB/WR/TE",
         "pts": 8.5,
-        "proj": 15.71,
-        "status": "questionable"
+        "proj": 15.71
        },
        {
         "id": 4047365,
@@ -26330,7 +26328,6 @@
         "slot": "TE",
         "pts": 0,
         "proj": 13.42,
-        "status": "questionable",
         "projLive": 13.42
        },
        {
@@ -27854,7 +27851,7 @@
      "pos": "TE",
      "slot": "RB/WR/TE",
      "nfl": "CLE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 156.9,
      "avg": 12.07,
      "projAvg": 15.96,
@@ -28002,7 +27999,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "LV",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 158.3,
      "avg": 17.59,
      "projAvg": 19.24,
@@ -28952,7 +28949,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 50.3,
+   "owned": 50.4,
    "bye": false
   },
   {
@@ -29162,7 +29159,7 @@
    "projAvg": 7.04,
    "gp": 10,
    "projWeek": 7.6,
-   "owned": 29.5,
+   "owned": 29.6,
    "bye": false
   },
   {
@@ -29176,7 +29173,7 @@
    "projAvg": 11.2,
    "gp": 13,
    "projWeek": 8.73,
-   "owned": 26.8,
+   "owned": 26.7,
    "bye": false
   },
   {
@@ -29372,7 +29369,7 @@
    "projAvg": 9.18,
    "gp": 13,
    "projWeek": 8.35,
-   "owned": 33.9,
+   "owned": 33.8,
    "bye": false
   },
   {
@@ -29484,7 +29481,7 @@
    "projAvg": 8.29,
    "gp": 7,
    "projWeek": 8.8,
-   "owned": 23.1,
+   "owned": 23.0,
    "bye": false
   },
   {
@@ -29666,7 +29663,7 @@
    "projAvg": 6.47,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 19.9,
+   "owned": 19.8,
    "bye": false
   },
   {
@@ -29680,7 +29677,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 15.8,
+   "owned": 16.0,
    "bye": false
   },
   {
@@ -29730,7 +29727,7 @@
    "name": "Greg Dulcich",
    "pos": "TE",
    "nfl": "MIA",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 85.4,
    "avg": 6.57,
    "projAvg": 9.23,
@@ -29862,7 +29859,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.53,
-   "owned": 31.0,
+   "owned": 31.1,
    "bye": false
   },
   {
@@ -29946,7 +29943,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 10.9,
+   "owned": 10.8,
    "bye": false
   },
   {
@@ -43812,7 +43809,7 @@
      "pos": "TE",
      "slot": "RB/WR/TE",
      "nfl": "CLE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 156.9,
      "avg": 12.07,
      "projAvg": 15.96,
@@ -43973,7 +43970,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "LV",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 158.3,
      "avg": 17.59,
      "projAvg": 19.24,
