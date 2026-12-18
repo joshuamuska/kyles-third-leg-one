@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T03:17+00:00",
+ "updated": "2026-12-18T03:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25098,7 +25098,7 @@
         "slot": "WR",
         "pts": 5.7,
         "proj": 14.32,
-        "projLive": 11.03
+        "projLive": 10.82
        },
        {
         "id": 4575131,
@@ -25215,13 +25215,13 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 148.16
+      "projLive": 147.77
      },
      "away": {
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 1.0,
+      "score": 3.2,
       "starters": [
        {
         "id": 4241389,
@@ -25259,9 +25259,9 @@
         "pos": "WR",
         "nfl": "LAC",
         "slot": "WR",
-        "pts": 1.0,
+        "pts": 3.2,
         "proj": 12.92,
-        "projLive": 5.81
+        "projLive": 7.82
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 139.57
+      "projLive": 141.43
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25484,7 +25484,7 @@
         "slot": "RB",
         "pts": 24.2,
         "proj": 21.43,
-        "projLive": 32.18
+        "projLive": 31.86
        },
        {
         "id": -16005,
@@ -25571,13 +25571,13 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 162.6
+      "projLive": 162.03
      },
      "away": {
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 2.1,
+      "score": 3.5,
       "starters": [
        {
         "id": 3043078,
@@ -25595,9 +25595,9 @@
         "pos": "RB",
         "nfl": "LAC",
         "slot": "RB",
-        "pts": 2.1,
+        "pts": 3.5,
         "proj": 11.61,
-        "projLive": 6.42
+        "projLive": 7.65
        },
        {
         "id": 4871023,
@@ -25751,10 +25751,10 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 7.53,
-        "projLive": 6.1
+        "projLive": 5.99
        }
       ],
-      "projLive": 130.91
+      "projLive": 132.0
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25767,7 +25767,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 12.0,
+      "score": 11.0,
       "starters": [
        {
         "id": 4428331,
@@ -25835,9 +25835,9 @@
         "pos": "D/ST",
         "nfl": "SF",
         "slot": "D/ST",
-        "pts": 12.0,
+        "pts": 11.0,
         "proj": 8.85,
-        "projLive": 15.3
+        "projLive": 14.16
        },
        {
         "id": 4432577,
@@ -25944,7 +25944,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 115.22
+      "projLive": 114.67
      },
      "away": {
       "espnId": 8,
@@ -26421,7 +26421,7 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "projLive": 20.96
+        "projLive": 20.74
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 1.39
+        "projLive": 1.34
        }
       ],
-      "projLive": 137.68
+      "projLive": 137.29
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26644,8 +26644,8 @@
      "slot": "WR",
      "nfl": "LAC",
      "injury": null,
-     "pts": 114.3,
-     "avg": 10.39,
+     "pts": 116.5,
+     "avg": 10.59,
      "projAvg": 12.63,
      "gp": 11,
      "projWeek": 12.92
@@ -27439,8 +27439,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 127.0,
-     "avg": 9.07,
+     "pts": 126.0,
+     "avg": 9.0,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85
@@ -27561,8 +27561,8 @@
      "slot": "RB",
      "nfl": "LAC",
      "injury": null,
-     "pts": 135.8,
-     "avg": 9.7,
+     "pts": 137.2,
+     "avg": 9.8,
      "projAvg": 11.41,
      "gp": 14,
      "projWeek": 11.61
@@ -28999,8 +28999,8 @@
    "pos": "QB",
    "nfl": "LAC",
    "injury": null,
-   "pts": 167.68,
-   "avg": 12.9,
+   "pts": 168.32,
+   "avg": 12.95,
    "projAvg": 13.98,
    "gp": 13,
    "projWeek": 14.16,
@@ -33535,7 +33535,7 @@
      "name": "49ers D/ST",
      "pos": "D/ST",
      "nfl": "SF",
-     "since": 78.0
+     "since": 77.0
     }
    ]
   },
@@ -36448,7 +36448,7 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "nfl": "LAC",
-     "since": 146.54
+     "since": 147.18
     }
    ]
   },
@@ -38280,7 +38280,7 @@
     "playerId": 4685382,
     "pos": "RB",
     "nfl": "LAC",
-    "pts": 135.8,
+    "pts": 137.2,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -39324,7 +39324,7 @@
     "playerId": 4038941,
     "pos": "QB",
     "nfl": "LAC",
-    "pts": 167.68,
+    "pts": 168.32,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40634,7 +40634,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 4,
-    "total": 2251.3,
+    "total": 2252.7,
     "grade": "A-",
     "best": 109,
     "worst": 49,
@@ -40647,7 +40647,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2125.18,
+    "total": 2125.82,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -42295,8 +42295,8 @@
      "slot": "WR",
      "nfl": "LAC",
      "injury": null,
-     "pts": 114.3,
-     "avg": 10.39,
+     "pts": 116.5,
+     "avg": 10.59,
      "projAvg": 12.63,
      "gp": 11,
      "projWeek": 12.92,
@@ -43234,8 +43234,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 127.0,
-     "avg": 9.07,
+     "pts": 126.0,
+     "avg": 9.0,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85,
@@ -43371,8 +43371,8 @@
      "slot": "RB",
      "nfl": "LAC",
      "injury": null,
-     "pts": 135.8,
-     "avg": 9.7,
+     "pts": 137.2,
+     "avg": 9.8,
      "projAvg": 11.41,
      "gp": 14,
      "projWeek": 11.61,
