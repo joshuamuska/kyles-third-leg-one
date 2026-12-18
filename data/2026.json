@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T03:10+00:00",
+ "updated": "2026-12-18T03:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25098,7 +25098,7 @@
         "slot": "WR",
         "pts": 5.7,
         "proj": 14.32,
-        "projLive": 11.54
+        "projLive": 11.03
        },
        {
         "id": 4575131,
@@ -25215,7 +25215,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 148.72
+      "projLive": 148.16
      },
      "away": {
       "espnId": 1,
@@ -25261,7 +25261,7 @@
         "slot": "WR",
         "pts": 1.0,
         "proj": 12.92,
-        "projLive": 6.27
+        "projLive": 5.81
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 140.09
+      "projLive": 139.57
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25484,7 +25484,7 @@
         "slot": "RB",
         "pts": 24.2,
         "proj": 21.43,
-        "projLive": 32.94
+        "projLive": 32.18
        },
        {
         "id": -16005,
@@ -25571,7 +25571,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 163.45
+      "projLive": 162.6
      },
      "away": {
       "espnId": 5,
@@ -25597,7 +25597,7 @@
         "slot": "RB",
         "pts": 2.1,
         "proj": 11.61,
-        "projLive": 6.84
+        "projLive": 6.42
        },
        {
         "id": 4871023,
@@ -25749,12 +25749,12 @@
         "pos": "WR",
         "nfl": "SF",
         "slot": "BE",
-        "pts": 3.1,
+        "pts": 3.3,
         "proj": 7.53,
-        "projLive": 6.17
+        "projLive": 6.1
        }
       ],
-      "projLive": 131.37
+      "projLive": 130.91
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25837,7 +25837,7 @@
         "slot": "D/ST",
         "pts": 12.0,
         "proj": 8.85,
-        "projLive": 15.61
+        "projLive": 15.3
        },
        {
         "id": 4432577,
@@ -25944,7 +25944,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 115.1
+      "projLive": 115.22
      },
      "away": {
       "espnId": 8,
@@ -26421,7 +26421,7 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "projLive": 21.47
+        "projLive": 20.96
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 1.53
+        "projLive": 1.39
        }
       ],
-      "projLive": 138.25
+      "projLive": 137.68
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27226,8 +27226,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 296.04,
-     "avg": 22.77,
+     "pts": 294.12,
+     "avg": 22.62,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99
@@ -27743,8 +27743,8 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 134.2,
-     "avg": 9.59,
+     "pts": 134.4,
+     "avg": 9.6,
      "projAvg": 7.33,
      "gp": 14,
      "projWeek": 7.53
@@ -28999,8 +28999,8 @@
    "pos": "QB",
    "nfl": "LAC",
    "injury": null,
-   "pts": 167.04,
-   "avg": 12.85,
+   "pts": 167.68,
+   "avg": 12.9,
    "projAvg": 13.98,
    "gp": 13,
    "projWeek": 14.16,
@@ -29937,8 +29937,8 @@
    "pos": "D/ST",
    "nfl": "LAC",
    "injury": null,
-   "pts": 52.0,
-   "avg": 3.71,
+   "pts": 55.0,
+   "avg": 3.93,
    "projAvg": 0.95,
    "gp": 14,
    "projWeek": 2.52,
@@ -30938,7 +30938,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "nfl": "SF",
-     "since": 31.9
+     "since": 32.1
     },
     {
      "player": 5081335,
@@ -33581,7 +33581,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "nfl": "SF",
-     "since": 59.7
+     "since": 59.9
     },
     {
      "player": 15847,
@@ -34886,7 +34886,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "nfl": "SF",
-     "since": 82.0
+     "since": 82.2
     }
    ]
   },
@@ -35433,7 +35433,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "nfl": "SF",
-     "since": 91.5
+     "since": 91.7
     },
     {
      "player": 4431545,
@@ -36448,7 +36448,7 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "nfl": "LAC",
-     "since": 145.9
+     "since": 146.54
     }
    ]
   },
@@ -36733,7 +36733,7 @@
      "name": "Chargers D/ST",
      "pos": "D/ST",
      "nfl": "LAC",
-     "since": 52.0
+     "since": 55.0
     }
    ]
   },
@@ -38262,7 +38262,7 @@
     "playerId": 4612826,
     "pos": "WR",
     "nfl": "LAC",
-    "pts": 114.3,
+    "pts": 116.5,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -39324,7 +39324,7 @@
     "playerId": 4038941,
     "pos": "QB",
     "nfl": "LAC",
-    "pts": 167.04,
+    "pts": 167.68,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40647,7 +40647,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2122.34,
+    "total": 2125.18,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -42989,8 +42989,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 296.04,
-     "avg": 22.77,
+     "pts": 294.12,
+     "avg": 22.62,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99,
@@ -43589,8 +43589,8 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 134.2,
-     "avg": 9.59,
+     "pts": 134.4,
+     "avg": 9.6,
      "projAvg": 7.33,
      "gp": 14,
      "projWeek": 7.53,
