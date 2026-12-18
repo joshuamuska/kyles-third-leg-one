@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T04:20+00:00",
+ "updated": "2026-12-18T04:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24879,7 +24879,7 @@
         "slot": "WR",
         "pts": 2.8,
         "proj": 14.42,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4427366,
@@ -25099,7 +25099,7 @@
         "slot": "WR",
         "pts": 9.5,
         "proj": 14.32,
-        "projLive": 10.21
+        "projLive": 9.5
        },
        {
         "id": 4575131,
@@ -25216,7 +25216,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 146.8
+      "projLive": 146.44
      },
      "away": {
       "espnId": 1,
@@ -25262,7 +25262,7 @@
         "slot": "WR",
         "pts": 4.3,
         "proj": 12.92,
-        "projLive": 4.94
+        "projLive": 4.3
        },
        {
         "id": 4701936,
@@ -25391,7 +25391,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 138.22
+      "projLive": 137.9
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25485,7 +25485,7 @@
         "slot": "RB",
         "pts": 28.2,
         "proj": 21.43,
-        "projLive": 29.26
+        "projLive": 28.2
        },
        {
         "id": -16005,
@@ -25572,7 +25572,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 158.89
+      "projLive": 158.36
      },
      "away": {
       "espnId": 5,
@@ -25598,7 +25598,7 @@
         "slot": "RB",
         "pts": 8.6,
         "proj": 11.61,
-        "projLive": 9.17
+        "projLive": 8.6
        },
        {
         "id": 4871023,
@@ -25752,10 +25752,10 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 7.53,
-        "projLive": 3.67
+        "projLive": 3.3
        }
       ],
-      "projLive": 133.23
+      "projLive": 132.94
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25768,7 +25768,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 9.0,
+      "score": 8.0,
       "starters": [
        {
         "id": 4428331,
@@ -25836,9 +25836,9 @@
         "pos": "D/ST",
         "nfl": "SF",
         "slot": "D/ST",
-        "pts": 9.0,
+        "pts": 8.0,
         "proj": 8.85,
-        "projLive": 9.44
+        "projLive": 8.0
        },
        {
         "id": 4432577,
@@ -25945,7 +25945,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 113.43
+      "projLive": 112.43
      },
      "away": {
       "espnId": 8,
@@ -26422,8 +26422,8 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "status": "out",
-        "projLive": 16.31
+        "status": "questionable",
+        "projLive": 15.6
        },
        {
         "id": 4427366,
@@ -26518,7 +26518,7 @@
         "slot": "BE",
         "pts": 1.9,
         "proj": 3.74,
-        "projLive": 2.08
+        "projLive": 1.9
        }
       ],
       "projLive": 132.14
@@ -27441,8 +27441,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 124.0,
-     "avg": 8.86,
+     "pts": 123.0,
+     "avg": 8.79,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85
@@ -28183,7 +28183,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 18.74,
@@ -28950,7 +28950,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 48.3,
+   "owned": 48.5,
    "bye": false
   },
   {
@@ -28978,7 +28978,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 38.1,
+   "owned": 38.0,
    "bye": false
   },
   {
@@ -29234,20 +29234,6 @@
    "bye": false
   },
   {
-   "id": 4040761,
-   "name": "Devin Singletary",
-   "pos": "RB",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 57.1,
-   "avg": 5.71,
-   "projAvg": 0,
-   "gp": 10,
-   "projWeek": 0,
-   "owned": 20.0,
-   "bye": true
-  },
-  {
    "id": 4429023,
    "name": "MarShawn Lloyd",
    "pos": "RB",
@@ -29259,6 +29245,20 @@
    "gp": 10,
    "projWeek": 0,
    "owned": 20.0,
+   "bye": true
+  },
+  {
+   "id": 4040761,
+   "name": "Devin Singletary",
+   "pos": "RB",
+   "nfl": "NYG",
+   "injury": null,
+   "pts": 57.1,
+   "avg": 5.71,
+   "projAvg": 0,
+   "gp": 10,
+   "projWeek": 0,
+   "owned": 19.9,
    "bye": true
   },
   {
@@ -29398,7 +29398,7 @@
    "projAvg": 4.93,
    "gp": 13,
    "projWeek": 4.67,
-   "owned": 30.7,
+   "owned": 30.6,
    "bye": false
   },
   {
@@ -29524,7 +29524,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 0,
-   "owned": 22.0,
+   "owned": 21.9,
    "bye": false
   },
   {
@@ -29580,7 +29580,7 @@
    "projAvg": 4.61,
    "gp": 13,
    "projWeek": 4.49,
-   "owned": 44.6,
+   "owned": 44.5,
    "bye": false
   },
   {
@@ -29682,20 +29682,6 @@
    "bye": false
   },
   {
-   "id": 2573401,
-   "name": "Tyler Higbee",
-   "pos": "TE",
-   "nfl": "LAR",
-   "injury": null,
-   "pts": 83.8,
-   "avg": 6.45,
-   "projAvg": 6.9,
-   "gp": 13,
-   "projWeek": 8.34,
-   "owned": 13.1,
-   "bye": false
-  },
-  {
    "id": 4372780,
    "name": "Tommy Tremble",
    "pos": "TE",
@@ -29706,7 +29692,21 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 13.0,
+   "owned": 13.4,
+   "bye": false
+  },
+  {
+   "id": 2573401,
+   "name": "Tyler Higbee",
+   "pos": "TE",
+   "nfl": "LAR",
+   "injury": null,
+   "pts": 83.8,
+   "avg": 6.45,
+   "projAvg": 6.9,
+   "gp": 13,
+   "projWeek": 8.34,
+   "owned": 13.2,
    "bye": false
   },
   {
@@ -29776,7 +29776,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.41,
-   "owned": 65.8,
+   "owned": 65.7,
    "bye": false
   },
   {
@@ -29790,7 +29790,7 @@
    "projAvg": 1.16,
    "gp": 13,
    "projWeek": 4.1,
-   "owned": 57.8,
+   "owned": 57.7,
    "bye": false
   },
   {
@@ -29804,7 +29804,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.29,
-   "owned": 52.8,
+   "owned": 52.7,
    "bye": false
   },
   {
@@ -29818,7 +29818,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 48.3,
+   "owned": 48.4,
    "bye": false
   },
   {
@@ -29832,7 +29832,7 @@
    "projAvg": 1.48,
    "gp": 13,
    "projWeek": 6.0,
-   "owned": 44.1,
+   "owned": 44.0,
    "bye": false
   },
   {
@@ -29874,7 +29874,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 30.1,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -29902,7 +29902,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 26.7,
+   "owned": 26.8,
    "bye": false
   },
   {
@@ -29916,7 +29916,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 16.9,
+   "owned": 16.8,
    "bye": false
   },
   {
@@ -29939,8 +29939,8 @@
    "pos": "D/ST",
    "nfl": "LAC",
    "injury": null,
-   "pts": 53.0,
-   "avg": 3.79,
+   "pts": 61.0,
+   "avg": 4.36,
    "projAvg": 0.95,
    "gp": 14,
    "projWeek": 2.52,
@@ -29958,7 +29958,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 11.4,
+   "owned": 11.3,
    "bye": false
   },
   {
@@ -29972,7 +29972,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 74.1,
+   "owned": 74.0,
    "bye": false
   },
   {
@@ -30014,7 +30014,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 44.0,
+   "owned": 44.1,
    "bye": false
   },
   {
@@ -30051,8 +30051,8 @@
    "pos": "K",
    "nfl": "SF",
    "injury": null,
-   "pts": 95.0,
-   "avg": 6.79,
+   "pts": 94.0,
+   "avg": 6.71,
    "projAvg": 8.14,
    "gp": 14,
    "projWeek": 8.16,
@@ -33360,7 +33360,7 @@
      "name": "Eddy Pineiro",
      "pos": "K",
      "nfl": "SF",
-     "since": 54.0
+     "since": 53.0
     },
     {
      "player": 16339,
@@ -33537,7 +33537,7 @@
      "name": "49ers D/ST",
      "pos": "D/ST",
      "nfl": "SF",
-     "since": 75.0
+     "since": 74.0
     }
    ]
   },
@@ -36735,7 +36735,7 @@
      "name": "Chargers D/ST",
      "pos": "D/ST",
      "nfl": "LAC",
-     "since": 53.0
+     "since": 61.0
     }
    ]
   },
@@ -43236,8 +43236,8 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 124.0,
-     "avg": 8.86,
+     "pts": 123.0,
+     "avg": 8.79,
      "projAvg": 1.95,
      "gp": 14,
      "projWeek": 8.85,
@@ -44100,7 +44100,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "SF",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 18.74,
