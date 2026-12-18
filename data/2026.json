@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T20:17+00:00",
+ "updated": "2026-12-18T21:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23320,7 +23320,7 @@
         "slot": "RB/WR/TE",
         "pts": 6.4,
         "proj": 16.78,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": -16005,
@@ -23697,7 +23697,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4685512,
@@ -23854,7 +23854,7 @@
         "slot": "RB",
         "pts": 8.7,
         "proj": 10.4,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": -16027,
@@ -23884,8 +23884,7 @@
         "nfl": "JAX",
         "slot": "BE",
         "pts": 13.9,
-        "proj": 12.32,
-        "status": "questionable"
+        "proj": 12.32
        },
        {
         "id": 4696981,
@@ -24820,8 +24819,7 @@
         "nfl": "GB",
         "slot": "RB",
         "pts": 18.1,
-        "proj": 15.57,
-        "status": "questionable"
+        "proj": 15.57
        },
        {
         "id": 4429615,
@@ -24830,8 +24828,7 @@
         "nfl": "BAL",
         "slot": "WR",
         "pts": 18.8,
-        "proj": 14.02,
-        "status": "questionable"
+        "proj": 14.02
        },
        {
         "id": 3915416,
@@ -24934,8 +24931,7 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 6.0,
-        "proj": 8.71,
-        "status": "questionable"
+        "proj": 8.71
        },
        {
         "id": 4689114,
@@ -25546,7 +25542,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "projLive": 0
        },
        {
@@ -25967,7 +25963,6 @@
         "slot": "RB",
         "pts": 0,
         "proj": 14.7,
-        "status": "questionable",
         "projLive": 14.7
        },
        {
@@ -26112,7 +26107,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 4.36,
-        "status": "questionable",
+        "status": "out",
         "projLive": 4.36
        },
        {
@@ -26346,7 +26341,6 @@
         "slot": "RB",
         "pts": 0,
         "proj": 17.71,
-        "status": "questionable",
         "projLive": 17.71
        },
        {
@@ -26357,7 +26351,6 @@
         "slot": "WR",
         "pts": 0,
         "proj": 13.95,
-        "status": "questionable",
         "projLive": 13.95
        },
        {
@@ -26461,7 +26454,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.23,
-        "status": "questionable",
         "projLive": 6.23
        },
        {
@@ -27054,7 +27046,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 352.9,
      "avg": 29.41,
      "projAvg": 32.97,
@@ -27766,19 +27758,6 @@
      "projWeek": 15.39
     },
     {
-     "id": 4047646,
-     "name": "A.J. Brown",
-     "pos": "WR",
-     "slot": "IR",
-     "nfl": "NE",
-     "injury": "INJURY_RESERVE",
-     "pts": 23.8,
-     "avg": 5.95,
-     "projAvg": 0,
-     "gp": 4,
-     "projWeek": 0.0
-    },
-    {
      "id": 4430878,
      "name": "Jaxon Smith-Njigba",
      "pos": "WR",
@@ -27821,7 +27800,7 @@
      "id": 4360310,
      "name": "Trevor Lawrence",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "JAX",
      "injury": "OUT",
      "pts": 220.88,
@@ -27925,7 +27904,7 @@
      "id": 4596448,
      "name": "Bucky Irving",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "IR",
      "nfl": "TB",
      "injury": "OUT",
      "pts": 238.4,
@@ -27987,17 +27966,30 @@
      "projWeek": 14.25
     },
     {
-     "id": 4688380,
-     "name": "Cam Ward",
-     "pos": "QB",
-     "slot": "QB",
-     "nfl": "TEN",
+     "id": 4568024,
+     "name": "Josh Williams",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "TB",
      "injury": null,
-     "pts": 213.94,
-     "avg": 16.46,
-     "projAvg": 17.57,
-     "gp": 13,
-     "projWeek": 18.09
+     "pts": 7.7,
+     "avg": 1.28,
+     "projAvg": 3.06,
+     "gp": 6,
+     "projWeek": 6.58
+    },
+    {
+     "id": 4241985,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "JAX",
+     "injury": null,
+     "pts": 73.2,
+     "avg": 6.65,
+     "projAvg": 5.24,
+     "gp": 11,
+     "projWeek": 4.75
     }
    ]
   },
@@ -28023,7 +28015,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 72.6,
      "avg": 14.52,
      "projAvg": 22.31,
@@ -28036,7 +28028,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "BAL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 196.1,
      "avg": 16.34,
      "projAvg": 19.14,
@@ -28114,7 +28106,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 59.7,
      "avg": 8.53,
      "projAvg": 9.17,
@@ -28275,7 +28267,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "JAX",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 169.7,
      "avg": 15.43,
      "projAvg": 21.67,
@@ -28431,7 +28423,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 3.59,
@@ -28618,7 +28610,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 50.3,
      "avg": 3.87,
      "projAvg": 2.84,
@@ -28922,6 +28914,20 @@
    "bye": false
   },
   {
+   "id": 4688380,
+   "name": "Cam Ward",
+   "pos": "QB",
+   "nfl": "TEN",
+   "injury": null,
+   "pts": 213.94,
+   "avg": 16.46,
+   "projAvg": 17.57,
+   "gp": 13,
+   "projWeek": 18.09,
+   "owned": 60.3,
+   "bye": false
+  },
+  {
    "id": 4431452,
    "name": "Drake Maye",
    "pos": "QB",
@@ -28946,7 +28952,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 50.1,
+   "owned": 50.3,
    "bye": false
   },
   {
@@ -28988,7 +28994,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 37.7,
+   "owned": 37.6,
    "bye": false
   },
   {
@@ -29086,7 +29092,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 15.6,
+   "owned": 15.7,
    "bye": false
   },
   {
@@ -29101,34 +29107,6 @@
    "gp": 12,
    "projWeek": 10.43,
    "owned": 8.8,
-   "bye": false
-  },
-  {
-   "id": 3122840,
-   "name": "Deshaun Watson",
-   "pos": "QB",
-   "nfl": "CLE",
-   "injury": "INJURY_RESERVE",
-   "pts": 156.72,
-   "avg": 15.67,
-   "projAvg": 0,
-   "gp": 10,
-   "projWeek": 0,
-   "owned": 8.6,
-   "bye": false
-  },
-  {
-   "id": 4241985,
-   "name": "J.K. Dobbins",
-   "pos": "RB",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 73.2,
-   "avg": 6.65,
-   "projAvg": 5.24,
-   "gp": 11,
-   "projWeek": 4.75,
-   "owned": 44.3,
    "bye": false
   },
   {
@@ -29156,7 +29134,7 @@
    "projAvg": 3.23,
    "gp": 12,
    "projWeek": 3.56,
-   "owned": 39.1,
+   "owned": 39.0,
    "bye": false
   },
   {
@@ -29170,7 +29148,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 31.3,
+   "owned": 31.2,
    "bye": true
   },
   {
@@ -29328,6 +29306,34 @@
    "bye": false
   },
   {
+   "id": 2576336,
+   "name": "Ameer Abdullah",
+   "pos": "RB",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 28.4,
+   "avg": 2.18,
+   "projAvg": 0.03,
+   "gp": 13,
+   "projWeek": 0.03,
+   "owned": 6.9,
+   "bye": false
+  },
+  {
+   "id": 4047646,
+   "name": "A.J. Brown",
+   "pos": "WR",
+   "nfl": "NE",
+   "injury": "INJURY_RESERVE",
+   "pts": 23.8,
+   "avg": 5.95,
+   "projAvg": 0,
+   "gp": 4,
+   "projWeek": 0,
+   "owned": 61.4,
+   "bye": false
+  },
+  {
    "id": 4683062,
    "name": "Xavier Worthy",
    "pos": "WR",
@@ -29444,7 +29450,7 @@
    "name": "Xavier Hutchinson",
    "pos": "WR",
    "nfl": "HOU",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 116.5,
    "avg": 8.96,
    "projAvg": 11.97,
@@ -29492,7 +29498,7 @@
    "projAvg": 5.51,
    "gp": 13,
    "projWeek": 4.93,
-   "owned": 23.0,
+   "owned": 22.9,
    "bye": false
   },
   {
@@ -29524,20 +29530,6 @@
    "bye": false
   },
   {
-   "id": 5220680,
-   "name": "Ted Hurst III",
-   "pos": "WR",
-   "nfl": "TB",
-   "injury": null,
-   "pts": 95.2,
-   "avg": 7.32,
-   "projAvg": 8.83,
-   "gp": 13,
-   "projWeek": 9.19,
-   "owned": 17.0,
-   "bye": false
-  },
-  {
    "id": 4360635,
    "name": "Chig Okonkwo",
    "pos": "TE",
@@ -29548,7 +29540,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 59.2,
+   "owned": 59.1,
    "bye": false
   },
   {
@@ -29688,7 +29680,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 15.6,
+   "owned": 15.8,
    "bye": false
   },
   {
@@ -29786,7 +29778,7 @@
    "projAvg": 1.16,
    "gp": 13,
    "projWeek": 4.1,
-   "owned": 56.9,
+   "owned": 56.8,
    "bye": false
   },
   {
@@ -29800,7 +29792,7 @@
    "projAvg": 1.38,
    "gp": 13,
    "projWeek": 5.2,
-   "owned": 52.4,
+   "owned": 52.3,
    "bye": false
   },
   {
@@ -30038,7 +30030,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 30.5,
+   "owned": 30.4,
    "bye": true
   },
   {
@@ -30169,6 +30161,95 @@
   }
  ],
  "transactions": [
+  {
+   "id": "e7585be9-16e6-466c-b1d7-6c0a1058cb30",
+   "date": 1797627012247,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4241985,
+     "action": "add",
+     "team": 6,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "nfl": "JAX"
+    },
+    {
+     "player": 4887558,
+     "action": "drop",
+     "team": 6,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "nfl": "SEA",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "2218c162-2d25-4995-b424-22a2dc846c9f",
+   "date": 1797626271468,
+   "types": [
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4887558,
+     "action": "add",
+     "team": 6,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "nfl": "SEA"
+    }
+   ]
+  },
+  {
+   "id": "49287a7e-32ae-4d65-88a9-56d0622980e7",
+   "date": 1797626244319,
+   "types": [
+    "drop"
+   ],
+   "moves": [
+    {
+     "player": 4047646,
+     "action": "drop",
+     "team": 6,
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "nfl": "NE",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "2eeea860-3678-4740-bc09-6261b56a9ffc",
+   "date": 1797626229977,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4688380,
+     "action": "drop",
+     "team": 6,
+     "name": "Cam Ward",
+     "pos": "QB",
+     "nfl": "TEN",
+     "since": 0.0
+    },
+    {
+     "player": 4568024,
+     "action": "add",
+     "team": 6,
+     "name": "Josh Williams",
+     "pos": "RB",
+     "nfl": "TB"
+    }
+   ]
+  },
   {
    "id": "832c8be4-722d-4f67-acbd-93b320542d38",
    "date": 1797456767450,
@@ -38207,7 +38288,7 @@
     "pos": "WR",
     "nfl": "NE",
     "pts": 23.8,
-    "kept": true,
+    "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 11,
@@ -42778,7 +42859,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 352.9,
      "avg": 29.41,
      "projAvg": 32.97,
@@ -43616,22 +43697,6 @@
      "pick": 3
     },
     {
-     "id": 4047646,
-     "name": "A.J. Brown",
-     "pos": "WR",
-     "slot": "IR",
-     "nfl": "NE",
-     "injury": "INJURY_RESERVE",
-     "pts": 23.8,
-     "avg": 5.95,
-     "projAvg": 0,
-     "gp": 4,
-     "projWeek": 0.0,
-     "how": "draft",
-     "round": 3,
-     "pick": 8
-    },
-    {
      "id": 4430878,
      "name": "Jaxon Smith-Njigba",
      "pos": "WR",
@@ -43683,7 +43748,7 @@
      "id": 4360310,
      "name": "Trevor Lawrence",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "JAX",
      "injury": "OUT",
      "pts": 220.88,
@@ -43803,7 +43868,7 @@
      "id": 4596448,
      "name": "Bucky Irving",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "IR",
      "nfl": "TB",
      "injury": "OUT",
      "pts": 238.4,
@@ -43870,18 +43935,32 @@
      "how": "waiver"
     },
     {
-     "id": 4688380,
-     "name": "Cam Ward",
-     "pos": "QB",
-     "slot": "QB",
-     "nfl": "TEN",
+     "id": 4568024,
+     "name": "Josh Williams",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "TB",
      "injury": null,
-     "pts": 213.94,
-     "avg": 16.46,
-     "projAvg": 17.57,
-     "gp": 13,
-     "projWeek": 18.09,
-     "how": "waiver"
+     "pts": 7.7,
+     "avg": 1.28,
+     "projAvg": 3.06,
+     "gp": 6,
+     "projWeek": 6.58,
+     "how": "fa"
+    },
+    {
+     "id": 4241985,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "JAX",
+     "injury": null,
+     "pts": 73.2,
+     "avg": 6.65,
+     "projAvg": 5.24,
+     "gp": 11,
+     "projWeek": 4.75,
+     "how": "fa"
     }
    ]
   },
@@ -43910,7 +43989,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 72.6,
      "avg": 14.52,
      "projAvg": 22.31,
@@ -43926,7 +44005,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "BAL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 196.1,
      "avg": 16.34,
      "projAvg": 19.14,
@@ -44022,7 +44101,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 59.7,
      "avg": 8.53,
      "projAvg": 9.17,
@@ -44203,7 +44282,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "JAX",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 169.7,
      "avg": 15.43,
      "projAvg": 21.67,
@@ -44375,7 +44454,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 3.59,
@@ -44590,7 +44669,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 50.3,
      "avg": 3.87,
      "projAvg": 2.84,
