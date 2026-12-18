@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T02:40+00:00",
+ "updated": "2026-12-18T02:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25098,7 +25098,7 @@
         "slot": "WR",
         "pts": 5.7,
         "proj": 14.32,
-        "projLive": 13.73
+        "projLive": 13.02
        },
        {
         "id": 4575131,
@@ -25215,7 +25215,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 149.97
+      "projLive": 149.81
      },
      "away": {
       "espnId": 1,
@@ -25261,7 +25261,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 12.92,
-        "projLive": 7.24
+        "projLive": 6.6
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 140.21
+      "projLive": 140.06
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25484,7 +25484,7 @@
         "slot": "RB",
         "pts": 24.0,
         "proj": 21.43,
-        "projLive": 36.01
+        "projLive": 34.95
        },
        {
         "id": -16005,
@@ -25571,7 +25571,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 165.11
+      "projLive": 164.87
      },
      "away": {
       "espnId": 5,
@@ -25597,7 +25597,7 @@
         "slot": "RB",
         "pts": 2.1,
         "proj": 11.61,
-        "projLive": 8.61
+        "projLive": 8.03
        },
        {
         "id": 4871023,
@@ -25751,10 +25751,10 @@
         "slot": "BE",
         "pts": 1.5,
         "proj": 7.53,
-        "projLive": 5.72
+        "projLive": 5.35
        }
       ],
-      "projLive": 132.38
+      "projLive": 132.25
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25837,7 +25837,7 @@
         "slot": "D/ST",
         "pts": 10.0,
         "proj": 8.85,
-        "projLive": 14.96
+        "projLive": 14.52
        },
        {
         "id": 4432577,
@@ -25944,7 +25944,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 113.85
+      "projLive": 113.86
      },
      "away": {
       "espnId": 8,
@@ -26421,7 +26421,7 @@
         "slot": "WR",
         "pts": 8.3,
         "proj": 14.39,
-        "projLive": 16.37
+        "projLive": 15.65
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 2.1
+        "projLive": 1.91
        }
       ],
-      "projLive": 132.2
+      "projLive": 132.03
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27226,8 +27226,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 288.4,
-     "avg": 22.18,
+     "pts": 288.44,
+     "avg": 22.19,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99
@@ -28595,8 +28595,8 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 307.6,
-     "avg": 21.97,
+     "pts": 308.7,
+     "avg": 22.05,
      "projAvg": 21.16,
      "gp": 14,
      "projWeek": 21.43
@@ -28999,8 +28999,8 @@
    "pos": "QB",
    "nfl": "LAC",
    "injury": null,
-   "pts": 165.8,
-   "avg": 12.75,
+   "pts": 166.24,
+   "avg": 12.79,
    "projAvg": 13.98,
    "gp": 13,
    "projWeek": 14.16,
@@ -29979,8 +29979,8 @@
    "pos": "K",
    "nfl": "LAC",
    "injury": null,
-   "pts": 104.0,
-   "avg": 7.43,
+   "pts": 103.0,
+   "avg": 7.36,
    "projAvg": 8.37,
    "gp": 14,
    "projWeek": 8.55,
@@ -34967,7 +34967,7 @@
      "name": "Cameron Dicker",
      "pos": "K",
      "nfl": "LAC",
-     "since": 74.0
+     "since": 73.0
     }
    ]
   },
@@ -36448,7 +36448,7 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "nfl": "LAC",
-     "since": 144.66
+     "since": 145.1
     }
    ]
   },
@@ -39324,7 +39324,7 @@
     "playerId": 4038941,
     "pos": "QB",
     "nfl": "LAC",
-    "pts": 165.8,
+    "pts": 166.24,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40314,7 +40314,7 @@
     "playerId": 4362081,
     "pos": "K",
     "nfl": "LAC",
-    "pts": 104.0,
+    "pts": 103.0,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40622,7 +40622,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 3,
-    "total": 2255.86,
+    "total": 2254.86,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -40647,7 +40647,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2120.1,
+    "total": 2120.54,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -42989,8 +42989,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 288.4,
-     "avg": 22.18,
+     "pts": 288.44,
+     "avg": 22.19,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99,
@@ -44565,8 +44565,8 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 307.6,
-     "avg": 21.97,
+     "pts": 308.7,
+     "avg": 22.05,
      "projAvg": 21.16,
      "gp": 14,
      "projWeek": 21.43,
