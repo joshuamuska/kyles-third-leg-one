@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T03:20+00:00",
+ "updated": "2026-12-18T03:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25027,7 +25027,7 @@
       "espnId": 2,
       "manager": "josh",
       "name": "OMM",
-      "score": 5.7,
+      "score": 7.9,
       "starters": [
        {
         "id": 4362628,
@@ -25096,9 +25096,9 @@
         "pos": "WR",
         "nfl": "SF",
         "slot": "WR",
-        "pts": 5.7,
+        "pts": 7.9,
         "proj": 14.32,
-        "projLive": 10.82
+        "projLive": 12.26
        },
        {
         "id": 4575131,
@@ -25215,7 +25215,7 @@
         "projLive": 8.24
        }
       ],
-      "projLive": 147.77
+      "projLive": 149.25
      },
      "away": {
       "espnId": 1,
@@ -25261,7 +25261,7 @@
         "slot": "WR",
         "pts": 3.2,
         "proj": 12.92,
-        "projLive": 7.82
+        "projLive": 7.14
        },
        {
         "id": 4701936,
@@ -25390,7 +25390,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 141.43
+      "projLive": 140.77
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25403,7 +25403,7 @@
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 24.2,
+      "score": 23.9,
       "starters": [
        {
         "id": 4374302,
@@ -25482,9 +25482,9 @@
         "pos": "RB",
         "nfl": "SF",
         "slot": "RB",
-        "pts": 24.2,
+        "pts": 23.9,
         "proj": 21.43,
-        "projLive": 31.86
+        "projLive": 30.43
        },
        {
         "id": -16005,
@@ -25571,7 +25571,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 162.03
+      "projLive": 160.64
      },
      "away": {
       "espnId": 5,
@@ -25597,7 +25597,7 @@
         "slot": "RB",
         "pts": 3.5,
         "proj": 11.61,
-        "projLive": 7.65
+        "projLive": 7.04
        },
        {
         "id": 4871023,
@@ -25751,10 +25751,10 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 7.53,
-        "projLive": 5.99
+        "projLive": 5.59
        }
       ],
-      "projLive": 132.0
+      "projLive": 131.41
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25837,7 +25837,7 @@
         "slot": "D/ST",
         "pts": 11.0,
         "proj": 8.85,
-        "projLive": 14.16
+        "projLive": 13.7
        },
        {
         "id": 4432577,
@@ -25944,7 +25944,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 114.67
+      "projLive": 114.77
      },
      "away": {
       "espnId": 8,
@@ -26421,7 +26421,7 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "projLive": 20.74
+        "projLive": 19.98
        },
        {
         "id": 4427366,
@@ -26516,10 +26516,10 @@
         "slot": "BE",
         "pts": 0,
         "proj": 3.74,
-        "projLive": 1.34
+        "projLive": 1.14
        }
       ],
-      "projLive": 137.29
+      "projLive": 136.56
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26961,8 +26961,8 @@
      "slot": "WR",
      "nfl": "SF",
      "injury": null,
-     "pts": 130.8,
-     "avg": 13.08,
+     "pts": 133.0,
+     "avg": 13.3,
      "projAvg": 18.73,
      "gp": 10,
      "projWeek": 14.32
@@ -27226,8 +27226,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 294.12,
-     "avg": 22.62,
+     "pts": 294.6,
+     "avg": 22.66,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99
@@ -27956,8 +27956,8 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 79.8,
-     "avg": 5.7,
+     "pts": 81.3,
+     "avg": 5.81,
      "projAvg": 5.96,
      "gp": 14,
      "projWeek": 5.99
@@ -28595,8 +28595,8 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 308.9,
-     "avg": 22.06,
+     "pts": 308.6,
+     "avg": 22.04,
      "projAvg": 21.16,
      "gp": 14,
      "projWeek": 21.43
@@ -28920,7 +28920,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 69.4,
+   "owned": 69.5,
    "bye": false
   },
   {
@@ -28948,7 +28948,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 48.0,
+   "owned": 48.3,
    "bye": false
   },
   {
@@ -28990,7 +28990,7 @@
    "projAvg": 16.33,
    "gp": 10,
    "projWeek": 17.99,
-   "owned": 37.1,
+   "owned": 37.2,
    "bye": false
   },
   {
@@ -29018,7 +29018,7 @@
    "projAvg": 8.11,
    "gp": 11,
    "projWeek": 0,
-   "owned": 31.3,
+   "owned": 31.2,
    "bye": false
   },
   {
@@ -29172,7 +29172,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 31.9,
+   "owned": 31.8,
    "bye": true
   },
   {
@@ -29200,7 +29200,7 @@
    "projAvg": 8.4,
    "gp": 13,
    "projWeek": 8.73,
-   "owned": 27.0,
+   "owned": 26.9,
    "bye": false
   },
   {
@@ -29312,7 +29312,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 12.2,
+   "owned": 12.1,
    "bye": false
   },
   {
@@ -29368,7 +29368,7 @@
    "projAvg": 9.18,
    "gp": 13,
    "projWeek": 8.35,
-   "owned": 34.3,
+   "owned": 34.2,
    "bye": false
   },
   {
@@ -29480,7 +29480,7 @@
    "projAvg": 5.64,
    "gp": 13,
    "projWeek": 5.44,
-   "owned": 23.4,
+   "owned": 23.3,
    "bye": false
   },
   {
@@ -29536,7 +29536,7 @@
    "projAvg": 8.83,
    "gp": 13,
    "projWeek": 9.19,
-   "owned": 16.5,
+   "owned": 16.6,
    "bye": false
   },
   {
@@ -29550,7 +29550,7 @@
    "projAvg": 8.84,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 59.3,
+   "owned": 59.2,
    "bye": false
   },
   {
@@ -29592,7 +29592,7 @@
    "projAvg": 7.03,
    "gp": 12,
    "projWeek": 6.72,
-   "owned": 41.6,
+   "owned": 41.5,
    "bye": false
   },
   {
@@ -29620,7 +29620,7 @@
    "projAvg": 6.61,
    "gp": 13,
    "projWeek": 6.87,
-   "owned": 31.9,
+   "owned": 31.8,
    "bye": false
   },
   {
@@ -29634,7 +29634,7 @@
    "projAvg": 6.48,
    "gp": 13,
    "projWeek": 5.96,
-   "owned": 26.5,
+   "owned": 26.4,
    "bye": false
   },
   {
@@ -29704,7 +29704,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 12.6,
+   "owned": 13.0,
    "bye": false
   },
   {
@@ -29760,7 +29760,7 @@
    "projAvg": 1.39,
    "gp": 13,
    "projWeek": 4.79,
-   "owned": 71.1,
+   "owned": 71.0,
    "bye": false
   },
   {
@@ -29788,7 +29788,7 @@
    "projAvg": 1.16,
    "gp": 13,
    "projWeek": 4.1,
-   "owned": 58.0,
+   "owned": 57.8,
    "bye": false
   },
   {
@@ -29816,7 +29816,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 48.1,
+   "owned": 48.3,
    "bye": false
   },
   {
@@ -29872,7 +29872,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.61,
-   "owned": 29.8,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -29900,7 +29900,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 26.6,
+   "owned": 26.7,
    "bye": false
   },
   {
@@ -29914,7 +29914,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.72,
-   "owned": 17.0,
+   "owned": 16.9,
    "bye": false
   },
   {
@@ -29956,7 +29956,7 @@
    "projAvg": 0.72,
    "gp": 13,
    "projWeek": 3.4,
-   "owned": 11.5,
+   "owned": 11.4,
    "bye": false
   },
   {
@@ -30040,7 +30040,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 30.7,
+   "owned": 30.6,
    "bye": true
   },
   {
@@ -30096,7 +30096,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 14.7,
+   "owned": 14.6,
    "bye": true
   },
   {
@@ -30152,7 +30152,7 @@
    "projAvg": 9.65,
    "gp": 2,
    "projWeek": 9.62,
-   "owned": 10.1,
+   "owned": 10.2,
    "bye": false
   },
   {
@@ -30965,7 +30965,7 @@
      "name": "Kaelon Black",
      "pos": "RB",
      "nfl": "SF",
-     "since": 24.4
+     "since": 25.9
     },
     {
      "player": 4040761,
@@ -37776,7 +37776,7 @@
     "playerId": 3117251,
     "pos": "RB",
     "nfl": "SF",
-    "pts": 308.9,
+    "pts": 308.6,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -39509,8 +39509,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 34,
-    "posFinish": 35,
-    "value": -1
+    "posFinish": 36,
+    "value": -2
    },
    {
     "overall": 101,
@@ -39918,13 +39918,13 @@
     "playerId": 4696044,
     "pos": "RB",
     "nfl": "SF",
-    "pts": 79.8,
+    "pts": 81.3,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 45,
-    "posFinish": 36,
-    "value": 9
+    "posFinish": 35,
+    "value": 10
    },
    {
     "overall": 124,
@@ -40566,7 +40566,7 @@
     "playerId": 3126486,
     "pos": "WR",
     "nfl": "SF",
-    "pts": 130.8,
+    "pts": 133.0,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -40660,7 +40660,7 @@
     "espnId": 2,
     "manager": "josh",
     "rank": 6,
-    "total": 2114.98,
+    "total": 2117.18,
     "grade": "B+",
     "best": 159,
     "worst": 19,
@@ -40672,7 +40672,7 @@
     "espnId": 8,
     "manager": "noah",
     "rank": 7,
-    "total": 2008.28,
+    "total": 2009.78,
     "grade": "B-",
     "best": 98,
     "worst": 58,
@@ -40685,7 +40685,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 1861.22,
+    "total": 1860.92,
     "grade": "C+",
     "best": 104,
     "worst": 24,
@@ -42674,8 +42674,8 @@
      "slot": "WR",
      "nfl": "SF",
      "injury": null,
-     "pts": 130.8,
-     "avg": 13.08,
+     "pts": 133.0,
+     "avg": 13.3,
      "projAvg": 18.73,
      "gp": 10,
      "projWeek": 14.32,
@@ -42989,8 +42989,8 @@
      "slot": "QB",
      "nfl": "SF",
      "injury": null,
-     "pts": 294.12,
-     "avg": 22.62,
+     "pts": 294.6,
+     "avg": 22.66,
      "projAvg": 22.5,
      "gp": 13,
      "projWeek": 22.99,
@@ -43836,8 +43836,8 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 79.8,
-     "avg": 5.7,
+     "pts": 81.3,
+     "avg": 5.81,
      "projAvg": 5.96,
      "gp": 14,
      "projWeek": 5.99,
@@ -44565,8 +44565,8 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 308.9,
-     "avg": 22.06,
+     "pts": 308.6,
+     "avg": 22.04,
      "projAvg": 21.16,
      "gp": 14,
      "projWeek": 21.43,
