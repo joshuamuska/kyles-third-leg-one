@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-18T00:30+00:00",
+ "updated": "2026-12-18T00:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28976,7 +28976,7 @@
    "projAvg": 16.66,
    "gp": 7,
    "projWeek": 14.4,
-   "owned": 38.6,
+   "owned": 38.5,
    "bye": false
   },
   {
@@ -29456,20 +29456,6 @@
    "bye": false
   },
   {
-   "id": 4879194,
-   "name": "Josh Cameron",
-   "pos": "WR",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 80.6,
-   "avg": 6.2,
-   "projAvg": 5.64,
-   "gp": 13,
-   "projWeek": 5.44,
-   "owned": 23.7,
-   "bye": false
-  },
-  {
    "id": 4429025,
    "name": "Quentin Johnston",
    "pos": "WR",
@@ -29480,6 +29466,20 @@
    "projAvg": 8.03,
    "gp": 12,
    "projWeek": 8.6,
+   "owned": 23.6,
+   "bye": false
+  },
+  {
+   "id": 4879194,
+   "name": "Josh Cameron",
+   "pos": "WR",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 80.6,
+   "avg": 6.2,
+   "projAvg": 5.64,
+   "gp": 13,
+   "projWeek": 5.44,
    "owned": 23.6,
    "bye": false
   },
@@ -29536,7 +29536,7 @@
    "projAvg": 8.83,
    "gp": 13,
    "projWeek": 9.19,
-   "owned": 16.2,
+   "owned": 16.3,
    "bye": false
   },
   {
@@ -30012,7 +30012,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 43.5,
+   "owned": 43.6,
    "bye": false
   },
   {
