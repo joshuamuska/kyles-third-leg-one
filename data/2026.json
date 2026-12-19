@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-19T15:17+00:00",
+ "updated": "2026-12-19T16:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25782,16 +25782,6 @@
         "projLive": 12.66
        },
        {
-        "id": 3916148,
-        "name": "Tony Pollard",
-        "pos": "RB",
-        "nfl": "TEN",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 19.95,
-        "projLive": 19.95
-       },
-       {
         "id": 4431459,
         "name": "Tyler Warren",
         "pos": "TE",
@@ -25830,6 +25820,16 @@
         "pts": 8.0,
         "proj": 8.85,
         "projLive": 8.0
+       },
+       {
+        "id": 3054850,
+        "name": "Alvin Kamara",
+        "pos": "RB",
+        "nfl": "NO",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 1.82,
+        "projLive": 1.82
        },
        {
         "id": 4432577,
@@ -25874,6 +25874,16 @@
         "projLive": 13.99
        },
        {
+        "id": 3916148,
+        "name": "Tony Pollard",
+        "pos": "RB",
+        "nfl": "TEN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 19.95,
+        "projLive": 19.95
+       },
+       {
         "id": 4710714,
         "name": "De'Zhaun Stribling",
         "pos": "WR",
@@ -25905,16 +25915,6 @@
         "projLive": 7.34
        },
        {
-        "id": 3054850,
-        "name": "Alvin Kamara",
-        "pos": "RB",
-        "nfl": "NO",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 1.82,
-        "projLive": 1.82
-       },
-       {
         "id": 4870847,
         "name": "Ja'Kobi Lane",
         "pos": "WR",
@@ -25935,7 +25935,7 @@
         "projLive": 8.19
        }
       ],
-      "projLive": 111.86
+      "projLive": 93.73
      },
      "away": {
       "espnId": 8,
@@ -27332,7 +27332,7 @@
      "id": 3916148,
      "name": "Tony Pollard",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": null,
      "pts": 202.1,
@@ -27436,7 +27436,7 @@
      "id": 3054850,
      "name": "Alvin Kamara",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "NO",
      "injury": null,
      "pts": 102.6,
@@ -28949,7 +28949,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 51.5,
+   "owned": 51.6,
    "bye": false
   },
   {
@@ -29075,7 +29075,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 19.0,
+   "owned": 18.9,
    "bye": true
   },
   {
@@ -29089,7 +29089,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 15.8,
+   "owned": 15.9,
    "bye": false
   },
   {
@@ -29145,7 +29145,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 30.9,
+   "owned": 30.8,
    "bye": true
   },
   {
@@ -29159,7 +29159,7 @@
    "projAvg": 7.04,
    "gp": 10,
    "projWeek": 7.6,
-   "owned": 29.7,
+   "owned": 29.8,
    "bye": false
   },
   {
@@ -29313,7 +29313,7 @@
    "projAvg": 0.03,
    "gp": 13,
    "projWeek": 0.03,
-   "owned": 6.9,
+   "owned": 6.8,
    "bye": false
   },
   {
@@ -29677,7 +29677,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 17.6,
+   "owned": 17.8,
    "bye": false
   },
   {
@@ -29761,7 +29761,7 @@
    "projAvg": 1.63,
    "gp": 13,
    "projWeek": 6.37,
-   "owned": 65.3,
+   "owned": 65.2,
    "bye": false
   },
   {
@@ -29803,7 +29803,7 @@
    "projAvg": 1.08,
    "gp": 13,
    "projWeek": 6.94,
-   "owned": 49.5,
+   "owned": 49.6,
    "bye": false
   },
   {
@@ -29845,7 +29845,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.53,
-   "owned": 31.5,
+   "owned": 31.6,
    "bye": false
   },
   {
@@ -29915,7 +29915,7 @@
    "projAvg": 1.1,
    "gp": 13,
    "projWeek": 5.7,
-   "owned": 14.6,
+   "owned": 14.5,
    "bye": false
   },
   {
@@ -30027,7 +30027,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 30.4,
+   "owned": 30.3,
    "bye": true
   },
   {
@@ -43199,7 +43199,7 @@
      "id": 3916148,
      "name": "Tony Pollard",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": null,
      "pts": 202.1,
@@ -43321,7 +43321,7 @@
      "id": 3054850,
      "name": "Alvin Kamara",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "NO",
      "injury": null,
      "pts": 102.6,
