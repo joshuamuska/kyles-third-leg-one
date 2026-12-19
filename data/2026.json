@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-19T20:00+00:00",
+ "updated": "2026-12-19T20:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24498,8 +24498,7 @@
         "nfl": "NE",
         "slot": "RB",
         "pts": 7.5,
-        "proj": 16.5,
-        "status": "questionable"
+        "proj": 16.5
        },
        {
         "id": 4608686,
@@ -25070,7 +25069,6 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 13.47,
-        "status": "questionable",
         "projLive": 13.47
        },
        {
@@ -26895,7 +26893,7 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 180.3,
      "avg": 13.87,
      "projAvg": 20.86,
@@ -42685,7 +42683,7 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 180.3,
      "avg": 13.87,
      "projAvg": 20.86,
