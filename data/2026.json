@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-19T23:00+00:00",
+ "updated": "2026-12-19T23:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25109,7 +25109,7 @@
         "slot": "D/ST",
         "pts": 7.0,
         "proj": 9.19,
-        "projLive": 13.33
+        "projLive": 12.87
        },
        {
         "id": 3124679,
@@ -25203,16 +25203,16 @@
         "slot": "BE",
         "pts": 6.3,
         "proj": 8.24,
-        "projLive": 11.97
+        "projLive": 11.57
        }
       ],
-      "projLive": 144.34
+      "projLive": 144.3
      },
      "away": {
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 8.7,
+      "score": 9.4,
       "starters": [
        {
         "id": 4241389,
@@ -25242,7 +25242,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.0,
         "proj": 14.73,
-        "projLive": 12.14
+        "projLive": 11.41
        },
        {
         "id": 4612826,
@@ -25270,9 +25270,9 @@
         "pos": "RB",
         "nfl": "SEA",
         "slot": "RB",
-        "pts": 2.4,
+        "pts": 3.1,
         "proj": 19.77,
-        "projLive": 16.01
+        "projLive": 15.73
        },
        {
         "id": 4385690,
@@ -25380,7 +25380,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 126.29
+      "projLive": 126.49
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25666,7 +25666,7 @@
         "slot": "D/ST",
         "pts": 7.0,
         "proj": 4.55,
-        "projLive": 10.13
+        "projLive": 9.91
        }
       ],
       "bench": [
@@ -25709,7 +25709,7 @@
         "slot": "BE",
         "pts": 6.5,
         "proj": 7.66,
-        "projLive": 11.77
+        "projLive": 11.39
        },
        {
         "id": 4429059,
@@ -25742,7 +25742,7 @@
         "projLive": 3.3
        }
       ],
-      "projLive": 134.04
+      "projLive": 134.08
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26487,9 +26487,9 @@
         "pos": "QB",
         "nfl": "PHI",
         "slot": "BE",
-        "pts": 13.92,
+        "pts": 14.36,
         "proj": 10.86,
-        "projLive": 21.4
+        "projLive": 21.3
        },
        {
         "id": 4596334,
@@ -26718,8 +26718,8 @@
      "slot": "RB",
      "nfl": "SEA",
      "injury": null,
-     "pts": 80.7,
-     "avg": 11.53,
+     "pts": 81.4,
+     "avg": 11.63,
      "projAvg": 24.17,
      "gp": 7,
      "projWeek": 19.77
@@ -28204,8 +28204,8 @@
      "slot": "BE",
      "nfl": "PHI",
      "injury": null,
-     "pts": 75.92,
-     "avg": 12.65,
+     "pts": 76.36,
+     "avg": 12.73,
      "projAvg": 12.97,
      "gp": 6,
      "projWeek": 10.86
@@ -32722,7 +32722,7 @@
      "name": "Joe Milton III",
      "pos": "QB",
      "nfl": "PHI",
-     "since": 62.76
+     "since": 63.2
     },
     {
      "player": 4432577,
@@ -34626,7 +34626,7 @@
      "name": "Joe Milton III",
      "pos": "QB",
      "nfl": "PHI",
-     "since": 75.92
+     "since": 76.36
     }
    ]
   },
@@ -40134,7 +40134,7 @@
     "playerId": 4426385,
     "pos": "RB",
     "nfl": "SEA",
-    "pts": 80.7,
+    "pts": 81.4,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -40719,7 +40719,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2142.32,
+    "total": 2143.02,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -42479,8 +42479,8 @@
      "slot": "RB",
      "nfl": "SEA",
      "injury": null,
-     "pts": 80.7,
-     "avg": 11.53,
+     "pts": 81.4,
+     "avg": 11.63,
      "projAvg": 24.17,
      "gp": 7,
      "projWeek": 19.77,
@@ -44211,8 +44211,8 @@
      "slot": "BE",
      "nfl": "PHI",
      "injury": null,
-     "pts": 75.92,
-     "avg": 12.65,
+     "pts": 76.36,
+     "avg": 12.73,
      "projAvg": 12.97,
      "gp": 6,
      "projWeek": 10.86,
