@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T00:00+00:00",
+ "updated": "2026-12-20T00:04+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25110,7 +25110,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 9.19,
-        "projLive": 9.51
+        "projLive": 9.34
        },
        {
         "id": 3124679,
@@ -25204,10 +25204,10 @@
         "slot": "BE",
         "pts": 6.3,
         "proj": 8.24,
-        "projLive": 9.45
+        "projLive": 9.3
        }
       ],
-      "projLive": 143.08
+      "projLive": 143.0
      },
      "away": {
       "espnId": 1,
@@ -25243,7 +25243,7 @@
         "slot": "RB/WR/TE",
         "pts": 16.3,
         "proj": 14.73,
-        "projLive": 21.93
+        "projLive": 21.66
        },
        {
         "id": 4612826,
@@ -25273,7 +25273,7 @@
         "slot": "RB",
         "pts": 7.7,
         "proj": 19.77,
-        "projLive": 15.26
+        "projLive": 14.89
        },
        {
         "id": 4385690,
@@ -25381,7 +25381,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 137.48
+      "projLive": 136.62
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25667,7 +25667,7 @@
         "slot": "D/ST",
         "pts": 4.0,
         "proj": 4.55,
-        "projLive": 5.74
+        "projLive": 5.65
        }
       ],
       "bench": [
@@ -25710,7 +25710,7 @@
         "slot": "BE",
         "pts": 6.5,
         "proj": 7.66,
-        "projLive": 9.43
+        "projLive": 9.29
        },
        {
         "id": 4429059,
@@ -25743,7 +25743,7 @@
         "projLive": 3.3
        }
       ],
-      "projLive": 132.46
+      "projLive": 132.45
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26488,7 +26488,7 @@
         "pos": "QB",
         "nfl": "PHI",
         "slot": "BE",
-        "pts": 21.28,
+        "pts": 21.48,
         "proj": 10.86,
         "projLive": 25.43
        },
@@ -28205,8 +28205,8 @@
      "slot": "BE",
      "nfl": "PHI",
      "injury": null,
-     "pts": 83.28,
-     "avg": 13.88,
+     "pts": 83.48,
+     "avg": 13.91,
      "projAvg": 12.97,
      "gp": 6,
      "projWeek": 10.86
@@ -32723,7 +32723,7 @@
      "name": "Joe Milton III",
      "pos": "QB",
      "nfl": "PHI",
-     "since": 70.12
+     "since": 70.32
     },
     {
      "player": 4432577,
@@ -34627,7 +34627,7 @@
      "name": "Joe Milton III",
      "pos": "QB",
      "nfl": "PHI",
-     "since": 83.28
+     "since": 83.48
     }
    ]
   },
@@ -36229,7 +36229,7 @@
      "name": "Tank Bigsby",
      "pos": "RB",
      "nfl": "PHI",
-     "since": 5.5
+     "since": 6.0
     },
     {
      "player": 4373626,
@@ -44212,8 +44212,8 @@
      "slot": "BE",
      "nfl": "PHI",
      "injury": null,
-     "pts": 83.28,
-     "avg": 13.88,
+     "pts": 83.48,
+     "avg": 13.91,
      "projAvg": 12.97,
      "gp": 6,
      "projWeek": 10.86,
