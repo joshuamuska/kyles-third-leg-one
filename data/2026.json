@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T03:00+00:00",
+ "updated": "2026-12-20T03:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25165,7 +25165,7 @@
         "slot": "BE",
         "pts": 12.5,
         "proj": 9.61,
-        "projLive": 17.16
+        "projLive": 16.67
        },
        {
         "id": 3953687,
@@ -25215,7 +25215,7 @@
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 36.2,
+      "score": 37.9,
       "starters": [
        {
         "id": 4241389,
@@ -25233,9 +25233,9 @@
         "pos": "RB",
         "nfl": "BUF",
         "slot": "RB",
-        "pts": 2.7,
+        "pts": 4.4,
         "proj": 17.85,
-        "projLive": 11.35
+        "projLive": 12.14
        },
        {
         "id": 4241478,
@@ -25286,7 +25286,7 @@
         "slot": "TE",
         "pts": 1.6,
         "proj": 7.78,
-        "projLive": 5.37
+        "projLive": 4.97
        },
        {
         "id": 17372,
@@ -25384,7 +25384,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 113.15
+      "projLive": 113.39
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25447,7 +25447,7 @@
         "slot": "RB/WR/TE",
         "pts": 9.9,
         "proj": 12.81,
-        "projLive": 16.11
+        "projLive": 15.45
        },
        {
         "id": 3915511,
@@ -25564,7 +25564,7 @@
         "projLive": 11.7
        }
       ],
-      "projLive": 161.83
+      "projLive": 161.1
      },
      "away": {
       "espnId": 5,
@@ -25620,7 +25620,7 @@
         "slot": "QB",
         "pts": 18.54,
         "proj": 16.8,
-        "projLive": 26.68
+        "projLive": 25.82
        },
        {
         "id": 4685278,
@@ -25630,7 +25630,7 @@
         "slot": "WR",
         "pts": 4.3,
         "proj": 12.36,
-        "projLive": 10.29
+        "projLive": 9.66
        },
        {
         "id": 4241416,
@@ -25746,7 +25746,7 @@
         "projLive": 3.3
        }
       ],
-      "projLive": 138.6
+      "projLive": 136.94
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26132,7 +26132,7 @@
       "espnId": 10,
       "manager": "reis",
       "name": "Snooki",
-      "score": 9.3,
+      "score": 9.42,
       "starters": [
        {
         "id": 4430807,
@@ -26160,9 +26160,9 @@
         "pos": "QB",
         "nfl": "BUF",
         "slot": "QB",
-        "pts": 9.3,
+        "pts": 9.42,
         "proj": 21.49,
-        "projLive": 19.71
+        "projLive": 18.74
        },
        {
         "id": 4695883,
@@ -26312,7 +26312,7 @@
         "projLive": 11.53
        }
       ],
-      "projLive": 122.69
+      "projLive": 121.59
      },
      "away": {
       "espnId": 7,
@@ -26358,7 +26358,7 @@
         "slot": "RB/WR/TE",
         "pts": 21.9,
         "proj": 13.0,
-        "projLive": 28.2
+        "projLive": 27.54
        },
        {
         "id": 2577417,
@@ -26398,7 +26398,7 @@
         "slot": "K",
         "pts": 3.0,
         "proj": 9.46,
-        "projLive": 7.58
+        "projLive": 7.1
        },
        {
         "id": 16737,
@@ -26507,7 +26507,7 @@
         "projLive": 1.9
        }
       ],
-      "projLive": 144.84
+      "projLive": 143.56
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26606,8 +26606,8 @@
      "slot": "RB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 250.5,
-     "avg": 17.89,
+     "pts": 252.2,
+     "avg": 18.01,
      "projAvg": 17.67,
      "gp": 14,
      "projWeek": 17.85
@@ -27775,8 +27775,8 @@
      "slot": "RB",
      "nfl": "CHI",
      "injury": null,
-     "pts": 206.6,
-     "avg": 15.89,
+     "pts": 206.3,
+     "avg": 15.87,
      "projAvg": 14.41,
      "gp": 13,
      "projWeek": 14.22
@@ -27944,8 +27944,8 @@
      "slot": "BE",
      "nfl": "BUF",
      "injury": null,
-     "pts": 148.1,
-     "avg": 10.58,
+     "pts": 149.1,
+     "avg": 10.65,
      "projAvg": 11.65,
      "gp": 14,
      "projWeek": 11.52
@@ -28705,8 +28705,8 @@
      "slot": "QB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 304.84,
-     "avg": 21.77,
+     "pts": 304.96,
+     "avg": 21.78,
      "projAvg": 21.78,
      "gp": 14,
      "projWeek": 21.49
@@ -30621,7 +30621,7 @@
      "name": "Khalil Shakir",
      "pos": "WR",
      "nfl": "BUF",
-     "since": 22.8
+     "since": 23.8
     },
     {
      "player": 4576297,
@@ -32467,7 +32467,7 @@
      "name": "Keon Coleman",
      "pos": "WR",
      "nfl": "BUF",
-     "since": 8.3
+     "since": 9.6
     }
    ]
   },
@@ -32915,7 +32915,7 @@
      "name": "Khalil Shakir",
      "pos": "WR",
      "nfl": "BUF",
-     "since": 81.7
+     "since": 82.7
     }
    ]
   },
@@ -35277,7 +35277,7 @@
      "name": "Keon Coleman",
      "pos": "WR",
      "nfl": "BUF",
-     "since": 30.3
+     "since": 31.6
     }
    ]
   },
@@ -37979,7 +37979,7 @@
     "playerId": 4379399,
     "pos": "RB",
     "nfl": "BUF",
-    "pts": 250.5,
+    "pts": 252.2,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -38159,7 +38159,7 @@
     "playerId": 3918298,
     "pos": "QB",
     "nfl": "BUF",
-    "pts": 304.84,
+    "pts": 304.96,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -38645,7 +38645,7 @@
     "playerId": 4259545,
     "pos": "RB",
     "nfl": "CHI",
-    "pts": 206.6,
+    "pts": 206.3,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -39185,7 +39185,7 @@
     "playerId": 4373678,
     "pos": "WR",
     "nfl": "BUF",
-    "pts": 148.1,
+    "pts": 149.1,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40687,7 +40687,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2363.54,
+    "total": 2363.24,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -40724,7 +40724,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2168.22,
+    "total": 2169.92,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -40749,7 +40749,7 @@
     "espnId": 8,
     "manager": "noah",
     "rank": 7,
-    "total": 2011.58,
+    "total": 2012.58,
     "grade": "B-",
     "best": 98,
     "worst": 58,
@@ -40772,7 +40772,7 @@
     "espnId": 10,
     "manager": "reis",
     "rank": 9,
-    "total": 1753.54,
+    "total": 1753.66,
     "grade": "D",
     "best": 40,
     "worst": 41,
@@ -42340,8 +42340,8 @@
      "slot": "RB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 250.5,
-     "avg": 17.89,
+     "pts": 252.2,
+     "avg": 18.01,
      "projAvg": 17.67,
      "gp": 14,
      "projWeek": 17.85,
@@ -43717,8 +43717,8 @@
      "slot": "RB",
      "nfl": "CHI",
      "injury": null,
-     "pts": 206.6,
-     "avg": 15.89,
+     "pts": 206.3,
+     "avg": 15.87,
      "projAvg": 14.41,
      "gp": 13,
      "projWeek": 14.22,
@@ -43911,8 +43911,8 @@
      "slot": "BE",
      "nfl": "BUF",
      "injury": null,
-     "pts": 148.1,
-     "avg": 10.58,
+     "pts": 149.1,
+     "avg": 10.65,
      "projAvg": 11.65,
      "gp": 14,
      "projWeek": 11.52,
@@ -44775,8 +44775,8 @@
      "slot": "QB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 304.84,
-     "avg": 21.77,
+     "pts": 304.96,
+     "avg": 21.78,
      "projAvg": 21.78,
      "gp": 14,
      "projWeek": 21.49,
