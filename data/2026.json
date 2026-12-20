@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T01:00+00:00",
+ "updated": "2026-12-20T01:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -23604,7 +23604,7 @@
         "slot": "RB/WR/TE",
         "pts": 6.1,
         "proj": 13.32,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4361370,
@@ -25112,7 +25112,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 9.19,
-        "projLive": 6.69
+        "projLive": 6.21
        },
        {
         "id": 3124679,
@@ -25206,7 +25206,7 @@
         "slot": "BE",
         "pts": 8.0,
         "proj": 8.24,
-        "projLive": 8.62
+        "projLive": 8.19
        }
       ],
       "projLive": 142.17
@@ -25245,7 +25245,7 @@
         "slot": "RB/WR/TE",
         "pts": 19.9,
         "proj": 14.73,
-        "projLive": 21.0
+        "projLive": 20.24
        },
        {
         "id": 4612826,
@@ -25276,7 +25276,7 @@
         "pts": 7.7,
         "proj": 19.77,
         "status": "questionable",
-        "projLive": 9.18
+        "projLive": 8.16
        },
        {
         "id": 4385690,
@@ -25670,7 +25670,7 @@
         "slot": "D/ST",
         "pts": 2.0,
         "proj": 4.55,
-        "projLive": 2.34
+        "projLive": 2.11
        }
       ],
       "bench": [
@@ -25713,7 +25713,7 @@
         "slot": "BE",
         "pts": 10.4,
         "proj": 7.66,
-        "projLive": 10.97
+        "projLive": 10.58
        },
        {
         "id": 4429059,
@@ -26494,7 +26494,7 @@
         "pts": 22.8,
         "proj": 10.86,
         "status": "questionable",
-        "projLive": 23.61
+        "projLive": 23.05
        },
        {
         "id": 4596334,
@@ -27057,7 +27057,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 110.4,
      "avg": 9.2,
      "projAvg": 10.06,
@@ -42873,7 +42873,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 110.4,
      "avg": 9.2,
      "projAvg": 10.06,
