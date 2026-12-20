@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T14:17+00:00",
+ "updated": "2026-12-20T15:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25054,16 +25054,6 @@
         "projLive": 12.23
        },
        {
-        "id": 4426348,
-        "name": "Jayden Daniels",
-        "pos": "QB",
-        "nfl": "WSH",
-        "slot": "QB",
-        "pts": 0,
-        "proj": 18.89,
-        "projLive": 18.89
-       },
-       {
         "id": 4569173,
         "name": "Rhamondre Stevenson",
         "pos": "RB",
@@ -25093,6 +25083,16 @@
         "proj": 14.32,
         "status": "questionable",
         "projLive": 9.5
+       },
+       {
+        "id": 4685720,
+        "name": "Bryce Young",
+        "pos": "QB",
+        "nfl": "CAR",
+        "slot": "QB",
+        "pts": 0,
+        "proj": 16.99,
+        "projLive": 16.99
        },
        {
         "id": 4575131,
@@ -25158,6 +25158,16 @@
         "projLive": 9.24
        },
        {
+        "id": 4426348,
+        "name": "Jayden Daniels",
+        "pos": "QB",
+        "nfl": "WSH",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 18.89,
+        "projLive": 18.89
+       },
+       {
         "id": 4608686,
         "name": "Kyle Monangai",
         "pos": "RB",
@@ -25176,16 +25186,6 @@
         "pts": 0,
         "proj": 9.03,
         "projLive": 9.03
-       },
-       {
-        "id": 4685720,
-        "name": "Bryce Young",
-        "pos": "QB",
-        "nfl": "CAR",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 16.99,
-        "projLive": 16.99
        },
        {
         "id": 4360078,
@@ -25209,7 +25209,7 @@
         "projLive": 8.0
        }
       ],
-      "projLive": 142.17
+      "projLive": 140.28
      },
      "away": {
       "espnId": 1,
@@ -26881,7 +26881,7 @@
      "id": 4426348,
      "name": "Jayden Daniels",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 175.18,
@@ -26959,7 +26959,7 @@
      "id": 4685720,
      "name": "Bryce Young",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "CAR",
      "injury": null,
      "pts": 239.18,
@@ -28950,7 +28950,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 53.8,
+   "owned": 53.9,
    "bye": false
   },
   {
@@ -28978,7 +28978,7 @@
    "projAvg": 16.32,
    "gp": 10,
    "projWeek": 17.97,
-   "owned": 39.4,
+   "owned": 39.5,
    "bye": false
   },
   {
@@ -29146,7 +29146,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 30.1,
+   "owned": 30.0,
    "bye": true
   },
   {
@@ -29454,7 +29454,7 @@
    "projAvg": 8.97,
    "gp": 13,
    "projWeek": 8.03,
-   "owned": 25.6,
+   "owned": 25.5,
    "bye": false
   },
   {
@@ -29496,7 +29496,7 @@
    "projAvg": 12.0,
    "gp": 11,
    "projWeek": 9.38,
-   "owned": 22.4,
+   "owned": 22.5,
    "bye": false
   },
   {
@@ -29664,7 +29664,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 21.0,
+   "owned": 21.1,
    "bye": false
   },
   {
@@ -29762,7 +29762,7 @@
    "projAvg": 1.65,
    "gp": 13,
    "projWeek": 6.44,
-   "owned": 64.8,
+   "owned": 64.7,
    "bye": false
   },
   {
@@ -29874,7 +29874,7 @@
    "projAvg": 1.35,
    "gp": 13,
    "projWeek": 6.92,
-   "owned": 27.8,
+   "owned": 27.9,
    "bye": false
   },
   {
@@ -29902,7 +29902,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.76,
-   "owned": 15.5,
+   "owned": 15.4,
    "bye": false
   },
   {
@@ -29958,7 +29958,7 @@
    "projAvg": 9.28,
    "gp": 13,
    "projWeek": 8.59,
-   "owned": 72.9,
+   "owned": 72.8,
    "bye": false
   },
   {
@@ -30000,7 +30000,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 46.2,
+   "owned": 46.3,
    "bye": false
   },
   {
@@ -30042,7 +30042,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 30.1,
+   "owned": 30.0,
    "bye": true
   },
   {
@@ -42668,7 +42668,7 @@
      "id": 4426348,
      "name": "Jayden Daniels",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 175.18,
@@ -42764,7 +42764,7 @@
      "id": 4685720,
      "name": "Bryce Young",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "CAR",
      "injury": null,
      "pts": 239.18,
