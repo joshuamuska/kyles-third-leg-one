@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T16:40+00:00",
+ "updated": "2026-12-20T16:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24191,7 +24191,8 @@
         "nfl": "NYG",
         "slot": "K",
         "pts": 3.0,
-        "proj": 8.52
+        "proj": 8.52,
+        "status": "out"
        },
        {
         "id": 4569559,
@@ -24251,7 +24252,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful"
+        "status": "out"
        },
        {
         "id": 3068267,
@@ -26285,7 +26286,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful",
+        "status": "out",
         "projLive": 0
        },
        {
@@ -28792,7 +28793,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 6.89,
@@ -28844,7 +28845,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "NYG",
-     "injury": null,
+     "injury": "OUT",
      "pts": 109.0,
      "avg": 8.38,
      "projAvg": 0,
@@ -44902,7 +44903,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 6.89,
@@ -44958,7 +44959,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "NYG",
-     "injury": null,
+     "injury": "OUT",
      "pts": 109.0,
      "avg": 8.38,
      "projAvg": 0,
