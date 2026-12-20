@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T15:40+00:00",
+ "updated": "2026-12-20T15:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25289,17 +25289,6 @@
         "projLive": 1.6
        },
        {
-        "id": 17372,
-        "name": "Chris Boswell",
-        "pos": "K",
-        "nfl": "PIT",
-        "slot": "K",
-        "pts": 0,
-        "proj": 0,
-        "status": "questionable",
-        "projLive": 0
-       },
-       {
         "id": 3139477,
         "name": "Patrick Mahomes",
         "pos": "QB",
@@ -25318,6 +25307,16 @@
         "pts": 0,
         "proj": 7.58,
         "projLive": 7.58
+       },
+       {
+        "id": 3123052,
+        "name": "Michael Badgley",
+        "pos": "K",
+        "nfl": "PIT",
+        "slot": "K",
+        "pts": 0,
+        "proj": 9.68,
+        "projLive": 9.68
        }
       ],
       "bench": [
@@ -25384,7 +25383,7 @@
         "projLive": 8.11
        }
       ],
-      "projLive": 109.14
+      "projLive": 118.82
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26743,19 +26742,6 @@
      "projWeek": 7.78
     },
     {
-     "id": 17372,
-     "name": "Chris Boswell",
-     "pos": "K",
-     "slot": "K",
-     "nfl": "PIT",
-     "injury": "QUESTIONABLE",
-     "pts": 123.0,
-     "avg": 9.46,
-     "projAvg": 9.91,
-     "gp": 13,
-     "projWeek": 0.0
-    },
-    {
      "id": 3139477,
      "name": "Patrick Mahomes",
      "pos": "QB",
@@ -26793,6 +26779,19 @@
      "projAvg": 5.09,
      "gp": 11,
      "projWeek": 8.11
+    },
+    {
+     "id": 3123052,
+     "name": "Michael Badgley",
+     "pos": "K",
+     "slot": "K",
+     "nfl": "PIT",
+     "injury": null,
+     "pts": 0,
+     "avg": 0,
+     "projAvg": 9.68,
+     "gp": 0,
+     "projWeek": 9.68
     }
    ]
   },
@@ -29976,6 +29975,20 @@
    "bye": false
   },
   {
+   "id": 17372,
+   "name": "Chris Boswell",
+   "pos": "K",
+   "nfl": "PIT",
+   "injury": "QUESTIONABLE",
+   "pts": 123.0,
+   "avg": 9.46,
+   "projAvg": 9.91,
+   "gp": 13,
+   "projWeek": 0,
+   "owned": 54.1,
+   "bye": false
+  },
+  {
    "id": 2473037,
    "name": "Jason Myers",
    "pos": "K",
@@ -30142,23 +30155,36 @@
    "projWeek": 9.45,
    "owned": 10.8,
    "bye": false
-  },
-  {
-   "id": 4363538,
-   "name": "Chad Ryland",
-   "pos": "K",
-   "nfl": "ARI",
-   "injury": null,
-   "pts": 114.0,
-   "avg": 8.77,
-   "projAvg": 8.18,
-   "gp": 13,
-   "projWeek": 8.3,
-   "owned": 7.4,
-   "bye": false
   }
  ],
  "transactions": [
+  {
+   "id": "bf29af69-99d0-4b3a-a1c0-533c5cc656df",
+   "date": 1797781472759,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 3123052,
+     "action": "add",
+     "team": 1,
+     "name": "Michael Badgley",
+     "pos": "K",
+     "nfl": "PIT"
+    },
+    {
+     "player": 17372,
+     "action": "drop",
+     "team": 1,
+     "name": "Chris Boswell",
+     "pos": "K",
+     "nfl": "PIT",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "e7585be9-16e6-466c-b1d7-6c0a1058cb30",
    "date": 1797627012247,
@@ -42508,20 +42534,6 @@
      "how": "waiver"
     },
     {
-     "id": 17372,
-     "name": "Chris Boswell",
-     "pos": "K",
-     "slot": "K",
-     "nfl": "PIT",
-     "injury": "QUESTIONABLE",
-     "pts": 123.0,
-     "avg": 9.46,
-     "projAvg": 9.91,
-     "gp": 13,
-     "projWeek": 0.0,
-     "how": "fa"
-    },
-    {
      "id": 3139477,
      "name": "Patrick Mahomes",
      "pos": "QB",
@@ -42561,6 +42573,20 @@
      "projAvg": 5.09,
      "gp": 11,
      "projWeek": 8.11,
+     "how": "fa"
+    },
+    {
+     "id": 3123052,
+     "name": "Michael Badgley",
+     "pos": "K",
+     "slot": "K",
+     "nfl": "PIT",
+     "injury": null,
+     "pts": 0,
+     "avg": 0,
+     "projAvg": 9.68,
+     "gp": 0,
+     "projWeek": 9.68,
      "how": "fa"
     }
    ]
