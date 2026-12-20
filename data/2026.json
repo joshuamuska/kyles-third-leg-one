@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T16:20+00:00",
+ "updated": "2026-12-20T16:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -28907,7 +28907,7 @@
    "projAvg": 16.83,
    "gp": 13,
    "projWeek": 18.91,
-   "owned": 70.7,
+   "owned": 70.8,
    "bye": false
   },
   {
@@ -28921,7 +28921,7 @@
    "projAvg": 17.58,
    "gp": 13,
    "projWeek": 18.09,
-   "owned": 61.4,
+   "owned": 61.5,
    "bye": false
   },
   {
@@ -28949,7 +28949,7 @@
    "projAvg": 15.79,
    "gp": 5,
    "projWeek": 19.91,
-   "owned": 54.0,
+   "owned": 54.2,
    "bye": false
   },
   {
@@ -28977,7 +28977,7 @@
    "projAvg": 16.32,
    "gp": 10,
    "projWeek": 17.97,
-   "owned": 39.5,
+   "owned": 39.6,
    "bye": false
   },
   {
@@ -29089,7 +29089,7 @@
    "projAvg": 14.66,
    "gp": 13,
    "projWeek": 17.06,
-   "owned": 16.2,
+   "owned": 16.3,
    "bye": false
   },
   {
@@ -29145,7 +29145,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 30.0,
+   "owned": 29.9,
    "bye": true
   },
   {
@@ -29173,7 +29173,7 @@
    "projAvg": 11.2,
    "gp": 13,
    "projWeek": 8.72,
-   "owned": 26.3,
+   "owned": 26.2,
    "bye": false
   },
   {
@@ -29229,7 +29229,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 19.1,
+   "owned": 19.0,
    "bye": true
   },
   {
@@ -29369,7 +29369,7 @@
    "projAvg": 9.3,
    "gp": 13,
    "projWeek": 8.86,
-   "owned": 33.2,
+   "owned": 33.1,
    "bye": false
   },
   {
@@ -29397,7 +29397,7 @@
    "projAvg": 4.81,
    "gp": 13,
    "projWeek": 4.22,
-   "owned": 30.4,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -29523,7 +29523,7 @@
    "projAvg": 5.54,
    "gp": 13,
    "projWeek": 4.96,
-   "owned": 22.1,
+   "owned": 22.0,
    "bye": false
   },
   {
@@ -29537,7 +29537,7 @@
    "projAvg": 8.86,
    "gp": 11,
    "projWeek": 9.23,
-   "owned": 58.7,
+   "owned": 58.6,
    "bye": false
   },
   {
@@ -29551,7 +29551,7 @@
    "projAvg": 7.6,
    "gp": 13,
    "projWeek": 6.96,
-   "owned": 46.8,
+   "owned": 46.7,
    "bye": false
   },
   {
@@ -29663,7 +29663,7 @@
    "projAvg": 6.99,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 21.3,
+   "owned": 21.6,
    "bye": false
   },
   {
@@ -29677,7 +29677,7 @@
    "projAvg": 6.47,
    "gp": 13,
    "projWeek": 5.97,
-   "owned": 19.6,
+   "owned": 19.5,
    "bye": false
   },
   {
@@ -29761,7 +29761,7 @@
    "projAvg": 1.65,
    "gp": 13,
    "projWeek": 6.44,
-   "owned": 64.7,
+   "owned": 64.6,
    "bye": false
   },
   {
@@ -29803,7 +29803,7 @@
    "projAvg": 1.07,
    "gp": 13,
    "projWeek": 7.11,
-   "owned": 50.6,
+   "owned": 50.7,
    "bye": false
   },
   {
@@ -29845,7 +29845,7 @@
    "projAvg": 1.45,
    "gp": 13,
    "projWeek": 7.53,
-   "owned": 32.9,
+   "owned": 33.0,
    "bye": false
   },
   {
@@ -29901,7 +29901,7 @@
    "projAvg": 1.04,
    "gp": 13,
    "projWeek": 3.76,
-   "owned": 15.4,
+   "owned": 15.3,
    "bye": false
   },
   {
@@ -29975,20 +29975,6 @@
    "bye": false
   },
   {
-   "id": 17372,
-   "name": "Chris Boswell",
-   "pos": "K",
-   "nfl": "PIT",
-   "injury": "OUT",
-   "pts": 123.0,
-   "avg": 9.46,
-   "projAvg": 9.91,
-   "gp": 13,
-   "projWeek": 0,
-   "owned": 54.1,
-   "bye": false
-  },
-  {
    "id": 2473037,
    "name": "Jason Myers",
    "pos": "K",
@@ -30003,6 +29989,20 @@
    "bye": false
   },
   {
+   "id": 17372,
+   "name": "Chris Boswell",
+   "pos": "K",
+   "nfl": "PIT",
+   "injury": "OUT",
+   "pts": 123.0,
+   "avg": 9.46,
+   "projAvg": 9.91,
+   "gp": 13,
+   "projWeek": 0,
+   "owned": 52.8,
+   "bye": false
+  },
+  {
    "id": 5081335,
    "name": "Drew Stevens",
    "pos": "K",
@@ -30013,7 +30013,7 @@
    "projAvg": 10.16,
    "gp": 13,
    "projWeek": 10.83,
-   "owned": 46.4,
+   "owned": 46.8,
    "bye": false
   },
   {
@@ -30083,7 +30083,7 @@
    "projAvg": 9.73,
    "gp": 13,
    "projWeek": 9.38,
-   "owned": 21.5,
+   "owned": 21.6,
    "bye": false
   },
   {
@@ -30139,7 +30139,7 @@
    "projAvg": 9.65,
    "gp": 2,
    "projWeek": 9.62,
-   "owned": 11.3,
+   "owned": 11.5,
    "bye": false
   },
   {
