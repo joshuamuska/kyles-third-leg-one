@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20T00:30+00:00",
+ "updated": "2026-12-20T00:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24685,7 +24685,8 @@
         "nfl": "SEA",
         "slot": "RB",
         "pts": 16.9,
-        "proj": 17.48
+        "proj": 17.48,
+        "status": "out"
        },
        {
         "id": 4385690,
@@ -25110,7 +25111,7 @@
         "slot": "D/ST",
         "pts": 5.0,
         "proj": 9.19,
-        "projLive": 7.1
+        "projLive": 6.61
        },
        {
         "id": 3124679,
@@ -25202,12 +25203,12 @@
         "pos": "TE",
         "nfl": "SEA",
         "slot": "BE",
-        "pts": 6.3,
+        "pts": 8.0,
         "proj": 8.24,
-        "projLive": 8.18
+        "projLive": 9.45
        }
       ],
-      "projLive": 141.67
+      "projLive": 141.35
      },
      "away": {
       "espnId": 1,
@@ -25243,7 +25244,7 @@
         "slot": "RB/WR/TE",
         "pts": 17.7,
         "proj": 14.73,
-        "projLive": 21.07
+        "projLive": 20.29
        },
        {
         "id": 4612826,
@@ -25273,7 +25274,8 @@
         "slot": "RB",
         "pts": 7.7,
         "proj": 19.77,
-        "projLive": 12.22
+        "status": "out",
+        "projLive": 11.17
        },
        {
         "id": 4385690,
@@ -25381,7 +25383,7 @@
         "projLive": 4.19
        }
       ],
-      "projLive": 123.58
+      "projLive": 120.07
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25567,7 +25569,7 @@
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 11.6,
+      "score": 9.6,
       "starters": [
        {
         "id": 3043078,
@@ -25665,9 +25667,9 @@
         "pos": "D/ST",
         "nfl": "PHI",
         "slot": "D/ST",
-        "pts": 3.0,
+        "pts": 1.0,
         "proj": 4.55,
-        "projLive": 4.04
+        "projLive": 1.8
        }
       ],
       "bench": [
@@ -25710,7 +25712,7 @@
         "slot": "BE",
         "pts": 10.4,
         "proj": 7.66,
-        "projLive": 12.15
+        "projLive": 11.75
        },
        {
         "id": 4429059,
@@ -25743,7 +25745,7 @@
         "projLive": 3.3
        }
       ],
-      "projLive": 131.5
+      "projLive": 129.47
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26490,7 +26492,7 @@
         "slot": "BE",
         "pts": 22.8,
         "proj": 10.86,
-        "projLive": 25.28
+        "projLive": 24.71
        },
        {
         "id": 4596334,
@@ -26718,7 +26720,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "SEA",
-     "injury": null,
+     "injury": "OUT",
      "pts": 86.0,
      "avg": 12.29,
      "projAvg": 18.13,
@@ -27023,8 +27025,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 98.2,
-     "avg": 7.01,
+     "pts": 99.9,
+     "avg": 7.14,
      "projAvg": 7.9,
      "gp": 14,
      "projWeek": 8.24
@@ -27714,8 +27716,8 @@
      "slot": "D/ST",
      "nfl": "PHI",
      "injury": null,
-     "pts": 49.0,
-     "avg": 3.5,
+     "pts": 47.0,
+     "avg": 3.36,
      "projAvg": 0.81,
      "gp": 14,
      "projWeek": 4.55
@@ -28955,8 +28957,8 @@
    "pos": "QB",
    "nfl": "SEA",
    "injury": null,
-   "pts": 158.4,
-   "avg": 14.4,
+   "pts": 159.84,
+   "avg": 14.53,
    "projAvg": 13.69,
    "gp": 11,
    "projWeek": 15.12,
@@ -29151,8 +29153,8 @@
    "pos": "RB",
    "nfl": "SEA",
    "injury": null,
-   "pts": 99.5,
-   "avg": 9.05,
+   "pts": 103.8,
+   "avg": 9.44,
    "projAvg": 7.04,
    "gp": 11,
    "projWeek": 7.6,
@@ -30178,7 +30180,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 6.3
+     "since": 10.6
     }
    ]
   },
@@ -30384,7 +30386,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 6.3
+     "since": 10.6
     },
     {
      "player": 4430871,
@@ -33377,7 +33379,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 24.7
+     "since": 29.0
     }
    ]
   },
@@ -35969,7 +35971,7 @@
      "name": "Eagles D/ST",
      "pos": "D/ST",
      "nfl": "PHI",
-     "since": 41.0
+     "since": 39.0
     }
    ]
   },
@@ -36150,7 +36152,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 88.6
+     "since": 92.9
     },
     {
      "player": 4711533,
@@ -40585,7 +40587,7 @@
     "playerId": -16021,
     "pos": "D/ST",
     "nfl": "PHI",
-    "pts": 49.0,
+    "pts": 47.0,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40708,7 +40710,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2265.16,
+    "total": 2263.16,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -42479,7 +42481,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "SEA",
-     "injury": null,
+     "injury": "OUT",
      "pts": 86.0,
      "avg": 12.29,
      "projAvg": 18.13,
@@ -42835,8 +42837,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 98.2,
-     "avg": 7.01,
+     "pts": 99.9,
+     "avg": 7.14,
      "projAvg": 7.9,
      "gp": 14,
      "projWeek": 8.24,
@@ -43648,8 +43650,8 @@
      "slot": "D/ST",
      "nfl": "PHI",
      "injury": null,
-     "pts": 49.0,
-     "avg": 3.5,
+     "pts": 47.0,
+     "avg": 3.36,
      "projAvg": 0.81,
      "gp": 14,
      "projWeek": 4.55,
