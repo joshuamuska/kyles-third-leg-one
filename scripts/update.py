@@ -190,7 +190,7 @@ def ask_claude(prompt, label, max_tokens=1500):
     return None
 
 
-def ai_recap(m, week, fallback, records=None):
+def ai_recap(m, week, fallback, records=None, stakes=None):
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
     records = records or {}
@@ -201,7 +201,8 @@ def ai_recap(m, week, fallback, records=None):
 
     facts = {
         "week": week,
-        "playoff_game": m["playoff"],
+        "playoff_game": m.get("type") == "WINNERS_BRACKET",
+        **(stakes or {}),
         "teams": [
             {"manager": who(s), "team_name": s["name"], "score": s["score"],
              "record_after_this_game": None if m["playoff"] else rec(s),
@@ -309,7 +310,140 @@ ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
 ARTICLE_FACTS = "season-context-1"
 
 
-def season_context(n, reg, playoff_teams, order_after, names):
+# ---- Playoff bracket facts for the recap and roundup writers ----
+# A fixed bracket (no reseeding), the same one the site and app draw: seeds from ESPN, byes for the
+# top seeds, and each round's winner from the final WINNERS_BRACKET games.
+ROUND_NAMES = {0: "championship", 1: "semifinals", 2: "quarterfinals"}
+
+
+def bracket_order(size):
+    """Seed order down the bracket: 8 -> [1, 8, 4, 5, 2, 7, 3, 6]."""
+    order = [1]
+    while len(order) < size:
+        n = len(order) * 2
+        order = [x for seed in order for x in (seed, n + 1 - seed)]
+    return order
+
+
+def playoff_bracket(weeks, seeds, reg, playoff_teams, round_weeks=1):
+    """Rounds of games. Each game: round, name, weeks, a, b (an entrant {"id", "seed"}, None for a bye,
+    or {"from": game} while still undecided) and winner once its weeks are final."""
+    if not reg or not seeds:
+        return []
+    P = min(playoff_teams or 6, len(seeds))
+    size = 1
+    while size < P:
+        size *= 2
+    total = size.bit_length() - 1
+    by_seed = {n: t for t, n in seeds.items()}
+    ents = [{"id": by_seed[n], "seed": n} if n <= P and n in by_seed else None for n in bracket_order(size)]
+    rounds, r = [], 1
+    while len(ents) > 1:
+        wks = [reg + (r - 1) * round_weeks + i + 1 for i in range(round_weeks)]
+        games, nxt = [], []
+        for i in range(0, len(ents), 2):
+            a, b = ents[i], ents[i + 1]
+            g = {"round": r, "name": ROUND_NAMES.get(total - r, f"round {r}"), "weeks": wks,
+                 "a": a, "b": b, "winner": None, "bye": not a or not b}
+            if g["bye"]:
+                g["winner"] = a or b
+            elif "id" in a and "id" in b:
+                tot, found, final = {a["id"]: 0.0, b["id"]: 0.0}, 0, True
+                for w in weeks:
+                    if w["week"] not in wks:
+                        continue
+                    for m in w["matchups"]:
+                        if m.get("type") == "WINNERS_BRACKET" and {m["home"]["espnId"], m["away"]["espnId"]} == set(tot):
+                            found += 1
+                            final = final and bool(m.get("final"))
+                            for sd in (m["home"], m["away"]):
+                                tot[sd["espnId"]] += sd["score"]
+                if found == len(wks) and final and tot[a["id"]] != tot[b["id"]]:
+                    g["winner"] = a if tot[a["id"]] > tot[b["id"]] else b
+            games.append(g)
+            nxt.append(g["winner"] or {"from": g})
+        rounds.append(games)
+        ents, r = nxt, r + 1
+    return rounds
+
+
+def describe_entrant(e, name_of):
+    if not e:
+        return None
+    if "id" in e:
+        return f"{name_of(e['id'])} (seed {e['seed']})"
+    g = e["from"]
+    if g["winner"]:
+        return describe_entrant(g["winner"], name_of)
+    if g["a"] and g["b"] and "id" in g["a"] and "id" in g["b"]:
+        return f"the winner of {describe_entrant(g['a'], name_of)} vs {describe_entrant(g['b'], name_of)}"
+    return "an opponent still to be decided"
+
+
+def game_stakes(m, week, rounds, name_of):
+    """What a game decides, so a recap never treats a consolation game as the playoffs or misses
+    that the loser of a playoff game is out."""
+    t = m.get("type") or "NONE"
+    if not m.get("playoff") or t == "NONE":
+        return {"game_type": "regular season"}
+    if t == "WINNERS_BRACKET":
+        ids = {m["home"]["espnId"], m["away"]["espnId"]}
+        for ri, games in enumerate(rounds):
+            for j, g in enumerate(games):
+                if week not in g["weeks"] or g["bye"] or "id" not in g["a"] or "id" not in g["b"]:
+                    continue
+                if {g["a"]["id"], g["b"]["id"]} != ids:
+                    continue
+                out = {"game_type": "playoffs (winners bracket)", "round": g["name"],
+                       "seeds": {name_of(g["a"]["id"]): g["a"]["seed"], name_of(g["b"]["id"]): g["b"]["seed"]}}
+                if len(g["weeks"]) > 1:
+                    out["round_length"] = f"{len(g['weeks'])} weeks, scores added up; this is week {g['weeks'].index(week) + 1}"
+                if ri == len(rounds) - 1:
+                    out["stakes"] = "the league championship: the winner is the league champion, the loser finishes second"
+                else:
+                    nxt = rounds[ri + 1][j // 2]["name"]
+                    other = games[j ^ 1]
+                    opp = describe_entrant(other["winner"] or {"from": other}, name_of)
+                    out["stakes"] = (f"the winner advances to the {nxt}" + (f" to face {opp}" if opp else "")
+                                     + "; the loser is eliminated from title contention")
+                return out
+        return {"game_type": "playoffs (winners bracket)",
+                "stakes": "the winner advances; the loser is eliminated from title contention"}
+    if "WINNERS" in t:
+        return {"game_type": "playoff placement game (such as third place) between playoff teams already "
+                             "out of title contention; no title at stake"}
+    return {"game_type": "consolation game between teams that missed the playoffs; "
+                         "no title or playoff spot at stake"}
+
+
+def playoff_picture(n, rounds, name_of):
+    """The bracket as of the end of week n: this round, byes, who went out, who's left, what's next."""
+    cur = [g for games in rounds for g in games if n in g["weeks"]]
+    if not cur:
+        return {}
+    out = {"round": cur[0]["name"]}
+    byes = [describe_entrant(g["winner"], name_of) for g in cur if g["bye"] and g["winner"]]
+    if byes:
+        out["teams_on_bye_this_round"] = byes
+    played = [g for g in cur if not g["bye"]]
+    out["eliminated_this_round"] = [describe_entrant(g["b"] if g["winner"] is g["a"] else g["a"], name_of)
+                                    for g in played if g["winner"]]
+    alive = [g["winner"] for g in cur if g["winner"]] + [e for g in played if not g["winner"] for e in (g["a"], g["b"])]
+    out["still_alive_for_the_title"] = [describe_entrant(e, name_of) for e in alive]
+    ri = next(i for i, games in enumerate(rounds) if cur[0] in games)
+    if ri == len(rounds) - 1:
+        if cur[0]["winner"]:
+            out["champion"] = describe_entrant(cur[0]["winner"], name_of)
+    else:
+        out["next_round"] = {"name": rounds[ri + 1][0]["name"],
+                             "games": [f"{describe_entrant(g['a'], name_of)} vs {describe_entrant(g['b'], name_of)}"
+                                       for g in rounds[ri + 1]]}
+    out["standings_note"] = ("regular-season standings and seeds are final; cover the bracket, "
+                             "not a standings race")
+    return out
+
+
+def season_context(n, reg, playoff_teams, order_after, names, rounds=None, name_of=None):
     """Where week n sits in the season, so the roundup never guesses how many weeks are left:
     regular-season weeks remaining, the playoff format, and once the regular season is over the
     seeds, byes and first-round games (from the final standings, which settle the seeds)."""
@@ -338,10 +472,12 @@ def season_context(n, reg, playoff_teams, order_after, names):
         ctx["out_of_the_playoffs"] = [names.get(t) for t in order_after[P:]]
     else:
         ctx["phase"] = f"playoffs, round {n - reg}"
+        if rounds and name_of:
+            ctx.update(playoff_picture(n, rounds, name_of))
     return ctx
 
 
-def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None):
+def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, round_weeks=1):
     """Claude's roundup and power-ranking roasts for a finished week, or None."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not rankings:
         return None
@@ -349,6 +485,8 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None):
     before, after = records_through(weeks, n - 1), records_through(weeks, n)
     order_before, order_after = standings_order(before), standings_order(after)
     names = {r["espnId"]: who(r) for r in rankings}
+    name_of = lambda t: names.get(t, "Someone")
+    rounds = playoff_bracket(weeks, seeds, reg, playoff_teams, round_weeks) if n > (reg or n) else []
 
     def side(s):
         top = sorted(s["starters"], key=lambda p: -p["pts"])
@@ -369,14 +507,15 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None):
         h, a = m["home"], m["away"]
         W, L = (h, a) if h["score"] >= a["score"] else (a, h)
         games.append({"winner": side(W), "loser": side(L), "margin": round(W["score"] - L["score"], 2),
-                      "tie": h["score"] == a["score"], "playoff_game": m["playoff"]})
+                      "tie": h["score"] == a["score"], "playoff_game": m.get("type") == "WINNERS_BRACKET",
+                      **game_stakes(m, n, rounds, name_of)})
 
     def rec_str(r):
         return f"{r['w']}-{r['l']}" + (f"-{r['t']}" if r["t"] else "")
 
     facts = {
         "week": n,
-        "season_context": season_context(n, reg, playoff_teams, order_after, names),
+        "season_context": season_context(n, reg, playoff_teams, order_after, names, rounds, name_of),
         "note": "season_context is the source for how many weeks are left and the playoff picture; "
                 "don't count weeks or project a race the season no longer has.",
         "games": games,
@@ -409,7 +548,7 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None):
             "written": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")}
 
 
-def update_articles(season, weeks, reg=None, playoff_teams=None):
+def update_articles(season, weeks, reg=None, playoff_teams=None, seeds=None, round_weeks=1):
     """Power rankings and Claude's roundup for each finished week, saved to data/articles/.
     Both are written once per week and redone only when ARTICLE_STYLE changes, so reruns don't
     spend API credits."""
@@ -438,7 +577,7 @@ def update_articles(season, weeks, reg=None, playoff_teams=None):
         stale_facts = bool(reg) and wk["week"] >= reg and entry.get("facts") != ARTICLE_FACTS
         if not entry.get("headline") or entry.get("style") != ARTICLE_STYLE_ID or stale_facts:
             # Old-style articles stay up until a rewrite succeeds.
-            got = ai_article(wk, weeks, entry["rankings"], reg, playoff_teams)
+            got = ai_article(wk, weeks, entry["rankings"], reg, playoff_teams, seeds, round_weeks)
             if got:
                 entry.update(got)
                 wrote += 1
@@ -1132,6 +1271,13 @@ def main():
         scores = [s["score"] for m in matchups for s in (m["home"], m["away"])]
         hi, lo = max(scores), min(scores)
         records = records_through(weeks + [{"week": wk, "final": True, "matchups": matchups}], wk)
+        reg_weeks = league.settings.reg_season_count
+        rounds = (playoff_bracket(weeks + [{"week": wk, "final": done, "matchups": matchups}],
+                                  {t["espnId"]: t["seed"] for t in teams if t.get("seed")}, reg_weeks,
+                                  league.settings.playoff_team_count,
+                                  (saved.get("settings") or {}).get("playoffRoundWeeks") or 1)
+                  if done and reg_weeks and wk > reg_weeks else [])
+        name_of = lambda t: who(by_id.get(t, {}))
         for m in matchups:
             if not done:
                 m["recap"] = None
@@ -1145,7 +1291,7 @@ def main():
                     and prev["away"]["score"] == m["away"]["score"]):
                 m["recap"], m["recapBy"], m["recapStyle"] = prev["recap"], "claude", RECAP_STYLE_ID
                 continue
-            text = ai_recap(m, wk, base, records)
+            text = ai_recap(m, wk, base, records, game_stakes(m, wk, rounds, name_of))
             if text:
                 m["recap"], m["recapBy"], m["recapStyle"] = text, "claude", RECAP_STYLE_ID
             elif (prev and prev.get("recapBy") == "claude"
@@ -1252,7 +1398,9 @@ def main():
     out_path.parent.mkdir(exist_ok=True)
     out_path.write_text(json.dumps(data, indent=1))
     try:
-        update_articles(season, weeks, league.settings.reg_season_count, league.settings.playoff_team_count)
+        update_articles(season, weeks, league.settings.reg_season_count, league.settings.playoff_team_count,
+                        {t["espnId"]: t["seed"] for t in teams if t.get("seed")},
+                        (settings or {}).get("playoffRoundWeeks") or 1)
     except Exception as e:  # articles are extras: never let them break the update
         print(f"::warning::Couldn't update the weekly articles ({e}).")
     seasons = sorted(int(f.stem) for f in out_path.parent.glob("*.json") if f.stem.isdigit())
