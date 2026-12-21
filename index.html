@@ -1409,6 +1409,7 @@ const H2H_FROM=2026;   // first ESPN season: head-to-head, points and streak sta
 const RIVAL_MIN=3;     // meetings before a pair can show up as closest or most lopsided
 const CLOSE_PTS=10, CLOSE_SHARE=2/3;   // "Rivalries in the making": this share of meetings decided by under CLOSE_PTS
 const KNOCKOUTS=2;     // ... or one manager knocked the other out of the playoffs this many times
+// ... or one manager won every meeting in a season, a playoff win included (a "season sweep"). Final games only.
 const ledgerLoad=Promise.all(["trophies","rivalries","money"].map(n=>fetch(`ledger/${n}.json`,{cache:"no-store"})
     .then(r=>r.ok?r.json().catch(()=>{ LEDGER.bad.push(`ledger/${n}.json`); return null; }):null).catch(()=>null)))
   .then(([t,r,m])=>{ LEDGER.trophies=t&&t.trophies||[]; LEDGER.rivalries=r&&r.rivalries||[]; LEDGER.money=m&&m.seasons||{}; });
@@ -1600,9 +1601,16 @@ function rivalriesPage(){
   sides().filter(x=>x.type==="WINNERS_BRACKET"&&x.res==="W"&&x.id&&x.oid).forEach(x=>{const k=x.id+"|"+x.oid; (ko[k]=ko[k]||[]).push(x.season);});
   Object.entries(ko).filter(([,ys])=>ys.length>=KNOCKOUTS).forEach(([k,ys])=>{const [a,b]=k.split("|"), c=cand[key(a,b)];
     cand[key(a,b)]={...c,a,b,s:seriesOf(a,b),ko:ys};});
+  const seasonsOf={};   // "a|b|season" -> a's final games against b that season
+  sides().filter(x=>x.id&&x.oid).forEach(x=>{const k=x.id+"|"+x.oid+"|"+x.season; (seasonsOf[k]=seasonsOf[k]||[]).push(x);});
+  Object.entries(seasonsOf).forEach(([k,g])=>{
+    if(g.length<2||!g.every(x=>x.res==="W")||!g.some(x=>x.type==="WINNERS_BRACKET")) return;
+    const [a,b,y]=k.split("|"), c=cand[key(a,b)]||{a,b,s:seriesOf(a,b)};
+    cand[key(a,b)]={...c,a,b,s:seriesOf(a,b),sweep:[...(c.sweep||[]),+y]};});
   const making=Object.entries(cand).filter(([k])=>!named.has(k)).map(([,c])=>c)
-    .sort((x,y)=>(y.ko?y.ko.length:0)-(x.ko?x.ko.length:0)||(y.close||0)/y.s.n-(x.close||0)/x.s.n||avgM(x.s)-avgM(y.s));
+    .sort((x,y)=>(y.ko?y.ko.length:0)-(x.ko?x.ko.length:0)||(y.sweep?y.sweep.length:0)-(x.sweep?x.sweep.length:0)||(y.close||0)/y.s.n-(x.close||0)/x.s.n||avgM(x.s)-avgM(y.s));
   const why=c=>[c.ko&&`${esc(M[c.a].name)} knocked ${esc(M[c.b].name)} out of the playoffs ${c.ko.length} times (${c.ko.join(", ")})`,
+    c.sweep&&`${esc(M[c.a].name)} swept ${esc(M[c.b].name)} in ${c.sweep.join(", ")}, playoffs included`,
     c.close&&`${c.close} of ${c.s.n} meetings decided by under ${CLOSE_PTS} points`].filter(Boolean).join(" · ");
   const sugg=c=>`<a class="pair" href="#/ledger/versus/${c.a}/${c.b}"><span class="pf">${avatar(c.a)}${avatar(c.b)}</span>
     <span class="pn"><b>${esc(M[c.a].name)} vs ${esc(M[c.b].name)}</b><small>${why(c)}</small></span>
@@ -1612,9 +1620,9 @@ function rivalriesPage(){
     ${feat.length?`<div class="rivals">${feat.map(card).join("")}</div>`
       :`<div class="empty"><h3>No named rivalries yet</h3><p>Add them to ledger/rivalries.json: two manager IDs and a short description.</p></div>`}</section>
   <section><h2>Rivalries in the making</h2>
-    <p class="lede">Close series and playoff knockouts, ${H2H_FROM} on.</p>
+    <p class="lede">Close series, playoff knockouts and season sweeps, ${H2H_FROM} on.</p>
     ${making.length?`<div class="pairs making">${making.map(sugg).join("")}</div>`
-      :`<div class="empty"><h3>Nothing brewing yet</h3><p>Pairs show up here once a series has ${RIVAL_MIN} or more meetings that keep coming down to the wire, or someone ends the same manager's playoffs ${KNOCKOUTS===2?"twice":KNOCKOUTS+" times"}. ${most?`So far no pair has met more than ${most===1?"once":most+" times"}.`:""}</p></div>`}</section>
+      :`<div class="empty"><h3>Nothing brewing yet</h3><p>Pairs show up here once a series has ${RIVAL_MIN} or more meetings that keep coming down to the wire, someone ends the same manager's playoffs ${KNOCKOUTS===2?"twice":KNOCKOUTS+" times"}, or someone wins every meeting in a season, playoffs included. ${most?`So far no pair has met more than ${most===1?"once":most+" times"}.`:""}</p></div>`}</section>
   <section><h2>By the numbers</h2>
     <p class="lede">Every series with ${RIVAL_MIN}+ meetings.</p>
     ${ok.length?`<div class="pairs-grid"><div><h3>Closest series</h3><div class="pairs">${closest.map(row).join("")}</div></div>
