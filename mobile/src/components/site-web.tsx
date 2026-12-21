@@ -12,7 +12,9 @@ export function SiteWeb({ path }: { path: string }) {
   const c = useColors();
   const scheme = useScheme();
   const [loading, setLoading] = useState(true);
-  const uri = `${SITE_URL}${path ? `#/${path}` : ''}`;
+  // A fresh query string each time the page opens, so the phone never shows a saved older copy of the site.
+  const [stamp] = useState(() => Date.now());
+  const uri = `${SITE_URL}?t=${stamp}${path ? `#/${path}` : ''}`;
   const setup = `
     (function(){
       document.documentElement.setAttribute('data-theme', ${JSON.stringify(scheme)});
