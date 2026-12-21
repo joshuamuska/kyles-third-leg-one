@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-21T03:17+00:00",
+ "updated": "2026-12-21T03:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25055,7 +25055,7 @@
         "slot": "RB/WR/TE",
         "pts": 8.6,
         "proj": 12.23,
-        "projLive": 13.46
+        "projLive": 13.26
        },
        {
         "id": 4569173,
@@ -25213,7 +25213,7 @@
         "projLive": 8.0
        }
       ],
-      "projLive": 146.81
+      "projLive": 146.51
      },
      "away": {
       "espnId": 1,
@@ -25374,7 +25374,7 @@
         "slot": "BE",
         "pts": 2.0,
         "proj": 10.36,
-        "projLive": 6.12
+        "projLive": 5.94
        },
        {
         "id": 4682745,
@@ -25411,7 +25411,7 @@
         "pts": 6.4,
         "proj": 17.55,
         "status": "questionable",
-        "projLive": 13.37
+        "projLive": 13.08
        },
        {
         "id": 4567048,
@@ -25471,7 +25471,7 @@
         "slot": "K",
         "pts": 5.0,
         "proj": 10.25,
-        "projLive": 9.07
+        "projLive": 8.9
        },
        {
         "id": 3117251,
@@ -25568,7 +25568,7 @@
         "projLive": 21.4
        }
       ],
-      "projLive": 169.81
+      "projLive": 169.12
      },
      "away": {
       "espnId": 5,
@@ -25665,7 +25665,7 @@
         "slot": "RB/WR/TE",
         "pts": 9.4,
         "proj": 20.29,
-        "projLive": 17.46
+        "projLive": 17.12
        },
        {
         "id": -16021,
@@ -25751,7 +25751,7 @@
         "projLive": 3.3
        }
       ],
-      "projLive": 149.64
+      "projLive": 149.14
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25927,7 +25927,7 @@
         "slot": "BE",
         "pts": 0.9,
         "proj": 9.0,
-        "projLive": 4.48
+        "projLive": 4.33
        },
        {
         "id": 4883647,
@@ -26080,7 +26080,7 @@
         "slot": "BE",
         "pts": 4.8,
         "proj": 15.0,
-        "projLive": 10.76
+        "projLive": 10.51
        },
        {
         "id": 4427095,
@@ -26189,7 +26189,7 @@
         "slot": "TE",
         "pts": 3.2,
         "proj": 11.66,
-        "projLive": 7.83
+        "projLive": 7.64
        },
        {
         "id": 4870653,
@@ -26318,7 +26318,7 @@
         "projLive": 8.2
        }
       ],
-      "projLive": 96.36
+      "projLive": 96.08
      },
      "away": {
       "espnId": 7,
@@ -26438,7 +26438,7 @@
         "slot": "BE",
         "pts": 14.3,
         "proj": 9.13,
-        "projLive": 17.93
+        "projLive": 17.78
        },
        {
         "id": 4430027,
@@ -26446,9 +26446,9 @@
         "pos": "TE",
         "nfl": "DET",
         "slot": "BE",
-        "pts": 4.3,
+        "pts": 5.3,
         "proj": 9.55,
-        "projLive": 8.1
+        "projLive": 8.94
        },
        {
         "id": 4366031,
@@ -28086,8 +28086,8 @@
      "slot": "BE",
      "nfl": "DET",
      "injury": null,
-     "pts": 134.7,
-     "avg": 9.62,
+     "pts": 135.7,
+     "avg": 9.69,
      "projAvg": 10.18,
      "gp": 14,
      "projWeek": 9.55
@@ -39561,7 +39561,7 @@
     "playerId": 4430027,
     "pos": "TE",
     "nfl": "DET",
-    "pts": 134.7,
+    "pts": 135.7,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -40796,7 +40796,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 2029.56,
+    "total": 2030.56,
     "grade": "C+",
     "best": 104,
     "worst": 64,
@@ -44102,8 +44102,8 @@
      "slot": "BE",
      "nfl": "DET",
      "injury": null,
-     "pts": 134.7,
-     "avg": 9.62,
+     "pts": 135.7,
+     "avg": 9.69,
      "projAvg": 10.18,
      "gp": 14,
      "projWeek": 9.55,
