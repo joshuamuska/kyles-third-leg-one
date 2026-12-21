@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import historyRows from '@/data/history.json';
@@ -17,20 +17,26 @@ type League = {
   articles: Articles | null;
   rules: Rules | null;
   history: HistoryRow[]; // hand-entered 2021-2025 final standings (final, bundled with the app)
+  ready: boolean; // the copy saved on the phone has been read (or there isn't one), so there's something to show
   loading: boolean;
   error: string | null;
   refresh: (force?: boolean) => Promise<void>;
 };
 
-type Snapshot = Omit<League, 'loading' | 'error' | 'refresh' | 'history'>;
+type Snapshot = Omit<League, 'ready' | 'loading' | 'error' | 'refresh' | 'history'>;
 
-const CACHE_KEY = 'league-cache-v1';
+// The saved copy is each file's text, exactly as downloaded, under its own key. Comparing text with the
+// copy already on the phone skips the slow part (reading about 1 MB of JSON, redrawing, saving) when
+// nothing changed, which is most of the time.
+const FILE_KEY = 'league-file:';
+const OLD_CACHE_KEY = 'league-cache-v1';
+const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
 const EMPTY: Snapshot = { managers: {}, season: null, seasons: [], articles: null, rules: null };
 const Ctx = createContext<League | null>(null);
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function getJson<T>(path: string): Promise<T> {
+async function getText(path: string): Promise<string> {
   // A changing query string skips any stale copy GitHub Pages or the phone might have cached.
   // Coming back to the app, the phone's connection often isn't up yet, so a failure is retried
   // twice before giving up.
@@ -40,7 +46,7 @@ async function getJson<T>(path: string): Promise<T> {
     try {
       const r = await fetch(`${SITE_URL}${path}?t=${Date.now()}`);
       if (!r.ok) throw new Error(`${path}: ${r.status}`);
-      return (await r.json()) as T;
+      return await r.text();
     } catch (e) {
       last = e;
     }
@@ -48,18 +54,53 @@ async function getJson<T>(path: string): Promise<T> {
   throw last;
 }
 
-async function download(): Promise<Snapshot> {
-  const [managers, index, rules] = await Promise.all([
-    getJson<Managers>('managers.json'),
-    getJson<{ seasons: number[] }>('data/index.json'),
-    getJson<Rules>('rules.json').catch(() => null),
+// path -> the file's text and what it parsed to. A file is only parsed again when its text changes.
+type Files = Record<string, { text: string; data: unknown }>;
+
+function parseFile(files: Files, path: string, text: string) {
+  return files[path]?.text === text ? files[path] : { text, data: JSON.parse(text) as unknown };
+}
+
+const yearsOf = (files: Files) =>
+  [...((files['data/index.json']?.data as { seasons: number[] } | undefined)?.seasons ?? [])].sort((a, b) => b - a);
+
+function toSnapshot(files: Files): Snapshot {
+  const get = <T,>(path: string) => (files[path]?.data as T | undefined) ?? null;
+  const years = yearsOf(files);
+  const seasons = years.map((y) => get<Season>(`data/${y}.json`)).filter((x): x is Season => !!x);
+  return {
+    managers: get<Managers>('managers.json') ?? {},
+    season: seasons[0] ?? null,
+    seasons,
+    articles: years.length ? get<Articles>(`data/articles/${years[0]}.json`) : null,
+    rules: get<Rules>('rules.json'),
+  };
+}
+
+async function readSaved(): Promise<Files> {
+  const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(FILE_KEY));
+  const files: Files = {};
+  if (!keys.length) return files;
+  for (const [k, text] of await AsyncStorage.multiGet(keys)) {
+    if (text) files[k.slice(FILE_KEY.length)] = { text, data: JSON.parse(text) };
+  }
+  return files;
+}
+
+async function download(have: Files): Promise<Files> {
+  const files: Files = {};
+  const load = async (path: string) => {
+    files[path] = parseFile(have, path, await getText(path));
+  };
+  // Optional files: the app works without them.
+  const extra = (path: string) => load(path).catch(() => {});
+  await Promise.all([load('managers.json'), load('data/index.json'), extra('rules.json')]);
+  const years = yearsOf(files);
+  await Promise.all([
+    ...years.map((y) => load(`data/${y}.json`)),
+    ...(years.length ? [extra(`data/articles/${years[0]}.json`)] : []),
   ]);
-  const years = [...index.seasons].sort((a, b) => b - a);
-  const [seasons, articles] = await Promise.all([
-    Promise.all(years.map((y) => getJson<Season>(`data/${y}.json`))),
-    years.length ? getJson<Articles>(`data/articles/${years[0]}.json`).catch(() => null) : Promise.resolve(null),
-  ]);
-  return { managers, season: seasons[0] ?? null, seasons, articles, rules };
+  return files;
 }
 
 // Eastern time without Intl time zones (the iPhone's JS engine doesn't handle every Intl option,
@@ -94,9 +135,24 @@ const SCORES_POLL = 30 * 1000;
 
 export function LeagueProvider({ children }: { children: ReactNode }) {
   const [snap, setSnap] = useState<Snapshot>(EMPTY);
+  const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [liveRow, setLiveRow] = useState<LiveRow | null>(null);
+
+  // The files behind snap. Takes new ones only if something changed, then saves just those.
+  const files = useRef<Files>({});
+  const take = useCallback((next: Files) => {
+    const changed = Object.keys(next).filter((p) => next[p].text !== files.current[p]?.text);
+    if (!changed.length) return;
+    files.current = { ...files.current, ...next };
+    const fresh = toSnapshot(files.current);
+    // A transition lets taps and scrolling go first while the new data draws.
+    startTransition(() => setSnap(fresh));
+    AsyncStorage.multiSet(changed.map((p) => [FILE_KEY + p, next[p].text] as const))
+      .then(() => AsyncStorage.removeItem(OLD_CACHE_KEY))
+      .catch(() => {});
+  }, []);
 
   const lastFetch = useRef(0);
   const refresh = useCallback(async (force = false) => {
@@ -106,22 +162,15 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     lastFetch.current = Date.now();
     setLoading(true);
     try {
-      const fresh = await download();
-      setSnap(fresh);
+      take(await download(files.current));
       setError(null);
-      AsyncStorage.setItem(CACHE_KEY, JSON.stringify(fresh)).catch(() => {});
     } catch {
       lastFetch.current = 0;
       setError("Couldn't reach the league site. Showing the last saved data.");
     } finally {
       setLoading(false);
     }
-  }, []);
-
-  const seasonYear = useRef<number | undefined>(undefined);
-  useEffect(() => {
-    seasonYear.current = snap.season?.season;
-  }, [snap.season?.season]);
+  }, [take]);
 
   // After a failed download, keep trying every 30 seconds while the app is open.
   useEffect(() => {
@@ -133,12 +182,22 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   }, [error, refresh]);
 
   useEffect(() => {
-    AsyncStorage.getItem(CACHE_KEY)
-      .then((raw) => {
-        if (raw) setSnap((cur) => (cur.season ? cur : (JSON.parse(raw) as Snapshot)));
+    // The loading screen waits for the saved copy, so the app opens on a finished screen.
+    const limit = setTimeout(() => setReady(true), READY_LIMIT);
+    readSaved()
+      .then(async (saved) => {
+        files.current = saved;
+        if (Object.keys(saved).length) return setSnap(toSnapshot(saved));
+        // The first open after this change: use the old-style copy once, until the download replaces it.
+        const old = await AsyncStorage.getItem(OLD_CACHE_KEY);
+        if (old) setSnap(JSON.parse(old) as Snapshot);
       })
       .catch(() => {})
-      .finally(() => refresh(true));
+      .finally(() => {
+        clearTimeout(limit);
+        setReady(true);
+        refresh(true);
+      });
     // Pick up the latest update when the app comes back to the foreground.
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') refresh();
@@ -146,10 +205,11 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     // Live scoring: while the app is open during games, pull the current season again.
     const live = setInterval(() => {
       if (AppState.currentState !== 'active' || !gameTime()) return;
-      getJson<Season>(`data/${seasonYear.current}.json`)
-        .then((fresh) =>
-          setSnap((cur) => (cur.season?.season === fresh.season ? { ...cur, season: fresh, seasons: [fresh, ...cur.seasons.slice(1)] } : cur)),
-        )
+      const year = yearsOf(files.current)[0];
+      if (!year) return;
+      const path = `data/${year}.json`;
+      getText(path)
+        .then((text) => take({ [path]: parseFile(files.current, path, text) }))
         .catch(() => {});
     }, LIVE_POLL);
     // Near-live scores: during games, read the once-a-minute ESPN scores from Supabase.
@@ -167,16 +227,17 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     return () => {
       sub.remove();
       sub2.remove();
+      clearTimeout(limit);
       clearInterval(live);
       clearInterval(scores);
     };
-  }, [refresh]);
+  }, [refresh, take]);
 
   const value = useMemo<League>(() => {
     const season = withLive(snap.season, liveRow);
     const seasons = season && season !== snap.season ? [season, ...snap.seasons.slice(1)] : snap.seasons;
-    return { ...snap, season, seasons, history: historyRows as HistoryRow[], loading, error, refresh };
-  }, [snap, liveRow, loading, error, refresh]);
+    return { ...snap, season, seasons, history: historyRows as HistoryRow[], ready, loading, error, refresh };
+  }, [snap, liveRow, ready, loading, error, refresh]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { UpdateBar } from '@/components/update-bar';
-import { LeagueProvider } from '@/lib/league';
+import { LeagueProvider, useLeague } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
 import { useNotificationRouting } from '@/lib/push';
 import { fontFor, Palette, ThemeModeProvider, useScheme } from '@/lib/theme';
@@ -48,8 +48,9 @@ function Shell() {
   const scheme = useScheme();
   const p = Palette[scheme];
   const me = useMe();
+  const league = useLeague();
   const [fontsLoaded, fontError] = useFonts(FONTS);
-  const ready = me.ready && (fontsLoaded || !!fontError);
+  const ready = me.ready && league.ready && (fontsLoaded || !!fontError);
   useNotificationRouting(ready);
 
   useEffect(() => {
