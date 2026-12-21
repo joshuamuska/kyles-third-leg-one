@@ -10,7 +10,7 @@ import { fontFor, useColors } from '@/lib/theme';
 const TABS: { name: string; title: string; icon: SFSymbol; fallback: string }[] = [
   { name: 'index', title: 'Home', icon: 'house.fill', fallback: '⌂' },
   { name: 'team', title: 'My team', icon: 'person.crop.circle.fill', fallback: '☺' },
-  { name: 'live', title: 'Season', icon: 'sportscourt.fill', fallback: '▦' },
+  { name: 'live', title: 'Season', icon: 'football.fill', fallback: '🏈' },
   { name: 'league', title: 'League', icon: 'trophy.fill', fallback: '★' },
   { name: 'forum', title: 'Chat', icon: 'bubble.left.and.bubble.right.fill', fallback: '✉' },
 ];
