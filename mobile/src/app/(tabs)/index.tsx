@@ -388,7 +388,7 @@ export default function Home() {
         <Heading
           kicker="The record books"
           title="All-time standings"
-          lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? `${season.season} (so far)` : years.at(-1)}. Playoff games don't count toward records.`}
+          lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? season.season : years.at(-1)}`}
         />
         <AllTimeTable />
       </View>

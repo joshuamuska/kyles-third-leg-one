@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Avatar, Card, Empty, Page, Pill, Section, T, YardLines } from '@/components/ui';
 import { f1, f2, managerName, ord, rec } from '@/lib/format';
+import { buildBracket } from '@/lib/bracket';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { Radius, Space, useColors } from '@/lib/theme';
@@ -77,6 +78,27 @@ export default function ManagerScreen() {
   const regular = played.filter((g) => !g.x.playoff);
   const ppg = regular.length ? regular.reduce((s, g) => s + g.mine.score, 0) / regular.length : 0;
   const pfRank = live ? [...season!.teams].sort((a, b) => b.pf - a.pf).indexOf(live) + 1 : 0;
+
+  // Playoffs: this season's winners'-bracket games (ESPN's WINNERS_BRACKET), and earlier seasons'
+  // finishes from the saved standings (only final standings exist before 2026, not playoff games).
+  const bracket = buildBracket(season);
+  const me = season?.teams.find((t) => t.manager === id);
+  const inField = !!bracket && !bracket.projected && !!me && bracket.rounds[0].some((g) => [g.a, g.b].some((e) => e && 'team' in e && e.team.espnId === me.espnId));
+  const poGames = games.filter((g) => g.x.type === 'WINNERS_BRACKET' && g.opp).reverse();
+  const poW = poGames.filter((g) => g.x.final && g.mine.score > g.opp!.score).length;
+  const poL = poGames.filter((g) => g.x.final && g.mine.score < g.opp!.score).length;
+  const roundName = (week: number) =>
+    bracket?.names[Math.floor((week - (season?.regularSeasonWeeks ?? 0) - 1) / (season?.settings?.playoffRoundWeeks || 1))] ?? 'Playoffs';
+  const status = !inField
+    ? null
+    : bracket!.champion?.team.espnId === me!.espnId
+      ? 'Champion'
+      : poL
+        ? 'Eliminated'
+        : bracket!.rounds[0].some((g) => (!g.a || !g.b) && g.winner?.team.espnId === me!.espnId) && !poGames.length
+          ? 'First-round bye'
+          : 'Still alive';
+  const pastPlayoffs = rows.filter((r) => r.po);
 
   return (
     <Page contentStyle={{ gap: Space.xl }}>
@@ -164,6 +186,65 @@ export default function ManagerScreen() {
           />
         </Card>
       </Section>
+
+      {inField || pastPlayoffs.length ? (
+        <Section title="Playoffs">
+          {inField ? (
+            <Card style={{ gap: Space.md }}>
+              <Stats
+                items={[
+                  [`${season!.season} playoff record`, `${poW}-${poL}`],
+                  ['Seed', me!.seed ? ord(me!.seed) : '–'],
+                ]}
+              />
+              {status ? (
+                <T style={{ textAlign: 'center', fontWeight: '700' }} color={status === 'Champion' ? c.champ : status === 'Eliminated' ? c.muted : c.up}>
+                  {status}
+                </T>
+              ) : null}
+              {poGames.map(({ wk, x, mine, opp }) => {
+                const result = !x.final ? 'Live' : mine.score > opp!.score ? 'W' : 'L';
+                return (
+                  <Pressable
+                    key={x.key}
+                    onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: x.key } })}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingTop: Space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>
+                    <T style={{ width: 34, fontWeight: '800' }} color={result === 'W' ? c.up : result === 'L' ? c.down : c.accentText}>
+                      {result}
+                    </T>
+                    <View style={{ flex: 1 }}>
+                      <T style={{ fontWeight: '600' }}>vs {managerName(managers, opp!.manager, opp!.name)}</T>
+                      <T kind="small" muted>
+                        {roundName(wk.week)} · week {wk.week}
+                      </T>
+                    </View>
+                    <T kind="num">
+                      {f2(mine.score)}–{f2(opp!.score)}
+                    </T>
+                  </Pressable>
+                );
+              })}
+            </Card>
+          ) : null}
+          {pastPlayoffs.length ? (
+            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+              {pastPlayoffs.map((r, i) => (
+                <View
+                  key={r.year}
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line }}>
+                  <T style={{ width: 56, fontWeight: '700' }}>{r.year}</T>
+                  <T style={{ flex: 1 }} muted>
+                    {r.team}
+                  </T>
+                  <T style={{ fontWeight: r.place === 1 ? '800' : '600' }} color={r.place === 1 ? c.champ : undefined}>
+                    {r.place === 1 ? 'Champion' : `Finished ${ord(r.place)}`}
+                  </T>
+                </View>
+              ))}
+            </Card>
+          ) : null}
+        </Section>
+      ) : null}
 
       {m.bio ? (
         <Section title="Scouting report">
