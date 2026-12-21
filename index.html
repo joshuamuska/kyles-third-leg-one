@@ -1080,7 +1080,6 @@ function home(){
   <section>
     <span class="kicker">Banners in the rafters</span>
     <h2>Hall of Champions</h2>
-    <p class="lede">Every title since 2021. Seasons before that were lost in the move from NFL.com.</p>
     <div class="rafters"><div class="rod"></div>
       <div class="banners">${champs.map(c=>`
         <a class="banner" href="#/seasons/${c.year}">
@@ -1095,7 +1094,7 @@ function home(){
   <section>
     <span class="kicker">The record books</span>
     <h2>All-time standings</h2>
-    <p class="lede">Regular-season records, ${YEARS[0]}–${YEARS[YEARS.length-1]}${inProgress()?`, plus the ${LIVE.season} season so far (titles, playoffs and finishes count once it's over)`:""}. Select a column to sort.</p>
+    <p class="lede">Regular-season records, ${YEARS[0]}–${inProgress()?LIVE.season:YEARS[YEARS.length-1]}</p>
     <div id="alltime"></div>
   </section>`;
 }
@@ -1189,9 +1188,9 @@ function managers(){
       <div class="s">${s.seasons?`${recStr(s)} career`:"New this season"}${s.titles?` <span class="trophies">${"🏆".repeat(s.titles)}</span>`:""}</div>
       ${t?`<div class="t">${LIVE.season}: ${recStr(t)}, ${LIVE.seasonOver?ord(t.final):`seed ${t.seed}`}</div>`:""}
     </div></a>`;};
-  return `<section><h2>Managers</h2><p class="lede">Current team names, career records and titles. Pick a manager for their full history.</p>
+  return `<section><h2>Managers</h2>
     <div class="mgrs">${active.map(card).join("")}</div></section>
-    ${former.length?`<section><h2>Former managers</h2><p class="lede">Their seasons still count in the all-time stats.</p>
+    ${former.length?`<section><h2>Former managers</h2>
     <div class="mgrs">${former.map(card).join("")}</div></section>`:""}`;
 }
 
@@ -1261,7 +1260,7 @@ function profileStats(id){
     mine&&["Earnings",cash(mine.net),`$${mine.won.toLocaleString()} won, $${mine.paid.toLocaleString()} paid in`]
   ].filter(Boolean);
   return `<section><span class="kicker">Career</span><h2>By the numbers</h2>
-    <p class="lede">Records, titles and finishes go back to 2021${inProgress()&&liveTeam(id)?`, with the ${LIVE.season} season so far in seasons, record and win %`:""}. Points, playoff games and streaks count from ${H2H_FROM}, the first ESPN season.</p>
+    
     <div class="big-stats">${big.map(([v,l,cls])=>`<div class="${cls||""}"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     <div class="small-stats">${small.map(([l,v,s])=>`<div><span>${l}</span><b>${v}</b>${s?`<small>${esc(s)}</small>`:""}</div>`).join("")}</div></section>`;
 }
@@ -1271,7 +1270,7 @@ function trophyShelf(id){
   const won=YEARS.flatMap(y=>list.map(t=>({t,y,r:trophyWinner(t,y)})).filter(x=>x.r&&x.r.id===id));
   const how=(t,y)=>placeLabel(y<H2H_FROM&&t.historicPlace!=null?t.historicPlace:t.place);
   return `<section><span class="kicker">Hardware</span><h2>Trophy shelf</h2>
-    ${won.length?`<p class="lede">Every trophy ${esc(M[id].name)} has taken home, good and bad. The full set is on the <a href="#/ledger/trophies">Trophies</a> page.</p>
+    ${won.length?`
       ${carousel(`${M[id].name}'s trophies`,won.map(({t,y,r})=>({label:`${y}: ${t.name}`,dot:`${y}, ${t.name}`,
         html:`<div class="yr">${y}</div>${trophyArt(t.art)}<div class="tn">${esc(t.name)}</div><div class="tt">${esc(how(t,y))} · ${esc(r.team)}</div>`})),"shelf")}`
     :`<div class="empty"><h3>Nothing on the shelf yet</h3><p>Trophies come from final places. ${M[id].former?"None came home before leaving.":"There's always next season."}</p></div>`}</section>`;
@@ -1336,7 +1335,7 @@ function seasonHistory(id){
   if(!rows.length) return "";
   const per=(y,k)=>{const d=LIVES.find(d=>d.season===y), t=d&&d.teams.find(t=>t.manager===id), g=t&&t.w+t.l+(t.t||0); return g?f1(t[k]/g):"—";};
   return `<section><span class="kicker">Year by year</span><h2>Season history</h2>
-    <p class="lede">Final place every season, then the numbers. Points per game are regular-season games, ${H2H_FROM} on. Open a season to see how the roster started and how it ended.</p>
+    
     ${s.rows.length>1?`<div class="mp-chart">${chart(s)}</div>`:""}
     <div class="scroll"><table class="sh"><thead><tr><th>Season</th><th class="num">W</th><th class="num">L</th><th class="num">Win %</th>
       <th class="num pg">PF/G</th><th class="num pg">PA/G</th><th>Playoffs</th><th class="num">Finish</th></tr></thead>
@@ -1468,7 +1467,7 @@ function versusPage(a,b,mode){
   const opts=(cur,skip)=>{const o=list=>list.filter(id=>id!==skip).map(id=>`<option value="${id}" ${id===cur?"selected":""}>${esc(M[id].name)}</option>`).join("");
     const fmr=ids.filter(id=>M[id].former&&id!==skip);
     return o(ids.filter(id=>!M[id].former))+(fmr.length?`<optgroup label="Former managers">${o(fmr)}</optgroup>`:"");};
-  const head=ledgerHead("Versus",`Pick a manager, then another manager or the whole league. Head-to-head games only exist from ${H2H_FROM} on, when the league moved to ESPN.`)+`
+  const head=ledgerHead("Versus",`${H2H_FROM} on.`)+`
     <div class="filters vs-pick">
       <label>Manager<select id="vs-a"><option value="">Pick a manager</option>${opts(a)}</select></label>
       <label>Against<select id="vs-b" ${a?"":"disabled"}><option value="league" ${b==="league"?"selected":""}>Whole League</option>${a?opts(b,a):""}</select></label>
@@ -1608,16 +1607,16 @@ function rivalriesPage(){
   const sugg=c=>`<a class="pair" href="#/ledger/versus/${c.a}/${c.b}"><span class="pf">${avatar(c.a)}${avatar(c.b)}</span>
     <span class="pn"><b>${esc(M[c.a].name)} vs ${esc(M[c.b].name)}</b><small>${why(c)}</small></span>
     <span class="pr">${seriesRec(c.s)}</span></a>`;
-  return `<section>${ledgerHead("Rivalries","The grudges that matter, with the receipts to back them up. Head-to-head games only exist from "+H2H_FROM+" on, when the league moved to ESPN.")}
+  return `<section>${ledgerHead("Rivalries")}
     ${ledgerTypo("ledger/rivalries.json")}
     ${feat.length?`<div class="rivals">${feat.map(card).join("")}</div>`
       :`<div class="empty"><h3>No named rivalries yet</h3><p>Add them to ledger/rivalries.json: two manager IDs and a short description.</p></div>`}</section>
   <section><h2>Rivalries in the making</h2>
-    <p class="lede">Suggestions from the games, not official rivalries: series of ${RIVAL_MIN} or more meetings where at least ${CLOSE_SHARE===2/3?"two-thirds":Math.round(CLOSE_SHARE*100)+"%"} were decided by under ${CLOSE_PTS} points, and pairs where one manager has knocked the other out of the playoffs ${KNOCKOUTS===2?"more than once":KNOCKOUTS+" or more times"}. Playoff games count from ${H2H_FROM} on.</p>
+    <p class="lede">Close series and playoff knockouts, ${H2H_FROM} on.</p>
     ${making.length?`<div class="pairs making">${making.map(sugg).join("")}</div>`
       :`<div class="empty"><h3>Nothing brewing yet</h3><p>Pairs show up here once a series has ${RIVAL_MIN} or more meetings that keep coming down to the wire, or someone ends the same manager's playoffs ${KNOCKOUTS===2?"twice":KNOCKOUTS+" times"}. ${most?`So far no pair has met more than ${most===1?"once":most+" times"}.`:""}</p></div>`}</section>
   <section><h2>By the numbers</h2>
-    <p class="lede">Every head-to-head series with at least ${RIVAL_MIN} meetings, closest and most one-sided first.</p>
+    <p class="lede">Every series with ${RIVAL_MIN}+ meetings.</p>
     ${ok.length?`<div class="pairs-grid"><div><h3>Closest series</h3><div class="pairs">${closest.map(row).join("")}</div></div>
       <div><h3>Most lopsided</h3><div class="pairs">${lopsided.map(row).join("")}</div></div></div>`
       :`<div class="empty"><h3>Not enough games yet</h3><p>A pair needs ${RIVAL_MIN} meetings to show up here. Head-to-head games only go back to ${H2H_FROM}, and so far ${most?`no pair has met more than ${most===1?"once":most+" times"}`:"nobody has played"}.</p></div>`}</section>`;
@@ -1710,7 +1709,7 @@ function trophiesPage(){
   const winners=(t,wins)=>carousel(`${t.name} winners by year`,wins.map(({y,r})=>({label:`${y}: ${M[r.id].name}, ${r.team}`,dot:String(y),
     html:`<div class="yr">${y}</div>${trophyArt(t.art)}
       <div class="who">${avatar(r.id)}<div><a class="n" href="#/managers/${r.id}">${esc(M[r.id].name)}</a><div class="t">${esc(r.team)}</div></div></div>`})));
-  return `<section>${ledgerHead("Trophies","Every season's hardware, and the other kind.")}${ledgerTypo("ledger/trophies.json")}
+  return `<section>${ledgerHead("Trophies")}${ledgerTypo("ledger/trophies.json")}
     ${list.length?"":`<div class="empty"><h3>No trophies set up</h3><p>Add them to ledger/trophies.json.</p></div>`}</section>
     ${list.map((t,i)=>{const wins=YEARS.map(y=>({y,r:trophyWinner(t,y)})).filter(x=>x.r&&M[x.r.id]);
       return `<section class="tro${i%2?" flip":""}"><div class="tro-tx"><span class="kicker">${esc(placeLabel(t.place))}</span><h2>${esc(t.name)}</h2>${t.line?`<p>${esc(t.line)}</p>`:""}</div>
@@ -1876,13 +1875,13 @@ function recordsPage(){
   const mE=money&&money.map(x=>({id:x.id,team:careerTeam(x.id),v:x.net,show:cash(x.net),when:`$${x.won.toLocaleString()} won, $${x.paid.toLocaleString()} paid in`}));
 
   return `<section>${ledgerHead("Records","Season and career records go back to 2021. Game-by-game records start with the "+H2H_FROM+" ESPN season, and playoff and consolation games count. A season in progress counts toward career and scoring records, not single-season ones.")}${ledgerTypo("ledger/trophies.json")}</section>
-    ${sec("Single season",`Regular-season records from completed seasons, 2021 on.`,season)}
-    ${sec("Career",`2021 on${inProgress()?`, including the ${LIVE.season} season so far`:""}. Win % needs 3 or more seasons. Trophies are the ones marked as hardware in ledger/trophies.json.`,career)}
-    ${sec("Movers and names",`Completed seasons, 2021 on. Climbs and falls compare final places in back-to-back seasons.`,movers)}
-    ${sec("Single week",`Every ESPN game, ${H2H_FROM} on.`,week)}
-    ${sec("Scoring",`Points per game, ${H2H_FROM} on. Needs 3 or more games.`,scoring)}
-    ${sec("Streaks",`Consecutive wins or losses across all ESPN games, ${H2H_FROM} on.`,streakCards)}
-    ${money?sec("Money","Career earnings: payouts minus buy-ins, from ledger/money.json.",[recCard("Biggest winner",mE),recCard("Biggest loser",mE,{asc:1})]):ledgerTypo("ledger/money.json")}`;
+    ${sec("Single season",`Completed seasons.`,season)}
+    ${sec("Career",`2021 on. Win % needs 3+ seasons.`,career)}
+    ${sec("Movers and names",`Completed seasons.`,movers)}
+    ${sec("Single week",`${H2H_FROM} on.`,week)}
+    ${sec("Scoring",`${H2H_FROM} on, 3+ games.`,scoring)}
+    ${sec("Streaks",`${H2H_FROM} on.`,streakCards)}
+    ${money?sec("Money","Payouts minus buy-ins.",[recCard("Biggest winner",mE),recCard("Biggest loser",mE,{asc:1})]):ledgerTypo("ledger/money.json")}`;
 }
 
 // Career net earnings from ledger/money.json, or null when nothing's been entered.
@@ -2010,14 +2009,14 @@ function liveBrackets(d){
       <p class="lede">${done.length?`After week ${done[done.length-1].week}`:"Before week 1"}, with ${plural(left,"week")} left in the regular season. The top ${N} make the playoffs${byes?` and the top ${byes} get a first-round bye`:""}.</p>
       ${raceTable(d)}</section>
     <section class="ledger-sec"><h2>If the season ended today</h2>
-      <p class="lede">The bracket from the current seeds. Seeds lock after week ${reg}.</p>${bracketHtml(d,W,"w",true)}</section>
-    ${C?`<section class="ledger-sec"><h2>Consolation bracket</h2><p class="lede">Everyone below the playoff line, from the current seeds.</p>${bracketHtml(d,C,"c",true)}</section>`:""}`;
+      <p class="lede">If the standings hold.</p>${bracketHtml(d,W,"w",true)}</section>
+    ${C?`<section class="ledger-sec"><h2>Consolation bracket</h2>${bracketHtml(d,C,"c",true)}</section>`:""}`;
   }
   const xs=g=>[g.a,g.b].map(id=>({id,s:id===g.a?g.sa:g.sb})).sort((x,y)=>y.s-x.s);
   return `<section class="ledger-sec"><h2>Playoffs</h2>
-      <p class="lede">${d.seasonOver?"Final results.":"Filling in as games are played."} Seeds were locked after week ${reg}.${roundWeeks(d)>1?` Each round lasts ${roundWeeks(d)} weeks; scores are added up.`:""}</p>${bracketHtml(d,W,"w")}</section>
-    ${C?`<section class="ledger-sec"><h2>Consolation bracket</h2><p class="lede">Everyone who missed the playoffs.</p>${bracketHtml(d,C,"c")}</section>`:""}
-    ${extra.length?`<section class="ledger-sec"><h2>Placement games</h2><p class="lede">Third place and the rest of the ladder.</p>
+      ${bracketHtml(d,W,"w")}</section>
+    ${C?`<section class="ledger-sec"><h2>Consolation bracket</h2>${bracketHtml(d,C,"c")}</section>`:""}
+    ${extra.length?`<section class="ledger-sec"><h2>Placement games</h2>
       <div class="matchups">${extra.map(g=>`<div class="mc"><span class="tag">Week ${g.weeks.join(", ")}</span>
         ${xs(g).map((x,i)=>`<div class="line ${g.final&&i===0&&xs(g)[0].s!==xs(g)[1].s?"won":""}"><div class="nm">${who(tm(x.id))}<small>${esc(tm(x.id).name||"")}</small></div><div class="sc">${x.s.toFixed(2)}</div></div>`).join("")}
         ${g.final?"":`<p class="recap" style="color:var(--muted)">In progress</p>`}</div>`).join("")}</div></section>`:""}`;
@@ -2042,7 +2041,7 @@ function bracketsPage(y){
   y=+y; if(!years.includes(y)) y=LIVE?LIVE.season:years[years.length-1];
   const d=LIVES.find(x=>x.season===y);
   const chips=`<div class="chips">${years.map(x=>`<a href="#/ledger/brackets/${x}" ${x===y?'aria-current="page"':""}>${x}</a>`).join("")}</div>`;
-  const head=ledgerHead("Brackets",`Playoff and consolation brackets from ESPN, ${H2H_FROM} on. Earlier seasons only kept final places.`)+chips;
+  const head=ledgerHead("Brackets",`${H2H_FROM} on.`)+chips;
   if(d) return `<section>${head}</section>${liveBrackets(d)}${S.some(r=>r.year===y)?`<section class="ledger-sec"><h2>Final places</h2>${placesHtml(y)}</section>`:""}`;
   return `<section>${head}<p class="note" style="margin:-4px 0 20px">Game-by-game results don't exist for ${y}, so this is where everyone finished.</p>${placesHtml(y)}</section>`;
 }
@@ -2108,10 +2107,10 @@ function draftPage(y){
     ${draftBoard(d)}
     <p class="note">Columns run in first-round order; arrows show which way each round snaked. Value and Bust tags match the lists below; Keeper marks a player kept from last season in that round's slot.</p></section>
   <section class="ledger-sec"><h2>Report cards</h2>
-    <p class="lede">Graded on the points every drafted player and keeper has scored so far, wherever he plays now, against the league average.${dr.roastWeek?` Roasts were last written in week ${dr.roastWeek} and get rewritten once a week.`:""}</p>
+    <p class="lede">Points scored by each team's picks and keepers.</p>
     <div class="dgs">${grades}</div></section>
   <section class="ledger-sec"><h2>Steals and busts</h2>
-    <p class="lede">Where a player was drafted at his position against where he ranks there in points now. Steals come from round 3 on; busts from the first half of the draft. Keepers aren't included: nobody else could draft them.</p>
+    <p class="lede">Draft spot at his position vs. where he ranks now. Keepers excluded.</p>
     <div class="pairs-grid"><div><h3>Best value picks</h3>${dr.values.length?`<ol class="dps">${dr.values.map(n=>row(pk[n],"up")).join("")}</ol>`:`<p class="note">Nobody has outplayed his draft spot yet.</p>`}</div>
       <div><h3>Biggest busts</h3>${dr.busts.length?`<ol class="dps">${dr.busts.map(n=>row(pk[n],"down")).join("")}</ol>`:`<p class="note">No busts yet. Give it time.</p>`}</div></div></section>`;
 }
@@ -2207,9 +2206,9 @@ function espnSettings(d){
 function rulesPage(){
   const espn=espnSettings(LIVE);
   return `<section><span class="kicker">League office</span><h2>Rules</h2>
-    <p class="lede">The house rules first, then the league settings straight from ESPN.</p></section>
+</section>
   <section class="ledger-sec"><h2>House rules</h2>${houseRules()}</section>
-  <section class="ledger-sec"><h2>ESPN settings</h2><p class="lede">${LIVE?`The ${LIVE.season} league settings, refreshed with the daily update.`:"Loaded from ESPN with the daily update."}</p>
+  <section class="ledger-sec"><h2>ESPN settings</h2><p class="lede">From ESPN.</p>
     ${espn.grid}</section>${espn.scoring}`;
 }
 
@@ -2399,7 +2398,7 @@ function rankingsPage(week){
   const a=wks.find(w=>w.week===+week)||wks[wks.length-1];
   const story=articles().find(x=>x.season===LIVE.season&&x.week===a.week);
   return `<section><span class="kicker">${LIVE.season} season</span><h2>Power rankings after week ${a.week}</h2>
-    <p class="lede">Built from every week so far: 40% all-play record (each week's score against every other team), 35% points per week and 25% average over the last three weeks.${story?` Read the <a href="${artHref(story)}">week ${a.week} roundup</a>.`:""}</p>
+    ${story?`<p class="lede"><a href="${artHref(story)}">Week ${a.week} roundup</a></p>`:""}
     <div class="chips">${wks.map(w=>`<a href="#/rankings/${w.week}" ${w===a?'aria-current="page"':""}>Week ${w.week}</a>`).join("")}</div>
     ${rankingRows(a)}
     <p class="note">Movement compares with the week before. Score is out of 100.</p></section>`;
@@ -2408,7 +2407,6 @@ function rankingsPage(week){
 function articlesPage(){
   const list=articles();
   return `<section><span class="kicker">The league desk</span><h2>Articles</h2>
-    <p class="lede">A roundup after every week of the season, newest first. Nobody is safe.</p>
     ${list.length?`<div class="arts">${list.map(a=>`<a class="art" href="${artHref(a)}">
       <div class="wk"><span>Week</span><b>${a.week}</b></div>
       <div class="tx"><span class="kicker">${a.season} · Week ${a.week} roundup</span><h3>${hed(a.headline)}</h3>${a.subtitle?`<p>${esc(a.subtitle)}</p>`:""}</div></a>`).join("")}</div>`
@@ -2574,7 +2572,7 @@ const footHtml=label=>`<div class="form-foot"><span class="count">0/${FORUM.max}
 
 function forum(){
   return `<section class="forum"><h2>Forum</h2>
-    <p class="lede">Trash talk goes here. Anyone with the link can read it. Posting takes the league passcode and your own 6-digit PIN (Josh sends everyone theirs).</p>
+    <p class="lede">Posting takes the league passcode and your PIN.</p>
     ${FORUM.key?`<form class="compose" id="f-new">
       <div class="who-row">
         <label>League passcode<input id="f-pass" type="password" autocomplete="current-password"></label>
