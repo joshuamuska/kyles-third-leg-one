@@ -12,7 +12,7 @@ import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, teamNeeds } from '@/lib/needs';
-import { allTimeRows, firstSentence, fmtPct, lastFinal, wireReport, type AllTime } from '@/lib/stats';
+import { allTimeRows, firstSentence, fmtPct, inProgress, lastFinal, wireReport, type AllTime } from '@/lib/stats';
 import { Palette, Space, useColors } from '@/lib/theme';
 import type { Matchup, Side } from '@/lib/types';
 
@@ -388,7 +388,7 @@ export default function Home() {
         <Heading
           kicker="The record books"
           title="All-time standings"
-          lede={`Regular season, ${years[0]}–${years.at(-1)}.`}
+          lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? `${season.season} (so far)` : years.at(-1)}. Playoff games don't count toward records.`}
         />
         <AllTimeTable />
       </View>

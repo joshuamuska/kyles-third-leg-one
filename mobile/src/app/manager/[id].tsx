@@ -73,7 +73,9 @@ export default function ManagerScreen() {
       )
       .reverse() ?? [];
   const played = games.filter((g) => g.x.final);
-  const ppg = played.length ? played.reduce((s, g) => s + g.mine.score, 0) / played.length : 0;
+  // Regular season only, like the record and points rank beside it.
+  const regular = played.filter((g) => !g.x.playoff);
+  const ppg = regular.length ? regular.reduce((s, g) => s + g.mine.score, 0) / regular.length : 0;
   const pfRank = live ? [...season!.teams].sort((a, b) => b.pf - a.pf).indexOf(live) + 1 : 0;
 
   return (
@@ -119,7 +121,7 @@ export default function ManagerScreen() {
               items={[
                 ['Record', rec(live)],
                 ['Seed', live.seed ? ord(live.seed) : '–'],
-                ['Points per game', played.length ? f1(ppg) : '–'],
+                ['Points per game', regular.length ? f1(ppg) : '–'],
                 ['Points rank', pfRank ? ord(pfRank) : '–'],
               ]}
             />
