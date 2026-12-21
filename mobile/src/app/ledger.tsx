@@ -7,8 +7,8 @@ import { Space } from '@/lib/theme';
 // The site's Ledger menu. Each page opens from the website inside the app.
 const PAGES: [string, string, string][] = [
   ['Versus', 'Head-to-head and career, side by side', 'ledger/versus'],
-  ['Rivalries', 'Grudges, with receipts', 'ledger/rivalries'],
-  ['Trophies', 'Hardware, and the other kind', 'ledger/trophies'],
+  ['Rivalries', '', 'ledger/rivalries'],
+  ['Trophies', '', 'ledger/trophies'],
   ['Records', 'Bests, worsts and streaks', 'ledger/records'],
   ['Brackets', 'Playoffs, consolation and final places', 'ledger/brackets'],
   ['Draft Recap', 'Draft board, report cards, steals and busts', 'ledger/draft'],
