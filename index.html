@@ -547,6 +547,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padd
 .meets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .adv-list{margin:-12px 0 24px}
 .adv-bars{margin-bottom:28px}
+.adv-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.adv-card b{display:block;font-size:1.05rem;margin-bottom:4px}
+.adv-card p{margin:4px 0 0;color:var(--muted);font-size:.92rem;line-height:1.4}
+.adv-card+.strip{margin-top:10px}
+.meet .tag{grid-column:1/-1;justify-self:start;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--row);color:var(--muted);font-size:.8rem;line-height:1.35}
 .meet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
 .meet .wh{font-size:.84rem;font-weight:600;color:var(--muted)}
 .meet .rs{font-weight:700}
@@ -1522,6 +1527,16 @@ function tradesBetween(a,b){
   });
   return out.sort((x,y)=>y.date-x.date);
 }
+// Tags for one meeting: an upset by ESPN's projection, or a loser whose best lineup would have won.
+function meetNotes(a,b,x){
+  const out=[]; if(x.res==="T") return out;
+  const W=x.res==="W"?a:b, L=x.res==="W"?b:a;
+  const pw=projOf(x.res==="W"?x.me:x.them), pl=projOf(x.res==="W"?x.them:x.me);
+  if(pw&&pl&&pw<pl) out.push(`Upset: ${esc(M[W].name)} was projected ${f1(pl-pw)} behind`);
+  const best=bestLineup(x.res==="W"?x.them:x.me), win=x.res==="W"?x.pts:x.opts;
+  if(best>win) out.push(`${esc(M[L].name)}'s best lineup would have won (${f2(best)})`);
+  return out;
+}
 function seriesAdvanced(a,b,s){
   const A=esc(M[a].name), B=esc(M[b].name), g=[...s.g].reverse(); // oldest first
   const rec=f=>{const x=g.filter(f), w=x.filter(y=>y.res==="W").length, l=x.filter(y=>y.res==="L").length; return {n:x.length,t:`${w}-${l}${x.length-w-l?"-"+(x.length-w-l):""}`};};
@@ -1539,16 +1554,9 @@ function seriesAdvanced(a,b,s){
   const upDown=(id,opp)=>{const mine=all.filter(x=>x.id===id); return avg(mine.filter(x=>x.oid===opp).map(x=>x.pts))-avg(mine.filter(x=>x.oid!==opp).map(x=>x.pts));};
   const ua=upDown(a,b), ub=upDown(b,a), sgn=v=>(v>=0?"+":"−")+f1(Math.abs(v));
 
-  // Lineup calls and upsets.
-  const flips=[]; let leftA=0, leftB=0, upsets=[], projGames=0;
-  g.forEach(x=>{
-    const ba=bestLineup(x.me), bb=bestLineup(x.them);
-    leftA+=ba-x.pts; leftB+=bb-x.opts;
-    if(x.res!=="T"){const loser=x.res==="W"?b:a, best=x.res==="W"?bb:ba, win=x.res==="W"?x.pts:x.opts, lost=x.res==="W"?x.opts:x.pts;
-      if(best>win) flips.push({x,loser,best,win,left:best-lost});}
-    const pa=projOf(x.me), pb=projOf(x.them);
-    if(pa&&pb){projGames++; if(x.res!=="T"&&(x.res==="W"?pa<pb:pb<pa)) upsets.push({x,winner:x.res==="W"?a:b,by:Math.abs(pa-pb)});}
-  });
+  // Points left on the bench.
+  let leftA=0, leftB=0;
+  g.forEach(x=>{leftA+=bestLineup(x.me)-x.pts; leftB+=bestLineup(x.them)-x.opts;});
 
   // Position battle: average starter points by position per meeting.
   const posPts=side=>{const o={}; (side.starters||[]).forEach(p=>{const k=p.pos==="DST"?"D/ST":p.pos; o[k]=(o[k]||0)+p.pts;}); return o;};
@@ -1566,23 +1574,22 @@ function seriesAdvanced(a,b,s){
   const trades=tradesBetween(a,b);
   const tDate=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 
+  const d=s.w-expW, n=f1(Math.abs(d));
+  const luck=Math.abs(d)<.05?"That's exactly what the scores say it should be."
+    :`${A} has won ${n} ${d>0?"more":"fewer"} ${n==="1.0"?"game":"games"} than his scores alone would have earned.`;
+  const vs=(n,o,v)=>Math.abs(v)<.05?`${n} scores the same against ${o} as in his other games.`
+    :`${n} scores ${f1(Math.abs(v))} ${v>0?"more":"fewer"} points against ${o} than in his other games.`;
   return `<h3>Advanced</h3>
+    <div class="adv-card"><b>${seriesRec(s)} actual · ${f1(expW)}-${f1(s.n-expW)} expected</b>
+      <p>${A} outscored ${B} in ${beat} of ${both.length} weeks. ${luck}</p></div>
+    <div class="adv-card"><b>Playing up or down</b>
+      <p>${vs(A,B,ua)}</p><p>${vs(B,A,ub)}</p></div>
     <div class="strip vs-strip">
-      ${cell(`${f1(expW)}-${f1(s.n-expW)}`,"Expected record",`${A} outscored ${B} in ${beat} of ${both.length} weeks`)}
-      ${cell(`${f1(s.w-expW)>0?"+":""}${f1(s.w-expW)}`,`${A}'s luck`,"Actual wins minus expected")}
-      ${cell(`${flips.length} of ${s.n}`,"Lineup calls that flipped it",flips.length?"":"No loser had a winning lineup on his bench")}
-      ${cell(`${upsets.length} of ${projGames}`,"Upsets","Lower ESPN projection won")}
       ${cell(f1(combo.pts+combo.opts),"Highest combined score",esc(wkLabel(combo)))}
-      ${cell(sgn(ua),`${A} vs. usual`,`Points against ${B} compared with his other games`)}
-      ${cell(sgn(ub),`${B} vs. usual`,`Points against ${A} compared with his other games`)}
       ${cell(reg.t,"Regular season",plural(reg.n,"game"))}
       ${po.n?cell(po.t,"Playoffs",plural(po.n,"game")):""}
       ${co.n?cell(co.t,"Consolation",plural(co.n,"game")):""}
     </div>
-    ${flips.length?`<ol class="meets adv-list">${flips.map(f=>`<li class="meet"><div><div class="wh">${wkLabel(f.x)}</div>
-      <div class="rs">${esc(M[f.loser].name)}'s best lineup scored ${f2(f.best)}, enough to beat ${f2(f.win)}</div></div></li>`).join("")}</ol>`:""}
-    ${upsets.length?`<ol class="meets adv-list">${upsets.map(u=>`<li class="meet"><div><div class="wh">${wkLabel(u.x)}</div>
-      <div class="rs">${esc(M[u.winner].name)} won as the underdog, projected ${f1(u.by)} behind</div></div></li>`).join("")}</ol>`:""}
     <div class="vs-bars adv-bars">
       <div class="vs-key"><span>${A}</span><span>${B}</span></div>
       ${vsBar("Left on the bench, per game",leftA/s.n,leftB/s.n,f1,-1)}
@@ -1631,7 +1638,8 @@ function seriesMode(a,b){
     <p class="meet-key">${esc(M[a].name)} – ${esc(M[b].name)}</p>
     <ol class="meets">${s.g.map(x=>`<li class="meet"><div><div class="wh">${wkLabel(x)}</div>
       <div class="rs">${x.res==="T"?"Tie":`${esc(winner(x))} by ${f2(Math.abs(x.margin))}`}</div></div>
-      <div class="sc"><span class="${x.res==="W"?"w":""}">${f2(x.pts)}</span> – <span class="${x.res==="L"?"w":""}">${f2(x.opts)}</span></div></li>`).join("")}</ol>`;
+      <div class="sc"><span class="${x.res==="W"?"w":""}">${f2(x.pts)}</span> – <span class="${x.res==="L"?"w":""}">${f2(x.opts)}</span></div>
+      ${s.n>=RIVAL_MIN?meetNotes(a,b,x).map(t=>`<div class="tag">${t}</div>`).join(""):""}</li>`).join("")}</ol>`;
 }
 
 function careerMode(a,b){
