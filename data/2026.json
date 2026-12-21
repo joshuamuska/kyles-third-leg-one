@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-21T16:18+00:00",
+ "updated": "2026-12-21T17:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -29217,14 +29217,14 @@
    "name": "MarShawn Lloyd",
    "pos": "RB",
    "nfl": "GB",
-   "injury": "OUT",
+   "injury": null,
    "pts": 61.3,
    "avg": 6.13,
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
    "owned": 19.7,
-   "bye": false
+   "bye": true
   },
   {
    "id": 4040761,
