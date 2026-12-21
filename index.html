@@ -545,6 +545,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padd
 .vs-strip b{font-size:1.6rem}
 .strip small{display:block;margin-top:2px;color:var(--muted);font-size:.8rem;line-height:1.3}
 .meets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.adv-list{margin:-12px 0 24px}
+.adv-bars{margin-bottom:28px}
 .meet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
 .meet .wh{font-size:.84rem;font-weight:600;color:var(--muted)}
 .meet .rs{font-weight:700}
@@ -1431,7 +1433,7 @@ function sides(){
     const kind=!m.playoff?"":/WINNER/.test(m.type||"")?"Playoffs":"Consolation";
     [[m.home,m.away],[m.away,m.home]].forEach(([s,o])=>SIDES.push({season:d.season,week:w.week,kind,type:m.type||"",
       id:M[s.manager]?s.manager:null,team:s.name||"",pts:s.score,oid:M[o.manager]?o.manager:null,oteam:o.name||"",opts:o.score,
-      res:s.score>o.score?"W":s.score<o.score?"L":"T",margin:s.score-o.score}));
+      res:s.score>o.score?"W":s.score<o.score?"L":"T",margin:s.score-o.score,me:s,them:o}));
   })));
   return SIDES;
 }
@@ -1486,6 +1488,121 @@ const vsSide=(id,cls)=>`<div class="vs-p ${cls}">${avatar(id)}<div><div class="n
   <div class="t">${esc(M[id].former||teamNow(id))}</div></div></div>`;
 const vsHead=(a,b,big,small)=>`<div class="vs-head">${vsSide(a,"a")}<div class="vs-mid"><b>${big}</b><span>${small}</span></div>${b}</div>`;
 
+
+/* Advanced head-to-head stats, shown once a pair has met RIVAL_MIN times. */
+const FLEX_OK={FLEX:["RB","WR","TE"],"RB/WR/TE":["RB","WR","TE"],"RB/WR":["RB","WR"],"WR/TE":["WR","TE"],OP:["QB","RB","WR","TE"]};
+// Most points the lineup could have scored from the same roster. Bye, out and injured players scored 0,
+// so they can never be the better choice.
+function bestLineup(side){
+  const st=side.starters||[], pool=[...st,...(side.bench||[]).filter(p=>p.slot!=="IR")];
+  const slots=st.map(p=>p.slot).filter(x=>x&&x!=="BE"&&x!=="IR").sort((x,y)=>(FLEX_OK[x]||[x]).length-(FLEX_OK[y]||[y]).length);
+  const used=new Set(); let tot=0;
+  slots.forEach(sl=>{const ok=FLEX_OK[sl]||[sl];
+    const p=pool.filter(q=>!used.has(q)&&ok.includes(q.pos)).sort((x,y)=>y.pts-x.pts)[0];
+    if(p){used.add(p); tot+=p.pts;}});
+  return Math.max(tot,st.reduce((t,p)=>t+p.pts,0));
+}
+const projOf=side=>(side.starters||[]).reduce((t,p)=>t+(p.proj||0),0);
+function vsBar(label,va,vb,show,dir=1){
+  const top=Math.max(Math.abs(va),Math.abs(vb));
+  const won=va===vb||dir===0?"":(dir*(va-vb)>0?"a":"b");
+  const side=(v,k)=>`<div class="sd ${k} ${won===k?"win":""}"><span class="vl">${show(v)}</span><span class="tr"><i style="width:${top?Math.abs(v)/top*100:0}%"></i></span></div>`;
+  return `<div class="vb"><div class="lb">${label}</div>${side(va,"a")}${side(vb,"b")}</div>`;
+}
+function tradesBetween(a,b){
+  const out=[];
+  LIVES.forEach(d=>{
+    const mgr={}; (d.teams||[]).forEach(t=>mgr[t.espnId]=t.manager);
+    (d.transactions||[]).filter(t=>(t.types||[]).includes("trade")).forEach(t=>{
+      const mv=(t.moves||[]).filter(m=>m.action==="trade");
+      const who=new Set(mv.flatMap(m=>[mgr[m.from],mgr[m.to]]));
+      if(who.size===2&&who.has(a)&&who.has(b))
+        out.push({date:t.date,season:d.season,got:id=>mv.filter(m=>mgr[m.to]===id).map(m=>`${m.name} (${m.pos})`)});
+    });
+  });
+  return out.sort((x,y)=>y.date-x.date);
+}
+function seriesAdvanced(a,b,s){
+  const A=esc(M[a].name), B=esc(M[b].name), g=[...s.g].reverse(); // oldest first
+  const rec=f=>{const x=g.filter(f), w=x.filter(y=>y.res==="W").length, l=x.filter(y=>y.res==="L").length; return {n:x.length,t:`${w}-${l}${x.length-w-l?"-"+(x.length-w-l):""}`};};
+  const cell=(v,l,sub)=>`<div><b>${v}</b><span>${l}</span>${sub?`<small>${sub}</small>`:""}</div>`;
+
+  // Expected record: every week both played in the seasons they met, who outscored whom.
+  const seasons=new Set(g.map(x=>x.season)), all=sides().filter(x=>seasons.has(x.season));
+  const wk=id=>{const m={}; all.filter(x=>x.id===id).forEach(x=>m[x.season+"-"+x.week]=x.pts); return m;};
+  const wa=wk(a), wb=wk(b), both=Object.keys(wa).filter(k=>k in wb);
+  const beat=both.filter(k=>wa[k]>wb[k]).length, ep=both.length?beat/both.length:0;
+  const expW=ep*s.n;
+
+  // Playing up or down: points against this opponent vs every other game in those seasons.
+  const avg=arr=>arr.length?arr.reduce((t,v)=>t+v,0)/arr.length:0;
+  const upDown=(id,opp)=>{const mine=all.filter(x=>x.id===id); return avg(mine.filter(x=>x.oid===opp).map(x=>x.pts))-avg(mine.filter(x=>x.oid!==opp).map(x=>x.pts));};
+  const ua=upDown(a,b), ub=upDown(b,a), sgn=v=>(v>=0?"+":"−")+f1(Math.abs(v));
+
+  // Lineup calls and upsets.
+  const flips=[]; let leftA=0, leftB=0, upsets=[], projGames=0;
+  g.forEach(x=>{
+    const ba=bestLineup(x.me), bb=bestLineup(x.them);
+    leftA+=ba-x.pts; leftB+=bb-x.opts;
+    if(x.res!=="T"){const loser=x.res==="W"?b:a, best=x.res==="W"?bb:ba, win=x.res==="W"?x.pts:x.opts, lost=x.res==="W"?x.opts:x.pts;
+      if(best>win) flips.push({x,loser,best,win,left:best-lost});}
+    const pa=projOf(x.me), pb=projOf(x.them);
+    if(pa&&pb){projGames++; if(x.res!=="T"&&(x.res==="W"?pa<pb:pb<pa)) upsets.push({x,winner:x.res==="W"?a:b,by:Math.abs(pa-pb)});}
+  });
+
+  // Position battle: average starter points by position per meeting.
+  const posPts=side=>{const o={}; (side.starters||[]).forEach(p=>{const k=p.pos==="DST"?"D/ST":p.pos; o[k]=(o[k]||0)+p.pts;}); return o;};
+  const pa={}, pb={};
+  g.forEach(x=>{const A_=posPts(x.me), B_=posPts(x.them); POS_ORDER.forEach(k=>{pa[k]=(pa[k]||0)+(A_[k]||0); pb[k]=(pb[k]||0)+(B_[k]||0);});});
+  const posRows=POS_ORDER.filter(k=>pa[k]||pb[k]);
+  const posWonA=posRows.filter(k=>pa[k]>pb[k]).length;
+
+  // Series MVPs.
+  const mvp=key=>{const t={}; g.forEach(x=>(x[key].starters||[]).forEach(p=>{const r=t[p.id]||(t[p.id]={name:p.name,pos:p.pos,pts:0,n:0}); r.pts+=p.pts; r.n++;})); return pick(Object.values(t),r=>r.pts);};
+  const ma=mvp("me"), mb=mvp("them");
+
+  const combo=pick(g,x=>x.pts+x.opts);
+  const reg=rec(x=>!x.kind), po=rec(x=>x.kind==="Playoffs"), co=rec(x=>x.kind==="Consolation");
+  const trades=tradesBetween(a,b);
+  const tDate=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+
+  return `<h3>Advanced</h3>
+    <div class="strip vs-strip">
+      ${cell(`${f1(expW)}-${f1(s.n-expW)}`,"Expected record",`${A} outscored ${B} in ${beat} of ${both.length} weeks`)}
+      ${cell(`${f1(s.w-expW)>0?"+":""}${f1(s.w-expW)}`,`${A}'s luck`,"Actual wins minus expected")}
+      ${cell(`${flips.length} of ${s.n}`,"Lineup calls that flipped it",flips.length?"":"No loser had a winning lineup on his bench")}
+      ${cell(`${upsets.length} of ${projGames}`,"Upsets","Lower ESPN projection won")}
+      ${cell(f1(combo.pts+combo.opts),"Highest combined score",esc(wkLabel(combo)))}
+      ${cell(sgn(ua),`${A} vs. usual`,`Points against ${B} compared with his other games`)}
+      ${cell(sgn(ub),`${B} vs. usual`,`Points against ${A} compared with his other games`)}
+      ${cell(reg.t,"Regular season",plural(reg.n,"game"))}
+      ${po.n?cell(po.t,"Playoffs",plural(po.n,"game")):""}
+      ${co.n?cell(co.t,"Consolation",plural(co.n,"game")):""}
+    </div>
+    ${flips.length?`<ol class="meets adv-list">${flips.map(f=>`<li class="meet"><div><div class="wh">${wkLabel(f.x)}</div>
+      <div class="rs">${esc(M[f.loser].name)}'s best lineup scored ${f2(f.best)}, enough to beat ${f2(f.win)}</div></div></li>`).join("")}</ol>`:""}
+    ${upsets.length?`<ol class="meets adv-list">${upsets.map(u=>`<li class="meet"><div><div class="wh">${wkLabel(u.x)}</div>
+      <div class="rs">${esc(M[u.winner].name)} won as the underdog, projected ${f1(u.by)} behind</div></div></li>`).join("")}</ol>`:""}
+    <div class="vs-bars adv-bars">
+      <div class="vs-key"><span>${A}</span><span>${B}</span></div>
+      ${vsBar("Left on the bench, per game",leftA/s.n,leftB/s.n,f1,-1)}
+    </div>
+    <h3>Position battle</h3>
+    <p class="meet-key">Average starter points per meeting · ${A} wins ${posWonA} of ${posRows.length}</p>
+    <div class="vs-bars adv-bars">
+      <div class="vs-key"><span>${A}</span><span>${B}</span></div>
+      ${posRows.map(k=>vsBar(k,pa[k]/s.n,pb[k]/s.n,f1)).join("")}
+    </div>
+    <h3>Series MVPs</h3>
+    <div class="strip vs-strip">
+      ${ma?cell(f1(ma.pts),`${esc(ma.name)}, ${esc(ma.pos)}`,`${A} · ${plural(ma.n,"start")}`):""}
+      ${mb?cell(f1(mb.pts),`${esc(mb.name)}, ${esc(mb.pos)}`,`${B} · ${plural(mb.n,"start")}`):""}
+    </div>
+    ${trades.length?`<h3>Trades between them</h3><ol class="meets">${trades.map(t=>`<li class="meet"><div><div class="wh">${tDate(t.date)}</div>
+      <div class="rs">${A} got ${esc(t.got(a).join(", ")||"nothing")}</div>
+      <div class="rs">${B} got ${esc(t.got(b).join(", ")||"nothing")}</div></div></li>`).join("")}</ol>`:""}`;
+}
+
 function seriesMode(a,b){
   const s=seriesOf(a,b), bSide=vsSide(b,"b");
   if(!s.n) return vsHead(a,bSide,"0-0","No meetings yet")+`<div class="empty"><h3>${esc(M[a].name)} and ${esc(M[b].name)} haven't played each other yet</h3>
@@ -1509,6 +1626,7 @@ function seriesMode(a,b){
       ${cell(f2(hi.v),"Highest score",`${nameOfId(hi.id)}, ${wkLabel(hi.x)}`)}
       ${cell(f2(lo.v),"Lowest score",`${nameOfId(lo.id)}, ${wkLabel(lo.x)}`)}
     </div>
+    ${s.n>=RIVAL_MIN?seriesAdvanced(a,b,s):`<p class="note">Advanced stats unlock at ${RIVAL_MIN} meetings.</p>`}
     <h3>Every meeting</h3>
     <p class="meet-key">${esc(M[a].name)} – ${esc(M[b].name)}</p>
     <ol class="meets">${s.g.map(x=>`<li class="meet"><div><div class="wh">${wkLabel(x)}</div>
