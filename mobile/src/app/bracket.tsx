@@ -42,7 +42,7 @@ export default function BracketScreen() {
           <T style={{ fontSize: 34 }}>🏆</T>
           <Avatar id={b.champion.team.manager} size={44} />
           <View style={{ flex: 1 }}>
-            <T kind="small" color="rgba(243,245,239,0.75)">
+            <T kind="small" color={c.onTurfMuted}>
               {season.season} champion
             </T>
             <T kind="display" color="#fff" style={{ fontSize: 30 }}>
@@ -51,10 +51,10 @@ export default function BracketScreen() {
           </View>
         </Card>
       ) : null}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: Space.md }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: Space.md }}>
         {b.rounds.map((games, r) => (
           <View key={r} style={{ width: COL }}>
-            <T kind="kicker" color={c.accentText} style={{ marginBottom: 2 }}>
+            <T kind="kicker" color={c.champ} style={{ marginBottom: 2 }}>
               {b.names[r]}
             </T>
             <T kind="small" muted style={{ marginBottom: Space.sm }}>

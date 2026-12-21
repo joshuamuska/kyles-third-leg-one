@@ -30,7 +30,7 @@ export default function ArticleScreen() {
         <T kind="title" style={{ fontSize: 44, lineHeight: 42 }}>
           {a.headline ?? `Week ${a.week}`}
         </T>
-        <View style={{ height: 5, backgroundColor: c.accent, width: 64 }} />
+        <View style={{ height: 5, backgroundColor: c.ink, width: 64 }} />
         {a.subtitle ? <T style={{ fontWeight: '700', fontSize: 19, lineHeight: 27 }}>{a.subtitle}</T> : null}
       </View>
       <View style={{ gap: Space.lg }}>

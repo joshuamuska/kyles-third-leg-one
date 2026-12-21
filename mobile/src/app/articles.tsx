@@ -25,16 +25,16 @@ export default function Articles() {
               style={{ padding: Space.xl, gap: Space.md }}
               onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })}>
               <Kicker label={`Week ${a.week} roundup`} color={i === 0 ? c.onTurf : undefined} />
-              <T kind="display" color={i === 0 ? c.onTurf : undefined} style={{ fontSize: i === 0 ? 36 : 28, lineHeight: i === 0 ? 36 : 29 }}>
+              <T kind="display" color={i === 0 ? c.onTurf : undefined} style={{ fontSize: i === 0 ? 30 : 24 }}>
                 {a.headline}
               </T>
               {a.subtitle ? (
-                <T color={i === 0 ? '#C9D4E5' : c.muted} style={{ fontSize: 15, lineHeight: 22 }}>
+                <T color={i === 0 ? c.onTurfMuted : c.muted} style={{ fontSize: 15, lineHeight: 22 }}>
                   {a.subtitle}
                 </T>
               ) : null}
-              <T color={i === 0 ? c.onTurf : c.accentText} style={{ fontWeight: '700' }}>
-                Read it →
+              <T color={i === 0 ? c.onTurf : undefined} style={{ fontWeight: '700' }}>
+                Read it ›
               </T>
             </Card>
           ))}

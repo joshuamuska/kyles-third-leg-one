@@ -2,11 +2,11 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 
-import { Button, Card, T } from '@/components/ui';
+import { Avatar, Button, Card, T } from '@/components/ui';
 import { FORUM_MAX } from '@/lib/config';
 import { useMe } from '@/lib/me';
 import { post } from '@/lib/supabase';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { fontFor, Space, useColors } from '@/lib/theme';
 
 // New thread or reply box. Posting needs the manager name and league passcode saved in Settings.
 export function Composer({
@@ -52,33 +52,35 @@ export function Composer({
     }
   };
 
+  const near = n > FORUM_MAX * 0.8;
   return (
-    <Card style={{ gap: Space.sm }}>
-      <TextInput
-        value={body}
-        onChangeText={setBody}
-        placeholder={placeholder}
-        placeholderTextColor={c.muted}
-        multiline
-        style={{
-          minHeight: 72,
-          color: c.text,
-          fontSize: 16,
-          backgroundColor: c.row,
-          borderRadius: Radius.md,
-          padding: Space.md,
-          textAlignVertical: 'top',
-        }}
-      />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-        <T kind="small" color={n > FORUM_MAX ? c.accentText : c.muted}>
-          {n}/{FORUM_MAX}
-        </T>
-        <T kind="small" color={c.accentText} style={{ flex: 1 }}>
-          {msg}
-        </T>
+    <Card style={{ gap: Space.sm, padding: Space.md }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+        <View style={{ marginBottom: 4 }}>
+          <Avatar id={me.id} size={36} />
+        </View>
+        <TextInput
+          value={body}
+          onChangeText={setBody}
+          placeholder={placeholder}
+          placeholderTextColor={c.muted}
+          multiline
+          style={{ flex: 1, minHeight: 44, maxHeight: 180, color: c.text, fontFamily: fontFor('body', 400), fontSize: 16, paddingTop: 12, paddingBottom: 10 }}
+        />
         <Button label={parentId ? 'Reply' : 'Post'} onPress={send} disabled={busy || !n} />
       </View>
+      {near || msg ? (
+        <View style={{ flexDirection: 'row', gap: Space.md }}>
+          <T kind="small" color={c.live} style={{ flex: 1 }}>
+            {msg}
+          </T>
+          {near ? (
+            <T kind="small" color={n > FORUM_MAX ? c.live : c.muted}>
+              {n}/{FORUM_MAX}
+            </T>
+          ) : null}
+        </View>
+      ) : null}
     </Card>
   );
 }

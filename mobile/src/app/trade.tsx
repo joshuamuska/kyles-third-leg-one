@@ -34,7 +34,7 @@ function TeamPicker({
       <T kind="kicker" muted>
         {label}
       </T>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: 10 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
         {teams
           .filter((t) => t.team.espnId !== exclude)
           .map((t) => {
@@ -73,7 +73,7 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
               paddingVertical: 8,
               borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
               borderTopColor: c.line,
-              backgroundColor: on ? c.accentSoft : 'transparent',
+              backgroundColor: on ? c.row : 'transparent',
               marginHorizontal: -Space.lg,
               paddingHorizontal: Space.lg,
             }}>
@@ -83,13 +83,13 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
                 height: 22,
                 borderRadius: 11,
                 borderWidth: 2,
-                borderColor: on ? c.accent : c.line,
-                backgroundColor: on ? c.accent : 'transparent',
+                borderColor: on ? c.ink : c.line,
+                backgroundColor: on ? c.ink : 'transparent',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
               {on ? (
-                <T color="#fff" style={{ fontSize: 13, fontWeight: '800', lineHeight: 15 }}>
+                <T color={c.onInk} style={{ fontSize: 13, fontWeight: '800', lineHeight: 15 }}>
                   ✓
                 </T>
               ) : null}
@@ -134,7 +134,7 @@ function SuggestionRow({ s, on, first, onPress }: { s: Suggestion; on: boolean; 
         paddingHorizontal: Space.lg,
         borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
         borderTopColor: c.line,
-        backgroundColor: on ? c.accentSoft : 'transparent',
+        backgroundColor: on ? c.row : 'transparent',
         opacity: pressed ? 0.6 : 1,
       })}>
       <Avatar id={s.partner.team.manager} size={36} />
@@ -356,7 +356,7 @@ export default function TradeCalculator() {
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
             <Pill
               label={result.fairness.label.toUpperCase()}
-              color={result.fairness.lopsided ? c.accent : c.turf}
+              color={result.fairness.lopsided ? c.accent : c.ink}
             />
             <T kind="small" style={{ flex: 1 }}>
               {result.fairness.detail}

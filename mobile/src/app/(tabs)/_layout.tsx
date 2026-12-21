@@ -1,7 +1,8 @@
-import { Tabs } from 'expo-router';
+import { BottomTabBar, Tabs } from 'expo-router/js-tabs';
 import { SymbolView, type SFSymbol } from 'expo-symbols';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
+import { Ticker } from '@/components/ticker';
 import { fontFor, useColors } from '@/lib/theme';
 
 // Five tabs along the bottom, like a normal iPhone app. Everything else on the website has a home
@@ -19,9 +20,15 @@ export default function TabLayout() {
   const c = useColors();
   return (
     <Tabs
+      tabBar={(props) => (
+        <View>
+          <Ticker />
+          <BottomTabBar {...props} />
+        </View>
+      )}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: c.accent,
+        tabBarActiveTintColor: c.ink,
         tabBarInactiveTintColor: c.muted,
         tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.line },
         tabBarLabelStyle: { fontFamily: fontFor('body', 600), fontSize: 11 },

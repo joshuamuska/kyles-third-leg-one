@@ -85,6 +85,6 @@ export function buildBracket(season: Season | null): Bracket | null {
   }
   const final = rounds.at(-1)?.[0];
   const n = rounds.length;
-  const names = rounds.map((_, i) => (i === n - 1 ? 'Championship' : i === n - 2 ? 'Semifinals' : i === 0 ? 'First round' : 'Quarterfinals'));
+  const names = rounds.map((_, i) => (i === n - 1 ? 'Championship' : i === n - 2 ? 'Semifinals' : i === n - 3 ? 'Quarterfinals' : 'First round'));
   return { rounds, names, projected: !settled, champion: final?.winner };
 }

@@ -157,7 +157,7 @@ export default function Rosters() {
 
       {view === 'rosters' ? (
         <>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: Space.md }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: Space.md }}>
             {teams.map((t) => {
               const on = t.espnId === team.espnId;
               return (

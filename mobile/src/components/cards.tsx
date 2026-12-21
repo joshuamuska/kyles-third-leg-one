@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Lineups } from '@/components/lineups';
-import { Avatar, Card, Divider, Stat, T, YardLines } from '@/components/ui';
-import { f1, f2, managerName, rec } from '@/lib/format';
+import { Avatar, Card, Divider, Stat, T } from '@/components/ui';
+import { f1, f2, managerColor, managerName, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Palette, Radius, Space, useColors } from '@/lib/theme';
+import { Radius, Space, useColors } from '@/lib/theme';
 import type { HistoryRow, Matchup, Ranking, Side } from '@/lib/types';
 
 const openManager = (id: string | null | undefined) => id && router.push({ pathname: '/manager/[id]', params: { id } });
@@ -27,17 +27,18 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
   const { managers } = useLeague();
   const c = useColors();
   const first = r.rank === 1;
-  const on = first ? Palette.dark : c;
+  const on = first ? { text: c.onTurf, muted: c.onTurfMuted } : { text: c.text, muted: c.muted };
+  const mc = managerColor(managers, r.manager);
   return (
-    <Card featured={first} onPress={() => openManager(r.manager)} style={{ gap: 6, borderTopWidth: 3, borderTopColor: c.accent }}>
+    <Card featured={first} onPress={() => openManager(r.manager)} style={{ gap: 6, borderTopWidth: 4, borderTopColor: mc }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <T kind="display" color={on.text} style={{ fontSize: 56, lineHeight: 56, fontWeight: '900' }}>
+        <T kind="display" color={on.text} style={{ fontSize: 44, lineHeight: 54 }}>
           {r.rank}
         </T>
         <Avatar id={r.manager} size={52} />
       </View>
       <View>
-        <T kind="display" color={on.text} style={{ fontSize: 26, lineHeight: 28 }}>
+        <T kind="display" color={on.text} style={{ fontSize: 24 }}>
           {managerName(managers, r.manager, r.name)}
         </T>
         <T kind="small" color={on.muted}>
@@ -65,14 +66,13 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
 // Power rankings page row: rank and movement, avatar, name, blurb, then the numbers behind it.
 export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
   const { managers } = useLeague();
-  const c = useColors();
   return (
     <Card
       onPress={() => openManager(r.manager)}
-      style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: c.accent }]}>
+      style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: managerColor(managers, r.manager) }]}>
       <View style={{ flexDirection: 'row', gap: Space.md, alignItems: 'center' }}>
         <View style={{ width: 36, alignItems: 'center' }}>
-          <T kind="display" style={{ fontSize: 40, lineHeight: 40, fontWeight: '900' }}>
+          <T kind="display" style={{ fontSize: 34 }}>
             {r.rank}
           </T>
           <Move r={r} />
@@ -94,7 +94,7 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
         <Stat value={`${r.allPlay[0]}-${r.allPlay[1]}${r.allPlay[2] ? `-${r.allPlay[2]}` : ''}`} label="All-play" />
         <Stat value={f1(r.ppg)} label="Per week" />
         <Stat value={f1(r.last3)} label="Last 3" />
-        {r.score != null ? <Stat value={f1(r.score)} label="Score" color={c.accentText} big /> : null}
+        {r.score != null ? <Stat value={f1(r.score)} label="Score" big /> : null}
       </View>
     </Card>
   );
@@ -114,7 +114,7 @@ export function GameCard({ m }: { m: Matchup }) {
         return (
           <View key={s.espnId} style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
             <Pressable style={{ flex: 1 }} onPress={() => openManager(s.manager)}>
-              <T style={{ fontWeight: '600', textDecorationLine: 'underline', fontSize: 17 }}>
+              <T style={{ fontWeight: '600', fontSize: 16.5 }}>
                 {managerName(managers, s.manager, s.name)}
               </T>
               <T kind="small" muted>
@@ -146,10 +146,9 @@ export function GameCard({ m }: { m: Matchup }) {
           <Lineups m={m} bare />
           <T
             kind="small"
-            color={c.accentText}
             style={{ fontWeight: '700' }}
             onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}>
-            Benches and full matchup →
+            Benches and full matchup ›
           </T>
         </View>
       ) : null}
@@ -157,63 +156,44 @@ export function GameCard({ m }: { m: Matchup }) {
   );
 }
 
-// A championship banner for the Hall of Champions: navy pennant, red top, notch at the bottom.
+// A championship banner for the Hall of Champions: a gold bar on top and a notch at the bottom.
 export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void }) {
   const { managers } = useLeague();
   const c = useColors();
-  const P = Palette.dark;
-  const W = 150;
+  const W = 122;
+  const cloth = c.surface === c.bg ? '#F1F1F1' : c.surface;
+  const cut = (side: 'left' | 'right') => (
+    <View
+      style={{
+        width: 0,
+        height: 0,
+        backgroundColor: c.bg,
+        borderTopWidth: 18,
+        borderTopColor: cloth,
+        ...(side === 'left' ? { borderRightWidth: W / 2, borderRightColor: 'transparent' } : { borderLeftWidth: W / 2, borderLeftColor: 'transparent' }),
+      }}
+    />
+  );
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => ({ width: W, opacity: pressed ? 0.8 : 1 })}>
-      <View
-        style={{
-          backgroundColor: P.turf,
-          backgroundImage: `linear-gradient(180deg, ${P.turf}, ${P.turfDeep})`,
-          borderTopWidth: 4,
-          borderTopColor: P.accent,
-          paddingTop: 18,
-          paddingBottom: 24,
-          alignItems: 'center',
-          overflow: 'hidden',
-        }}>
-        <YardLines spacing={50} />
-        <T kind="display" color={P.onTurf} style={{ fontSize: 46, lineHeight: 46, fontWeight: '900' }}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ width: W, opacity: pressed ? 0.8 : 1 })}>
+      <View style={{ backgroundColor: cloth, borderTopWidth: 4, borderTopColor: c.goldLine, paddingTop: 12, paddingBottom: 14, alignItems: 'center' }}>
+        <T kind="display" color={c.champ} style={{ fontSize: 32 }}>
           {row.year}
         </T>
-        <T kind="display" color={P.onTurf} style={{ fontSize: 26, lineHeight: 28, marginTop: 10 }}>
+        <T kind="display" style={{ fontSize: 19, fontWeight: '600', marginTop: 4 }}>
           {managerName(managers, row.id, row.id)}
         </T>
-        <T kind="small" color="#C9D4E5" numberOfLines={1} style={{ paddingHorizontal: 8 }}>
+        <T kind="small" muted numberOfLines={1} style={{ paddingHorizontal: 8, fontSize: 12 }}>
           {row.team}
         </T>
-        <T kind="small" color="#C9D4E5" style={{ marginTop: 16, fontWeight: '600' }}>
+        <T kind="small" muted style={{ marginTop: 8, fontWeight: '600', fontSize: 12 }}>
           {row.w}-{row.l}
         </T>
       </View>
-      {/* The swallowtail: two triangles in the page color cut a V into the bottom. */}
-      <View style={{ flexDirection: 'row', height: 22, backgroundColor: P.turfDeep }}>
-        <View
-          style={{
-            width: 0,
-            height: 0,
-            borderLeftWidth: W / 2,
-            borderTopWidth: 22,
-            borderLeftColor: 'transparent',
-            borderTopColor: P.turfDeep,
-            backgroundColor: c.bg,
-          }}
-        />
-        <View
-          style={{
-            width: 0,
-            height: 0,
-            borderRightWidth: W / 2,
-            borderTopWidth: 22,
-            borderRightColor: 'transparent',
-            borderTopColor: P.turfDeep,
-            backgroundColor: c.bg,
-          }}
-        />
+      {/* The swallowtail: a triangle in the banner's color on each side leaves a V cut out of the middle. */}
+      <View style={{ flexDirection: 'row', height: 18 }}>
+        {cut('left')}
+        {cut('right')}
       </View>
     </Pressable>
   );

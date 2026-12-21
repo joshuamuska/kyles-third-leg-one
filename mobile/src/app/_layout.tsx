@@ -4,7 +4,9 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router } from 'expo-rout
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 
+import { Logo } from '@/components/ui';
 import { UpdateBar } from '@/components/update-bar';
 import { LeagueProvider, useLeague } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
@@ -12,6 +14,7 @@ import { useNotificationRouting } from '@/lib/push';
 import { fontFor, Palette, ThemeModeProvider, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+SplashScreen.setOptions({ fade: true, duration: 350 });
 
 // Any screen opened directly (a notification, a link) gets Home underneath it, so there's always a
 // way back into the app.
@@ -19,14 +22,14 @@ export const unstable_settings = { initialRouteName: '(tabs)' };
 
 // Only the weights the app uses (importing the packages' index would bundle every weight).
 const FONTS = {
-  Barlow_400Regular: require('@expo-google-fonts/barlow/400Regular/Barlow_400Regular.ttf'),
-  Barlow_500Medium: require('@expo-google-fonts/barlow/500Medium/Barlow_500Medium.ttf'),
-  Barlow_600SemiBold: require('@expo-google-fonts/barlow/600SemiBold/Barlow_600SemiBold.ttf'),
-  Barlow_700Bold: require('@expo-google-fonts/barlow/700Bold/Barlow_700Bold.ttf'),
-  Barlow_800ExtraBold: require('@expo-google-fonts/barlow/800ExtraBold/Barlow_800ExtraBold.ttf'),
-  BigShouldersDisplay_700Bold: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_700Bold.ttf'),
-  BigShouldersDisplay_800ExtraBold: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_800ExtraBold.ttf'),
-  BigShouldersDisplay_900Black: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_900Black.ttf'),
+  Inter_400Regular: require('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
+  Inter_500Medium: require('@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf'),
+  Inter_600SemiBold: require('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
+  Inter_700Bold: require('@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf'),
+  Oswald_500Medium: require('@expo-google-fonts/oswald/500Medium/Oswald_500Medium.ttf'),
+  Oswald_600SemiBold: require('@expo-google-fonts/oswald/600SemiBold/Oswald_600SemiBold.ttf'),
+  Oswald_700Bold: require('@expo-google-fonts/oswald/700Bold/Oswald_700Bold.ttf'),
+  BricolageGrotesque_700Bold: require('@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf'),
 };
 
 // The five tabs live in (tabs); everything else slides in on top with a back button.
@@ -67,18 +70,22 @@ function Shell() {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
-    colors: { ...base.colors, primary: p.accent, background: p.bg, card: p.surface, text: p.text, border: p.line },
+    colors: { ...base.colors, primary: p.ink, background: p.bg, card: p.surface, text: p.text, border: p.line },
   };
 
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style="light" />
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerBackButtonDisplayMode: 'minimal',
-          headerStyle: { backgroundColor: p.turf },
-          headerTintColor: p.onTurf,
-          headerTitleStyle: { fontFamily: fontFor('display', 800), fontSize: 22, color: p.onTurf },
+          headerStyle: { backgroundColor: p.bg },
+          headerTintColor: p.text,
+          // On iPhone the logo is a plain item, so iOS doesn't draw its round button background behind it.
+          ...(Platform.OS === 'ios'
+            ? { unstable_headerRightItems: () => [{ type: 'custom' as const, element: <Logo size={22} />, hidesSharedBackground: true }] }
+            : { headerRight: () => <View style={{ marginRight: 16 }}><Logo size={22} /></View> }),
+          headerTitleStyle: { fontFamily: fontFor('display', 800), fontSize: 21, color: p.text },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: p.bg },
         }}>

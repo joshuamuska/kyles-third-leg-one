@@ -50,7 +50,7 @@ export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?:
       <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.line }} />
       {row(g.b, g.scoreB, g.projB, g.a)}
       {g.live ? (
-        <T kind="small" color={c.accentText} style={{ fontWeight: '700', paddingBottom: 4 }}>
+        <T kind="small" color={c.live} style={{ fontWeight: '700', paddingBottom: 4 }}>
           Live
         </T>
       ) : null}

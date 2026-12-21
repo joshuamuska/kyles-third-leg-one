@@ -52,7 +52,7 @@ function PlayerLine({ p, right, sub }: { p: Rated; right?: ReactNode; sub?: stri
 function GroupStrip({ t, teams }: { t: TeamAnalysis; teams: number }) {
   const c = useColors();
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: 8 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 8 }}>
       {t.groups.map((g) => {
         const good = g.rank <= Math.ceil(teams / 3);
         const bad = g.rank > teams - Math.ceil(teams / 3);
@@ -142,7 +142,7 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
           {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.{' '}
           <T
             kind="small"
-            color={c.accentText}
+           
             style={{ fontWeight: '700' }}
             onPress={() =>
               router.push({
@@ -159,7 +159,6 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
 }
 
 function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean; mine?: string | null }) {
-  const c = useColors();
   const p = n.spot.player;
   return (
     <Card style={{ padding: Space.lg, gap: Space.md }}>
@@ -179,7 +178,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
           On waivers
         </T>
         <Pressable onPress={() => openEspn(espnLinks.addPlayers())} hitSlop={8}>
-          <T kind="small" color={c.accentText} style={{ fontWeight: '700' }}>
+          <T kind="small" style={{ fontWeight: '700' }}>
             Add in ESPN ↗
           </T>
         </Pressable>
@@ -265,7 +264,7 @@ export default function Needs() {
     <Page footnote={false}>
       <Stack.Screen options={{ title: 'Team needs' }} />
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl, gap: 10 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
         {league.teams.map((x) => {
           const on = x === t;
           return (

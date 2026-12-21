@@ -2,18 +2,18 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Heading, Page, T, YardLines } from '@/components/ui';
+import { Heading, Page, T } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
-import { initials, rec } from '@/lib/format';
+import { initials, managerColor, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { allTimeRows } from '@/lib/stats';
-import { fontFor, Palette, Radius, Space, useColors } from '@/lib/theme';
+import { fontFor, Radius, textOn, Space, useColors } from '@/lib/theme';
 
-// The site's manager cards: a navy tile with big initials, a red rule, then name, team and records.
+// A tile in the manager's color with big initials, then name, team and records.
 function ManagerCard({ id }: { id: string }) {
   const { managers, season, history } = useLeague();
   const c = useColors();
-  const P = Palette.dark;
+  const bg = managerColor(managers, id);
   const m = managers[id];
   const stats = allTimeRows(managers, history, season).find((s) => s.id === id);
   const live = season && !season.seasonOver ? season.teams.find((t) => t.manager === id) : undefined;
@@ -34,16 +34,12 @@ function ManagerCard({ id }: { id: string }) {
       })}>
       <View
         style={{
-          aspectRatio: 1.1,
-          backgroundColor: P.turf,
-          backgroundImage: `linear-gradient(180deg, ${P.turf}, ${P.turfDeep})`,
+          aspectRatio: 1.35,
+          backgroundColor: bg,
           alignItems: 'center',
           justifyContent: 'center',
-          borderBottomWidth: 3,
-          borderBottomColor: P.accent,
         }}>
-        <YardLines spacing={40} />
-        <Text style={{ fontFamily: fontFor('display', 900), fontSize: 64, color: P.onTurf }}>{initials(m.full || m.name)}</Text>
+        <Text style={{ fontFamily: fontFor('display', 700), fontSize: 56, color: textOn(bg) }}>{initials(m.full || m.name)}</Text>
         {m.photo ? <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       </View>
       <View style={{ padding: Space.md, gap: 2 }}>
@@ -51,7 +47,7 @@ function ManagerCard({ id }: { id: string }) {
           {m.name}
         </T>
         {m.role ? (
-          <T kind="kicker" color={c.accentText} style={{ fontSize: 10.5 }}>
+          <T kind="kicker" style={{ fontSize: 10.5 }}>
             {m.role}
           </T>
         ) : null}

@@ -13,7 +13,27 @@ export const ord = (n: number) => {
 export const managerName = (M: Managers, id: string | null | undefined, fallback = 'Unknown') =>
   (id && M[id]?.name) || fallback;
 
-export const managerColor = (M: Managers, id: string | null | undefined) => (id && M[id]?.color) || '#5B6370';
+// Each manager's own color: avatars, game cards, the bracket and charts. Former managers use the one
+// in managers.json.
+const COLORS: Record<string, string> = {
+  josh: '#3B82F6',
+  brett: '#C2410C',
+  kyle: '#7C3AED',
+  tyler: '#15803D',
+  keith: '#F59E0B',
+  cody: '#DB2777',
+  brandon: '#0D9488',
+  noah: '#84CC16',
+  reis: '#E11D48',
+  brad: '#64748B',
+};
+export const managerColor = (M: Managers, id: string | null | undefined) => (id && (COLORS[id] ?? M[id]?.color)) || '#5B6370';
+
+// Both colors for a game. Cody's pink and Reis's rose are close, so the second one goes a shade lighter.
+export function gameColors(M: Managers, a: string | null | undefined, b: string | null | undefined): [string, string] {
+  const pair = [a, b].sort().join();
+  return [managerColor(M, a), pair === 'cody,reis' ? '#FB923C' : managerColor(M, b)];
+}
 
 export const initials = (full: string) =>
   full

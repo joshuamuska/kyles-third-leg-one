@@ -11,10 +11,19 @@
     "production": {
       "autoIncrement": true,
       "channel": "production"
+    },
+    "redesign": {
+      "extends": "production",
+      "channel": "redesign"
     }
   },
   "submit": {
     "production": {
+      "ios": {
+        "ascAppId": "6846559796"
+      }
+    },
+    "redesign": {
       "ios": {
         "ascAppId": "6846559796"
       }

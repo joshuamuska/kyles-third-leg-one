@@ -1,125 +1,73 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { BracketGameCard } from '@/components/bracket';
 import { Banner, DropCap, RankTopCard, Table } from '@/components/cards';
+import { GameHero, roundName } from '@/components/game-hero';
+import { PlayoffsBox, RoadToTitle } from '@/components/playoffs';
 import { goSection, SiteHeader } from '@/components/site-header';
-import { Avatar, Card, Heading, Kicker, Loading, More, Page, Pill, T, YardLines } from '@/components/ui';
-import { f1, f2, managerName, projTotal } from '@/lib/format';
-import { buildBracket } from '@/lib/bracket';
+import { Avatar, Card, Heading, Kicker, Loading, More, Page, T } from '@/components/ui';
+import { f2, managerColor, managerName } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { analyzeLeague, teamNeeds } from '@/lib/needs';
+import { useGameTime } from '@/lib/preview';
 import { allTimeRows, firstSentence, fmtPct, inProgress, lastFinal, wireReport, type AllTime } from '@/lib/stats';
-import { Palette, Space, useColors } from '@/lib/theme';
-import type { Matchup, Side } from '@/lib/types';
+import { Radius, Space, useColors } from '@/lib/theme';
+import type { Week } from '@/lib/types';
 
-const P = Palette.dark;
-
-// App-only extra above the site's front page: your game this week.
-// During the playoffs (and once they're over): this round's bracket games, one tap from the bracket.
-function PlayoffsPanel() {
-  const { season } = useLeague();
-  const b = useMemo(() => buildBracket(season), [season]);
-  if (!season || !b || b.projected) return null;
-  const reg = season.regularSeasonWeeks;
-  const rw = season.settings?.playoffRoundWeeks || 1;
-  const r = season.seasonOver ? b.rounds.length - 1 : Math.min(b.rounds.length - 1, Math.max(0, Math.floor((season.currentWeek - reg - 1) / rw)));
-  const games = b.rounds[r].filter((g) => g.a && g.b);
+// Everyone else's games this week, the leader's color down the side.
+function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
+  const { managers, season } = useLeague();
+  const c = useColors();
+  const playing = useGameTime();
+  const games = week.matchups.filter((m) => m.away && (!myId || (m.home.manager !== myId && m.away.manager !== myId)));
+  if (!season || !games.length) return null;
   return (
     <View style={{ gap: Space.md }}>
-      <Heading
-        kicker={`${season.season} playoffs`}
-        title={b.champion ? `${b.champion.team.name.trim()} wins it all` : b.names[r]}
-        action={<More label="Full bracket" onPress={() => router.push('/bracket')} />}
-      />
-      {games.map((g, i) => (
-        <BracketGameCard key={i} g={g} />
-      ))}
+      <Heading title="AROUND THE LEAGUE" action={<More label="All games" color={c.muted} onPress={() => goSection(`/live?week=${week.week}`)} />} />
+      <Card style={{ padding: 0, gap: 0 }}>
+        {games.map((m, i) => {
+          const [a, b] = m.home.score >= m.away!.score ? [m.home, m.away!] : [m.away!, m.home];
+          const started = a.score > 0;
+          return (
+            <Pressable
+              key={m.key}
+              accessibilityRole="button"
+              onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.6 : 1 })}>
+              <View style={{ width: 6, height: 40, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: started ? managerColor(managers, a.manager) : c.line }} />
+              <View style={{ flex: 1, marginLeft: 12, paddingRight: Space.lg, paddingVertical: Space.md, flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line }}>
+                <View style={{ flex: 1 }}>
+                  <T style={{ fontWeight: '700', fontSize: 16 }}>
+                    {managerName(managers, a.manager, a.name)} {started ? f2(a.score) : ''}
+                  </T>
+                  <T kind="small" muted style={{ fontSize: 13.5 }}>
+                    {started ? '' : 'vs '}
+                    {managerName(managers, b.manager, b.name)}
+                    {started ? ` ${f2(b.score)}` : ''}
+                    {week.playoff ? ` · ${roundName(season, week.week, m)}` : ''}
+                  </T>
+                </View>
+                {m.final ? (
+                  <T kind="kicker" muted>
+                    Final
+                  </T>
+                ) : started && playing ? (
+                  <T kind="display" color={c.live} style={{ fontSize: 14, letterSpacing: 0.5 }}>
+                    LIVE
+                  </T>
+                ) : null}
+              </View>
+            </Pressable>
+          );
+        })}
+      </Card>
     </View>
   );
 }
 
-function YourGame({ m, myId }: { m: Matchup; myId: string }) {
-  const { managers } = useLeague();
-  const c = useColors();
-  const me = m.home.manager === myId ? m.home : m.away!;
-  const opp = m.home.manager === myId ? m.away : m.home;
-  const side = (s: Side, lead: boolean) => (
-    <View style={{ flex: 1, alignItems: 'center', gap: 4 }}>
-      <Avatar id={s.manager} size={48} />
-      <T style={{ fontWeight: '700' }} numberOfLines={1}>
-        {managerName(managers, s.manager, s.name)}
-      </T>
-      <T kind="display" style={{ fontSize: 34, lineHeight: 36 }} color={lead ? c.text : c.muted}>
-        {f2(s.score)}
-      </T>
-      {!m.final ? (
-        <T kind="small" muted>
-          Proj {f1(projTotal(s))}
-        </T>
-      ) : null}
-    </View>
-  );
-  return (
-    <Card onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })} style={{ gap: Space.md }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Kicker label="Your game" />
-        <Pill label={m.final ? 'FINAL' : 'IN PROGRESS'} color={m.final ? c.turf : c.accent} />
-      </View>
-      {opp ? (
-        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-          {side(me, me.score >= opp.score)}
-          <T kind="kicker" muted style={{ marginTop: 18 }}>
-            vs
-          </T>
-          {side(opp, opp.score >= me.score)}
-        </View>
-      ) : (
-        <T muted>Bye week</T>
-      )}
-    </Card>
-  );
-}
-
-// App-only: the signed-in manager's weakest lineup spot, linking to the upgrade finder.
-function NeedsTeaser({ myId }: { myId: string }) {
-  const { season } = useLeague();
-  const c = useColors();
-  const league = useMemo(() => analyzeLeague(season), [season]);
-  const mine = league.teams.find((t) => t.team.manager === myId);
-  if (!league.ready || !mine) return null;
-  const top = teamNeeds(league, mine.team.espnId, 1)[0];
-  return (
-    <Card onPress={() => router.push({ pathname: '/needs', params: { team: myId } })} style={{ gap: 6 }}>
-      <Kicker label="Upgrade finder" />
-      {top ? (
-        <T style={{ fontSize: 16, lineHeight: 23 }}>
-          Your weakest spot is <T style={{ fontWeight: '700' }}>{top.spot.slot}</T>
-          {top.spot.player ? ` (${top.spot.player.name})` : ''}, {f1(Math.abs(top.spot.gap))} points a game below the league
-          average.
-        </T>
-      ) : (
-        <T>Every spot in your lineup is at or above the league average.</T>
-      )}
-      <View style={{ flexDirection: 'row', gap: Space.lg, flexWrap: 'wrap' }}>
-        <T color={c.accentText} style={{ fontWeight: '700' }}>
-          Needs and upgrades →
-        </T>
-        <T
-          color={c.accentText}
-          style={{ fontWeight: '700' }}
-          onPress={() => router.push({ pathname: '/trade', params: { a: myId } })}>
-          Trade calculator →
-        </T>
-      </View>
-    </Card>
-  );
-}
-
-// The site's front-page feature: the newest weekly roundup, magazine-cover style.
+// The newest weekly roundup, magazine-cover style.
 function Feature() {
   const { articles, managers } = useLeague();
   const c = useColors();
@@ -131,45 +79,36 @@ function Feature() {
     <Pressable
       onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })}
       style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
-      <View style={{ borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: P.turf }}>
-        <View
-          style={{
-            backgroundColor: P.turf,
-            backgroundImage: `linear-gradient(180deg, ${P.turf}, ${P.turfDeep})`,
-            padding: Space.xl,
-            gap: Space.xl,
-            borderBottomWidth: 5,
-            borderBottomColor: P.accent,
-          }}>
-          <YardLines />
+      <View style={{ borderRadius: Radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: c.surface === c.bg ? c.line : 'transparent' }}>
+        <View style={{ backgroundColor: c.turf, padding: Space.xl, gap: Space.lg }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View style={{ gap: 4 }}>
-              <Kicker label={`Week ${a.week} roundup`} color={P.onTurf} />
-              <T kind="small" color="#C9D4E5" style={{ fontWeight: '600' }}>
+              <Kicker label={`Week ${a.week} roundup`} color={c.onTurfMuted} />
+              <T kind="small" color={c.onTurfMuted} style={{ fontWeight: '600' }}>
                 {articles?.season} season
               </T>
             </View>
             {no1 ? (
               <View style={{ alignItems: 'center', gap: 4 }}>
                 <Avatar id={no1.manager} size={64} />
-                <T color={P.onTurf} style={{ fontSize: 11, fontWeight: '700', letterSpacing: 1, textAlign: 'center' }}>
+                <T color={c.onTurf} style={{ fontSize: 11, fontWeight: '700', letterSpacing: 1, textAlign: 'center' }}>
                   NO. 1{'\n'}
                   {managerName(managers, no1.manager, no1.name).toUpperCase()}
                 </T>
               </View>
             ) : null}
           </View>
-          <T kind="title" color={P.onTurf} style={{ fontSize: 42, lineHeight: 40 }}>
+          <T kind="title" color={c.onTurf} style={{ fontSize: 31, lineHeight: 40 }}>
             {a.headline}
           </T>
         </View>
-        <View style={{ backgroundColor: c.surface, padding: Space.xl, gap: Space.md }}>
+        <View style={{ backgroundColor: c.surface, padding: Space.xl, gap: Space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>
           {a.subtitle ? <T style={{ fontWeight: '700', fontSize: 17, lineHeight: 24 }}>{a.subtitle}</T> : null}
           {paras.slice(0, 1).map((p, i) => (
             <DropCap key={i} text={p} />
           ))}
-          <T color={c.accentText} style={{ fontWeight: '700' }}>
-            Read the full story →
+          <T style={{ fontWeight: '700' }}>
+            Read the full story ›
           </T>
         </View>
       </View>
@@ -297,7 +236,7 @@ function AllTimeTable() {
   });
   const name = (s: AllTime) => `${managers[s.id].name}${managers[s.id].status === 'former' ? ' (former)' : ''}`;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg }}>
       <View style={{ width: 640 }}>
         <Table
           head={COLS.map((x) => x.label + (x.k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''))}
@@ -322,7 +261,6 @@ export default function Home() {
   const { season, articles } = useLeague();
   const me = useMe();
   const all = useAllHistory();
-  const c = useColors();
 
   if (!season) {
     return (
@@ -336,18 +274,23 @@ export default function Home() {
   const mine = me.id ? week?.matchups.find((m) => m.home.manager === me.id || m.away?.manager === me.id) : undefined;
   const ranked = articles?.weeks.at(-1);
   const years = [...new Set(all.map((r) => r.year))].sort((a, b) => a - b);
-  const champs = years.map((y) => all.find((r) => r.year === y && r.place === 1)).filter(Boolean) as typeof all;
+  const champs = [...years].reverse().map((y) => all.find((r) => r.year === y && r.place === 1)).filter(Boolean) as typeof all;
 
   return (
     <Page header={<SiteHeader active="home" />} footnote>
-      {me.id && (mine || season) ? (
-        <View style={{ gap: Space.md }}>
-          {mine ? <YourGame m={mine} myId={me.id} /> : null}
-          <NeedsTeaser myId={me.id} />
-        </View>
-      ) : null}
+      {mine && me.id ? <GameHero m={mine} week={week!.week} myId={me.id} label="Your game" /> : null}
+      {me.id ? <RoadToTitle myId={me.id} /> : null}
+      <PlayoffsBox />
+      {week ? <AroundTheLeague week={week} myId={me.id} /> : null}
 
-      <PlayoffsPanel />
+      <View style={{ gap: Space.md }}>
+        <Heading title="HALL OF CHAMPIONS" />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
+          {champs.map((r) => (
+            <Banner key={r.year} row={r} onPress={() => goSection(`/seasons?year=${r.year}`)} />
+          ))}
+        </ScrollView>
+      </View>
 
       <View style={{ gap: Space.lg }}>
         <Feature />
@@ -359,8 +302,8 @@ export default function Home() {
         <View style={{ gap: Space.lg }}>
           <Heading
             kicker={`After week ${ranked.week}`}
-            title="Power rankings"
-            action={<More label="Full power rankings" onPress={() => goSection('/rankings')} />}
+            title="POWER RANKINGS"
+            action={<More label="All" onPress={() => goSection('/rankings')} />}
           />
           {ranked.rankings.slice(0, 5).map((r) => (
             <RankTopCard key={r.espnId} r={r} blurb={ranked.roasts?.[String(r.espnId)]} />
@@ -370,24 +313,7 @@ export default function Home() {
 
       <View style={{ gap: Space.lg }}>
         <Heading
-          kicker="Banners in the rafters"
-          title="Hall of Champions"
-
-        />
-        <View style={{ marginHorizontal: -Space.xl }}>
-          <View style={{ height: 6, backgroundColor: c.accent, marginHorizontal: Space.xl }} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: Space.xl + 8, gap: 12 }}>
-            {champs.map((r) => (
-              <Banner key={r.year} row={r} onPress={() => goSection(`/seasons?year=${r.year}`)} />
-            ))}
-          </ScrollView>
-        </View>
-      </View>
-
-      <View style={{ gap: Space.lg }}>
-        <Heading
-          kicker="The record books"
-          title="All-time standings"
+          title="ALL-TIME STANDINGS"
           lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? season.season : years.at(-1)}`}
         />
         <AllTimeTable />

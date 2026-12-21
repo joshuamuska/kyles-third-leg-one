@@ -4,13 +4,14 @@ import { AppState, Platform, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { T } from '@/components/ui';
-import { Palette, Space } from '@/lib/theme';
+import { Space, useColors } from '@/lib/theme';
 
 // When a new version of the app has downloaded (they ship over the air from every push), a bar
 // appears above the tabs: one tap restarts into it, instead of closing and reopening the app twice.
 function UpdateBarNative() {
   const { isUpdatePending } = Updates.useUpdates();
   const insets = useSafeAreaInsets();
+  const c = useColors();
 
   useEffect(() => {
     if (!Updates.isEnabled || __DEV__) return;
@@ -34,8 +35,8 @@ function UpdateBarNative() {
         position: 'absolute',
         left: Space.xl,
         right: Space.xl,
-        bottom: insets.bottom + 64,
-        backgroundColor: Palette.dark.accent,
+        bottom: insets.bottom + 100,
+        backgroundColor: c.ink,
         borderRadius: 14,
         paddingVertical: 12,
         paddingHorizontal: Space.lg,
@@ -46,7 +47,7 @@ function UpdateBarNative() {
         shadowRadius: 10,
         shadowOffset: { width: 0, height: 4 },
       })}>
-      <T color="#fff" style={{ fontWeight: '700' }}>
+      <T color={c.onInk} style={{ fontWeight: '700' }}>
         New version ready · Tap to update
       </T>
     </Pressable>

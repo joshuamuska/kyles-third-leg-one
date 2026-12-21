@@ -347,7 +347,7 @@ export default function Bank() {
         )}
         <T kind="small" muted>
           Press and hold an entry to remove it.{' '}
-          <T kind="small" color={c.accentText} onPress={() => setShowRemoved(!showRemoved)}>
+          <T kind="small" onPress={() => setShowRemoved(!showRemoved)}>
             {showRemoved ? 'Hide removed' : 'Show removed'}
           </T>
         </T>

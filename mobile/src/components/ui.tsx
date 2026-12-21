@@ -15,24 +15,24 @@ import {
 } from 'react-native';
 
 import { SITE_URL } from '@/lib/config';
-import { initials, playerImage } from '@/lib/format';
+import { initials, managerColor, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { openEspn } from '@/lib/espn';
-import { fontFor, Radius, Space, useColors } from '@/lib/theme';
+import { Fonts, fontFor, Radius, Space, textOn, useColors } from '@/lib/theme';
 import type { Player } from '@/lib/types';
 
-// Building blocks shared by every screen, styled after the website.
+// Building blocks shared by every screen.
 
 type Kind = 'title' | 'display' | 'h2' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
 const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
-  title: { family: 'display', style: { fontSize: 44, lineHeight: 42, fontWeight: '900' } },
-  display: { family: 'display', style: { fontSize: 28, lineHeight: 28, fontWeight: '800' } },
-  h2: { family: 'display', style: { fontSize: 32, lineHeight: 32, fontWeight: '800' } },
-  h3: { family: 'body', style: { fontSize: 17, lineHeight: 22, fontWeight: '700' } },
-  body: { family: 'body', style: { fontSize: 16, lineHeight: 24, fontWeight: '400' } },
-  small: { family: 'body', style: { fontSize: 13.5, lineHeight: 19, fontWeight: '400' } },
+  title: { family: 'display', style: { fontSize: 38, lineHeight: 46, fontWeight: '700' } },
+  display: { family: 'display', style: { fontSize: 25, lineHeight: 31, fontWeight: '700' } },
+  h2: { family: 'display', style: { fontSize: 24, lineHeight: 31, fontWeight: '700' } },
+  h3: { family: 'body', style: { fontSize: 16, lineHeight: 22, fontWeight: '700' } },
+  body: { family: 'body', style: { fontSize: 15, lineHeight: 22, fontWeight: '400' } },
+  small: { family: 'body', style: { fontSize: 13, lineHeight: 18, fontWeight: '400' } },
   kicker: { family: 'body', style: { fontSize: 12, lineHeight: 16, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' } },
-  num: { family: 'body', style: { fontSize: 17, lineHeight: 22, fontWeight: '700', fontVariant: ['tabular-nums'] } },
+  num: { family: 'body', style: { fontSize: 16, lineHeight: 21, fontWeight: '700', fontVariant: ['tabular-nums'] } },
 };
 
 type TProps = TextProps & { kind?: Kind; muted?: boolean; color?: string };
@@ -42,9 +42,9 @@ export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
   const flat = StyleSheet.flatten([k.style, style]) as TextStyle;
   const { fontWeight, ...without } = flat;
   // iOS clips the tops of tall letters (B, numbers) when a line is shorter than the font, so every
-  // size gets a minimum line height: the condensed headline font needs less than the body font.
+  // size gets a minimum line height.
   // (A kind's line height is set for its usual size; a bigger fontSize override needs more.)
-  const minRatio = k.family === 'display' ? 1.12 : 1.2;
+  const minRatio = k.family === 'display' ? 1.24 : 1.22;
   if (without.fontSize && (!without.lineHeight || without.lineHeight < without.fontSize * minRatio))
     without.lineHeight = Math.ceil(without.fontSize * minRatio);
   // The weight chooses the font file; passing fontWeight too would make iOS fake a bolder version.
@@ -57,18 +57,42 @@ export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
 }
 
 export function Kicker({ label, color }: { label: string; color?: string }) {
-  const c = useColors();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <View style={{ width: 18, height: 2.5, backgroundColor: c.accent }} />
-      <T kind="kicker" color={color ?? c.accentText}>
-        {label}
-      </T>
+    <T kind="kicker" muted color={color}>
+      {label}
+    </T>
+  );
+}
+
+// The logo: three bars hanging from the same height, the longest in the middle.
+export function Logo({ size = 28, color }: { size?: number; color?: string }) {
+  const c = useColors();
+  const u = size / 52;
+  const bar = (h: number) => <View style={{ width: 12 * u, height: h * u, borderRadius: 6 * u, backgroundColor: color ?? c.text }} />;
+  return (
+    <View accessible={false} style={{ height: size, width: 50 * u, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      {bar(34)}
+      {bar(52)}
+      {bar(34)}
     </View>
   );
 }
 
-// Section heading the way the site does it: a red dash and kicker, a big headline, an optional lede.
+// The league's name in its own lettering.
+export function LeagueName({ size = 32, color }: { size?: number; color?: string }) {
+  const c = useColors();
+  return (
+    <Text
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      style={{ fontFamily: Fonts.name, fontSize: size, lineHeight: size * 1.25, letterSpacing: -size * 0.032, color: color ?? c.text }}>
+      Kyle’s 3rd Leg
+    </Text>
+  );
+}
+
+// Section heading: an optional small label, a headline, an optional line under it. A "more" link sits
+// on the headline's line.
 export function Heading({
   kicker,
   title,
@@ -83,23 +107,25 @@ export function Heading({
   big?: boolean;
 }) {
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: 4 }}>
       {kicker ? <Kicker label={kicker} /> : null}
-      <T kind={big ? 'title' : 'h2'} style={big ? { fontSize: 40, lineHeight: 40 } : undefined}>
-        {title}
-      </T>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: Space.md }}>
+        <T kind={big ? 'title' : 'h2'} style={big ? { fontSize: 34, lineHeight: 42 } : undefined} accessibilityRole="header">
+          {title}
+        </T>
+        {lede || title.length > 20 ? null : action}
+      </View>
       {lede ? <T muted>{lede}</T> : null}
-      {action}
+      {lede || title.length > 20 ? action : null}
     </View>
   );
 }
 
-// "Full power rankings →" style link.
-export function More({ label, onPress }: { label: string; onPress: () => void }) {
-  const c = useColors();
+// "Full power rankings ›" style link.
+export function More({ label, onPress, color }: { label: string; onPress: () => void; color?: string }) {
   return (
-    <T color={c.accentText} style={{ fontWeight: '700' }} onPress={onPress} suppressHighlighting>
-      {label} →
+    <T color={color} style={{ fontWeight: '700', fontSize: 14.5 }} onPress={onPress} suppressHighlighting accessibilityRole="link">
+      {label} ›
     </T>
   );
 }
@@ -147,15 +173,15 @@ export function Page({
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.bg }}
-      contentContainerStyle={{ paddingBottom: Space.xxl * 2 }}
+      contentContainerStyle={{ paddingBottom: Space.xxl }}
       contentInsetAdjustmentBehavior={header ? 'never' : 'automatic'}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"
       refreshControl={
-        refresh ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={header ? c.onTurf : undefined} /> : undefined
+        refresh ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={c.muted} /> : undefined
       }>
       {header}
-      <View style={[{ padding: Space.xl, gap: Space.xxl }, contentStyle]}>
+      <View style={[{ paddingHorizontal: Space.lg, paddingTop: header ? Space.xs : Space.lg, paddingBottom: Space.lg, gap: 26 }, contentStyle]}>
         {kicker || title ? <Heading kicker={kicker} title={title ?? ''} lede={lede} big /> : null}
         {error ? <Note tone="warn">{error}</Note> : null}
         {children}
@@ -171,17 +197,6 @@ export function Page({
   );
 }
 
-// The faint vertical lines the site draws over every navy area.
-export function YardLines({ spacing = 80 }: { spacing?: number }) {
-  return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-      {Array.from({ length: 12 }, (_, i) => (
-        <View key={i} style={{ width: spacing, borderRightWidth: 2, borderRightColor: 'rgba(255,255,255,0.06)' }} />
-      ))}
-    </View>
-  );
-}
-
 export function Card({
   children,
   style,
@@ -191,7 +206,7 @@ export function Card({
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
-  // The site's highlighted card: turf gradient with yard lines.
+  // The black card, dark in both themes. Text on it uses onTurf.
   featured?: boolean;
 }) {
   const c = useColors();
@@ -200,24 +215,17 @@ export function Card({
       backgroundColor: featured ? c.turf : c.surface,
       borderRadius: Radius.lg,
       borderWidth: 1,
-      borderColor: featured ? c.turf : c.line,
+      borderColor: featured || c.surface !== c.bg ? 'transparent' : c.line,
       padding: Space.lg,
       gap: Space.sm,
       overflow: 'hidden',
     },
-    featured ? { backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})` } : null,
     style,
   ];
-  const inner = (
-    <>
-      {featured ? <YardLines /> : null}
-      {children}
-    </>
-  );
-  if (!onPress) return <View style={base}>{inner}</View>;
+  if (!onPress) return <View style={base}>{children}</View>;
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [base, pressed && { opacity: 0.75 }]}>
-      {inner}
+      {children}
     </Pressable>
   );
 }
@@ -225,8 +233,8 @@ export function Card({
 export function Note({ children, tone }: { children: ReactNode; tone?: 'warn' }) {
   const c = useColors();
   return (
-    <View style={{ backgroundColor: tone === 'warn' ? c.accentSoft : c.row, borderRadius: Radius.md, padding: Space.md }}>
-      <T kind="small" color={tone === 'warn' ? c.accentText : c.muted}>
+    <View style={{ backgroundColor: tone === 'warn' ? c.liveSoft : c.row, borderRadius: Radius.md, padding: Space.md }}>
+      <T kind="small" color={tone === 'warn' ? c.live : c.muted}>
         {children}
       </T>
     </View>
@@ -300,7 +308,9 @@ export function Button({
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => ({
-        backgroundColor: primary ? c.accent : 'transparent',
+        backgroundColor: primary ? c.ink : 'transparent',
+        minHeight: 46,
+        justifyContent: 'center',
         borderRadius: Radius.md,
         paddingVertical: Space.md,
         paddingHorizontal: Space.lg,
@@ -309,7 +319,7 @@ export function Button({
         borderWidth: primary ? 0 : 1,
         borderColor: c.line,
       })}>
-      <T kind="h3" color={primary ? '#FFFFFF' : c.text}>
+      <T kind="h3" color={primary ? c.onInk : c.text}>
         {label}
       </T>
     </Pressable>
@@ -345,27 +355,15 @@ export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
   return <View style={[{ height: StyleSheet.hairlineWidth, backgroundColor: c.line }, style]} />;
 }
 
-// The site's avatar: a navy circle with a red ring and the manager's initials (or their photo).
-export function Avatar({ id, size = 36 }: { id: string | null | undefined; size?: number }) {
+// A circle in the manager's own color with their initials (or their photo).
+export function Avatar({ id, size = 36, ring }: { id: string | null | undefined; size?: number; ring?: string }) {
   const { managers } = useLeague();
   const c = useColors();
   const m = id ? managers[id] : undefined;
-  const ring = Math.max(2, Math.round(size / 22));
-  return (
-    <View
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size / 2,
-        overflow: 'hidden',
-        borderWidth: ring,
-        borderColor: c.accent,
-        backgroundColor: c.turf,
-        backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})`,
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
-      <Text style={{ color: c.onTurf, fontFamily: fontFor('display', 900), fontSize: size * 0.42 }}>
+  const bg = managerColor(managers, id);
+  const dot = (
+    <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.4 }}>
         {m ? initials(m.full || m.name) : '?'}
       </Text>
       {m?.photo ? (
@@ -373,6 +371,8 @@ export function Avatar({ id, size = 36 }: { id: string | null | undefined; size?
       ) : null}
     </View>
   );
+  if (!ring) return dot;
+  return <View style={{ padding: 2, borderWidth: 2, borderColor: ring, borderRadius: size, backgroundColor: c.bg }}>{dot}</View>;
 }
 
 export function PlayerImage({ p, size = 32 }: { p: Pick<Player, 'id' | 'pos' | 'nfl'>; size?: number }) {
@@ -387,14 +387,15 @@ export function PlayerImage({ p, size = 32 }: { p: Pick<Player, 'id' | 'pos' | '
 
 export function Pill({ label, color, style }: { label: string; color?: string; style?: StyleProp<TextStyle> }) {
   const c = useColors();
+  const bg = color ?? c.muted;
   return (
     <Text
       style={[
         {
           fontSize: 11,
           fontFamily: fontFor('body', 700),
-          color: '#fff',
-          backgroundColor: color ?? c.turf,
+          color: textOn(bg),
+          backgroundColor: bg,
           paddingHorizontal: 7,
           paddingVertical: 2,
           borderRadius: 6,
@@ -421,15 +422,17 @@ export function Segments<K extends string>({
 }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: c.row, borderRadius: Radius.md, padding: 3 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: c.row, borderRadius: Radius.md, padding: 4 }}>
       {options.map((o) => {
         const on = o.key === value;
         return (
           <Pressable
             key={o.key}
             onPress={() => onChange(o.key)}
-            style={{ flex: 1, paddingVertical: 8, borderRadius: Radius.sm, alignItems: 'center', backgroundColor: on ? c.surface : 'transparent' }}>
-            <T kind="small" style={{ fontWeight: on ? '700' : '500' }}>
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+            style={{ flex: 1, minHeight: 40, justifyContent: 'center', borderRadius: Radius.sm, alignItems: 'center', backgroundColor: on ? c.ink : 'transparent' }}>
+            <T color={on ? c.onInk : c.muted} style={{ fontWeight: '600', fontSize: 14 }} numberOfLines={1}>
               {o.label}
             </T>
           </Pressable>
@@ -468,11 +471,11 @@ export function Chips<K extends string | number>({
               alignItems: 'center',
               justifyContent: 'center',
               borderWidth: 1,
-              borderColor: on ? c.turf : c.line,
-              backgroundColor: on ? c.turf : c.surface,
+              borderColor: on ? c.ink : c.line,
+              backgroundColor: on ? c.ink : c.surface,
               opacity: pressed ? 0.7 : 1,
             })}>
-            <T style={{ fontWeight: '600' }} color={on ? c.onTurf : c.text}>
+            <T style={{ fontWeight: '600' }} color={on ? c.onInk : c.text}>
               {o.label}
             </T>
           </Pressable>
@@ -496,14 +499,14 @@ export function Stat({
   color?: string;
   big?: boolean;
   align?: 'flex-start' | 'center' | 'flex-end';
-  onTurf?: boolean; // on a navy card: light text in both themes
+  onTurf?: boolean; // on a black card: light text in both themes
 }) {
   return (
     <View style={{ alignItems: align, gap: 1 }}>
-      <T kind={big ? 'display' : 'num'} color={color ?? (onTurf ? '#fff' : undefined)} style={big ? { fontSize: 26, lineHeight: 28 } : { fontSize: 16 }}>
+      <T kind={big ? 'display' : 'num'} color={color ?? (onTurf ? '#fff' : undefined)} style={big ? { fontSize: 24, lineHeight: 30 } : { fontSize: 16 }}>
         {value}
       </T>
-      <T muted={!onTurf} color={onTurf ? 'rgba(243,245,239,0.7)' : undefined} style={{ fontSize: 11.5, fontWeight: '600' }}>
+      <T muted={!onTurf} color={onTurf ? 'rgba(255,255,255,0.72)' : undefined} style={{ fontSize: 11.5, fontWeight: '600' }}>
         {label}
       </T>
     </View>

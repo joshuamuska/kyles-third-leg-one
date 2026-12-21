@@ -7,10 +7,9 @@ import { PostView } from '@/components/post';
 import { SiteHeader } from '@/components/site-header';
 import { Card, Empty, Loading, Page, T } from '@/components/ui';
 import { loadThreads, type Thread } from '@/lib/supabase';
-import { Space, useColors } from '@/lib/theme';
+import { Space } from '@/lib/theme';
 
 export default function Forum() {
-  const c = useColors();
   const [threads, setThreads] = useState<Thread[] | null>(null);
   const [error, setError] = useState('');
 
@@ -49,7 +48,7 @@ export default function Forum() {
                   ))}
                 </View>
               ) : null}
-              <T kind="small" color={c.accentText} style={{ paddingLeft: 46 }}>
+              <T kind="small" style={{ paddingLeft: 46, fontWeight: '700' }}>
                 {t.replies.length > 2
                   ? `View all ${t.replies.length} replies ›`
                   : t.replies.length

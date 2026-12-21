@@ -1,11 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { GameCard, Table } from '@/components/cards';
+import { GameCard } from '@/components/cards';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Card, Chips, Divider, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, Page, Stat, T } from '@/components/ui';
-import { f2, managerName, ord, rec, standingsSort } from '@/lib/format';
+import { Avatar, Card, Chips, Divider, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, Page, Segments, Stat, T } from '@/components/ui';
+import { f2, managerColor, managerName, ord, rec, standingsSort } from '@/lib/format';
 import { meetings, nextWeek } from '@/lib/next';
 import { playoffOdds } from '@/lib/odds';
 import type { Season, Team } from '@/lib/types';
@@ -38,18 +38,18 @@ function NextWeekCard({ season }: { season: Season }) {
         <Card featured style={{ gap: Space.md }}>
           {mine && opp ? (
             <>
-              <Kicker label="You play" />
+              <Kicker label="You play" color={c.onTurfMuted} />
               <Pressable
                 onPress={() => opp.manager && router.push({ pathname: '/manager/[id]', params: { id: opp.manager } })}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
                 <Avatar id={opp.manager} size={56} />
                 <View style={{ flex: 1 }}>
-                  <T kind="display" color="#fff" style={{ fontSize: 30, lineHeight: 30 }}>
+                  <T kind="display" color="#fff" style={{ fontSize: 28 }}>
                     {name(opp)}
                   </T>
-                  <T color="rgba(243,245,239,0.75)">{opp.name.trim()}</T>
+                  <T color={c.onTurfMuted}>{opp.name.trim()}</T>
                 </View>
-                <T color="rgba(243,245,239,0.75)">›</T>
+                <T color={c.onTurfMuted}>›</T>
               </Pressable>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <Stat value={rec(opp)} label="Record" align="center" onTurf />
@@ -57,7 +57,7 @@ function NextWeekCard({ season }: { season: Season }) {
                 <Stat value={f2(opp.pf)} label={`Points (${ord(pfRank(opp))})`} align="center" onTurf />
               </View>
               {past.length ? (
-                <T color="rgba(243,245,239,0.85)" style={{ fontSize: 14.5 }}>
+                <T color={c.onTurfMuted} style={{ fontSize: 14.5 }}>
                   This season:{' '}
                   {past
                     .map(({ week, m }) => {
@@ -69,7 +69,7 @@ function NextWeekCard({ season }: { season: Season }) {
                   .
                 </T>
               ) : (
-                <T color="rgba(243,245,239,0.85)" style={{ fontSize: 14.5 }}>
+                <T color={c.onTurfMuted} style={{ fontSize: 14.5 }}>
                   You haven’t played {name(opp)} this season.
                 </T>
               )}
@@ -131,7 +131,7 @@ function OddsCard({ season }: { season: Season }) {
   );
   return (
     <View style={{ gap: Space.md }}>
-      <Heading title="Playoff odds" />
+      <Heading title="PLAYOFF ODDS" />
       <Card style={{ gap: 0, paddingVertical: Space.xs }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
           <View style={{ flex: 1 }} />
@@ -150,7 +150,7 @@ function OddsCard({ season }: { season: Season }) {
                 paddingVertical: 9,
                 borderTopWidth: StyleSheet.hairlineWidth,
                 borderTopColor: c.line,
-                backgroundColor: mine ? c.accentSoft : 'transparent',
+                backgroundColor: mine ? managerColor(managers, me.id) + '1F' : 'transparent',
                 marginHorizontal: -Space.lg,
                 paddingHorizontal: Space.lg,
               }}>
@@ -165,7 +165,7 @@ function OddsCard({ season }: { season: Season }) {
                 </View>
               </View>
               {[o.playoffs, o.bye, o.title].map((x, k) => (
-                <T key={k} kind="num" style={{ width: 62, textAlign: 'right', fontSize: 15 }} color={k === 2 && x >= 0.2 ? c.accentText : undefined}>
+                <T key={k} kind="num" style={{ width: 62, textAlign: 'right', fontSize: 15 }} color={k === 2 && x >= 0.2 ? c.champ : undefined}>
                   {pct(x)}
                 </T>
               ))}
@@ -181,24 +181,109 @@ function OddsCard({ season }: { season: Season }) {
   );
 }
 
-type SortKey = 'seed' | 'name' | 'team' | 'rec' | 'pf' | 'pa';
-const COLS: { k: SortKey; label: string; asc?: boolean }[] = [
-  { k: 'seed', label: 'Seed', asc: true },
-  { k: 'name', label: 'Manager', asc: true },
-  { k: 'team', label: 'Team', asc: true },
-  { k: 'rec', label: 'Record' },
-  { k: 'pf', label: 'PF' },
-  { k: 'pa', label: 'PA' },
-];
+type SortKey = 'rec' | 'pf' | 'pa';
 
-// "This season": next week, standings, then every game of the chosen week with its recap and lineups.
-export default function Live() {
-  const { season, managers } = useLeague();
+// Seeds, records and points, with the playoff line. Sorts by record (seed), points for or against.
+function Standings({ season }: { season: Season }) {
+  const { managers } = useLeague();
   const me = useMe();
+  const c = useColors();
+  const [sort, setSort] = useState<SortKey>('rec');
+  const seeded = [...season.teams].sort(standingsSort);
+  const teams = sort === 'rec' ? seeded : [...seeded].sort((a, b) => b[sort] - a[sort]);
+  const seedOf = (t: Team) => t.seed || seeded.indexOf(t) + 1;
+  const cut = season.playoffTeams || 6;
+  const byes = 2 ** Math.ceil(Math.log2(cut)) - cut;
+  const num = { textAlign: 'right', fontVariant: ['tabular-nums'] } as const;
+  return (
+    <View style={{ gap: Space.md }}>
+      <Segments<SortKey>
+        options={[
+          { key: 'rec', label: 'Record' },
+          { key: 'pf', label: 'Points for' },
+          { key: 'pa', label: 'Pts against' },
+        ]}
+        value={sort}
+        onChange={setSort}
+      />
+      <Card style={{ padding: 0, gap: 0 }}>
+        <View style={{ flexDirection: 'row', gap: 9, paddingHorizontal: 14, paddingVertical: 10 }}>
+          <T kind="kicker" muted style={{ width: 22 }}>
+            #
+          </T>
+          <T kind="kicker" muted style={{ flex: 1, marginLeft: 41 }}>
+            Manager
+          </T>
+          <T kind="kicker" muted style={{ width: 48, textAlign: 'right' }}>
+            W-L
+          </T>
+          <T kind="kicker" muted style={{ width: 68, textAlign: 'right' }}>
+            {sort === 'pa' ? 'PA' : 'PF'}
+          </T>
+        </View>
+        {teams.map((t, i) => {
+          const seed = seedOf(t);
+          const inPlayoffs = seed <= cut;
+          return (
+            <View key={t.espnId}>
+              {sort === 'rec' && i === cut ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 6, backgroundColor: c.goldSoft }}>
+                  <View style={{ flex: 1, height: 1, backgroundColor: c.goldLine }} />
+                  <T kind="kicker" color={c.champ} style={{ fontSize: 11 }}>
+                    Playoff line
+                  </T>
+                  <View style={{ flex: 1, height: 1, backgroundColor: c.goldLine }} />
+                </View>
+              ) : null}
+              <Pressable
+                accessibilityRole="button"
+                disabled={!t.manager}
+                onPress={() => router.push({ pathname: '/manager/[id]', params: { id: t.manager! } })}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 9,
+                  paddingHorizontal: 14,
+                  paddingVertical: 9,
+                  borderTopWidth: StyleSheet.hairlineWidth,
+                  borderTopColor: c.line,
+                  backgroundColor: t.manager === me.id ? managerColor(managers, me.id) + '1F' : 'transparent',
+                  opacity: pressed ? 0.6 : 1,
+                })}>
+                <T style={{ width: 22, fontWeight: '700' }} color={inPlayoffs ? c.champ : c.muted}>
+                  {seed}
+                </T>
+                <Avatar id={t.manager} size={32} />
+                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <T muted={!inPlayoffs} numberOfLines={1} style={{ fontWeight: '600', flexShrink: 1 }}>
+                    {managerName(managers, t.manager, t.owner)}
+                  </T>
+                  {seed <= byes ? (
+                    <T color={c.champ} style={{ fontSize: 11, fontWeight: '700', backgroundColor: c.goldSoft, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, overflow: 'hidden' }}>
+                      BYE
+                    </T>
+                  ) : null}
+                </View>
+                <T muted={!inPlayoffs} style={[num, { width: 48, fontWeight: '600' }]}>
+                  {rec(t)}
+                </T>
+                <T muted style={[num, { width: 68, fontSize: 14 }]}>
+                  {(sort === 'pa' ? t.pa : t.pf).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                </T>
+              </Pressable>
+            </View>
+          );
+        })}
+      </Card>
+    </View>
+  );
+}
+
+// Standings, the rest of the playoffs, then every game of the chosen week with its recap and lineups.
+export default function Live() {
+  const { season } = useLeague();
   const params = useLocalSearchParams<{ week?: string }>();
   const [picked, setPicked] = useState<number | null>(null);
-  const [sortKey, setSortKey] = useState<SortKey>('seed');
-  const [dir, setDir] = useState(1);
 
   if (!season) {
     return (
@@ -211,41 +296,17 @@ export default function Live() {
   const done = lastFinal(season);
   const week = picked ?? (params.week ? Number(params.week) : (done?.week ?? season.currentWeek));
   const w = season.weeks.find((x) => x.week === week);
-  const name = (t: Team) => managerName(managers, t.manager, t.owner);
-  const pct = (t: Team) => (t.w + t.t / 2) / Math.max(1, t.w + t.l + t.t);
-  const val = (t: Team): number | string =>
-    sortKey === 'name' ? name(t) : sortKey === 'team' ? t.name.trim().toLowerCase() : sortKey === 'rec' ? pct(t) : sortKey === 'pf' ? t.pf : sortKey === 'pa' ? t.pa : 0;
-  const seeded = [...season.teams].sort(standingsSort);
-  const teams =
-    sortKey === 'seed'
-      ? dir > 0
-        ? seeded
-        : [...seeded].reverse()
-      : [...seeded].sort((a, b) => {
-          const x = val(a);
-          const y = val(b);
-          return (x > y ? 1 : x < y ? -1 : 0) * dir || b.pf - a.pf;
-        });
-  const seedOf = (t: Team) => t.seed || seeded.indexOf(t) + 1;
   const updated = new Date(season.updated.replace(/\+00:00$/, 'Z'));
 
   return (
-    <Page header={<SiteHeader active="live" title="Season" />} footnote>
-      <Heading
-        big
-        title={`${season.season} season`}
-        lede={
-          season.seasonOver
-            ? 'Final standings.'
-            : `Through week ${done?.week ?? 0}. Top ${season.playoffTeams} make the playoffs.`
-        }
-        action={
-          <T kind="small" muted>
-            Updated{' '}
-            {updated.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
-          </T>
-        }
-      />
+    <Page header={<SiteHeader active="live" title="Season" kicker={`${season.season}${season.currentWeek > season.regularSeasonWeeks ? ' · Playoffs' : ` · Week ${season.currentWeek}`}`} />} footnote>
+      <View style={{ gap: Space.sm }}>
+        <Standings season={season} />
+        <T kind="small" muted>
+          Updated{' '}
+          {updated.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+        </T>
+      </View>
 
       <NextWeekCard season={season} />
 
@@ -261,42 +322,10 @@ export default function Live() {
         <LinkRow label="Rosters and moves" onPress={() => router.push('/rosters')} />
       </Card>
 
-      <Heading title="Standings" />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.xl }} contentContainerStyle={{ paddingHorizontal: Space.xl }}>
-        <View style={{ width: 590 }}>
-          <Table
-            head={COLS.map((x) => x.label + (x.k === sortKey ? (dir > 0 ? ' ↑' : ' ↓') : ''))}
-            onPressHead={(j) => {
-              const k = COLS[j].k;
-              if (k === sortKey) setDir(-dir);
-              else {
-                setSortKey(k);
-                setDir(COLS[j].asc ? 1 : -1);
-              }
-            }}
-            widths={[52, 90, 'flex', 70, 74, 74]}
-            align={['right', 'left', 'left', 'right', 'right', 'right']}
-            rows={teams.map((t) => [
-              seedOf(t),
-              name(t),
-              t.name.trim(),
-              rec(t),
-              f2(t.pf),
-              f2(t.pa),
-            ])}
-            highlight={(i) => teams[i].manager === me.id}
-            onPressRow={(i) => {
-              const id = teams[i].manager;
-              if (id) router.push({ pathname: '/manager/[id]', params: { id } });
-            }}
-          />
-        </View>
-      </ScrollView>
-
       <OddsCard season={season} />
 
       <View style={{ gap: Space.lg }}>
-        <T kind="h2" style={{ fontSize: 36, lineHeight: 36 }}>
+        <T kind="h2" style={{ fontSize: 28 }}>
           {w?.playoff ? 'Playoffs, week' : 'Week'} {week}
         </T>
         <Chips

@@ -1,8 +1,8 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Empty, Page, Pill, Section, T, YardLines } from '@/components/ui';
-import { f1, f2, managerName, ord, rec } from '@/lib/format';
+import { Avatar, Card, Empty, Page, Pill, Section, T } from '@/components/ui';
+import { f1, f2, managerColor, managerName, ord, rec } from '@/lib/format';
 import { buildBracket } from '@/lib/bracket';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
@@ -104,28 +104,24 @@ export default function ManagerScreen() {
     <Page contentStyle={{ gap: Space.xl }}>
       <Stack.Screen options={{ title: m.name }} />
 
-      {/* Hero: the site's navy turf with yard lines and a red rule */}
+      {/* Hero: a band in the manager's own color */}
       <View style={{ borderRadius: Radius.lg, overflow: 'hidden', backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }}>
         <View
           style={{
             height: 92,
-            backgroundColor: c.turf,
-            backgroundImage: `linear-gradient(180deg, ${c.turf}, ${c.turfDeep})`,
-            borderBottomWidth: 3,
-            borderBottomColor: c.accent,
+            backgroundColor: managerColor(managers, id),
             overflow: 'hidden',
           }}>
-          <YardLines />
         </View>
         <View style={{ alignItems: 'center', marginTop: -52, paddingHorizontal: Space.lg, paddingBottom: Space.xl, gap: Space.sm }}>
           <View style={{ borderRadius: 60, borderWidth: 4, borderColor: c.surface, backgroundColor: c.surface }}>
             <Avatar id={id} size={100} />
           </View>
-          <T kind="title" style={{ textAlign: 'center', fontSize: 40, lineHeight: 40 }}>
+          <T kind="title" style={{ textAlign: 'center', fontSize: 34, lineHeight: 42 }}>
             {m.full || m.name}
           </T>
           <View style={{ flexDirection: 'row', gap: Space.sm }}>
-            {m.role ? <Pill label={m.role.toUpperCase()} color={c.accent} /> : null}
+            {m.role ? <Pill label={m.role.toUpperCase()} color={c.ink} /> : null}
             {m.status === 'former' ? <Pill label={(m.left || 'Former manager').toUpperCase()} color={c.muted} /> : null}
           </View>
           {live ? (
@@ -209,7 +205,7 @@ export default function ManagerScreen() {
                     key={x.key}
                     onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: x.key } })}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingTop: Space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>
-                    <T style={{ width: 34, fontWeight: '800' }} color={result === 'W' ? c.up : result === 'L' ? c.down : c.accentText}>
+                    <T style={{ width: 34, fontWeight: '800' }} color={result === 'W' ? c.up : result === 'L' ? c.down : c.muted}>
                       {result}
                     </T>
                     <View style={{ flex: 1 }}>
@@ -335,7 +331,7 @@ export default function ManagerScreen() {
                     {r.po ? ' · Playoffs' : ''}
                   </T>
                 </View>
-                <Pill label={ord(r.place).toUpperCase()} color={r.place === 1 ? c.champ : r.po ? c.turf : c.muted} />
+                <Pill label={ord(r.place).toUpperCase()} color={r.place === 1 ? c.gold : r.po ? c.ink : c.muted} />
               </View>
             ))}
           </Card>

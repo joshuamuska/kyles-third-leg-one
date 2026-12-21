@@ -44,6 +44,7 @@ Builds expire after 90 days, so ship a new one at least that often (`build` then
 ## Updating the app
 - **Data** (scores, recaps, managers, rules): nothing to do. The app reads the website's files.
 - **Code changes** (screens, layout, wording): push to `main`. The **iPhone app** workflow (`.github/workflows/app.yml`) sends an over-the-air update, and phones load it the next time the app is opened. No new build, no Apple review. Needs the `EXPO_TOKEN` repository secret (an Expo access token).
+- **Josh's test version (the `redesign` branch)**: the black and white redesign, version 1.1.0, on its own `redesign` update channel. Pushing `mobile/` changes to that branch updates only his test build. For a new test build: Actions > iPhone app > Run workflow, pick the `redesign` branch, then `build`. Don't add that build to the league's External Testing group until he approves. To launch: merge into `main`, then run `build` on `main` (version 1.1.0 on the `production` channel) and add that build to the group. Phones still on 1.0.0 keep the old app until they install it.
 - **New TestFlight build**: needed after adding a package with native code, changing `app.json`, or every 90 days before builds expire. GitHub > Actions > iPhone app > Run workflow > `build`. It builds and submits to TestFlight on its own; check progress on expo.dev. Version numbers go up on their own.
 - Over-the-air updates only reach builds with the same app `version` (`1.0.0` in `app.json`). Bump it only together with a new build.
 

@@ -1,109 +1,92 @@
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { Pressable, Text, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { T, YardLines } from '@/components/ui';
+import { LeagueName, Logo, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { fontFor, Palette, Space } from '@/lib/theme';
+import { Space, useColors } from '@/lib/theme';
 
-// The website's header, on each of the five tab pages: a strip of navy turf with the league name.
-// Navigation lives in the tab bar at the bottom; the gear opens Settings.
+// The top of each tab. Home has the league's name and Settings; the others have their title and the logo.
 export type Section = 'home' | 'team' | 'live' | 'league' | 'forum';
-
-const P = Palette.dark;
-const FADED = 'rgba(243,245,239,0.75)';
 
 export function goSection(path: string) {
   // Jumps to a tab, or opens a page on top of the current tab with a back button.
   router.navigate(path as never);
 }
 
-export function SiteHeader({ title }: { active?: Section; title?: string }) {
+export function SiteHeader({ title, kicker, left, sub }: { active?: Section; title?: string; kicker?: string; left?: ReactNode; sub?: string }) {
   const insets = useSafeAreaInsets();
   const { managers } = useLeague();
   const me = useMe();
+  const c = useColors();
   const commissioner = Object.values(managers).find((m) => m.role === 'Commissioner');
+  const wrap = {
+    paddingTop: insets.top + Space.md,
+    paddingBottom: Space.md,
+    paddingHorizontal: Space.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.md,
+  } as const;
+
+  if (title)
+    return (
+      <View style={wrap}>
+        {left}
+        <View style={{ flex: 1 }}>
+          {kicker ? (
+            <T kind="kicker" color={c.champ}>
+              {kicker}
+            </T>
+          ) : null}
+          <T kind="title" numberOfLines={1} adjustsFontSizeToFit style={left ? { fontSize: 32, lineHeight: 40 } : undefined} accessibilityRole="header">
+            {title}
+          </T>
+          {sub ? (
+            <T kind="small" muted numberOfLines={1} style={{ fontSize: 13.5 }}>
+              {sub}
+            </T>
+          ) : null}
+        </View>
+        <Logo />
+      </View>
+    );
 
   return (
-    <View
-      style={{
-        backgroundColor: P.turf,
-        backgroundImage: `linear-gradient(180deg, ${P.turf}, ${P.turfDeep})`,
-        paddingTop: insets.top + Space.md,
-        paddingBottom: Space.lg,
-        overflow: 'hidden',
-      }}>
-      <YardLines />
-      <View style={{ paddingHorizontal: Space.xl, flexDirection: 'row', alignItems: 'flex-start' }}>
-        <View style={{ flex: 1 }}>
-          {title ? (
-            <Text
-              style={{
-                fontFamily: fontFor('body', 700),
-                fontSize: 13,
-                letterSpacing: 1.6,
-                textTransform: 'uppercase',
-                color: FADED,
-                marginTop: 4,
-                marginBottom: 8,
-              }}>
-              Kyle’s 3rd Leg
-            </Text>
-          ) : (
-            <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 50, color: P.onTurf }}>Kyle’s 3rd Leg</Text>
-          )}
-          {title ? (
-            <Text style={{ fontFamily: fontFor('display', 900), fontSize: 44, lineHeight: 50, color: P.onTurf }}>{title}</Text>
-          ) : (
-            <View style={{ marginTop: 6 }}>
-              <T color={FADED}>Established 2018</T>
-              {commissioner ? (
-                <T color={FADED} numberOfLines={1}>
-                  Commissioner: {commissioner.full || commissioner.name}
-                </T>
-              ) : null}
-            </View>
-          )}
+    <View style={wrap}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Logo size={29} />
+          <View style={{ flexShrink: 1 }}>
+            <LeagueName size={32} />
+          </View>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Settings"
-          onPress={() => router.push('/settings')}
-          hitSlop={12}
-          style={({ pressed }) => ({
-            width: 40,
-            height: 40,
-            borderRadius: 20,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: 'rgba(255,255,255,0.1)',
-            opacity: pressed ? 0.6 : 1,
-            marginTop: 4,
-          })}>
-          <SymbolView
-            name="gearshape.fill"
-            size={20}
-            tintColor={P.onTurf}
-            fallback={<Text style={{ color: P.onTurf, fontSize: 20 }}>⚙︎</Text>}
-          />
-          {!me.id ? (
-            <View
-              style={{
-                position: 'absolute',
-                top: 6,
-                right: 6,
-                width: 9,
-                height: 9,
-                borderRadius: 5,
-                backgroundColor: P.accent,
-              }}
-            />
-          ) : null}
-        </Pressable>
+        <T kind="small" muted numberOfLines={1}>
+          Established 2018{commissioner ? ` · Commissioner: ${commissioner.full || commissioner.name}` : ''}
+        </T>
       </View>
-
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={me.id ? 'Settings' : 'Settings, sign in'}
+        onPress={() => router.push('/settings')}
+        hitSlop={8}
+        style={({ pressed }) => ({
+          width: 44,
+          height: 44,
+          borderRadius: 22,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: c.row,
+          opacity: pressed ? 0.6 : 1,
+        })}>
+        <SymbolView name="gearshape.fill" size={20} tintColor={c.text} fallback={<T style={{ fontSize: 20 }}>⚙︎</T>} />
+        {!me.id ? (
+          <View style={{ position: 'absolute', top: 8, right: 8, width: 9, height: 9, borderRadius: 5, backgroundColor: c.accent }} />
+        ) : null}
+      </Pressable>
     </View>
   );
 }

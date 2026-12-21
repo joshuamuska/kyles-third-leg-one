@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kyle's 3rd Leg",
     "slug": "kyles-3rd-leg",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "k3l",
@@ -17,7 +17,7 @@
     "android": {
       "package": "com.joshuamuska.kyles3rdleg",
       "adaptiveIcon": {
-        "backgroundColor": "#013369",
+        "backgroundColor": "#0F0F0F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -40,9 +40,17 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#013369",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 160
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/splash-light.png",
+          "imageWidth": 300,
+          "resizeMode": "cover",
+          "dark": {
+            "backgroundColor": "#0F0F0F",
+            "image": "./assets/images/splash-dark.png"
+          },
+          "ios": {
+            "enableFullScreenImage_legacy": true
+          }
         }
       ]
     ],

@@ -93,7 +93,7 @@ export default function DraftScreen() {
               const expanded = open === t.espnId;
               const mine = t.manager === me.id;
               return (
-                <Card key={t.espnId} onPress={() => setOpen(expanded ? null : t.espnId)} style={{ gap: Space.sm, borderColor: mine ? c.accent : c.line }}>
+                <Card key={t.espnId} onPress={() => setOpen(expanded ? null : t.espnId)} style={{ gap: Space.sm, borderColor: mine ? c.ink : c.line }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
                     <T kind="num" muted style={{ width: 20 }}>
                       {t.rank}
@@ -134,7 +134,7 @@ export default function DraftScreen() {
                         ))}
                     </View>
                   ) : (
-                    <T kind="small" color={c.accentText} style={{ fontWeight: '700' }}>
+                    <T kind="small" style={{ fontWeight: '700' }}>
                       Every pick ›
                     </T>
                   )}

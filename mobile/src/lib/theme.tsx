@@ -2,41 +2,52 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Appearance, Platform, useColorScheme } from 'react-native';
 
-// The website's palette (the :root variables at the top of index.html), light and dark.
+// Black and white. Color only comes from the managers, gold (playoffs, trophies), red (live, urgent)
+// and green / red for winning and losing.
 export const Palette = {
   light: {
-    bg: '#F1F4EE',
+    bg: '#FFFFFF',
     surface: '#FFFFFF',
-    text: '#141C2B',
-    muted: '#535E70',
-    line: '#D5DCD1',
-    row: '#EBF0E7',
-    turf: '#013369',
-    turfDeep: '#00234A',
-    onTurf: '#F3F5EF',
-    accent: '#D50A0A',
-    accentText: '#B0080A',
-    accentSoft: '#FBE1E1',
-    champ: '#B8860B',
+    text: '#111111',
+    muted: '#5E5E5E',
+    line: '#E6E6E6',
+    row: '#F1F1F1',
+    ink: '#111111', // buttons, chosen tabs and chips
+    onInk: '#FFFFFF',
+    turf: '#111111', // the black feature cards, dark in both themes
+    onTurf: '#FFFFFF',
+    onTurfMuted: '#BDBDBD',
+    accent: '#D50A0A', // live and urgent only
+    live: '#C81E1E', // the same red as text
+    liveSoft: '#FBE9E9',
+    champ: '#7A5200', // gold as text
+    gold: '#F2C230', // gold as a fill
+    goldLine: '#E2B33A',
+    goldSoft: '#FFF9E6',
     up: '#13773A',
-    down: '#B0080A',
+    down: '#C81E1E',
   },
   dark: {
-    bg: '#0A1628',
-    surface: '#112139',
-    text: '#E8EDF5',
-    muted: '#A3B1C6',
-    line: '#263A5A',
-    row: '#162A47',
-    turf: '#013369',
-    turfDeep: '#00234A',
-    onTurf: '#F3F5EF',
-    accent: '#E8302F',
-    accentText: '#FF7A78',
-    accentSoft: '#3F1A22',
-    champ: '#F2C230',
-    up: '#5CD08F',
-    down: '#FF7A78',
+    bg: '#0F0F0F',
+    surface: '#1C1C1C',
+    text: '#F2F2F2',
+    muted: '#A8A8A8',
+    line: '#303030',
+    row: '#2B2B2B',
+    ink: '#F5F5F5',
+    onInk: '#111111',
+    turf: '#1C1C1C',
+    onTurf: '#FFFFFF',
+    onTurfMuted: '#BDBDBD',
+    accent: '#D50A0A',
+    live: '#FF6B6A',
+    liveSoft: '#3A1A1A',
+    champ: '#F5B82E',
+    gold: '#F5B82E',
+    goldLine: '#B98A24',
+    goldSoft: '#251E10',
+    up: '#4ADE80',
+    down: '#FF6B6A',
   },
 } as const;
 
@@ -95,17 +106,26 @@ export function useColors(): Colors {
 }
 
 export const Space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const;
-export const Radius = { sm: 8, md: 10, lg: 12 } as const;
+export const Radius = { sm: 9, md: 12, lg: 18, xl: 22 } as const;
 
-// The site's fonts: Big Shoulders Display for headlines and big numbers, Barlow for everything else.
-// On iOS each weight is its own font file, so the weight picks the family.
+// Oswald for headlines and big numbers, Inter for everything else, and Bricolage Grotesque for the
+// league's name only. On iOS each weight is its own font file, so the weight picks the family.
 export const Fonts = {
-  display: { 700: 'BigShouldersDisplay_700Bold', 800: 'BigShouldersDisplay_800ExtraBold', 900: 'BigShouldersDisplay_900Black' },
-  body: { 400: 'Barlow_400Regular', 500: 'Barlow_500Medium', 600: 'Barlow_600SemiBold', 700: 'Barlow_700Bold', 800: 'Barlow_800ExtraBold' },
+  name: 'BricolageGrotesque_700Bold',
+  display: { 500: 'Oswald_500Medium', 600: 'Oswald_600SemiBold', 700: 'Oswald_700Bold' },
+  body: { 400: 'Inter_400Regular', 500: 'Inter_500Medium', 600: 'Inter_600SemiBold', 700: 'Inter_700Bold' },
 } as const;
 
 export function fontFor(family: 'display' | 'body', weight?: string | number): string {
-  const w = Number(weight ?? (family === 'display' ? 800 : 400)) || 400;
-  if (family === 'display') return w >= 900 ? Fonts.display[900] : w >= 800 ? Fonts.display[800] : Fonts.display[700];
-  return w >= 800 ? Fonts.body[800] : w >= 700 ? Fonts.body[700] : w >= 600 ? Fonts.body[600] : w >= 500 ? Fonts.body[500] : Fonts.body[400];
+  const w = Number(weight ?? (family === 'display' ? 700 : 400)) || 400;
+  if (family === 'display') return w >= 700 ? Fonts.display[700] : w >= 600 ? Fonts.display[600] : Fonts.display[500];
+  return w >= 700 ? Fonts.body[700] : w >= 600 ? Fonts.body[600] : w >= 500 ? Fonts.body[500] : Fonts.body[400];
+}
+
+// Black or white text, whichever reads better on a color.
+export function textOn(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const l = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return l > 0.4 ? '#1A1300' : '#FFFFFF';
 }

@@ -8,12 +8,13 @@ import { Avatar, Card, Chips, Heading, Kicker, More, Page, T } from '@/component
 import { managerName, ord } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
-import { Palette, Space } from '@/lib/theme';
+import { Space, useColors } from '@/lib/theme';
 
 // One season at a time: its champion and final standings. 2021–2025 are final standings only.
 export default function Seasons() {
   const { managers, season } = useLeague();
   const all = useAllHistory();
+  const c = useColors();
   const params = useLocalSearchParams<{ year?: string }>();
   const finished = [...new Set(all.map((r) => r.year))].sort((a, b) => b - a);
   const live = season && !season.seasonOver ? season.season : null;
@@ -22,7 +23,6 @@ export default function Seasons() {
   const year = picked ?? (params.year ? Number(params.year) : finished[0]);
   const rows = all.filter((r) => r.year === year).sort((a, b) => a.place - b.place);
   const champ = rows.find((r) => r.place === 1);
-  const P = Palette.dark;
 
   return (
     <Page footnote>
@@ -38,13 +38,13 @@ export default function Seasons() {
         <>
           {champ ? (
             <Card featured style={{ padding: Space.xl, flexDirection: 'row', alignItems: 'center', gap: Space.lg }}>
-              <Avatar id={champ.id} size={72} />
+              <Avatar id={champ.id} size={64} ring={c.gold} />
               <View style={{ flex: 1, gap: 2 }}>
-                <Kicker label={`${year} champion`} color={P.onTurf} />
-                <T kind="display" color={P.onTurf} style={{ fontSize: 34, lineHeight: 36 }}>
+                <Kicker label={`${year} champion`} color={c.gold} />
+                <T kind="display" color={c.onTurf} style={{ fontSize: 34, lineHeight: 36 }}>
                   {managerName(managers, champ.id, champ.id)}
                 </T>
-                <T color="#C9D4E5">
+                <T color={c.onTurfMuted}>
                   {champ.team} · {champ.w}-{champ.l}
                 </T>
               </View>

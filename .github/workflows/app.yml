@@ -6,11 +6,13 @@ name: iPhone app
 #  - "Run workflow" with "build" makes a new TestFlight build and submits it to Apple. That's only
 #    needed after adding a package with native code, after changing app.json, or every 90 days
 #    before TestFlight builds expire.
+#  - The redesign branch is Josh's test version: same steps, but on its own "redesign" channel and app
+#    version, so nothing from it reaches the league's phones and nothing from main reaches the test version.
 #  - "submit" sends the newest finished build to TestFlight, if a build's automatic submit didn't run.
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign]
     paths: ["mobile/**"]
   workflow_dispatch:
     inputs:
@@ -31,6 +33,8 @@ jobs:
         working-directory: mobile
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # Which build profile and update channel this branch uses (the names match in mobile/eas.json).
+      TRACK: ${{ github.ref_name == 'main' && 'production' || 'redesign' }}
     steps:
       - name: Check for the Expo token
         id: token
@@ -60,10 +64,10 @@ jobs:
         if: steps.token.outputs.ok == 'true' && (github.event_name == 'push' || inputs.action == 'update')
         env:
           MESSAGE: ${{ github.event.head_commit.message || 'Manual update' }}
-        run: npx eas-cli@latest update --channel production --environment production --message "$MESSAGE" --non-interactive
+        run: npx eas-cli@latest update --channel "$TRACK" --environment production --message "$MESSAGE" --non-interactive
       - name: Build and send to TestFlight
         if: steps.token.outputs.ok == 'true' && inputs.action == 'build'
-        run: npx eas-cli@latest build -p ios --profile production --non-interactive --auto-submit --no-wait
+        run: npx eas-cli@latest build -p ios --profile "$TRACK" --non-interactive --auto-submit --no-wait
       - name: Send the latest build to TestFlight
         if: steps.token.outputs.ok == 'true' && inputs.action == 'submit'
         run: |
@@ -78,4 +82,4 @@ jobs:
             esac
             sleep 30
           done
-          eas submit -p ios --profile production --latest --non-interactive --wait
+          eas submit -p ios --profile "$TRACK" --latest --non-interactive --wait

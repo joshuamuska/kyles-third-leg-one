@@ -51,7 +51,7 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
             paddingVertical: 10,
             borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
             borderTopColor: c.line,
-            backgroundColor: id === me.id ? c.accentSoft : 'transparent',
+            backgroundColor: id === me.id ? c.row : 'transparent',
             marginHorizontal: -Space.lg,
             paddingHorizontal: Space.lg,
           }}>
@@ -169,8 +169,8 @@ export default function Pickem() {
           padding: Space.md,
           borderRadius: 14,
           borderWidth: 2,
-          borderColor: on ? c.accent : c.line,
-          backgroundColor: on ? c.accentSoft : 'transparent',
+          borderColor: on ? c.ink : c.line,
+          backgroundColor: on ? c.row : 'transparent',
           opacity: pressed ? 0.6 : 1,
         })}>
         <Avatar id={s.manager} size={44} />

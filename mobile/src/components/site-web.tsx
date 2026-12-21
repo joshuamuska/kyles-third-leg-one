@@ -15,12 +15,27 @@ export function SiteWeb({ path }: { path: string }) {
   // A fresh query string each time the page opens, so the phone never shows a saved older copy of the site.
   const [stamp] = useState(() => Date.now());
   const uri = `${SITE_URL}?t=${stamp}${path ? `#/${path}` : ''}`;
+  // The site keeps its own colors for now, so its palette and fonts are swapped here to match the app.
+  const v = scheme === 'dark'
+    ? '--bar-a:#F2F2F2;--gold:#8E8E8E;--btn:#3A3A3A'
+    : '--bar-a:#111111;--gold:#8A8A8A;--btn:#111111';
+  const vars = `--bg:${c.bg};--surface:${c.surface};--text:${c.text};--muted:${c.muted};--line:${c.line};--row:${c.row};--turf:${c.turf};--turf-deep:${c.turf};--on-turf:${c.onTurf};--gold-text:${c.text};--gold-soft:${c.row};--champ:${c.champ};--field:${c.surface};--up:${c.up};--shadow:none;${v}`;
+  const css =
+    `body > header, body > footer, #foot { display: none !important; } main { padding-top: 6px; }` +
+    `:root:root:root { ${vars} }` +
+    `body { font-family: Inter, system-ui, sans-serif; }` +
+    `h1, h2, h3, .display { font-family: Oswald, Impact, sans-serif !important; }`;
   const setup = `
     (function(){
       document.documentElement.setAttribute('data-theme', ${JSON.stringify(scheme)});
+      var root = document.head || document.documentElement;
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap';
+      root.appendChild(l);
       var s = document.createElement('style');
-      s.textContent = 'body > header, body > footer, #foot { display: none !important; } main { padding-top: 6px; }';
-      (document.head || document.documentElement).appendChild(s);
+      s.textContent = ${JSON.stringify(css)};
+      root.appendChild(s);
     })(); true;`;
 
   if (Platform.OS === 'web') {
