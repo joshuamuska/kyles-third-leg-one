@@ -216,6 +216,104 @@ def ai_recap(m, week, fallback, records=None, stakes=None):
     return ask_claude(prompt, f"recap for {m['key']}", max_tokens=2500)
 
 
+PREVIEW_STYLE = (
+    "You write short matchup previews for this friends' fantasy football league's app. Preview the game below, "
+    "which hasn't been played: 2 or 3 short sentences, 60 words at most, plain text, no headline. "
+    "Say what's at stake if it's a playoff game or a tight race, the real difference between the two teams, and "
+    "one player or injury that could decide it. "
+    "Write like a beat reporter texting an editor: plain, specific, no filler. Use at most four numbers. Don't "
+    "list stats, don't open with both managers' records, don't restate the projected score unless it's unusually "
+    "close or lopsided, and don't end on a summary line. Never write things like \"look to\", \"all eyes on\", "
+    "\"sets the stage\", \"will need to\" or \"in what promises to be\". Don't predict a winner. "
+    "No roasts, and treat both managers the same. Refer to people by manager name, never by team name. "
+    "Use only facts in the data; don't invent injuries, trades, quotes or history. "
+    "Lineups can still change, so talk about players as being on a manager's team, not as locked-in starters. "
+    "A player's status is his ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
+    "healthy. recent_points are his last games, oldest first. Records and points cover the regular season; "
+    "last_three_scores may include playoff games. For a consolation or placement game, say so plainly and "
+    "never treat it as a title game."
+)
+PREVIEW_STYLE_ID = hashlib.md5(PREVIEW_STYLE.encode()).hexdigest()[:10]
+
+
+def not_playing(p):
+    s = p.get("status") or ""
+    return s in ("bye", "out", "doubtful") or "reserve" in s or "suspen" in s
+
+
+def preview_names(text, m):
+    """The game's players the preview mentions, and whether each was unavailable when it was written."""
+    squad = [p for s in (m["home"], m["away"]) for p in s["starters"] + s["bench"]]
+    return {p["name"]: not_playing(p) for p in squad if p["name"] in text}
+
+
+def preview_is_stale(prev, m):
+    """True when someone the preview mentions has since left both teams or been ruled out."""
+    now = preview_names(" ".join(prev.get("previewNames") or {}), m)
+    return any(name not in now or (now[name] and not was) for name, was in (prev.get("previewNames") or {}).items())
+
+
+def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams):
+    done = [w for w in weeks if w["final"]]
+    season = {t["espnId"]: t for t in teams}
+    by_pf = sorted(teams, key=lambda t: -t["pf"])
+    recent = {}
+    for w in done:
+        for g in w["matchups"]:
+            for p in [p for s in (g["home"], g["away"]) for p in s["starters"] + s["bench"]]:
+                if p.get("status") not in ("bye", "out") and (p["proj"] or p["pts"]):
+                    recent.setdefault(p["id"], []).append(p["pts"])
+
+    def team(s):
+        t = season.get(s["espnId"], {})
+        scores = [x["score"] for w in done for g in w["matchups"] for x in (g["home"], g["away"])
+                  if x["espnId"] == s["espnId"]]
+        games = t.get("w", 0) + t.get("l", 0) + t.get("t", 0)
+        return {"manager": who(s), "place" if wk <= reg else "seed": t.get("seed"),
+                "record": f"{t.get('w', 0)}-{t.get('l', 0)}" + (f"-{t['t']}" if t.get("t") else ""),
+                "points_per_game": round(t.get("pf", 0) / games, 1) if games else None,
+                "points_rank": by_pf.index(t) + 1 if t in by_pf else None,
+                "last_three_scores": scores[-3:],
+                "projected": round(sum(p["proj"] for p in s["starters"]), 1),
+                "players": [{"name": p["name"], "pos": p["pos"], "projected": p["proj"],
+                             "in_lineup_now": p in s["starters"], "recent_points": recent.get(p["id"], [])[-4:],
+                             **({"status": p["status"]} if p.get("status") else {})}
+                            for p in s["starters"] + s["bench"]]}
+
+    ids = {m["home"]["espnId"], m["away"]["espnId"]}
+    met = [{"week": w["week"], who(g["home"]): g["home"]["score"], who(g["away"]): g["away"]["score"]}
+           for w in done for g in w["matchups"] if {g["home"]["espnId"], g["away"]["espnId"]} == ids]
+    out = {"week": wk, **stakes, "meetings_this_season": met or "none", "teams": [team(m["home"]), team(m["away"])]}
+    if wk <= reg:
+        out["regular_season_weeks_left_including_this_one"] = reg - wk + 1
+        out["playoff_spots"] = playoff_teams
+    return out
+
+
+def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now, name_of):
+    """A short preview for each of this week's games: written when the week opens, then left alone unless
+    it mentions someone who has since been ruled out or left. Frozen at the week's first kickoff."""
+    lock = week.get("kickoff")
+    locked = bool(lock) and now >= datetime.datetime.fromisoformat(lock.replace("Z", "+00:00"))
+    rounds = []
+    if reg and week["week"] > reg:
+        rounds = playoff_bracket(weeks, {t["espnId"]: t["seed"] for t in teams if t.get("seed")}, reg,
+                                 playoff_teams, round_weeks)
+    for m in week["matchups"]:
+        prev = old.get(m["key"]) or {}
+        keep = prev.get("preview")
+        if not locked and lock and (not keep or prev.get("previewStyle") != PREVIEW_STYLE_ID or preview_is_stale(prev, m)):
+            facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
+                                  reg, playoff_teams)
+            text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=1500)
+            if text:
+                m["preview"], m["previewStyle"], m["previewNames"] = text, PREVIEW_STYLE_ID, preview_names(text, m)
+                continue
+        if keep:
+            m["preview"], m["previewStyle"] = keep, prev.get("previewStyle")
+            m["previewNames"] = prev.get("previewNames") or {}
+
+
 def records_through(weeks, upto):
     """Regular-season W-L-T and points for each team (by ESPN id) through week `upto`."""
     rec = {}
@@ -1429,6 +1527,15 @@ def main():
         if done:
             week["awards"] = week_awards(week)
         weeks.append(week)
+
+    if weeks and not weeks[-1]["final"]:
+        try:
+            write_previews(weeks[-1], weeks, old, teams, league.settings.reg_season_count or 0,
+                           league.settings.playoff_team_count,
+                           (saved.get("settings") or {}).get("playoffRoundWeeks") or 1, now_utc,
+                           lambda t: who(by_id.get(t, {})))
+        except Exception as e:  # previews are extras: never let them break the update
+            print(f"::warning::Couldn't write the matchup previews ({e}).")
 
     # Rosters and transactions are extras: if ESPN balks, keep the last saved copy.
     rosters, transactions = saved.get("rosters", []), saved.get("transactions", [])
