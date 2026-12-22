@@ -56,6 +56,8 @@ export type Matchup = {
   type: string;
   final: boolean;
   recap: string | null;
+  /** Written before the week's first kickoff; the recap takes its place once the game is final. */
+  preview?: string | null;
 };
 
 export type AwardKey = 'high' | 'low' | 'blowout' | 'close' | 'lucky' | 'unlucky' | 'over' | 'under' | 'best' | 'worst';

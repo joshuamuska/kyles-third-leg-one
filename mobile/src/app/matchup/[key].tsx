@@ -38,6 +38,10 @@ export default function MatchupScreen() {
         <Section title="Recap">
           <T style={{ fontSize: 16, lineHeight: 25 }}>{m.recap}</T>
         </Section>
+      ) : m.preview && !m.final ? (
+        <Section title="Preview">
+          <T style={{ fontSize: 16, lineHeight: 25 }}>{m.preview}</T>
+        </Section>
       ) : null}
 
       {away ? (

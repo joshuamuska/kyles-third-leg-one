@@ -100,7 +100,7 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
   );
 }
 
-// This season's game card: both teams with scores, the recap, and lineups you can open in place.
+// This season's game card: both teams with scores, the recap (or the preview until it's final), and lineups you can open in place.
 export function GameCard({ m }: { m: Matchup }) {
   const { managers } = useLeague();
   const c = useColors();
@@ -129,6 +129,8 @@ export function GameCard({ m }: { m: Matchup }) {
       })}
       {m.recap ? (
         <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.recap}</T>
+      ) : m.preview && !m.final ? (
+        <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.preview}</T>
       ) : null}
       {m.away ? (
         <Pressable onPress={() => setOpen((v) => !v)} hitSlop={8}>
