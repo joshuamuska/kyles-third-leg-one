@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T03:50+00:00",
+ "updated": "2026-12-22T04:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25026,7 +25026,7 @@
       "espnId": 2,
       "manager": "josh",
       "name": "OMM",
-      "score": 146.8,
+      "score": 147.3,
       "starters": [
        {
         "id": 4362628,
@@ -25064,9 +25064,9 @@
         "pos": "RB",
         "nfl": "NE",
         "slot": "RB/WR/TE",
-        "pts": 13.0,
+        "pts": 13.5,
         "proj": 13.57,
-        "projLive": 15.73
+        "projLive": 15.56
        },
        {
         "id": 4429096,
@@ -25214,7 +25214,7 @@
         "projLive": 8.0
        }
       ],
-      "projLive": 148.13
+      "projLive": 147.75
      },
      "away": {
       "espnId": 1,
@@ -25302,7 +25302,7 @@
         "slot": "QB",
         "pts": 4.86,
         "proj": 18.19,
-        "projLive": 8.52
+        "projLive": 7.62
        },
        {
         "id": -16007,
@@ -25390,7 +25390,7 @@
         "projLive": 3.6
        }
       ],
-      "projLive": 76.14
+      "projLive": 74.97
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25424,7 +25424,7 @@
         "slot": "RB",
         "pts": 23.3,
         "proj": 22.58,
-        "projLive": 27.84
+        "projLive": 26.72
        },
        {
         "id": 4595348,
@@ -25571,7 +25571,7 @@
         "projLive": 21.4
        }
       ],
-      "projLive": 164.2
+      "projLive": 162.73
      },
      "away": {
       "espnId": 5,
@@ -25777,7 +25777,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.7,
         "proj": 9.55,
-        "projLive": 4.62
+        "projLive": 4.15
        },
        {
         "id": 4239996,
@@ -25943,7 +25943,7 @@
         "projLive": 19.0
        }
       ],
-      "projLive": 107.94
+      "projLive": 107.32
      },
      "away": {
       "espnId": 8,
@@ -26030,7 +26030,7 @@
         "slot": "TE",
         "pts": 11.2,
         "proj": 11.58,
-        "projLive": 13.53
+        "projLive": 12.96
        },
        {
         "id": 4258173,
@@ -26093,7 +26093,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.33,
-        "projLive": 1.47
+        "projLive": 1.11
        },
        {
         "id": 4869645,
@@ -26127,7 +26127,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 130.54
+      "projLive": 129.79
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26326,7 +26326,7 @@
       "espnId": 7,
       "manager": "brad",
       "name": "Free Josh Jacobs",
-      "score": 145.74,
+      "score": 144.74,
       "starters": [
        {
         "id": 4432665,
@@ -26395,9 +26395,9 @@
         "pos": "D/ST",
         "nfl": "KC",
         "slot": "D/ST",
-        "pts": 10.0,
+        "pts": 9.0,
         "proj": 8.34,
-        "projLive": 11.68
+        "projLive": 10.26
        },
        {
         "id": 3917232,
@@ -26517,7 +26517,7 @@
         "projLive": 1.9
        }
       ],
-      "projLive": 145.58
+      "projLive": 144.72
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26907,8 +26907,8 @@
      "slot": "RB/WR/TE",
      "nfl": "NE",
      "injury": null,
-     "pts": 193.2,
-     "avg": 13.8,
+     "pts": 193.8,
+     "avg": 13.84,
      "projAvg": 15.26,
      "gp": 14,
      "projWeek": 13.57
@@ -28154,8 +28154,8 @@
      "slot": "D/ST",
      "nfl": "KC",
      "injury": null,
-     "pts": 100.0,
-     "avg": 7.14,
+     "pts": 99.0,
+     "avg": 7.07,
      "projAvg": 1.35,
      "gp": 14,
      "projWeek": 8.34
@@ -29361,8 +29361,8 @@
    "pos": "WR",
    "nfl": "NE",
    "injury": null,
-   "pts": 74.7,
-   "avg": 8.3,
+   "pts": 77.1,
+   "avg": 8.57,
    "projAvg": 10.82,
    "gp": 9,
    "projWeek": 9.38,
@@ -29557,8 +29557,8 @@
    "pos": "TE",
    "nfl": "NE",
    "injury": null,
-   "pts": 116.8,
-   "avg": 8.34,
+   "pts": 118.8,
+   "avg": 8.49,
    "projAvg": 7.86,
    "gp": 14,
    "projWeek": 6.95,
@@ -31015,7 +31015,7 @@
      "name": "Romeo Doubs",
      "pos": "WR",
      "nfl": "NE",
-     "since": 12.7
+     "since": 15.1
     }
    ]
   },
@@ -32469,7 +32469,7 @@
      "name": "Mack Hollins",
      "pos": "WR",
      "nfl": "NE",
-     "since": 30.1
+     "since": 31.9
     }
    ]
   },
@@ -33274,7 +33274,7 @@
      "name": "Hunter Henry",
      "pos": "TE",
      "nfl": "NE",
-     "since": 43.2
+     "since": 45.2
     }
    ]
   },
@@ -34481,7 +34481,7 @@
      "name": "Chiefs D/ST",
      "pos": "D/ST",
      "nfl": "KC",
-     "since": 63.0
+     "since": 62.0
     },
     {
      "player": -16007,
@@ -35609,7 +35609,7 @@
      "name": "Chiefs D/ST",
      "pos": "D/ST",
      "nfl": "KC",
-     "since": 77.0
+     "since": 76.0
     }
    ]
   },
@@ -36029,7 +36029,7 @@
      "name": "Romeo Doubs",
      "pos": "WR",
      "nfl": "NE",
-     "since": 54.2
+     "since": 56.6
     },
     {
      "player": 2973405,
@@ -37104,7 +37104,7 @@
      "name": "Andy Borregales",
      "pos": "K",
      "nfl": "NE",
-     "since": 102.0
+     "since": 107.0
     }
    ]
   },
@@ -39047,8 +39047,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 35,
-    "posFinish": 48,
-    "value": -13
+    "posFinish": 49,
+    "value": -14
    },
    {
     "overall": 69,
@@ -39240,7 +39240,7 @@
     "playerId": 4569173,
     "pos": "RB",
     "nfl": "NE",
-    "pts": 193.3,
+    "pts": 193.8,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -40266,13 +40266,13 @@
     "playerId": 4361432,
     "pos": "WR",
     "nfl": "NE",
-    "pts": 74.7,
+    "pts": 77.1,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 60,
-    "posFinish": 49,
-    "value": 11
+    "posFinish": 48,
+    "value": 12
    },
    {
     "overall": 137,
@@ -40433,8 +40433,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 3,
-    "posFinish": 7,
-    "value": -4
+    "posFinish": 8,
+    "value": -5
    },
    {
     "overall": 146,
@@ -40698,13 +40698,13 @@
     "playerId": 4569923,
     "pos": "K",
     "nfl": "NE",
-    "pts": 102.0,
+    "pts": 107.0,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 10,
-    "posFinish": 8,
-    "value": 2
+    "posFinish": 7,
+    "value": 3
    }
   ],
   "teams": [
@@ -40749,7 +40749,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2415.44,
+    "total": 2417.84,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -40774,7 +40774,7 @@
     "espnId": 2,
     "manager": "josh",
     "rank": 6,
-    "total": 2264.56,
+    "total": 2265.06,
     "grade": "B+",
     "best": 159,
     "worst": 19,
@@ -40809,7 +40809,7 @@
     "espnId": 10,
     "manager": "reis",
     "rank": 9,
-    "total": 1833.38,
+    "total": 1838.38,
     "grade": "D",
     "best": 40,
     "worst": 41,
@@ -42724,8 +42724,8 @@
      "slot": "RB/WR/TE",
      "nfl": "NE",
      "injury": null,
-     "pts": 193.2,
-     "avg": 13.8,
+     "pts": 193.8,
+     "avg": 13.84,
      "projAvg": 15.26,
      "gp": 14,
      "projWeek": 13.57,
@@ -44183,8 +44183,8 @@
      "slot": "D/ST",
      "nfl": "KC",
      "injury": null,
-     "pts": 100.0,
-     "avg": 7.14,
+     "pts": 99.0,
+     "avg": 7.07,
      "projAvg": 1.35,
      "gp": 14,
      "projWeek": 8.34,
