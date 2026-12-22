@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T03:30+00:00",
+ "updated": "2026-12-22T03:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25026,7 +25026,7 @@
       "espnId": 2,
       "manager": "josh",
       "name": "OMM",
-      "score": 145.7,
+      "score": 146.0,
       "starters": [
        {
         "id": 4362628,
@@ -25064,9 +25064,9 @@
         "pos": "RB",
         "nfl": "NE",
         "slot": "RB/WR/TE",
-        "pts": 11.9,
+        "pts": 12.2,
         "proj": 13.57,
-        "projLive": 16.04
+        "projLive": 15.65
        },
        {
         "id": 4429096,
@@ -25214,13 +25214,13 @@
         "projLive": 8.0
        }
       ],
-      "projLive": 149.16
+      "projLive": 148.68
      },
      "away": {
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 73.24,
+      "score": 73.52,
       "starters": [
        {
         "id": 4241389,
@@ -25300,9 +25300,9 @@
         "pos": "QB",
         "nfl": "KC",
         "slot": "QB",
-        "pts": 3.74,
+        "pts": 4.02,
         "proj": 18.19,
-        "projLive": 9.29
+        "projLive": 8.64
        },
        {
         "id": -16007,
@@ -25390,7 +25390,7 @@
         "projLive": 3.6
        }
       ],
-      "projLive": 77.88
+      "projLive": 77.11
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25403,7 +25403,7 @@
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 161.48,
+      "score": 161.98,
       "starters": [
        {
         "id": 4374302,
@@ -25422,9 +25422,9 @@
         "pos": "RB",
         "nfl": "KC",
         "slot": "RB",
-        "pts": 22.8,
+        "pts": 23.3,
         "proj": 22.58,
-        "projLive": 29.69
+        "projLive": 29.03
        },
        {
         "id": 4595348,
@@ -25571,7 +25571,7 @@
         "projLive": 21.4
        }
       ],
-      "projLive": 167.23
+      "projLive": 166.44
      },
      "away": {
       "espnId": 5,
@@ -25777,7 +25777,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.7,
         "proj": 9.55,
-        "projLive": 5.62
+        "projLive": 5.12
        },
        {
         "id": 4239996,
@@ -25943,7 +25943,7 @@
         "projLive": 19.0
        }
       ],
-      "projLive": 109.43
+      "projLive": 108.88
      },
      "away": {
       "espnId": 8,
@@ -26030,7 +26030,7 @@
         "slot": "TE",
         "pts": 8.4,
         "proj": 11.58,
-        "projLive": 11.94
+        "projLive": 11.34
        },
        {
         "id": 4258173,
@@ -26093,7 +26093,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.33,
-        "projLive": 2.24
+        "projLive": 1.86
        },
        {
         "id": 4869645,
@@ -26127,7 +26127,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 129.55
+      "projLive": 128.88
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26397,7 +26397,7 @@
         "slot": "D/ST",
         "pts": 10.0,
         "proj": 8.34,
-        "projLive": 12.55
+        "projLive": 12.12
        },
        {
         "id": 3917232,
@@ -26517,7 +26517,7 @@
         "projLive": 1.9
        }
       ],
-      "projLive": 145.32
+      "projLive": 145.41
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26759,8 +26759,8 @@
      "slot": "QB",
      "nfl": "KC",
      "injury": null,
-     "pts": 240.38,
-     "avg": 17.17,
+     "pts": 240.66,
+     "avg": 17.19,
      "projAvg": 9.3,
      "gp": 14,
      "projWeek": 18.19
@@ -26907,8 +26907,8 @@
      "slot": "RB/WR/TE",
      "nfl": "NE",
      "injury": null,
-     "pts": 192.2,
-     "avg": 13.73,
+     "pts": 192.5,
+     "avg": 13.75,
      "projAvg": 15.26,
      "gp": 14,
      "projWeek": 13.57
@@ -28489,8 +28489,8 @@
      "slot": "RB",
      "nfl": "KC",
      "injury": null,
-     "pts": 248.7,
-     "avg": 22.61,
+     "pts": 249.2,
+     "avg": 22.65,
      "projAvg": 22.52,
      "gp": 11,
      "projWeek": 22.58
@@ -34275,7 +34275,7 @@
      "name": "Patrick Mahomes",
      "pos": "QB",
      "nfl": "KC",
-     "since": 146.32
+     "since": 146.6
     }
    ]
   },
@@ -38106,7 +38106,7 @@
     "playerId": 4567048,
     "pos": "RB",
     "nfl": "KC",
-    "pts": 248.7,
+    "pts": 249.2,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -39240,13 +39240,13 @@
     "playerId": 4569173,
     "pos": "RB",
     "nfl": "NE",
-    "pts": 192.2,
+    "pts": 192.5,
     "kept": true,
     "keeper": false,
     "bid": null,
     "posDraft": 29,
-    "posFinish": 16,
-    "value": 13
+    "posFinish": 15,
+    "value": 14
    },
    {
     "overall": 80,
@@ -40019,8 +40019,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 44,
-    "posFinish": 15,
-    "value": 29
+    "posFinish": 16,
+    "value": 28
    },
    {
     "overall": 123,
@@ -40749,7 +40749,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2414.94,
+    "total": 2415.44,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -40774,7 +40774,7 @@
     "espnId": 2,
     "manager": "josh",
     "rank": 6,
-    "total": 2263.46,
+    "total": 2263.76,
     "grade": "B+",
     "best": 159,
     "worst": 19,
@@ -42551,8 +42551,8 @@
      "slot": "QB",
      "nfl": "KC",
      "injury": null,
-     "pts": 240.38,
-     "avg": 17.17,
+     "pts": 240.66,
+     "avg": 17.19,
      "projAvg": 9.3,
      "gp": 14,
      "projWeek": 18.19,
@@ -42724,8 +42724,8 @@
      "slot": "RB/WR/TE",
      "nfl": "NE",
      "injury": null,
-     "pts": 192.2,
-     "avg": 13.73,
+     "pts": 192.5,
+     "avg": 13.75,
      "projAvg": 15.26,
      "gp": 14,
      "projWeek": 13.57,
@@ -44553,8 +44553,8 @@
      "slot": "RB",
      "nfl": "KC",
      "injury": null,
-     "pts": 248.7,
-     "avg": 22.61,
+     "pts": 249.2,
+     "avg": 22.65,
      "projAvg": 22.52,
      "gp": 11,
      "projWeek": 22.58,
