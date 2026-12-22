@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T00:50+00:00",
+ "updated": "2026-12-22T01:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -24934,7 +24934,8 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 6.0,
-        "proj": 8.71
+        "proj": 8.71,
+        "status": "questionable"
        },
        {
         "id": 4689114,
@@ -26459,6 +26460,7 @@
         "slot": "BE",
         "pts": 11.8,
         "proj": 7.34,
+        "status": "questionable",
         "projLive": 11.8
        },
        {
@@ -28112,7 +28114,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 71.5,
      "avg": 8.94,
      "projAvg": 9.03,
@@ -29456,7 +29458,7 @@
    "name": "Xavier Hutchinson",
    "pos": "WR",
    "nfl": "HOU",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 122.9,
    "avg": 8.78,
    "projAvg": 9.77,
@@ -44134,7 +44136,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 71.5,
      "avg": 8.94,
      "projAvg": 9.03,
