@@ -258,9 +258,14 @@ def not_playing(p):
 def preview_names(text, m):
     """The game's players the preview mentions, and whether each was unavailable when it was written."""
     squad = [p for s in (m["home"], m["away"]) for p in s["starters"] + s["bench"]]
-    # Claude often drops the suffix: "Deebo Samuel" for "Deebo Samuel Sr."
-    return {p["name"]: not_playing(p) for p in squad
-            if re.sub(r" (Jr\.?|Sr\.?|II|III|IV|V)$", "", p["name"]) in text}
+    # Claude often drops the suffix ("Deebo Samuel") or uses just the last name once it's clear.
+    short = {p["name"]: re.sub(r" (Jr\.?|Sr\.?|II|III|IV|V)$", "", p["name"]) for p in squad}
+    last = [n.split()[-1] for n in short.values()]
+
+    def named(n):
+        tail = short[n].split()[-1]
+        return short[n] in text or (last.count(tail) == 1 and re.search(rf"\b{re.escape(tail)}\b", text))
+    return {p["name"]: not_playing(p) for p in squad if named(p["name"])}
 
 
 def preview_is_stale(prev, m):
@@ -299,7 +304,8 @@ def player_outlook(p, wk, stats, ranks):
         out["season_average"] = round(sum(g.get("pts") or 0 for _, g in played) / len(played), 1)
         out["last_3_average"] = round(sum(g.get("pts") or 0 for _, g in played[-3:]) / 3, 1)
         if p["pos"] in ("RB", "WR", "TE"):
-            out["usage"] = {"season": per(played, "tgt", "car"), "last_3": per(played[-3:], "tgt", "car")}
+            out["usage"] = {"season_targets_plus_carries": per(played, "tgt", "car"),
+                            "last_3_targets_plus_carries": per(played[-3:], "tgt", "car")}
     return out
 
 
@@ -368,7 +374,7 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
                 continue
         if keep:
             m["preview"], m["previewStyle"] = keep, prev.get("previewStyle")
-            m["previewNames"] = prev.get("previewNames") or {}
+            m["previewNames"] = {**preview_names(keep, m), **(prev.get("previewNames") or {})}
 
 
 def records_through(weeks, upto):
