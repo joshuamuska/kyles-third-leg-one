@@ -219,13 +219,18 @@ def ai_recap(m, week, fallback, records=None, stakes=None):
 
 PREVIEW_STYLE = (
     "You write matchup previews for this friends' fantasy football league's app. Preview the game below, which "
-    "hasn't been played: three short paragraphs separated by blank lines, 120 words at most in total, plain text, "
+    "hasn't been played: four short paragraphs separated by blank lines, 150 words at most in total, plain text, "
     "no headline.\n"
     "Paragraph 1, the game: what's at stake if it's a playoff game or a tight race, and the real difference between "
     "the two teams. For a consolation or placement game, say so plainly and never treat it as a title game.\n"
     "Paragraph 2, the first manager's players, and paragraph 3, the second manager's: one or two players each, the "
     "ones with the most interesting weeks. Name the manager once, at the start of the paragraph (\"For Sam, ...\" or "
     "\"Sam has ...\"), and after that use only the players' names.\n"
+    "Paragraph 4, the closer: one or two short sentences, the way a sportswriter signs off. Point to one player on "
+    "each team to keep an eye on, ideally ones you haven't covered yet, with a quick reason for each, or one other "
+    "short detail from the data worth knowing, such as an injury to check before kickoff. It has to add something "
+    "new: no summing up, no hype, no prediction. For example: \"Keep an eye on Cy Dunn, who has 20 carries a game "
+    "since Week 13. Sam should also check on Hill's status before Sunday.\"\n"
     "For each player, make one clear point in a full sentence and say why it's good or bad news for this week: his "
     "NFL matchup, his scoring or workload going up or down, how he did against the same NFL team, or an injury. "
     "Someone who hasn't seen the data has to follow every sentence on the first read. Finish with one player before "
@@ -239,7 +244,8 @@ PREVIEW_STYLE = (
     "same Giants\": name the NFL team. Say \"over his last three games\", not \"lately\". Workload is targets for "
     "receivers and tight ends and carries for running backs (\"he's up to 12 targets a game over his last three\"); "
     "never say chances, usage or opportunities. Use at most eight numbers. Don't open with both managers' records, "
-    "don't restate the projected score unless it's unusually close or lopsided, and don't end on a summary line. "
+    "don't restate the projected score unless it's unusually close or lopsided, and don't call a player the hottest, best or "
+    "most anything unless the data shows it. "
     "Never write things like \"look to\", \"all eyes on\", \"sets the stage\", \"will need to\", \"swing\", \"on "
     "paper\", \"bragging rights\", \"pride on the line\" or \"in what promises to be\". Don't mention a kicker or a "
     "defense unless one is out with nobody to replace him. Don't predict a winner. "
@@ -264,14 +270,14 @@ PREVIEW_CHECK = (
     "rank, week, \"last game\", \"week before\", streak, trend, home or away, injury tag, and which manager's team "
     "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
     "data, fix it or cut it. Also fix any sentence a reader couldn't follow on the first read or that sounds unnatural out "
-    "loud. Keep the three paragraphs and change nothing else. In the data, "
+    "loud. Keep the four paragraphs and change nothing else. In the data, "
     "matchup compares that NFL defense with the other 31 and its wording must be copied exactly; @ means the "
     "player's NFL team is away; targets and carries are per game; "
     "past_seasons_vs_this_opponent is real NFL stats from the last three seasons, and any mention of one must say the year or last season. "
     "Reply with only the final preview text: no notes, no list of changes."
 )
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "6").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "7").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -394,8 +400,8 @@ def preview_errors(text, facts):
     said = {"".join(x).lower() for x in re.findall(r"allow\w* the (\w+-)?(most|fewest)", text)}
     true = {"".join(x) for p in players for x in re.findall(r"the (\w+-)?(most|fewest)", p.get("matchup") or "")}
     out = [f"no defense in the data allows the {x}" for x in sorted(said - true)]
-    if len([x for x in text.split("\n") if x.strip()]) != 3:
-        out.append("it must be three paragraphs: the game, then one for each manager's players")
+    if len([x for x in text.split("\n") if x.strip()]) != 4:
+        out.append("it must be four paragraphs: the game, one for each manager's players, then a short closer")
     for x in re.findall(r"\b[Hh]is [A-Z][\w'.]+ [A-Z][\w'-]+", text):
         out.append(f'"{x}" sounds wrong: just use the player\'s name')
     for x in set(re.findall(r"\b(?:chances|usage|opportunities|lately|(?:that|the|those) same)\b", text, re.I)):
@@ -404,7 +410,9 @@ def preview_errors(text, facts):
         for g in p.get("past_seasons_vs_this_opponent") or []:
             for k in ("rushingYards", "receivingYards", "passingYards"):
                 if g.get(k, 0) >= 20 and re.search(rf"\b{g[k]}\b[^.]*yards|\b{g[k]} (yards|on)", text):
-                    near = next(x for x in re.split(r"(?<=[a-z\d]\.)\s+", text) if re.search(rf"\b{g[k]}\b", x))
+                    parts = re.split(r"(?<=[a-z\d]\.)(?<!St\.)(?<!Jr\.)(?<!Sr\.)\s+", text)
+                    at = next(i for i, x in enumerate(parts) if re.search(rf"\b{g[k]}\b", x))
+                    near = " ".join(parts[max(at - 1, 0):at + 1])  # the year can be in the sentence before
                     if str(g["season"]) not in near and not (
                             g["season"] == facts["season"] - 1 and re.search("last (season|year)", near)):
                         out.append(f"the {g[k]}-yard game was in {g['season']}, and the preview has to say so")
