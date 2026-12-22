@@ -28,7 +28,7 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
   const c = useColors();
   const first = r.rank === 1;
   const on = first ? { text: c.onTurf, muted: c.onTurfMuted } : { text: c.text, muted: c.muted };
-  const mc = managerColor(managers, r.manager);
+  const mc = managerColor(managers, r.manager, c);
   return (
     <Card featured={first} onPress={() => openManager(r.manager)} style={{ gap: 6, borderTopWidth: 4, borderTopColor: mc }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -66,10 +66,11 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
 // Power rankings page row: rank and movement, avatar, name, blurb, then the numbers behind it.
 export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
   const { managers } = useLeague();
+  const c = useColors();
   return (
     <Card
       onPress={() => openManager(r.manager)}
-      style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: managerColor(managers, r.manager) }]}>
+      style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: managerColor(managers, r.manager, c) }]}>
       <View style={{ flexDirection: 'row', gap: Space.md, alignItems: 'center' }}>
         <View style={{ width: 36, alignItems: 'center' }}>
           <T kind="display" style={{ fontSize: 29 }}>

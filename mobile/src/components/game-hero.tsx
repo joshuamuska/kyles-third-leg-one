@@ -37,12 +37,12 @@ export function LiveTag({ label = 'LIVE' }: { label?: string }) {
 export function useSplit(a: string, b: string) {
   const c = useColors();
   const dark = useScheme() === 'dark';
-  const [s, m] = dark ? [0.32, 0.1] : [0.24, 0.07];
+  const [s, m] = dark ? [0.46, 0.08] : [0.24, 0.07];
   return {
-    backgroundColor: dark ? '#1A1A1A' : c.surface,
+    backgroundColor: c.surface,
     backgroundImage: `linear-gradient(90deg, ${alpha(a, s)} 0%, ${alpha(a, m)} 46%, ${alpha(b, m)} 54%, ${alpha(b, s * 0.9)} 100%)`,
     borderWidth: 1,
-    borderColor: dark ? 'rgba(255,255,255,0.08)' : c.line,
+    borderColor: dark ? c.edge : c.line,
     borderRadius: Radius.xl,
     overflow: 'hidden',
   } as const;
@@ -54,7 +54,7 @@ export function GameHero({ m, week, myId, label, open = true }: { m: Matchup; we
   const c = useColors();
   const playing = useGameTime();
   const [me, opp] = m.away && m.away.manager === myId ? [m.away, m.home] : [m.home, m.away];
-  const [ca, cb] = gameColors(managers, me.manager, opp?.manager);
+  const [ca, cb] = gameColors(managers, me.manager, opp?.manager, c);
   const split = useSplit(ca, opp ? cb : ca);
   const round = useMemo(() => (season ? roundName(season, week, m) : ''), [season, week, m]);
   const started = me.score > 0 || (opp?.score ?? 0) > 0;

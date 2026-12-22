@@ -151,7 +151,7 @@ function OddsCard({ season }: { season: Season }) {
                 paddingVertical: 9,
                 borderTopWidth: StyleSheet.hairlineWidth,
                 borderTopColor: c.line,
-                backgroundColor: mine ? managerColor(managers, me.id) + '1F' : i % 2 ? c.alt : c.surface,
+                backgroundColor: mine ? managerColor(managers, me.id, c) + '1F' : i % 2 ? c.alt : c.surface,
                 marginHorizontal: -Space.lg,
                 paddingHorizontal: Space.lg,
               }}>
@@ -248,7 +248,7 @@ function Standings({ season }: { season: Season }) {
                   paddingVertical: 9,
                   borderTopWidth: StyleSheet.hairlineWidth,
                   borderTopColor: c.line,
-                  backgroundColor: t.manager === me.id ? managerColor(managers, me.id) + '1F' : i % 2 ? c.alt : c.surface,
+                  backgroundColor: t.manager === me.id ? managerColor(managers, me.id, c) + '1F' : i % 2 ? c.alt : c.surface,
                   opacity: pressed ? 0.6 : 1,
                 })}>
                 <T style={{ width: 22, fontWeight: '700' }} color={inPlayoffs ? c.champ : c.muted}>

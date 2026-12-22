@@ -16,6 +16,7 @@ import type { Matchup, Season, Side } from '@/lib/types';
 const winnerOf = (m: Matchup) => (!m.final || !m.away ? null : m.home.score > m.away.score ? m.home.espnId : m.away.score > m.home.score ? m.away.espnId : null);
 
 function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[]; locked: Set<number> }) {
+  const c = useColors();
   const { managers } = useLeague();
   const me = useMe();
  const stripe = useStripes();
@@ -50,7 +51,7 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
             gap: Space.md,
             paddingVertical: 10,
             ...stripe(i),
-            ...(id === me.id ? { backgroundColor: managerColor(managers, me.id) + '1F' } : null),
+            ...(id === me.id ? { backgroundColor: managerColor(managers, me.id, c) + '1F' } : null),
             marginHorizontal: -Space.lg,
             paddingHorizontal: Space.lg,
           }}>

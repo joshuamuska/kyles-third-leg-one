@@ -5,8 +5,8 @@ import type { Colors } from '@/lib/theme';
 // `managers` maps the initials in the site's avatars to [color, text color].
 export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<string, [string, string]>): string {
   const dark = scheme === 'dark';
-  const base = dark ? '#1C1C1C' : '#111111';
-  const edge = dark ? c.line : c.edge;
+  const base = c.turf;
+  const edge = c.edge;
   const vars = Object.entries({
     bg: c.bg,
     surface: c.surface,
@@ -75,7 +75,7 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
     .rcard, .rv, .pair, .lg, .meet, .vs-bars, .adv-card, .strip, .vs-strip div, .cs, .rv-stats { border-color: ${edge}; }
     .rc-list.rc-list { padding: 0; }
     .rc-list.rc-list li { padding: 9px 16px; }
-    .rc-list li:nth-child(even), .meets .meet:nth-child(even), .pairs .pair:nth-child(even), .lg-cards .lg:nth-child(even) { background: ${dark ? '#222222' : c.alt}; }
+    .rc-list li:nth-child(even), .meets .meet:nth-child(even), .pairs .pair:nth-child(even), .lg-cards .lg:nth-child(even) { background: ${c.alt}; }
   `;
 
   return `

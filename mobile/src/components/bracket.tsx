@@ -17,11 +17,11 @@ export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?:
   const row = (e: Entrant, score?: number, proj?: number, other?: Entrant) => {
     const bye = e === null;
     const isTeam = !!e && 'team' in e;
-    const color = managerColor(managers, isTeam ? e.team.manager : null);
+    const color = managerColor(managers, isTeam ? e.team.manager : null, c);
     const won = isTeam && g.winner?.team.espnId === e.team.espnId && !(other === null);
     const lost = isTeam && g.final && g.winner && g.winner.team.espnId !== e.team.espnId;
     return (
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: compact ? 5 : 7, paddingLeft: 6, paddingRight: Space.md, borderLeftWidth: 5, borderLeftColor: isTeam ? color : 'transparent', backgroundColor: isTeam ? color + (dark ? '26' : '1C') : c.alt, opacity: lost ? 0.5 : 1 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: compact ? 5 : 7, paddingLeft: 6, paddingRight: Space.md, borderLeftWidth: 5, borderLeftColor: isTeam ? color : 'transparent', backgroundColor: isTeam ? color + (dark ? '33' : '1C') : c.alt, opacity: lost ? 0.5 : 1 }}>
         <T kind="small" muted style={{ width: 14, textAlign: 'right' }}>
           {isTeam ? e.seed : ''}
         </T>
@@ -51,7 +51,7 @@ export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?:
   const body = (
     <Card style={{ width, padding: 0, gap: 0 }}>
       {row(g.a, g.scoreA, g.projA, g.b)}
-      <View style={{ height: 1, backgroundColor: c.edge === 'transparent' ? c.line : c.edge }} />
+      <View style={{ height: 1, backgroundColor: c.edge }} />
       {row(g.b, g.scoreB, g.projB, g.a)}
       {g.live ? (
         <T kind="small" color={playing ? c.live : c.muted} style={{ fontWeight: '700', paddingHorizontal: Space.md, paddingVertical: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>

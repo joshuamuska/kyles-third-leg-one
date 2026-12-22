@@ -215,7 +215,7 @@ export function Card({
       backgroundColor: featured ? c.turf : c.surface,
       borderRadius: Radius.lg,
       borderWidth: 1,
-      borderColor: featured ? 'transparent' : c.edge,
+      borderColor: featured ? c.turfEdge : c.edge,
       padding: Space.lg,
       gap: Space.sm,
       overflow: 'hidden',
@@ -361,7 +361,7 @@ export function Avatar({ id, size = 36, ring }: { id: string | null | undefined;
   const { managers } = useLeague();
   const c = useColors();
   const m = id ? managers[id] : undefined;
-  const bg = managerColor(managers, id);
+  const bg = managerColor(managers, id, c);
   const dot = (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
       <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.38 }}>

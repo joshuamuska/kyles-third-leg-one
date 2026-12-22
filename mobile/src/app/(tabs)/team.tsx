@@ -161,7 +161,7 @@ export default function MyTeam() {
         <SiteHeader
           active="team"
           title={team.name.trim()}
-          left={<Avatar id={me.id} size={58} ring={managerColor(managers, me.id)} />}
+          left={<Avatar id={me.id} size={58} ring={managerColor(managers, me.id, c)} />}
           sub={`${name} · ${rec(team)}${team.seed ? ` · ${team.seed} seed` : ''} · ${team.pf.toLocaleString('en-US', { minimumFractionDigits: 2 })} pts`}
         />
       }>

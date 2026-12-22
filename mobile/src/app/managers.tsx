@@ -13,7 +13,7 @@ import { fontFor, Radius, textOn, Space, useColors } from '@/lib/theme';
 function ManagerCard({ id }: { id: string }) {
   const { managers, season, history } = useLeague();
   const c = useColors();
-  const bg = managerColor(managers, id);
+  const bg = managerColor(managers, id, c);
   const m = managers[id];
   const stats = allTimeRows(managers, history, season).find((s) => s.id === id);
   const live = season && !season.seasonOver ? season.teams.find((t) => t.manager === id) : undefined;

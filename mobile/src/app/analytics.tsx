@@ -18,10 +18,11 @@ const pct = (a: number, b: number) => `${b ? Math.round((a / b) * 100) : 0}%`;
 const posLabel = (p: string) => (p === 'D/ST' ? 'DEF' : p);
 
 function useNames() {
+  const c = useColors();
   const { managers } = useLeague();
   return {
     name: (t: TeamStats) => managerName(managers, t.team.manager, t.team.owner),
-    color: (t: TeamStats) => managerColor(managers, t.team.manager),
+    color: (t: TeamStats) => managerColor(managers, t.team.manager, c),
   };
 }
 

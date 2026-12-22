@@ -44,7 +44,7 @@ export default function Preview() {
   const po = usePlayoffs();
   const mine = season?.teams.find((t) => t.manager === me.id);
   const other = season?.teams.find((t) => String(t.espnId) === foe);
-  const [ca, cb] = gameColors(managers, mine?.manager, other?.manager);
+  const [ca, cb] = gameColors(managers, mine?.manager, other?.manager, c);
   const split = useSplit(ca, cb);
   if (!season || !mine || !other)
     return (

@@ -25,7 +25,7 @@ export function SiteWeb({ path }: { path: string }) {
   // The site's avatars only show initials, so those are what its manager colors are looked up by.
   const colors = Object.fromEntries(
     Object.entries(managers).map(([id, m]) => {
-      const bg = managerColor(managers, id);
+      const bg = managerColor(managers, id, c);
       return [initials(m.full || m.name), [bg, textOn(bg)] as [string, string]];
     }),
   );

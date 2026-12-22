@@ -36,7 +36,7 @@ function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
               accessibilityRole="button"
               onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.6 : 1, backgroundColor: i % 2 ? c.alt : c.surface, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line })}>
-              <View style={{ width: 6, height: 40, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: started ? managerColor(managers, a.manager) : c.line }} />
+              <View style={{ width: 6, height: 40, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: started ? managerColor(managers, a.manager, c) : c.line }} />
               <View style={{ flex: 1, marginLeft: 12, paddingRight: Space.lg, paddingVertical: Space.md, flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <T style={{ fontWeight: '700', fontSize: 16 }}>
@@ -72,7 +72,7 @@ function PanelHead({ label, title }: { label: string; title: string }) {
   const c = useColors();
   return (
     <View style={{ backgroundColor: c.head, paddingHorizontal: Space.xl, paddingTop: 14, paddingBottom: 12, gap: 2 }}>
-      <Kicker label={label} color={c.onTurfMuted} />
+      <Kicker label={label} color={c.onHeadMuted} />
       <T kind="h2" color={c.onHead}>
         {title}
       </T>
@@ -147,7 +147,7 @@ function RecapsPanel() {
               paddingVertical: 14,
               paddingHorizontal: Space.lg,
               borderLeftWidth: 5,
-              borderLeftColor: managerColor(managers, W.manager),
+              borderLeftColor: managerColor(managers, W.manager, c),
               backgroundColor: i % 2 ? c.alt : c.surface,
               borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
               borderTopColor: c.line,
@@ -237,6 +237,7 @@ const COLS: { k: keyof AllTime | 'name'; label: string; width: number | 'flex'; 
 ];
 
 function AllTimeTable() {
+  const c = useColors();
   const { managers, season, history } = useLeague();
   const [key, setKey] = useState<string>('p');
   const [dir, setDir] = useState(-1);
@@ -255,7 +256,7 @@ function AllTimeTable() {
           head={COLS.map((x) => x.label + (x.k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''))}
           widths={COLS.map((x, j) => (j === 0 ? 120 : x.width))}
           rows={sorted.map((s) => COLS.map((x) => x.show(s, name(s))))}
-          bar={(i) => managerColor(managers, sorted[i].id)}
+          bar={(i) => managerColor(managers, sorted[i].id, c)}
           onPressHead={(j) => {
             const k = COLS[j].k;
             if (k === key) setDir(-dir);

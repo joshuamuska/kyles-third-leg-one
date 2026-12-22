@@ -110,7 +110,7 @@ export default function ManagerScreen() {
         <View
           style={{
             height: 92,
-            backgroundColor: managerColor(managers, id),
+            backgroundColor: managerColor(managers, id, c),
             overflow: 'hidden',
           }}>
         </View>

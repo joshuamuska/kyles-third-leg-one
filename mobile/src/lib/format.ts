@@ -1,4 +1,5 @@
 import { ESPN_IMG } from '@/lib/config';
+import { Palette, type Colors } from '@/lib/theme';
 import type { Managers, Player, Team } from '@/lib/types';
 
 export const f2 = (v: number) => (Number.isFinite(v) ? v.toFixed(2) : '–');
@@ -27,12 +28,27 @@ const COLORS: Record<string, string> = {
   reis: '#E11D48',
   brad: '#64748B',
 };
-export const managerColor = (M: Managers, id: string | null | undefined) => (id && (COLORS[id] ?? M[id]?.color)) || '#5B6370';
+// The deeper ones sink into a black background, so dark mode uses a brighter shade of each.
+const ON_DARK: Record<string, string> = {
+  josh: '#4A90FF',
+  brett: '#F0641E',
+  kyle: '#9A66FF',
+  tyler: '#1FAF55',
+  keith: '#FFB020',
+  cody: '#F0479C',
+  brandon: '#14B8A6',
+  noah: '#9BDB2B',
+  reis: '#FB4562',
+  brad: '#8C9DB5',
+};
+// Pass the screen's colors (useColors) so the shade fits light or dark.
+export const managerColor = (M: Managers, id: string | null | undefined, c: Colors) =>
+  (id && ((c === Palette.dark && ON_DARK[id]) || COLORS[id] || M[id]?.color)) || '#5B6370';
 
 // Both colors for a game. Cody's pink and Reis's rose are close, so the second one goes a shade lighter.
-export function gameColors(M: Managers, a: string | null | undefined, b: string | null | undefined): [string, string] {
+export function gameColors(M: Managers, a: string | null | undefined, b: string | null | undefined, c: Colors): [string, string] {
   const pair = [a, b].sort().join();
-  return [managerColor(M, a), pair === 'cody,reis' ? '#FB923C' : managerColor(M, b)];
+  return [managerColor(M, a, c), pair === 'cody,reis' ? '#FB923C' : managerColor(M, b, c)];
 }
 
 export const initials = (full: string) =>

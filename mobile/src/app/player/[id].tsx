@@ -75,7 +75,7 @@ export default function PlayerScreen() {
   const rated = s.rated.length;
   const totals = seasonStats(log, p.pos);
   const owner = teamOf(p.owner);
-  const color = owner ? managerColor(managers, owner.manager) : '#5B6370';
+  const color = owner ? managerColor(managers, owner.manager, c) : '#5B6370';
   const avail = availability(p.injury);
   const total = p.total ?? s.games.reduce((a, g) => a + g.pts, 0);
   const gp = p.gp ?? n;
@@ -121,7 +121,7 @@ export default function PlayerScreen() {
         style={{
           borderRadius: Radius.xl,
           borderWidth: 1,
-          borderColor: dark ? 'rgba(255,255,255,0.08)' : c.line,
+          borderColor: dark ? c.edge : c.line,
           backgroundColor: c.surface,
           backgroundImage: `linear-gradient(120deg, ${color}${dark ? '66' : '3D'} 0%, ${color}0D 75%)`,
           padding: 18,
