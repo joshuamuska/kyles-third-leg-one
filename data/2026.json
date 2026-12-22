@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T17:47+00:00",
+ "updated": "2026-12-22T18:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25404,7 +25404,8 @@
         "nfl": "CIN",
         "slot": "QB",
         "pts": 16.18,
-        "proj": 21.88
+        "proj": 21.88,
+        "status": "questionable"
        },
        {
         "id": 4567104,
@@ -27077,6 +27078,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 19.46,
+        "status": "questionable",
         "projLive": 19.46
        },
        {
@@ -30351,7 +30353,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 312.44,
      "avg": 22.32,
      "projAvg": 9.78,
@@ -46435,7 +46437,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "CIN",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 312.44,
      "avg": 22.32,
      "projAvg": 9.78,
