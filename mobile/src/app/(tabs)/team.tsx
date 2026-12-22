@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useMemo, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { GameHero } from '@/components/game-hero';
 import { SiteHeader } from '@/components/site-header';
@@ -11,7 +11,7 @@ import { espnLinks, openEspn } from '@/lib/espn';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, type Rated } from '@/lib/needs';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 
 // The signed-in manager's own page: this week, the lineup they actually set on ESPN (with start/sit
 // suggestions), the whole roster, needs, and recent moves.
@@ -19,9 +19,10 @@ import { Space, useColors } from '@/lib/theme';
 const LINEUP_SLOTS = ['QB', 'RB', 'WR', 'TE', 'RB/WR/TE', 'FLEX', 'D/ST', 'K'];
 const eligibleFor = (slot: string) => (slot === 'RB/WR/TE' || slot === 'FLEX' ? ['RB', 'WR', 'TE'] : [slot]);
 
-function PlayerRow({ p, slot, right, sub, first }: { p: Rated; slot?: string; right?: ReactNode; sub?: string; first?: boolean }) {
+function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?: ReactNode; sub?: string; i: number }) {
   const c = useColors();
-  const tags: [string, string][] = [];
+  const stripe = useStripes();
+ const tags: [string, string][] = [];
   if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail].toUpperCase(), p.avail === 'questionable' ? c.champ : c.accent]);
   if (p.byeThisWeek) tags.push(['BYE', c.muted]);
   return (
@@ -31,8 +32,7 @@ function PlayerRow({ p, slot, right, sub, first }: { p: Rated; slot?: string; ri
         alignItems: 'center',
         gap: Space.md,
         paddingVertical: 9,
-        borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-        borderTopColor: c.line,
+        ...stripe(i),
       }}>
       {slot ? (
         <T kind="small" style={{ width: 44, textAlign: 'center', fontSize: 12, fontWeight: '700', backgroundColor: c.row, borderRadius: 6, paddingVertical: 5, overflow: 'hidden' }}>
@@ -73,7 +73,8 @@ export default function MyTeam() {
   const { season, managers, articles } = useLeague();
   const me = useMe();
   const c = useColors();
-  const league = useMemo(() => analyzeLeague(season), [season]);
+  const stripe = useStripes();
+ const league = useMemo(() => analyzeLeague(season), [season]);
 
   if (!season) {
     return (
@@ -199,9 +200,9 @@ export default function MyTeam() {
             ))}
           </Card>
         ) : null}
-        <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
           {starters.map((s, i) => (
-            <PlayerRow key={s.p.id} p={s.p} slot={s.slot} first={i === 0} {...points(s.p)} />
+            <PlayerRow key={s.p.id} p={s.p} slot={s.slot} i={i} {...points(s.p)} />
           ))}
         </Card>
       </View>
@@ -235,9 +236,9 @@ export default function MyTeam() {
         {ir.length ? (
           <>
             <Kicker label="Injured reserve" />
-            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+            <Card style={{ gap: 0, paddingVertical: 0 }}>
               {ir.map((s, i) => (
-                <PlayerRow key={s.p.id} p={s.p} first={i === 0} />
+                <PlayerRow key={s.p.id} p={s.p} i={i} />
               ))}
             </Card>
           </>
@@ -277,9 +278,9 @@ export default function MyTeam() {
       {moves.length ? (
         <View style={{ gap: Space.md }}>
           <Heading title="RECENT MOVES" />
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {moves.map((x, i) => (
-              <View key={x.id} style={{ paddingVertical: 10, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line, gap: 2 }}>
+              <View key={x.id} style={{ paddingVertical: 10, ...stripe(i), gap: 2 }}>
                 <T kind="small" muted>
                   {new Date(x.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ·{' '}
                   {x.types.includes('trade') ? 'Trade' : x.types.includes('waiver') ? 'Waivers' : 'Free agent'}

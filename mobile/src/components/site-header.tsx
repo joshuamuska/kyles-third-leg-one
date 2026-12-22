@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +8,7 @@ import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { Space, useColors } from '@/lib/theme';
 
-// The top of each tab. Home has the league's name and Settings; the others have their title and the logo.
+// The top of each tab: the league's name on Home, the page's title on the others.
 export type Section = 'home' | 'team' | 'live' | 'league' | 'forum';
 
 export function goSection(path: string) {
@@ -17,10 +16,37 @@ export function goSection(path: string) {
   router.navigate(path as never);
 }
 
+// The logo, top right on every page: it opens Settings. A red dot means nobody's signed in yet.
+export function SettingsLogo({ plain }: { plain?: boolean }) {
+  const me = useMe();
+  const c = useColors();
+  const size = plain ? 36 : 46;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={me.id ? 'Settings' : 'Settings, sign in'}
+      onPress={() => router.push('/settings')}
+      hitSlop={8}
+      style={({ pressed }) => ({
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: plain ? 'transparent' : c.row,
+        opacity: pressed ? 0.6 : 1,
+      })}>
+      <Logo size={plain ? 20 : 23} />
+      {!me.id ? (
+        <View style={{ position: 'absolute', top: plain ? 2 : 6, right: plain ? 2 : 6, width: 9, height: 9, borderRadius: 5, backgroundColor: c.accent }} />
+      ) : null}
+    </Pressable>
+  );
+}
+
 export function SiteHeader({ title, kicker, left, sub }: { active?: Section; title?: string; kicker?: string; left?: ReactNode; sub?: string }) {
   const insets = useSafeAreaInsets();
   const { managers } = useLeague();
-  const me = useMe();
   const c = useColors();
   const commissioner = Object.values(managers).find((m) => m.role === 'Commissioner');
   const wrap = {
@@ -51,42 +77,19 @@ export function SiteHeader({ title, kicker, left, sub }: { active?: Section; tit
             </T>
           ) : null}
         </View>
-        <Logo />
+        <SettingsLogo />
       </View>
     );
 
   return (
     <View style={wrap}>
       <View style={{ flex: 1, gap: 2 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <Logo size={29} />
-          <View style={{ flexShrink: 1 }}>
-            <LeagueName size={32} />
-          </View>
-        </View>
+        <LeagueName size={34} />
         <T kind="small" muted numberOfLines={1}>
           Established 2018{commissioner ? ` · Commissioner: ${commissioner.full || commissioner.name}` : ''}
         </T>
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={me.id ? 'Settings' : 'Settings, sign in'}
-        onPress={() => router.push('/settings')}
-        hitSlop={8}
-        style={({ pressed }) => ({
-          width: 44,
-          height: 44,
-          borderRadius: 22,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: c.row,
-          opacity: pressed ? 0.6 : 1,
-        })}>
-        <SymbolView name="gearshape.fill" size={20} tintColor={c.text} fallback={<T style={{ fontSize: 20 }}>⚙︎</T>} />
-        {!me.id ? (
-          <View style={{ position: 'absolute', top: 8, right: 8, width: 9, height: 9, borderRadius: 5, backgroundColor: c.accent }} />
-        ) : null}
-      </Pressable>
+      <SettingsLogo />
     </View>
   );
 }

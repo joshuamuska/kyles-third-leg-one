@@ -3,10 +3,10 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { Platform, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
 
-import { Logo } from '@/components/ui';
+import { Intro } from '@/components/intro';
+import { SettingsLogo } from '@/components/site-header';
 import { UpdateBar } from '@/components/update-bar';
 import { LeagueProvider, useLeague } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
@@ -14,7 +14,7 @@ import { useNotificationRouting } from '@/lib/push';
 import { fontFor, Palette, ThemeModeProvider, useScheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
-SplashScreen.setOptions({ fade: true, duration: 350 });
+SplashScreen.setOptions({ fade: false }); // Intro takes over with the same picture
 
 // Any screen opened directly (a notification, a link) gets Home underneath it, so there's always a
 // way back into the app.
@@ -47,7 +47,7 @@ const PAGES: [string, string][] = [
   ['bracket', 'Playoffs'],
 ];
 
-function Shell() {
+function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void }) {
   const scheme = useScheme();
   const p = Palette[scheme];
   const me = useMe();
@@ -57,13 +57,16 @@ function Shell() {
   useNotificationRouting(ready);
 
   useEffect(() => {
-    if (!ready) return;
-    SplashScreen.hideAsync().catch(() => {});
+    if (ready) onReady();
+  }, [ready, onReady]);
+
+  useEffect(() => {
+    if (!ready || !introDone) return;
     // First launch: ask who they are (skippable; it's only needed to post and get notifications).
     AsyncStorage.getItem(WELCOMED_KEY).then((seen) => {
       if (!seen && !me.id) router.push('/welcome');
     });
-  }, [ready, me.id]);
+  }, [ready, introDone, me.id]);
 
   if (!ready) return null;
 
@@ -81,10 +84,10 @@ function Shell() {
           headerBackButtonDisplayMode: 'minimal',
           headerStyle: { backgroundColor: p.bg },
           headerTintColor: p.text,
-          // On iPhone the logo is a plain item, so iOS doesn't draw its round button background behind it.
-          ...(Platform.OS === 'ios'
-            ? { unstable_headerRightItems: () => [{ type: 'custom' as const, element: <Logo size={22} />, hidesSharedBackground: true }] }
-            : { headerRight: () => <View style={{ marginRight: 16 }}><Logo size={22} /></View> }),
+          // Without this, iOS picks the clock's color from the phone's setting, not the app's.
+          statusBarStyle: scheme === 'dark' ? 'light' : 'dark',
+          // The logo opens Settings. iPhones with iOS 26 draw their own round button behind it.
+          headerRight: () => <SettingsLogo plain />,
           headerTitleStyle: { fontFamily: fontFor('display', 800), fontSize: 21, color: p.text },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: p.bg },
@@ -99,7 +102,8 @@ function Shell() {
         <Stack.Screen name="manager/[id]" options={{ title: 'Manager' }} />
         <Stack.Screen name="thread/[id]" options={{ title: 'Thread' }} />
         <Stack.Screen name="site" options={{ title: 'League website' }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings', headerRight: undefined }} />
+        <Stack.Screen name="preview" options={{ title: 'Preview' }} />
         <Stack.Screen name="needs" options={{ title: 'Team needs' }} />
         <Stack.Screen name="trade" options={{ title: 'Trade calculator' }} />
         <Stack.Screen name="welcome" options={{ presentation: 'modal', headerShown: false, gestureEnabled: true }} />
@@ -110,11 +114,16 @@ function Shell() {
 }
 
 export default function RootLayout() {
+  const [ready, setReady] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+  const onDone = useCallback(() => setIntroDone(true), []);
   return (
     <ThemeModeProvider>
       <MeProvider>
         <LeagueProvider>
-          <Shell />
+          <Shell introDone={introDone} onReady={onReady} />
+          <Intro ready={ready} onDone={onDone} />
         </LeagueProvider>
       </MeProvider>
     </ThemeModeProvider>

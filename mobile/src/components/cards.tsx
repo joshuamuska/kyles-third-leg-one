@@ -6,7 +6,7 @@ import { Lineups } from '@/components/lineups';
 import { Avatar, Card, Divider, Stat, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { Radius, Space, useColors, useScheme } from '@/lib/theme';
 import type { HistoryRow, Matchup, Ranking, Side } from '@/lib/types';
 
 const openManager = (id: string | null | undefined) => id && router.push({ pathname: '/manager/[id]', params: { id } });
@@ -156,12 +156,14 @@ export function GameCard({ m }: { m: Matchup }) {
   );
 }
 
-// A championship banner for the Hall of Champions: a gold bar on top and a notch at the bottom.
+// A championship banner for the Hall of Champions: gold cloth hanging from a rod, notched at the bottom.
 export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void }) {
   const { managers } = useLeague();
   const c = useColors();
+  const dark = useScheme() === 'dark';
   const W = 122;
-  const cloth = c.surface === c.bg ? '#F1F1F1' : c.surface;
+  const [top, cloth] = dark ? ['#F0B93A', '#D99A17'] : ['#F9D65C', '#EDB521'];
+  const rod = dark ? '#C9CDD3' : '#111111';
   const cut = (side: 'left' | 'right') => (
     <View
       style={{
@@ -176,17 +178,17 @@ export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void
   );
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ width: W, opacity: pressed ? 0.8 : 1 })}>
-      <View style={{ backgroundColor: cloth, borderTopWidth: 4, borderTopColor: c.goldLine, paddingTop: 12, paddingBottom: 14, alignItems: 'center' }}>
-        <T kind="display" color={c.champ} style={{ fontSize: 32 }}>
+      <View style={{ backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, borderTopWidth: 6, borderTopColor: rod, paddingTop: 12, paddingBottom: 14, alignItems: 'center' }}>
+        <T kind="display" color="#1A1300" style={{ fontSize: 32 }}>
           {row.year}
         </T>
-        <T kind="display" style={{ fontSize: 19, fontWeight: '600', marginTop: 4 }}>
+        <T kind="display" color="#1A1300" style={{ fontSize: 19, fontWeight: '600', marginTop: 4 }}>
           {managerName(managers, row.id, row.id)}
         </T>
-        <T kind="small" muted numberOfLines={1} style={{ paddingHorizontal: 8, fontSize: 12 }}>
+        <T kind="small" color="#4A3500" numberOfLines={1} style={{ paddingHorizontal: 8, fontSize: 12 }}>
           {row.team}
         </T>
-        <T kind="small" muted style={{ marginTop: 8, fontWeight: '600', fontSize: 12 }}>
+        <T kind="small" color="#4A3500" style={{ marginTop: 8, fontWeight: '600', fontSize: 12 }}>
           {row.w}-{row.l}
         </T>
       </View>
@@ -208,6 +210,7 @@ export function Table({
   onPressRow,
   onPressHead,
   highlight,
+  bar,
 }: {
   head: string[];
   rows: (string | number)[][];
@@ -216,6 +219,7 @@ export function Table({
   onPressRow?: (i: number) => void;
   onPressHead?: (i: number) => void;
   highlight?: (i: number) => boolean;
+  bar?: (i: number) => string; // a color down the left of each row
 }) {
   const c = useColors();
   const cell = (j: number) => ({
@@ -224,13 +228,13 @@ export function Table({
     textAlign: align?.[j] ?? (j === 0 ? 'left' : 'right'),
   });
   return (
-    <View style={{ borderRadius: Radius.lg, borderWidth: 1, borderColor: c.line, overflow: 'hidden', backgroundColor: c.surface }}>
-      <View style={{ flexDirection: 'row', paddingHorizontal: Space.md, paddingVertical: 10, gap: 8, backgroundColor: c.row }}>
+    <View style={{ borderRadius: Radius.lg, borderWidth: 1, borderColor: c.edge, overflow: 'hidden', backgroundColor: c.surface }}>
+      <View style={{ flexDirection: 'row', paddingHorizontal: Space.md, paddingVertical: 10, gap: 8, backgroundColor: c.head, borderLeftWidth: bar ? 5 : 0, borderLeftColor: c.head }}>
         {head.map((h, j) => (
           <T
             key={j}
             kind="small"
-            muted
+            color={c.onHead}
             onPress={onPressHead ? () => onPressHead(j) : undefined}
             style={[{ fontWeight: '600' }, cell(j)]}>
             {h}
@@ -250,7 +254,9 @@ export function Table({
             gap: 8,
             borderTopWidth: StyleSheet.hairlineWidth,
             borderTopColor: c.line,
-            backgroundColor: highlight?.(i) ? c.row : c.surface,
+            backgroundColor: highlight?.(i) ? c.row : i % 2 ? c.alt : c.surface,
+            borderLeftWidth: bar ? 5 : 0,
+            borderLeftColor: bar?.(i),
           }}>
           {r.map((v, j) => (
             <T

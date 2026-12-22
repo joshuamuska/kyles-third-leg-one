@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Avatar, Card, Divider, Empty, EspnButton, Heading, HowItWorks, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { espnLinks } from '@/lib/espn';
@@ -9,7 +9,7 @@ import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, type TeamAnalysis } from '@/lib/needs';
 import { evaluateTrade, suggestTrades, type Side, type Suggestion } from '@/lib/trade';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
 const sameSet = (x: number[], y: number[]) => x.length === y.length && x.every((v) => y.includes(v));
@@ -56,10 +56,11 @@ function TeamPicker({
 // A roster to pick from: tap players to put them in the trade.
 function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]; onToggle: (id: number) => void }) {
   const c = useColors();
-  const starters = new Set(t.spots.map((s) => s.player?.id));
+  const stripe = useStripes();
+ const starters = new Set(t.spots.map((s) => s.player?.id));
   const players = [...t.players].sort((a, b) => b.q - a.q);
   return (
-    <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+    <Card style={{ gap: 0, paddingVertical: 0 }}>
       {players.map((p, i) => {
         const on = picked.includes(p.id);
         return (
@@ -71,9 +72,8 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
               alignItems: 'center',
               gap: Space.md,
               paddingVertical: 8,
-              borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-              borderTopColor: c.line,
-              backgroundColor: on ? c.row : 'transparent',
+              ...stripe(i),
+              ...(on ? { backgroundColor: c.row } : null),
               marginHorizontal: -Space.lg,
               paddingHorizontal: Space.lg,
             }}>
@@ -117,10 +117,11 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
 }
 
 // One suggested deal: who goes where, and what it does for each lineup. Tap to load it below.
-function SuggestionRow({ s, on, first, onPress }: { s: Suggestion; on: boolean; first: boolean; onPress: () => void }) {
+function SuggestionRow({ s, on, i, onPress }: { s: Suggestion; on: boolean; i: number; onPress: () => void }) {
   const { managers } = useLeague();
   const c = useColors();
-  const { a, b, fairness } = s.result;
+  const stripe = useStripes();
+ const { a, b, fairness } = s.result;
   const them = managerName(managers, s.partner.team.manager, s.partner.team.owner);
   return (
     <Pressable
@@ -130,11 +131,8 @@ function SuggestionRow({ s, on, first, onPress }: { s: Suggestion; on: boolean; 
         alignItems: 'center',
         gap: Space.md,
         paddingVertical: 12,
-        marginHorizontal: -Space.lg,
-        paddingHorizontal: Space.lg,
-        borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-        borderTopColor: c.line,
-        backgroundColor: on ? c.row : 'transparent',
+        ...stripe(i),
+        ...(on ? { backgroundColor: c.row } : null),
         opacity: pressed ? 0.6 : 1,
       })}>
       <Avatar id={s.partner.team.manager} size={36} />
@@ -322,7 +320,7 @@ export default function TradeCalculator() {
           value={mode}
           onChange={setMode}
         />
-        <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
           {suggestions.length ? (
             suggestions.map((sg, i) => {
               const sGive = sg.result.a.gives.map((p) => p.id);
@@ -332,7 +330,7 @@ export default function TradeCalculator() {
                 <SuggestionRow
                   key={i}
                   s={sg}
-                  first={i === 0}
+                  i={i}
                   on={on}
                   onPress={() => {
                     setTeamB(sg.partner.team.espnId);

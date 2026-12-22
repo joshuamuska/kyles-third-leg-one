@@ -6,7 +6,7 @@ import { f1, f2, managerColor, managerName, ord, rec } from '@/lib/format';
 import { buildBracket } from '@/lib/bracket';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { Radius, Space, useColors, useStripes } from '@/lib/theme';
 
 // A row of big numbers with small labels under them.
 function Stats({ items }: { items: [string, string][] }) {
@@ -40,7 +40,8 @@ export default function ManagerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { managers, season } = useLeague();
   const c = useColors();
-  const all = useAllHistory();
+  const stripe = useStripes();
+ const all = useAllHistory();
   const m = managers[id];
 
   if (!m) {
@@ -223,11 +224,11 @@ export default function ManagerScreen() {
             </Card>
           ) : null}
           {pastPlayoffs.length ? (
-            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+            <Card style={{ gap: 0, paddingVertical: 0 }}>
               {pastPlayoffs.map((r, i) => (
                 <View
                   key={r.year}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line }}>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, ...stripe(i) }}>
                   <T style={{ width: 56, fontWeight: '700' }}>{r.year}</T>
                   <T style={{ flex: 1 }} muted>
                     {r.team}
@@ -252,7 +253,7 @@ export default function ManagerScreen() {
 
       {live && games.length ? (
         <Section title={`${season!.season} games`}>
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {games.map(({ wk, x, mine, opp }, i) => {
               const result = !x.final ? '' : !opp ? 'BYE' : mine.score > opp.score ? 'W' : mine.score < opp.score ? 'L' : 'T';
               const tone = result === 'W' ? c.up : result === 'L' ? c.down : c.muted;
@@ -265,8 +266,7 @@ export default function ManagerScreen() {
                     alignItems: 'center',
                     gap: Space.md,
                     paddingVertical: Space.md + 2,
-                    borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-                    borderTopColor: c.line,
+                    ...stripe(i),
                     opacity: pressed ? 0.6 : 1,
                   })}>
                   <View style={{ width: 34, alignItems: 'center', gap: 2 }}>
@@ -307,7 +307,7 @@ export default function ManagerScreen() {
 
       {rows.length ? (
         <Section title="Season by season">
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {rows.map((r, i) => (
               <View
                 key={r.year}
@@ -316,8 +316,7 @@ export default function ManagerScreen() {
                   alignItems: 'center',
                   gap: Space.md,
                   paddingVertical: Space.md + 2,
-                  borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-                  borderTopColor: c.line,
+                  ...stripe(i),
                 }}>
                 <T kind="num" muted style={{ width: 48 }}>
                   {r.year}

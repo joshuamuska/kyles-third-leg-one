@@ -1,6 +1,6 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Avatar, Card, Divider, Empty, Heading, HowItWorks, Kicker, Loading, More, Page, Pill, PlayerImage, T } from '@/components/ui';
 import { espnLinks, openEspn } from '@/lib/espn';
@@ -8,7 +8,7 @@ import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, teamNeeds, thisWeekHoles, type Hole, type Need, type Rated, type TeamAnalysis, type Upgrade } from '@/lib/needs';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 
 const ppg = (n: number) => `${f1(n)}`;
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
@@ -79,10 +79,11 @@ function GroupStrip({ t, teams }: { t: TeamAnalysis; teams: number }) {
 
 function Lineup({ t }: { t: TeamAnalysis }) {
   const c = useColors();
-  return (
-    <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+  const stripe = useStripes();
+ return (
+    <Card style={{ gap: 0, paddingVertical: 0 }}>
       {t.spots.map((s, i) => (
-        <View key={s.slot} style={{ borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line, flexDirection: 'row', alignItems: 'center', gap: Space.sm }}>
+        <View key={s.slot} style={{ ...stripe(i), flexDirection: 'row', alignItems: 'center', gap: Space.sm }}>
           <T kind="small" muted style={{ width: 44, fontWeight: '700' }}>
             {s.slot}
           </T>
@@ -324,7 +325,7 @@ export default function Needs() {
       {longTerm.length || questionable.length ? (
         <View style={{ gap: Space.md }}>
           <Heading title="Injuries and availability" />
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {questionable.map((s) => (
               <PlayerLine key={`q${s.player!.id}`} p={s.player!} sub={`Starts at ${s.slot} if he plays`} />
             ))}

@@ -18,7 +18,7 @@ import { SITE_URL } from '@/lib/config';
 import { initials, managerColor, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { openEspn } from '@/lib/espn';
-import { Fonts, fontFor, Radius, Space, textOn, useColors } from '@/lib/theme';
+import { fontFor, Fonts, Radius, Space, textOn, useColors, useStripes } from '@/lib/theme';
 import type { Player } from '@/lib/types';
 
 // Building blocks shared by every screen.
@@ -215,7 +215,7 @@ export function Card({
       backgroundColor: featured ? c.turf : c.surface,
       borderRadius: Radius.lg,
       borderWidth: 1,
-      borderColor: featured || c.surface !== c.bg ? 'transparent' : c.line,
+      borderColor: featured ? 'transparent' : c.edge,
       padding: Space.lg,
       gap: Space.sm,
       overflow: 'hidden',
@@ -327,11 +327,12 @@ export function Button({
 }
 
 // A row inside a card that opens something; the chevron says so.
-export function LinkRow({ label, detail, sub, onPress }: { label: string; detail?: string; sub?: string; onPress: () => void }) {
+export function LinkRow({ i = 0, label, detail, sub, onPress }: { i?: number; label: string; detail?: string; sub?: string; onPress: () => void }) {
+  const stripe = useStripes();
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', paddingVertical: Space.md, gap: Space.sm, opacity: pressed ? 0.6 : 1 })}>
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, gap: Space.sm, ...stripe(i), opacity: pressed ? 0.6 : 1 })}>
       <View style={{ flex: 1, gap: 2 }}>
         <T style={{ fontWeight: '600' }}>{label}</T>
         {sub ? (

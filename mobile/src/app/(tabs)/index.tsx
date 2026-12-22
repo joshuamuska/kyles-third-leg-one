@@ -35,9 +35,9 @@ function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
               key={m.key}
               accessibilityRole="button"
               onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}
-              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.6 : 1 })}>
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.6 : 1, backgroundColor: i % 2 ? c.alt : c.surface, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line })}>
               <View style={{ width: 6, height: 40, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: started ? managerColor(managers, a.manager) : c.line }} />
-              <View style={{ flex: 1, marginLeft: 12, paddingRight: Space.lg, paddingVertical: Space.md, flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line }}>
+              <View style={{ flex: 1, marginLeft: 12, paddingRight: Space.lg, paddingVertical: Space.md, flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <T style={{ fontWeight: '700', fontSize: 16 }}>
                     {managerName(managers, a.manager, a.name)} {started ? f2(a.score) : ''}
@@ -67,6 +67,19 @@ function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
   );
 }
 
+// The black strip across the top of a panel.
+function PanelHead({ label, title }: { label: string; title: string }) {
+  const c = useColors();
+  return (
+    <View style={{ backgroundColor: c.head, paddingHorizontal: Space.xl, paddingTop: 14, paddingBottom: 12, gap: 2 }}>
+      <Kicker label={label} color={c.onTurfMuted} />
+      <T kind="display" color={c.onHead}>
+        {title}
+      </T>
+    </View>
+  );
+}
+
 // The newest weekly roundup, magazine-cover style.
 function Feature() {
   const { articles, managers } = useLeague();
@@ -79,7 +92,7 @@ function Feature() {
     <Pressable
       onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })}
       style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
-      <View style={{ borderRadius: Radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: c.surface === c.bg ? c.line : 'transparent' }}>
+      <View style={{ borderRadius: Radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: c.edge }}>
         <View style={{ backgroundColor: c.turf, padding: Space.xl, gap: Space.lg }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View style={{ gap: 4 }}>
@@ -122,19 +135,24 @@ function RecapsPanel() {
   const wk = lastFinal(season);
   if (!wk) return null;
   return (
-    <Card style={{ gap: 0, padding: Space.xl }}>
-      <Kicker label="Recaps" />
-      <T kind="display" style={{ fontSize: 28, marginTop: 6, marginBottom: 6 }}>
-        Week {wk.week}
-        {wk.playoff ? ' playoffs' : ''}
-      </T>
+    <Card style={{ gap: 0, padding: 0 }}>
+      <PanelHead label="Recaps" title={`Week ${wk.week}${wk.playoff ? ' playoffs' : ''}`} />
       {wk.matchups.map((m, i) => {
         const [W, L] = !m.away || m.home.score >= m.away.score ? [m.home, m.away] : [m.away, m.home];
         return (
           <Pressable
             key={m.key}
             onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}
-            style={{ paddingVertical: Space.md, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line, gap: 2 }}>
+            style={{
+              paddingVertical: 14,
+              paddingHorizontal: Space.lg,
+              borderLeftWidth: 5,
+              borderLeftColor: managerColor(managers, W.manager),
+              backgroundColor: i % 2 ? c.alt : c.surface,
+              borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
+              borderTopColor: c.line,
+              gap: 2,
+            }}>
             {[W, L].map((s, j) =>
               s ? (
                 <View key={j} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -155,7 +173,7 @@ function RecapsPanel() {
           </Pressable>
         );
       })}
-      <View style={{ marginTop: Space.sm }}>
+      <View style={{ paddingHorizontal: Space.xl, paddingVertical: 14, borderTopWidth: 1, borderTopColor: c.line }}>
         <More label="Full recaps and lineups" onPress={() => goSection(`/live?week=${wk.week}`)} />
       </View>
     </Card>
@@ -168,14 +186,9 @@ function WirePanel() {
   const w = wireReport(season, managers);
   if (!w) return null;
   return (
-    <Card style={{ padding: Space.xl, gap: Space.md }}>
-      <View style={{ gap: 6 }}>
-        <Kicker label="Wire report" />
-        <T kind="display" style={{ fontSize: 28 }}>
-          Transactions
-        </T>
-      </View>
-      <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: c.line, borderRadius: 8 }}>
+    <Card style={{ padding: 0, gap: 0 }}>
+      <PanelHead label="Wire report" title="Transactions" />
+      <View style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.alt }}>
         {[
           [w.adds, 'Adds'],
           [w.drops, 'Drops'],
@@ -184,7 +197,7 @@ function WirePanel() {
           <View
             key={String(l)}
             style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderLeftWidth: i ? 1 : 0, borderLeftColor: c.line }}>
-            <T kind="display" style={{ fontSize: 28, lineHeight: 30 }}>
+            <T kind="display" style={{ fontSize: 26 }}>
               {n}
             </T>
             <T kind="small" muted>
@@ -193,21 +206,21 @@ function WirePanel() {
           </View>
         ))}
       </View>
-      <T kind="small" muted>
-        {w.fresh ? 'Last 7 days' : 'Latest moves'}
-      </T>
-      {w.items.map(([label, text]) => (
-        <View key={label} style={{ gap: 2 }}>
-          <T kind="kicker" muted style={{ fontSize: 11 }}>
+      <T style={{ fontWeight: '700', paddingHorizontal: Space.xl, paddingTop: 14, paddingBottom: 6 }}>{w.fresh ? 'Last 7 days' : 'Latest moves'}</T>
+      {w.items.map(([label, text], i) => (
+        <View key={label} style={{ gap: 3, paddingHorizontal: Space.xl, paddingVertical: Space.md, backgroundColor: i % 2 ? c.surface : c.alt, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>
+          <T kind="kicker" style={{ fontSize: 11.5 }}>
             {label}
           </T>
           <T style={{ fontSize: 15, lineHeight: 21 }}>{text}</T>
         </View>
       ))}
+      <View style={{ paddingHorizontal: Space.xl, paddingVertical: 14, borderTopWidth: 1, borderTopColor: c.line }}>
       <More
         label="Every transaction"
         onPress={() => router.push({ pathname: '/site', params: { path: 'rosters/transactions', title: 'Transactions' } })}
       />
+      </View>
     </Card>
   );
 }
@@ -242,6 +255,7 @@ function AllTimeTable() {
           head={COLS.map((x) => x.label + (x.k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''))}
           widths={COLS.map((x, j) => (j === 0 ? 120 : x.width))}
           rows={sorted.map((s) => COLS.map((x) => x.show(s, name(s))))}
+          bar={(i) => managerColor(managers, sorted[i].id)}
           onPressHead={(j) => {
             const k = COLS[j].k;
             if (k === key) setDir(-dir);

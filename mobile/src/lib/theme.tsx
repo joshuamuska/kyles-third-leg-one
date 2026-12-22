@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Appearance, Platform, useColorScheme } from 'react-native';
+import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 
 // Black and white. Color only comes from the managers, gold (playoffs, trophies), red (live, urgent)
 // and green / red for winning and losing.
@@ -10,8 +10,12 @@ export const Palette = {
     surface: '#FFFFFF',
     text: '#111111',
     muted: '#5E5E5E',
-    line: '#E6E6E6',
-    row: '#F1F1F1',
+    line: '#D6D6D6',
+    row: '#ECECEC',
+    edge: '#1F1F1F', // outline around cards and tables
+    alt: '#F2F1ED', // every other row in a list
+    head: '#111111', // the header row of a table or panel
+    onHead: '#FFFFFF',
     ink: '#111111', // buttons, chosen tabs and chips
     onInk: '#FFFFFF',
     turf: '#111111', // the black feature cards, dark in both themes
@@ -34,6 +38,10 @@ export const Palette = {
     muted: '#A8A8A8',
     line: '#303030',
     row: '#2B2B2B',
+    edge: 'transparent',
+    alt: '#1C1C1C',
+    head: '#2B2B2B',
+    onHead: '#F2F2F2',
     ink: '#F5F5F5',
     onInk: '#111111',
     turf: '#1C1C1C',
@@ -57,11 +65,12 @@ export type Scheme = 'light' | 'dark';
 
 // Light / dark / follow the phone, chosen in Settings and kept on the phone.
 const MODE_KEY = 'appearance-mode';
-type ThemeState = { mode: AppearanceMode; scheme: Scheme; setMode: (m: AppearanceMode) => void };
+type ThemeState = { loaded: boolean; mode: AppearanceMode; scheme: Scheme; setMode: (m: AppearanceMode) => void };
 const Ctx = createContext<ThemeState | null>(null);
 
 export function ThemeModeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<AppearanceMode>('system');
+  const [loaded, setLoaded] = useState(false); // the saved choice has been read
   const system = useColorScheme();
 
   const apply = (m: AppearanceMode) => {
@@ -77,7 +86,8 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
           apply(v);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded(true));
   }, []);
 
   const setMode = useCallback((m: AppearanceMode) => {
@@ -87,7 +97,7 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const scheme: Scheme = mode === 'system' ? (system === 'dark' ? 'dark' : 'light') : mode;
-  const value = useMemo(() => ({ mode, scheme, setMode }), [mode, scheme, setMode]);
+  const value = useMemo(() => ({ loaded, mode, scheme, setMode }), [loaded, mode, scheme, setMode]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -103,6 +113,19 @@ export function useScheme(): Scheme {
 
 export function useColors(): Colors {
   return Palette[useScheme()];
+}
+
+// Alternating rows inside a Card: spread stripe(i) into each row's style. It runs to the card's edges.
+export function useStripes(pad: number = Space.lg) {
+  const c = useColors();
+  return (i: number) =>
+    ({
+      backgroundColor: i % 2 ? c.alt : c.surface,
+      marginHorizontal: -pad,
+      paddingHorizontal: pad,
+      borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
+      borderTopColor: c.line,
+    }) as const;
 }
 
 export const Space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const;

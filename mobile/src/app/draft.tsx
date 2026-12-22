@@ -1,23 +1,23 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 import type { DraftPick } from '@/lib/types';
 
 // The draft, looked back on: report cards (points from drafted players), the best values and
 // biggest busts by where each player went at his position vs. where he ranks now, and the board.
 
-function PickRow({ p, first, showTeam = true }: { p: DraftPick; first?: boolean; showTeam?: boolean }) {
+function PickRow({ p, i, showTeam = true }: { p: DraftPick; i: number; showTeam?: boolean }) {
   const { managers } = useLeague();
-  const c = useColors();
-  const moved = p.posDraft && p.posFinish ? `${p.pos}${p.posDraft} → ${p.pos}${p.posFinish}` : p.pos;
+ const stripe = useStripes();
+ const moved = p.posDraft && p.posFinish ? `${p.pos}${p.posDraft} → ${p.pos}${p.posFinish}` : p.pos;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 9, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.line }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 9, ...stripe(i) }}>
       <T kind="small" muted style={{ width: 42 }}>
         {p.round}.{String(p.pick).padStart(2, '0')}
       </T>
@@ -93,7 +93,7 @@ export default function DraftScreen() {
               const expanded = open === t.espnId;
               const mine = t.manager === me.id;
               return (
-                <Card key={t.espnId} onPress={() => setOpen(expanded ? null : t.espnId)} style={{ gap: Space.sm, borderColor: mine ? c.ink : c.line }}>
+                <Card key={t.espnId} onPress={() => setOpen(expanded ? null : t.espnId)} style={{ gap: Space.sm, borderColor: mine ? c.ink : c.edge, borderWidth: mine ? 2 : 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
                     <T kind="num" muted style={{ width: 20 }}>
                       {t.rank}
@@ -130,7 +130,7 @@ export default function DraftScreen() {
                       {d.picks
                         .filter((p) => p.espnId === t.espnId)
                         .map((p, i) => (
-                          <PickRow key={p.overall} p={p} first={i === 0} showTeam={false} />
+                          <PickRow key={p.overall} p={p} i={i} showTeam={false} />
                         ))}
                     </View>
                   ) : (
@@ -145,14 +145,14 @@ export default function DraftScreen() {
 
           <View style={{ gap: Space.md }}>
             <Heading title="Best values" />
-            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
-              {d.values.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} first={i === 0} />)}
+            <Card style={{ gap: 0, paddingVertical: 0 }}>
+              {d.values.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} i={i} />)}
             </Card>
           </View>
           <View style={{ gap: Space.md }}>
             <Heading title="Biggest busts" />
-            <Card style={{ gap: 0, paddingVertical: Space.xs }}>
-              {d.busts.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} first={i === 0} />)}
+            <Card style={{ gap: 0, paddingVertical: 0 }}>
+              {d.busts.map((n) => byOverall.get(n)).filter(Boolean).map((p, i) => <PickRow key={p!.overall} p={p!} i={i} />)}
             </Card>
           </View>
           <HowItWorks>
@@ -164,12 +164,12 @@ export default function DraftScreen() {
         <View style={{ gap: Space.md }}>
           <Kicker label="Round" />
           <Chips round options={Array.from({ length: d.rounds }, (_, i) => ({ key: i + 1, label: String(i + 1) }))} value={round} onChange={setRound} />
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {d.picks
               .filter((p) => p.round === round)
               .map((p, i) => (
                 <Pressable key={p.overall} onPress={() => p.manager && router.push({ pathname: '/manager/[id]', params: { id: p.manager } })}>
-                  <PickRow p={p} first={i === 0} />
+                  <PickRow p={p} i={i} />
                 </Pressable>
               ))}
           </Card>

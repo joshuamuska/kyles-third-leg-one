@@ -1,12 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Avatar, Card, Empty, Kicker, Loading, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName, rec, slotName, slotRank, standingsSort } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 import type { RosterPlayer, Transaction } from '@/lib/types';
 
 const STARTING = new Set(['QB', 'RB', 'WR', 'TE', 'RB/WR/TE', 'FLEX', 'WR/TE', 'OP', 'D/ST', 'K']);
@@ -18,9 +18,10 @@ const INJURY: Record<string, string> = {
   SUSPENSION: 'SUSP',
 };
 
-function PlayerRow({ p, first }: { p: RosterPlayer; first: boolean }) {
+function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
   const c = useColors();
-  const tag = p.injury ? INJURY[p.injury] : undefined;
+  const stripe = useStripes();
+ const tag = p.injury ? INJURY[p.injury] : undefined;
   const slot = STARTING.has(p.slot) ? slotName(p.slot) : p.pos;
   return (
     <View
@@ -29,8 +30,7 @@ function PlayerRow({ p, first }: { p: RosterPlayer; first: boolean }) {
         alignItems: 'center',
         gap: Space.md,
         paddingVertical: 9,
-        borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-        borderTopColor: c.line,
+        ...stripe(i),
       }}>
       <T kind="small" muted style={{ width: 40, fontWeight: '700' }}>
         {slot}
@@ -69,23 +69,24 @@ function Group({ title, players }: { title: string; players: RosterPlayer[] }) {
           Per game
         </T>
       </View>
-      <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+      <Card style={{ gap: 0, paddingVertical: 0 }}>
         {players.map((p, i) => (
-          <PlayerRow key={p.id} p={p} first={i === 0} />
+          <PlayerRow key={p.id} p={p} i={i} />
         ))}
       </Card>
     </View>
   );
 }
 
-function MoveRow({ x, first }: { x: Transaction; first: boolean }) {
+function MoveRow({ x, i }: { x: Transaction; i: number }) {
   const { season, managers } = useLeague();
   const c = useColors();
-  const team = (id: number) => season?.teams.find((t) => t.espnId === id);
+  const stripe = useStripes();
+ const team = (id: number) => season?.teams.find((t) => t.espnId === id);
   const kind = x.types.includes('trade') ? 'Trade' : x.types.includes('waiver') ? 'Waivers' : 'Free agent';
   const teams = [...new Set(x.moves.map((m) => m.team))];
   return (
-    <View style={{ paddingVertical: 10, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.line, gap: 6 }}>
+    <View style={{ paddingVertical: 10, ...stripe(i), gap: 6 }}>
       <T kind="small" muted>
         {new Date(x.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {kind}
       </T>
@@ -196,9 +197,9 @@ export default function Rosters() {
           )}
         </>
       ) : moves.length ? (
-        <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
           {moves.map((x, i) => (
-            <MoveRow key={x.id} x={x} first={i === 0} />
+            <MoveRow key={x.id} x={x} i={i} />
           ))}
         </Card>
       ) : (

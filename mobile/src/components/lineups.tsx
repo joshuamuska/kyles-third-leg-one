@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Avatar, Card, PlayerImage, T } from '@/components/ui';
 import { f2, managerName, slotName, slotRank, statusLabel } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 import type { Matchup, Player, Side } from '@/lib/types';
 
 // Both lineups side by side, slot by slot, and each bench. Used by the matchup page and the
@@ -48,21 +48,22 @@ function PlayerCell({ p, align, best }: { p?: Player; align: 'left' | 'right'; b
 export function Lineups({ m, bare, myId }: { m: Matchup; bare?: boolean; myId?: string | null }) {
   const { managers } = useLeague();
   const c = useColors();
-  const [l, r] = m.away && m.away.manager === myId ? [m.away, m.home] : [m.home, m.away];
+  const stripe = useStripes(Space.md);
+ const [l, r] = m.away && m.away.manager === myId ? [m.away, m.home] : [m.home, m.away];
   const home = byslot(l.starters);
   const away = byslot(r?.starters ?? []);
   const n = Math.max(home.length, away.length);
   const rows = Array.from({ length: n }, (_, i) => [home[i], away[i]] as const);
   const Wrap = bare ? View : Card;
   return (
-    <Wrap style={bare ? undefined : { paddingHorizontal: Space.md, paddingVertical: Space.sm, gap: 0 }}>
+    <Wrap style={bare ? undefined : { paddingHorizontal: Space.md, paddingVertical: 0, gap: 0 }}>
       {!bare ? (
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: Space.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.line }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 9, marginHorizontal: -Space.md, paddingHorizontal: Space.md, backgroundColor: c.head }}>
           {[l, r].map((s, i) =>
             s ? (
               <View key={s.espnId} style={{ flexDirection: i ? 'row-reverse' : 'row', alignItems: 'center', gap: 8 }}>
                 <Avatar id={s.manager} size={26} />
-                <T style={{ fontWeight: '700' }}>{managerName(managers, s.manager, s.name)}</T>
+                <T color={c.onHead} style={{ fontWeight: '700' }}>{managerName(managers, s.manager, s.name)}</T>
               </View>
             ) : null,
           )}
@@ -76,8 +77,7 @@ export function Lineups({ m, bare, myId }: { m: Matchup; bare?: boolean; myId?: 
             alignItems: 'center',
             gap: 6,
             paddingVertical: Space.sm,
-            borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-            borderTopColor: c.line,
+            ...stripe(i),
           }}>
           <PlayerCell p={h} align="left" best={!!h && !!a && h.pts > a.pts} />
           <T kind="small" style={{ width: 36, textAlign: 'center', fontSize: 9.5, fontWeight: '700', backgroundColor: c.row, borderRadius: 5, paddingVertical: 4, overflow: 'hidden' }}>
@@ -92,14 +92,14 @@ export function Lineups({ m, bare, myId }: { m: Matchup; bare?: boolean; myId?: 
 
 export function Bench({ side }: { side: Side }) {
   const { managers } = useLeague();
-  const c = useColors();
-  if (!side.bench?.length) return null;
+ const stripe = useStripes();
+ if (!side.bench?.length) return null;
   return (
     <View style={{ gap: Space.xs }}>
       <T kind="kicker" muted>
         {managerName(managers, side.manager, side.name)}’s bench
       </T>
-      <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+      <Card style={{ gap: 0, paddingVertical: 0 }}>
         {side.bench.map((p, i) => (
           <View
             key={`${p.id}-${i}`}
@@ -108,8 +108,7 @@ export function Bench({ side }: { side: Side }) {
               alignItems: 'center',
               gap: Space.sm,
               paddingVertical: Space.sm,
-              borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-              borderTopColor: c.line,
+              ...stripe(i),
             }}>
             <PlayerImage p={p} size={26} />
             <T kind="small" style={{ flex: 1 }} numberOfLines={1}>

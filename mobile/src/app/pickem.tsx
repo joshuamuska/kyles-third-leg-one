@@ -1,13 +1,13 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Avatar, Button, Card, Empty, Heading, Kicker, Loading, Note, Page, T } from '@/components/ui';
-import { f1, managerName, projTotal, rec } from '@/lib/format';
+import { f1, managerColor, managerName, projTotal, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { pickemLocks, pickemMine, pickemPublic, pickemSet, type Pick } from '@/lib/supabase';
-import { Space, useColors } from '@/lib/theme';
+import { Space, useColors, useStripes } from '@/lib/theme';
 import type { Matchup, Season, Side } from '@/lib/types';
 
 // Pick'em: pick the winner of every league game before the week's first kickoff. Picks are hidden
@@ -18,8 +18,8 @@ const winnerOf = (m: Matchup) => (!m.final || !m.away ? null : m.home.score > m.
 function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[]; locked: Set<number> }) {
   const { managers } = useLeague();
   const me = useMe();
-  const c = useColors();
-  const games = new Map(season.weeks.flatMap((w) => w.matchups.map((m) => [m.key, m] as const)));
+ const stripe = useStripes();
+ const games = new Map(season.weeks.flatMap((w) => w.matchups.map((m) => [m.key, m] as const)));
   const rows = new Map<string, { w: number; l: number; weeks: Set<number> }>();
   for (const p of picks) {
     if (!locked.has(p.week) || p.pick == null) continue;
@@ -40,7 +40,7 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
       </Card>
     );
   return (
-    <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+    <Card style={{ gap: 0, paddingVertical: 0 }}>
       {list.map(([id, r], i) => (
         <View
           key={id}
@@ -49,9 +49,8 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
             alignItems: 'center',
             gap: Space.md,
             paddingVertical: 10,
-            borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
-            borderTopColor: c.line,
-            backgroundColor: id === me.id ? c.row : 'transparent',
+            ...stripe(i),
+            ...(id === me.id ? { backgroundColor: managerColor(managers, me.id) + '1F' } : null),
             marginHorizontal: -Space.lg,
             paddingHorizontal: Space.lg,
           }}>

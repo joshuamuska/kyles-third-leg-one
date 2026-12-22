@@ -38,7 +38,7 @@ export function RoadToTitle({ myId }: { myId: string }) {
   if (start < 0) return null;
   const rw = season.settings?.playoffRoundWeeks || 1;
 
-  const steps: { name: string; when: string; vs: string; on: boolean }[] = [];
+  const steps: { name: string; when: string; vs: string; on: boolean; go: () => void }[] = [];
   for (let r = 0, i = start; r < b.rounds.length; r++, i = Math.floor(i / 2)) {
     const g: BracketGame = b.rounds[r][i];
     if (g.final && g.winner && g.winner.team.manager !== myId) return null; // knocked out
@@ -54,7 +54,14 @@ export function RoadToTitle({ myId }: { myId: string }) {
           ? 'The title'
           : `vs ${foe.from.replace('Winner of ', '')} winner`;
     const w = season.regularSeasonWeeks + r * rw + 1;
-    steps.push({ name: SHORT[b.names[r]] ?? b.names[r], when: r === now ? 'NOW' : won ? 'DONE' : `WEEK ${w}`, vs, on: r === now });
+    // A game that exists opens its matchup; a known next opponent opens a preview; the final (or an
+    // opponent still to be decided) opens the bracket.
+    const go = () => {
+      if (g.key) router.push({ pathname: '/matchup/[key]', params: { key: g.key } });
+      else if (isTeam(foe) && r < b.rounds.length - 1) router.push({ pathname: '/preview', params: { week: String(w), foe: String(foe.team.espnId) } });
+      else router.push('/bracket');
+    };
+    steps.push({ name: SHORT[b.names[r]] ?? b.names[r], when: r === now ? 'NOW' : won ? 'DONE' : `WEEK ${w}`, vs, on: r === now, go });
   }
 
   return (
@@ -69,9 +76,11 @@ export function RoadToTitle({ myId }: { myId: string }) {
         {steps.map((s) => {
           const col = s.on ? '#1A1300' : c.champ;
           return (
-            <View
+            <Pressable
               key={s.name}
-              style={{ flex: 1, padding: 11, borderRadius: Radius.md, borderWidth: 1, borderColor: s.on ? c.gold : c.goldLine, backgroundColor: s.on ? c.gold : 'transparent' }}>
+              accessibilityRole="button"
+              onPress={s.go}
+              style={({ pressed }) => ({ flex: 1, padding: 11, borderRadius: Radius.md, borderWidth: 1, borderColor: s.on ? c.gold : c.goldLine, backgroundColor: s.on ? c.gold : c.goldSoft, opacity: pressed ? 0.6 : 1 })}>
               <T kind="display" color={col} style={{ fontSize: 12.5, letterSpacing: 1 }}>
                 {s.when}
               </T>
@@ -81,7 +90,7 @@ export function RoadToTitle({ myId }: { myId: string }) {
               <T kind="small" color={col} numberOfLines={1} style={{ fontSize: 12.5 }}>
                 {s.vs}
               </T>
-            </View>
+            </Pressable>
           );
         })}
       </View>

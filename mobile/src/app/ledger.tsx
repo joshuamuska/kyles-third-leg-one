@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
 
-import { Card, Divider, Heading, LinkRow, Page } from '@/components/ui';
+import { Card, Heading, LinkRow, Page } from '@/components/ui';
 import { Space } from '@/lib/theme';
 
 // The site's Ledger menu. Each page opens from the website inside the app.
@@ -20,10 +19,7 @@ export default function Ledger() {
       <Heading big title="The Ledger" />
       <Card style={{ paddingVertical: Space.xs, gap: 0 }}>
         {PAGES.map(([label, sub, path], i) => (
-          <View key={path}>
-            {i ? <Divider /> : null}
-            <LinkRow label={label} sub={sub} onPress={() => router.push({ pathname: '/site', params: { path, title: label } })} />
-          </View>
+          <LinkRow key={path} i={i} label={label} sub={sub} onPress={() => router.push({ pathname: '/site', params: { path, title: label } })} />
         ))}
       </Card>
     </Page>

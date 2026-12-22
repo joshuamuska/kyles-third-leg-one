@@ -1,15 +1,14 @@
 import { router } from 'expo-router';
 import { SymbolView, type SFSymbol } from 'expo-symbols';
-import { Fragment } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Card, Divider, Page, T } from '@/components/ui';
+import { Avatar, Card, Page, T } from '@/components/ui';
 import { managerName } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { Radius, Space, useColors, useStripes } from '@/lib/theme';
 
 const LEDGER: [string, string][] = [
   ['Versus', 'ledger/versus'],
@@ -72,6 +71,7 @@ function ReigningChamp() {
 export default function League() {
   const me = useMe();
   const c = useColors();
+  const stripe = useStripes();
   const go = (path: string) => () => router.push(path as never);
   const rows: [string, SFSymbol, string, string?][] = [
     ['League bank', 'creditcard', '/bank'],
@@ -116,7 +116,7 @@ export default function League() {
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {TILES.map(([title, icon, path]) => (
-          <Card key={path} onPress={go(path)} style={{ flexGrow: 1, flexBasis: '45%', minHeight: 112, justifyContent: 'space-between', borderRadius: Radius.lg }}>
+          <Card key={path} onPress={go(path)} style={{ flexGrow: 1, flexBasis: '45%', minHeight: 112, justifyContent: 'space-between', backgroundColor: c.alt, borderRadius: Radius.lg }}>
             <SymbolView name={icon} size={26} tintColor={c.text} fallback={<View style={{ height: 26 }} />} />
             <T style={{ fontWeight: '700', fontSize: 16.5 }}>{title}</T>
           </Card>
@@ -125,12 +125,11 @@ export default function League() {
 
       <Card style={{ gap: 0, paddingVertical: 0 }}>
         {rows.map(([title, icon, path, detail], i) => (
-          <Fragment key={path}>
-            {i ? <Divider /> : null}
             <Pressable
+              key={path}
               accessibilityRole="button"
               onPress={go(path)}
-              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: Space.lg, opacity: pressed ? 0.6 : 1 })}>
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: Space.lg, ...stripe(i), opacity: pressed ? 0.6 : 1 })}>
               <SymbolView name={icon} size={21} tintColor={c.text} fallback={<View style={{ width: 21 }} />} />
               <T style={{ flex: 1, fontWeight: '600', fontSize: 15.5 }}>{title}</T>
               {detail ? (
@@ -140,7 +139,6 @@ export default function League() {
               ) : null}
               <T muted>›</T>
             </Pressable>
-          </Fragment>
         ))}
       </Card>
     </Page>

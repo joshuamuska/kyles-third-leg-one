@@ -1,12 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Linking, Pressable, TextInput, View } from 'react-native';
 
 import { Avatar, Button, Card, Chips, Divider, Empty, Heading, Kicker, Loading, Note, Page, Segments, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { bankAdd, bankList, bankRemove, type BankEntry, type BankKind } from '@/lib/supabase';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { Radius, Space, useColors, useStripes } from '@/lib/theme';
 
 // The league bank: dues, pick'em pots and payouts, tracked only. No money moves through the app;
 // people pay by Venmo or Cash App and anyone with the league passcode records it here. Every entry
@@ -49,7 +49,8 @@ export default function Bank() {
   const { season, managers, rules } = useLeague();
   const me = useMe();
   const c = useColors();
-  const [entries, setEntries] = useState<BankEntry[] | null>(null);
+  const stripe = useStripes();
+ const [entries, setEntries] = useState<BankEntry[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [showForm, setShowForm] = useState(false);
@@ -243,14 +244,14 @@ export default function Bank() {
 
       <View style={{ gap: Space.md }}>
         <Heading title="Everyone" />
-        <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
           {ACTIVE.map((id, i) => {
             const l = lines.get(id)!;
             const st = status(l);
             return (
               <View
                 key={id}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 10, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line }}>
+                style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 10, ...stripe(i) }}>
                 <Avatar id={id} size={30} />
                 <View style={{ flex: 1 }}>
                   <T style={{ fontWeight: '600' }}>{name(id)}</T>
@@ -323,14 +324,14 @@ export default function Bank() {
       <View style={{ gap: Space.md }}>
         <Heading title="History" />
         {entries.length ? (
-          <Card style={{ gap: 0, paddingVertical: Space.xs }}>
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
             {entries
               .filter((e) => showRemoved || !e.removed_at)
               .map((e, i) => (
                 <Pressable
                   key={e.id}
                   onLongPress={() => !e.removed_at && remove(e)}
-                  style={{ paddingVertical: 10, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.line, opacity: e.removed_at ? 0.5 : 1, gap: 2 }}>
+                  style={{ paddingVertical: 10, ...stripe(i), opacity: e.removed_at ? 0.5 : 1, gap: 2 }}>
                   <T style={{ fontSize: 15, textDecorationLine: e.removed_at ? 'line-through' : 'none' }}>
                     <T style={{ fontWeight: '700', fontSize: 15 }}>{name(e.manager)}</T> {KINDS.find((k) => k.key === e.kind)?.verb} {money(e.amount)}
                     {e.note ? ` · ${e.note}` : ''}
