@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T17:07+00:00",
+ "updated": "2026-12-22T17:09+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26794,9 +26794,10 @@
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "The winner of Keith vs. Josh meets the Cody-Kyle winner in the championship, and the loser is eliminated. Keith, the top seed, averages about 16 points a game more than Josh and beat him in Week 8. Josh has scored more in each of his last three games, while Keith had a 94-point week in between.\n\nBryce Young has averaged 26.3 over his last three for Josh, but the Steelers allow the second-fewest points to quarterbacks. Trevor Lawrence is questionable and slumping on Keith's team, though the Cowboys allow the fourth-most to quarterbacks. Deebo Samuel is questionable for Josh and faces the Chiefs, who allow the fewest points to receivers.",
-     "previewStyle": "c746d587e4",
+     "preview": "Keith is the top seed and Josh the fourth; the winner reaches the championship against the Cody-Kyle winner, and the loser is eliminated. Keith has outscored Josh over the season and beat him narrowly in Week 8, but Josh's last three scores have risen each time while Keith's went high, low, high.\n\nTrevor Lawrence is questionable for Keith and has slipped lately, though Dallas allows the fourth-most points to quarterbacks. D'Andre Swift faces Green Bay, which allows the seventh-most to running backs; he scored 17.3 against them in Week 5. Bryce Young, on Josh's team, has averaged 26.3 lately, but Pittsburgh allows the second-fewest points to quarterbacks.",
+     "previewStyle": "bb355cca81",
      "previewNames": {
+      "D'Andre Swift": false,
       "Trevor Lawrence": false,
       "Bryce Young": false
      }
@@ -27185,10 +27186,13 @@
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "The winner of Cody vs. Kyle faces the Keith-Josh winner in the title game, and the loser is out. Cody's team led the league in scoring and has Jahmyr Gibbs, while Kyle has Kenneth Walker III and Christian McCaffrey at running back. Projections are 143.9 to 143.2, and Amon-Ra St. Brown is questionable on Kyle's team.",
-     "previewStyle": "c0a4a7f46b",
+     "preview": "Winner reaches the championship; loser is out. Projections are nearly identical. Cody has the league's top scoring average, but Kyle won their Week 6 meeting, 144.84 to 109.16. Cody leans on Jahmyr Gibbs and is without Puka Nacua (injury reserve); Kyle gets his points from Kenneth Walker III and Christian McCaffrey.\n\nCody's Christian Watson scored 32.3 at Chicago in Week 5 and returns there. Cody's Isaiah Likely faces Detroit, which allows the most points to tight ends. Kyle's Amon-Ra St. Brown is questionable. Walker draws San Francisco, which allows the third-fewest points to running backs.",
+     "previewStyle": "bb355cca81",
      "previewNames": {
       "Jahmyr Gibbs": false,
+      "Christian Watson": false,
+      "Isaiah Likely": false,
+      "Puka Nacua": true,
       "Amon-Ra St. Brown": false,
       "Kenneth Walker III": false,
       "Christian McCaffrey": false
@@ -27560,11 +27564,13 @@
      "type": "WINNERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Placement game between two teams already out of title contention, with projections just 0.6 apart. Brett's kicker Michael Badgley is out and Brett has no other kicker rostered. Tyler's Carnell Tate is questionable and projects zero, but Tyler has topped 140 in all three recent games.",
-     "previewStyle": "c0a4a7f46b",
+     "preview": "This is a placement game between two playoff teams already out of title contention. Brett won their first meeting narrowly, and the projections are nearly even. Tyler has scored 140-plus in each of his last three; Brett fell to 75.96 last time out.\n\nJustin Jefferson is on a hot stretch for Tyler, and Washington allows the eighth-most points to receivers. Carnell Tate is questionable after a big run. For Brett, CeeDee Lamb draws a Jacksonville defense that allows the seventh-most to receivers, but his targets are down about a third lately. Matthew Golden scored 20.3 against Chicago earlier this season.",
+     "previewStyle": "bb355cca81",
      "previewNames": {
-      "Michael Badgley": true,
-      "Carnell Tate": false
+      "CeeDee Lamb": false,
+      "Matthew Golden": false,
+      "Carnell Tate": false,
+      "Justin Jefferson": false
      }
     },
     {
@@ -27954,10 +27960,12 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "This is a consolation game between two teams that missed the playoffs. Noah has outscored Brad over the season and won their Week 7 meeting. Drake London is questionable on Noah's team after a zero in his latest game.",
-     "previewStyle": "c0a4a7f46b",
+     "preview": "Consolation game; neither team made the playoffs. Noah has outscored Brad per game all season and beat him in Week 7. His lineup is deep at running back: Jeanty, Tuten, Coleman and Allen.\n\nNoah's Jordan Love is averaging well above his season mark over his last three, and scored 25.28 against the Bears in Week 5. Tuten faces Dallas, which allows the most points to running backs. Brad's Mike Evans is questionable against a Chiefs defense that allows the fewest points to receivers. DJ Moore has scored 20 and 29 in his last two, but Denver is among the toughest on receivers.",
+     "previewStyle": "bb355cca81",
      "previewNames": {
-      "Drake London": false
+      "Jordan Love": false,
+      "DJ Moore": false,
+      "Mike Evans": false
      }
     },
     {
@@ -28334,12 +28342,11 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Consolation game between two teams already out of the playoffs, and Brandon and Reis have split the season series. Brandon's projected edge comes from a backfield of Tony Pollard, Javonte Williams and Travis Etienne Jr., while Reis has Josh Allen, who is coming off two 30-plus games. Reis's kicker Dominic Zvada is out, and he has no other kicker rostered.",
-     "previewStyle": "c0a4a7f46b",
+     "preview": "Consolation game; neither team made the playoffs. Each won one of the earlier meetings, and they score almost identically per game. Brandon's strength is running back depth: Pollard, Etienne and Williams. Reis has Josh Allen, but Dominic Zvada is out and no other kicker is on his roster.\n\nAllen averages 29.8 over his last three, against 23.4 for the season. Pollard's usage climbed to 30.3 touches a game in that stretch, and the Raiders allow the eighth-most points to running backs. Javonte Williams faces the Jaguars, who allow the fewest to the position. Bijan Robinson is questionable for Reis and scored 7.6 against Tampa Bay in Week 8.",
+     "previewStyle": "bb355cca81",
      "previewNames": {
-      "Travis Etienne Jr.": false,
-      "Tony Pollard": false,
       "Javonte Williams": false,
+      "Bijan Robinson": false,
       "Josh Allen": false,
       "Dominic Zvada": true
      }
