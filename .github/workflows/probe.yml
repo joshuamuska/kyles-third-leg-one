@@ -1,0 +1,22 @@
+name: Probe
+on: { push: { branches: [probe-gamelog] } }
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > p.py <<'P'
+          import json,urllib.request as u
+          def g(i,y):
+              r=u.Request(f"https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{i}/gamelog?season={y}",headers={"User-Agent":"Mozilla/5.0"}); return json.load(u.urlopen(r,timeout=20))
+          for i,y in ((4685720,2025),(4362238,2024)):
+              try: d=g(i,y)
+              except Exception as e: print("ERR",i,y,e); continue
+              print("KEYS",i,y,list(d)); print("names",d.get("names")); print("filters",json.dumps(d.get("filters"))[:900])
+              ev=d.get("events") or {}; print("n",len(ev)); print(json.dumps(next(iter(ev.values()),None))[:1500])
+              for s in d.get("seasonTypes") or []:
+                  print("ST",s.get("displayName"),[(c.get("displayName"),c.get("type"),len(c.get("events") or [])) for c in s.get("categories") or []]); print(json.dumps((s["categories"][0].get("events") or [None])[0]))
+          P
+          python3 p.py
