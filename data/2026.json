@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T22:17+00:00",
+ "updated": "2026-12-22T23:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25453,7 +25453,8 @@
         "nfl": "WSH",
         "slot": "BE",
         "pts": 12.4,
-        "proj": 11.18
+        "proj": 11.18,
+        "status": "questionable"
        },
        {
         "id": 4711533,
@@ -27134,6 +27135,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.37,
+        "status": "questionable",
         "projLive": 10.37
        },
        {
@@ -30371,7 +30373,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "WSH",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 159.9,
      "avg": 12.3,
      "projAvg": 11.25,
@@ -30862,7 +30864,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 29.5,
+   "owned": 29.4,
    "bye": false
   },
   {
@@ -31002,7 +31004,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 29.7,
+   "owned": 29.6,
    "bye": false
   },
   {
@@ -31142,7 +31144,7 @@
    "projAvg": 4.35,
    "gp": 7,
    "projWeek": 8.2,
-   "owned": 9.1,
+   "owned": 9.0,
    "bye": false
   },
   {
@@ -31318,7 +31320,7 @@
    "name": "Antonio Williams",
    "pos": "WR",
    "nfl": "WSH",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 115.6,
    "avg": 9.63,
    "projAvg": 9.48,
@@ -31632,7 +31634,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 50.5,
+   "owned": 50.4,
    "bye": false
   },
   {
@@ -31842,7 +31844,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 45.8,
+   "owned": 45.7,
    "bye": false
   },
   {
@@ -46458,7 +46460,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "WSH",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 159.9,
      "avg": 12.3,
      "projAvg": 11.25,
