@@ -238,12 +238,13 @@ PREVIEW_STYLE = (
     "A player's status is his ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
     "healthy. recent_points are his last games, oldest first; season_average and last_3_average are fantasy points "
     "per game played, and usage is targets plus carries per game (call them chances, never touches). nfl_opponent is this week's NFL opponent (@ means "
-    "away). matchup_rank ranks the 32 NFL defenses by fantasy points allowed to his position: 1 allows the most "
-    "(best matchup), 32 the fewest (toughest). Say it in words, like \"the Steelers allow the third-most points to "
-    "quarterbacks\", and only bring up ranks in the top or bottom 8. earlier_vs_this_opponent is only this "
+    "away). matchup says how many fantasy points that NFL defense allows to his position compared with the "
+    "other 31; copy its wording exactly, and only bring it up when it's in the top or bottom 8. earlier_vs_this_opponent is only this "
     "season's games, and where says if he was home or away. past_seasons_vs_this_opponent is his NFL regular "
-    "season games against the same team over the last three seasons, as real stats, not fantasy points: use it when "
-    "it says something, give the year, and don't call one game a history. Never mention past seasons for a player "
+    "season games against the same team over the last three seasons, as real stats, not fantasy points: when "
+    "one of these players has a standout game or a clear pattern there, include it, and always say it was last season "
+    "or give the year. This season's games need no year. Cover at least one if there is one. Use standard terms "
+    "(catches, yards, touchdowns), and don't call one game a history. Never mention past seasons for a player "
     "without it, or say he hasn't faced a team before. When a player you're "
     "covering has an earlier game against this opponent, include it. One big or bad game isn't a trend. Records and points cover the regular season; "
     "last_three_scores are the team's own scores, oldest first, and may include playoff games; only mention them if "
@@ -255,13 +256,13 @@ PREVIEW_CHECK = (
     "rank, week, \"last game\", \"week before\", streak, trend, home or away, injury tag, and which manager's team "
     "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
     "data, fix it or cut it, and change nothing else. In the data, "
-    "matchup_rank 1 means that NFL defense allows the most points to the position and 32 the fewest; @ means the "
+    "matchup compares that NFL defense with the other 31 and its wording must be copied exactly; @ means the "
     "player's NFL team is away; usage is targets plus carries per game; "
-    "past_seasons_vs_this_opponent is real NFL stats from the last three seasons. "
+    "past_seasons_vs_this_opponent is real NFL stats from the last three seasons, and any mention of one must say the year or last season. "
     "Reply with only the final preview text: no notes, no list of changes."
 )
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "4").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "5").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -364,6 +365,37 @@ def past_meetings(m, wk, stats, season):
     return out
 
 
+NTH = ("", "second-", "third-", "fourth-", "fifth-", "sixth-", "seventh-", "eighth-")
+POS_WORDS = {"QB": "quarterbacks", "RB": "running backs", "WR": "receivers", "TE": "tight ends", "K": "kickers",
+             "D/ST": "defenses"}
+
+
+def matchup_words(rank, of, pos):
+    """Written out here because Claude sometimes read rank 31 of 32 as second-most, not second-fewest."""
+    if rank <= 8:
+        return f"allows the {NTH[rank - 1]}most points to {POS_WORDS[pos]} (good matchup)"
+    if rank > of - 8:
+        return f"allows the {NTH[of - rank]}fewest points to {POS_WORDS[pos]} (tough matchup)"
+    return "about average, not worth a mention"
+
+
+def preview_errors(text, facts):
+    """Things in a preview that can be checked exactly: defense ranks, and past seasons without a year."""
+    players = [p for t in facts["teams"] for p in t["players"]]
+    said = {"".join(x).lower() for x in re.findall(r"allow\w* the (\w+-)?(most|fewest)", text)}
+    true = {"".join(x) for p in players for x in re.findall(r"the (\w+-)?(most|fewest)", p.get("matchup") or "")}
+    out = [f"no defense in the data allows the {x}" for x in sorted(said - true)]
+    for p in players:
+        for g in p.get("past_seasons_vs_this_opponent") or []:
+            for k in ("rushingYards", "receivingYards", "passingYards"):
+                if g.get(k, 0) >= 20 and re.search(rf"\b{g[k]}\b[^.]*yards|\b{g[k]} (yards|on)", text):
+                    near = next(x for x in re.split(r"(?<=[a-z\d]\.)\s+", text) if re.search(rf"\b{g[k]}\b", x))
+                    if str(g["season"]) not in near and not (
+                            g["season"] == facts["season"] - 1 and re.search("last (season|year)", near)):
+                        out.append(f"the {g[k]}-yard game was in {g['season']}, and the preview has to say so")
+    return out
+
+
 def player_outlook(p, wk, stats, ranks):
     """This week's NFL opponent, how that defense does against his position, and how he's trending."""
     weeks = (stats.get(str(p["id"])) or {}).get("weeks") or {}
@@ -373,7 +405,7 @@ def player_outlook(p, wk, stats, ranks):
     if opp:
         out["nfl_opponent"] = opp
         if (ranks.get(p["pos"]) or {}).get(team):
-            out["matchup_rank"] = ranks[p["pos"]][team]
+            out["matchup"] = matchup_words(ranks[p["pos"]][team], len(ranks[p["pos"]]), p["pos"])
         before = [{"week": k, "where": "away" if g["opp"].startswith("@") else "home", "points": g.get("pts")} for k, g in played if (g.get("opp") or "").lstrip("@") == team]
         if before:
             out["earlier_vs_this_opponent"] = before
@@ -391,7 +423,7 @@ def player_outlook(p, wk, stats, ranks):
     return out
 
 
-def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks, past):
+def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks, past, season_year):
     done = [w for w in weeks if w["final"]]
     season = {t["espnId"]: t for t in teams}
     by_pf = sorted(teams, key=lambda t: -t["pf"])
@@ -423,7 +455,7 @@ def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks,
     ids = {m["home"]["espnId"], m["away"]["espnId"]}
     met = [{"week": w["week"], who(g["home"]): g["home"]["score"], who(g["away"]): g["away"]["score"]}
            for w in done for g in w["matchups"] if {g["home"]["espnId"], g["away"]["espnId"]} == ids]
-    out = {"week": wk, **stakes, "meetings_this_season": met or "none", "teams": [team(m["home"]), team(m["away"])]}
+    out = {"season": season_year, "week": wk, **stakes, "meetings_this_season": met or "none", "teams": [team(m["home"]), team(m["away"])]}
     if wk <= reg:
         out["regular_season_weeks_left_including_this_one"] = reg - wk + 1
         out["playoff_spots"] = playoff_teams
@@ -451,11 +483,21 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
                     print(f"::warning::Couldn't read the NFL matchup ranks ({e}); previews go without them.")
             facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
                                   reg, playoff_teams, stats, ranks,
-                                  past_meetings(m, week["week"], stats, season))
+                                  past_meetings(m, week["week"], stats, season), season)
             text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
             if text:  # a second look catches the odd wrong week or mixed-up stat; unchecked drafts aren't used
-                text = ask_claude(f"{PREVIEW_CHECK}\n\nPreview:\n{text}\n\nData:\n{json.dumps(facts)}",
-                                  f"preview check for {m['key']}", max_tokens=12000)
+                draft, wrong = text, preview_errors(text, facts)
+                for _ in range(2):
+                    note = f"\n\nKnown mistakes to fix: {'; '.join(wrong)}." if wrong else ""
+                    text = ask_claude(f"{PREVIEW_CHECK}{note}\n\nPreview:\n{draft}\n\nData:\n{json.dumps(facts)}",
+                                      f"preview check for {m['key']}", max_tokens=12000)
+                    wrong = preview_errors(text, facts) if text else []
+                    if not wrong:
+                        break
+                    draft = text
+                if wrong:
+                    print(f"::warning::Preview for {m['key']} still had mistakes ({'; '.join(wrong)}); not used.")
+                    text = None
             if text:
                 m["preview"], m["previewStyle"], m["previewNames"] = text, PREVIEW_STYLE_ID, preview_names(text, m)
                 continue
