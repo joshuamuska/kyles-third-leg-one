@@ -113,6 +113,17 @@ export function posRank(season: Season, id: number): number | null {
   return ranks.get(id) ?? null;
 }
 
+// The website's pages only know a player's name, plus his id when he has a headshot.
+export function findPlayer(season: Season, name: string, id?: number | null): number | null {
+  const all = [
+    ...playerLogs(season).values(),
+    ...(season.rosters?.flatMap((r) => r.players) ?? []),
+    ...(season.draft?.picks.map((p) => ({ id: p.playerId, name: p.player })) ?? []),
+    ...(season.transactions?.flatMap((t) => t.moves.map((m) => ({ id: m.player, name: m.name }))) ?? []),
+  ];
+  return (all.find((p) => p.id === id) ?? all.find((p) => p.name === name))?.id ?? null;
+}
+
 export type Profile = PlayerInfo & {
   owner: number | null; // ESPN team id
   freeAgent: boolean; // on the free agent list, or dropped and on nobody's team

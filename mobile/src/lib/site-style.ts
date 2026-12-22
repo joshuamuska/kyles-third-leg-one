@@ -45,7 +45,32 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
     .vb .tr.tr i, .vs-key.vs-key span::before { background: var(--a, ${c.text}); }
     .vb .sd.b .tr.tr i, .vs-key.vs-key span + span::before { background: var(--b, ${c.muted}); }
 
+    .duo { display: grid; gap: 0; }
+    .duo-h, .duo-r, .duo-t { display: grid; grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); align-items: center; gap: 6px; }
+    .duo-h { padding: 0 0 8px; font: 700 1.02rem/1.25 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.025em; }
+    .duo-h > :last-child, .duo-t > :last-child { text-align: right; }
+    .duo-bar { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--a, ${c.muted}) calc(50% - 1px), transparent 0 calc(50% + 1px), var(--b, ${c.line}) 0); }
+    .duo-r { padding: 8px 0; border-top: 1px solid ${c.line}; }
+    .duo-bar + .duo-r { border-top: 0; }
+    .duo-p { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .duo-p:active { opacity: .55; }
+    .duo-p.r { flex-direction: row-reverse; text-align: right; }
+    .duo-p .pimg.pimg { flex: none; width: 30px; height: 30px; }
+    .duo-p > div { min-width: 0; flex: 1; }
+    .duo-p b, .duo-p i { display: block; font-style: normal; }
+    .duo-p b { font-size: .82rem; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+    .duo-p i { font-size: .95rem; line-height: 1.3; font-weight: 500; color: ${c.muted}; font-variant-numeric: tabular-nums; }
+    .duo-p.w i { font-weight: 700; color: ${c.text}; }
+    .duo-s { justify-self: stretch; text-align: center; font-size: .66rem; font-weight: 700; line-height: 1; padding: 6px 0; border-radius: 6px; background: ${c.row}; color: ${c.text}; }
+    .duo-t { padding: 10px 0; border-top: 1px solid ${c.line}; font: 700 1.2rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.025em; color: ${c.muted}; }
+    .duo-t .w { color: ${c.text}; }
+    .duo-t span { font: 700 .66rem/1 Inter, system-ui, sans-serif; letter-spacing: 0; text-align: center; color: ${c.muted}; }
+    .duo-k { padding: 14px 0 6px; border-top: 1px solid ${c.line}; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: ${c.muted}; }
+    .duo-k + .duo-r { border-top: 0; }
+
     .board.board .bh * { color: inherit; }
+    .board.board .bh { padding: 12px 10px 13px; }
+    .board.board .bc { padding: 9px 9px 10px; }
     .chips.chips a[aria-current="page"] { background: ${c.text}; border-color: ${c.text}; color: ${c.bg}; }
     .rcard, .rv, .pair, .lg, .meet, .vs-bars, .adv-card, .strip, .vs-strip div, .cs, .rv-stats { border-color: ${edge}; }
     .rc-list.rc-list { padding: 0; }
@@ -111,6 +136,7 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           if (head) { head.style.setProperty('--c', m[0]); head.style.color = m[1]; }
           if (page) page.style.setProperty('--mc', m[0]);
         });
+        document.querySelectorAll('.lineups:not([data-duo])').forEach(faceOff);
         document.querySelectorAll('.rc-top, .dg-top, .rv-top, .vs-head').forEach(function (el) {
           var a = el.querySelectorAll('.ava'), x = colorOf(a[0]), y = colorOf(a[1]);
           var on = el.className.indexOf('vs-head') >= 0 ? root : el; // Versus: the charts below use them too
@@ -118,6 +144,74 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           if (y) on.style.setProperty('--b', y[0]); else on.style.removeProperty('--b');
         });
       }
+
+      // A game's lineups: the site lists one team under the other. Here they face each other, slot by slot.
+      function el(cls, kids) {
+        var d = document.createElement('div');
+        d.className = cls;
+        (kids || []).forEach(function (k) { d.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
+        return d;
+      }
+      function short(n) {
+        if (n.slice(-5) === ' D/ST') return n.slice(0, -5); // the middle column says DEF
+        var w = n.split(' ');
+        return w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : n;
+      }
+      function read(team) {
+        var t = { name: team.querySelector('h4').textContent, on: [], bench: [], total: 0 };
+        team.querySelectorAll('tr').forEach(function (tr) {
+          var td = tr.children, pts = parseFloat(td[2].textContent);
+          if (tr.className === 'tot') { t.total = pts; return; }
+          var nm = td[1].querySelector('.nm');
+          (tr.className === 'bn' ? t.bench : t.on).push({ slot: td[0].textContent.replace('D/ST', 'DEF'), name: nm.getAttribute('title') || nm.textContent, img: td[1].querySelector('.pimg'), pts: pts });
+        });
+        return t;
+      }
+      function cell(p, right, won) {
+        if (!p) return el('');
+        var b = document.createElement('b'), i = document.createElement('i');
+        b.textContent = short(p.name);
+        i.textContent = p.pts.toFixed(1);
+        var d = el('duo-p' + (right ? ' r' : '') + (won ? ' w' : ''), [p.img, el('', [b, i])]);
+        d.setAttribute('role', 'button');
+        d.setAttribute('aria-label', p.name + ', ' + p.pts.toFixed(1) + ' points');
+        d.setAttribute('data-player', p.name);
+        return d;
+      }
+      function rows(x, y, compare) {
+        var out = [];
+        for (var i = 0; i < Math.max(x.length, y.length); i++) {
+          var p = x[i], q = y[i];
+          out.push(el('duo-r', [
+            cell(p, false, !compare || (p && (!q || p.pts > q.pts))),
+            el('duo-s', [compare ? (p || q).slot : 'BN']),
+            cell(q, true, !compare || (q && (!p || q.pts > p.pts))),
+          ]));
+        }
+        return out;
+      }
+      function faceOff(box) {
+        box.setAttribute('data-duo', '');
+        if (box.children.length !== 2) return;
+        var x = read(box.children[0]), y = read(box.children[1]);
+        var mid = document.createElement('span');
+        mid.textContent = 'TOTAL';
+        var d = el('duo', [el('duo-h', [el('', [x.name]), el(''), el('', [y.name])]), el('duo-bar')]
+          .concat(rows(x.on, y.on, true))
+          .concat([el('duo-t', [el(x.total >= y.total ? 'w' : '', [x.total.toFixed(1)]), mid, el(y.total >= x.total ? 'w' : '', [y.total.toFixed(1)])])])
+          .concat(x.bench.length || y.bench.length ? [el('duo-k', ['Bench'])] : [])
+          .concat(rows(x.bench, y.bench, false)));
+        box.replaceChildren(d);
+        box.style.gridTemplateColumns = 'minmax(0, 1fr)';
+      }
+      // Tapping a player anywhere on the page opens his page in the app.
+      document.addEventListener('click', function (e) {
+        var p = e.target.closest('[data-player], .plyr, .board .bc, .dp');
+        if (!p || e.target.closest('a, summary, button') || !window.ReactNativeWebView) return;
+        var nm = p.querySelector('.nm, .pn, .dp-p b'), img = p.querySelector('img');
+        var id = img && /full.([0-9]+)[.]png/.exec(img.src);
+        window.ReactNativeWebView.postMessage(JSON.stringify({ player: p.getAttribute('data-player') || (nm && (nm.getAttribute('title') || nm.textContent)) || '', id: id ? Number(id[1]) : null }));
+      });
 
       function start() {
         document.head.appendChild(s); // after the site's own styles, so these win

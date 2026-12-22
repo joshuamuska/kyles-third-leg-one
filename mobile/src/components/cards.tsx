@@ -162,8 +162,8 @@ export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void
   const c = useColors();
   const dark = useScheme() === 'dark';
   const W = 122;
-  const [top, cloth] = dark ? ['#F0B93A', '#D99A17'] : ['#F9D65C', '#EDB521'];
-  const rod = dark ? '#C9CDD3' : '#111111';
+  const [top, cloth] = dark ? ['#F2C84B', '#DFA526'] : ['#F9D65C', '#EDB521'];
+  const rod = dark ? '#8A5F12' : '#111111';
   const cut = (side: 'left' | 'right') => (
     <View
       style={{

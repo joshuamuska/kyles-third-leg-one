@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { ActivityIndicator, Linking, Platform, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { openPlayer } from '@/components/player-link';
 import { T } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
 import { initials, managerColor } from '@/lib/format';
 import { useLeague } from '@/lib/league';
+import { findPlayer } from '@/lib/players';
 import { siteSetup } from '@/lib/site-style';
 import { textOn, useColors, useScheme } from '@/lib/theme';
 
@@ -15,7 +17,7 @@ import { textOn, useColors, useScheme } from '@/lib/theme';
 export function SiteWeb({ path }: { path: string }) {
   const c = useColors();
   const scheme = useScheme();
-  const { managers } = useLeague();
+  const { managers, season } = useLeague();
   const [loading, setLoading] = useState(true);
   // A fresh query string each time the page opens, so the phone never shows a saved older copy of the site.
   const [stamp] = useState(() => Date.now());
@@ -44,6 +46,13 @@ export function SiteWeb({ path }: { path: string }) {
         style={{ flex: 1, backgroundColor: c.bg, opacity: loading ? 0 : 1 }}
         injectedJavaScriptBeforeContentLoaded={setup}
         onLoadEnd={() => setLoading(false)}
+        onMessage={(e) => {
+          if (!season || !e.nativeEvent.url.startsWith(SITE_URL)) return;
+          try {
+            const m = JSON.parse(e.nativeEvent.data) as { player?: string; id?: number | null };
+            openPlayer(findPlayer(season, m.player ?? '', m.id));
+          } catch {}
+        }}
         pullToRefreshEnabled
         allowsBackForwardNavigationGestures
         onShouldStartLoadWithRequest={(req) => {
