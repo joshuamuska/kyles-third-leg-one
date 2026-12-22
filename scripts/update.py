@@ -237,11 +237,11 @@ PREVIEW_STYLE = (
     "Lineups can still change, so talk about players as being on a manager's team, not as locked-in starters. "
     "A player's status is his ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
     "healthy. recent_points are his last games, oldest first; season_average and last_3_average are fantasy points "
-    "per game played, and usage is targets and carries per game. nfl_opponent is this week's NFL opponent (@ means "
+    "per game played, and usage is targets plus carries per game (call them chances, never touches). nfl_opponent is this week's NFL opponent (@ means "
     "away). matchup_rank ranks the 32 NFL defenses by fantasy points allowed to his position: 1 allows the most "
     "(best matchup), 32 the fewest (toughest). Say it in words, like \"the Steelers allow the third-most points to "
     "quarterbacks\", and only bring up ranks in the top or bottom 8. earlier_vs_this_opponent is only this "
-    "season's games; never imply anything about past seasons. When a player you're "
+    "season's games, and where says if he was home or away; never imply anything about past seasons. When a player you're "
     "covering has an earlier game against this opponent, include it. One big or bad game isn't a trend. Records and points cover the regular season; "
     "last_three_scores are the team's own scores, oldest first, and may include playoff games; only mention them if "
     "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
@@ -295,7 +295,7 @@ def player_outlook(p, wk, stats, ranks):
         out["nfl_opponent"] = opp
         if (ranks.get(p["pos"]) or {}).get(team):
             out["matchup_rank"] = ranks[p["pos"]][team]
-        before = [{"week": k, "points": g.get("pts")} for k, g in played if (g.get("opp") or "").lstrip("@") == team]
+        before = [{"week": k, "where": "away" if g["opp"].startswith("@") else "home", "points": g.get("pts")} for k, g in played if (g.get("opp") or "").lstrip("@") == team]
         if before:
             out["earlier_vs_this_opponent"] = before
     if len(played) >= 4:
