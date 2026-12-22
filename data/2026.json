@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T12:17+00:00",
+ "updated": "2026-12-22T13:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25285,7 +25285,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4432708,
@@ -25313,7 +25313,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "doubtful"
        },
        {
         "id": 3042519,
@@ -25461,7 +25461,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4710855,
@@ -25480,7 +25480,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4601080,
@@ -25993,7 +25993,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4038441,
@@ -26132,7 +26132,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 4569603,
@@ -26161,7 +26161,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out"
+        "status": "questionable"
        },
        {
         "id": 3068267,
@@ -26465,7 +26465,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 19.42,
-        "status": "out",
+        "status": "questionable",
         "projLive": 19.42
        },
        {
@@ -26559,7 +26559,7 @@
         "slot": "IR",
         "pts": 0,
         "proj": 0,
-        "status": "out",
+        "status": "questionable",
         "projLive": 0
        },
        {
@@ -26592,29 +26592,9 @@
         "pts": 0,
         "proj": 11.88,
         "projLive": 11.88
-       },
-       {
-        "id": 4568024,
-        "name": "Josh Williams",
-        "pos": "RB",
-        "nfl": "TB",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 8.2,
-        "projLive": 8.2
-       },
-       {
-        "id": 4241985,
-        "name": "J.K. Dobbins",
-        "pos": "RB",
-        "nfl": "JAX",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 6.7,
-        "projLive": 6.7
        }
       ],
-      "projLive": 124.18
+      "projLive": 143.6
      },
      "away": {
       "espnId": 2,
@@ -27149,7 +27129,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 13.28,
-        "status": "out",
+        "status": "questionable",
         "projLive": 13.28
        },
        {
@@ -27170,7 +27150,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 2.52,
-        "status": "out",
+        "status": "questionable",
         "projLive": 2.52
        },
        {
@@ -27322,7 +27302,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 12.22,
-        "status": "out",
+        "status": "questionable",
         "projLive": 12.22
        },
        {
@@ -27353,7 +27333,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "out",
+        "status": "doubtful",
         "projLive": 0
        },
        {
@@ -27738,7 +27718,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 1.94,
-        "status": "out",
+        "status": "questionable",
         "projLive": 1.94
        },
        {
@@ -28268,7 +28248,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.54,
-        "status": "out",
+        "status": "questionable",
         "projLive": 7.54
        },
        {
@@ -28300,7 +28280,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 6.1,
-        "status": "out",
+        "status": "questionable",
         "projLive": 6.1
        },
        {
@@ -28464,7 +28444,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "avg": 11.56,
      "projAvg": 20.13,
@@ -28516,7 +28496,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 94.7,
      "avg": 8.61,
      "projAvg": 9.56,
@@ -29620,7 +29600,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "JAX",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 220.88,
      "avg": 16.99,
      "projAvg": 12.76,
@@ -29724,7 +29704,7 @@
      "pos": "RB",
      "slot": "IR",
      "nfl": "TB",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 238.4,
      "avg": 18.34,
      "projAvg": 18.68,
@@ -29782,32 +29762,6 @@
      "projAvg": 8.04,
      "gp": 12,
      "projWeek": 17.95
-    },
-    {
-     "id": 4568024,
-     "name": "Josh Williams",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "TB",
-     "injury": null,
-     "pts": 15.9,
-     "avg": 2.27,
-     "projAvg": 4.35,
-     "gp": 7,
-     "projWeek": 8.2
-    },
-    {
-     "id": 4241985,
-     "name": "J.K. Dobbins",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "JAX",
-     "injury": null,
-     "pts": 79.8,
-     "avg": 6.65,
-     "projAvg": 5.92,
-     "gp": 12,
-     "projWeek": 6.7
     }
    ]
   },
@@ -30241,7 +30195,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 2.88,
@@ -30376,7 +30330,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.7,
      "avg": 10.64,
      "projAvg": 19.02,
@@ -30428,7 +30382,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 50.3,
      "avg": 3.87,
      "projAvg": 3.68,
@@ -30550,7 +30504,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 11.67,
@@ -30615,7 +30569,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 9.63,
@@ -30784,7 +30738,7 @@
    "projAvg": 6.75,
    "gp": 11,
    "projWeek": 12.84,
-   "owned": 40.6,
+   "owned": 40.5,
    "bye": false
   },
   {
@@ -30925,6 +30879,20 @@
    "gp": 13,
    "projWeek": 12.11,
    "owned": 8.8,
+   "bye": false
+  },
+  {
+   "id": 4241985,
+   "name": "J.K. Dobbins",
+   "pos": "RB",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 79.8,
+   "avg": 6.65,
+   "projAvg": 5.92,
+   "gp": 12,
+   "projWeek": 6.7,
+   "owned": 44.0,
    "bye": false
   },
   {
@@ -31110,31 +31078,17 @@
    "bye": false
   },
   {
-   "id": 4431431,
-   "name": "Corey Kiner",
+   "id": 4568024,
+   "name": "Josh Williams",
    "pos": "RB",
-   "nfl": "NE",
+   "nfl": "TB",
    "injury": null,
-   "pts": 42.2,
-   "avg": 3.01,
-   "projAvg": 3.03,
-   "gp": 14,
-   "projWeek": 2.94,
-   "owned": 7.9,
-   "bye": false
-  },
-  {
-   "id": 2576336,
-   "name": "Ameer Abdullah",
-   "pos": "RB",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 28.4,
-   "avg": 2.03,
-   "projAvg": 0.04,
-   "gp": 14,
-   "projWeek": 0.04,
-   "owned": 6.6,
+   "pts": 15.9,
+   "avg": 2.27,
+   "projAvg": 4.35,
+   "gp": 7,
+   "projWeek": 8.2,
+   "owned": 9.2,
    "bye": false
   },
   {
@@ -31190,7 +31144,7 @@
    "projAvg": 7.99,
    "gp": 14,
    "projWeek": 7.61,
-   "owned": 33.1,
+   "owned": 33.0,
    "bye": false
   },
   {
@@ -31358,7 +31312,7 @@
    "projAvg": 7.4,
    "gp": 12,
    "projWeek": 6.77,
-   "owned": 58.6,
+   "owned": 58.5,
    "bye": false
   },
   {
@@ -31450,7 +31404,7 @@
    "name": "Jake Ferguson",
    "pos": "TE",
    "nfl": "DAL",
-   "injury": "OUT",
+   "injury": "QUESTIONABLE",
    "pts": 54.6,
    "avg": 6.07,
    "projAvg": 7.04,
@@ -31624,7 +31578,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 51.0,
+   "owned": 50.9,
    "bye": false
   },
   {
@@ -31814,7 +31768,7 @@
    "name": "Chris Boswell",
    "pos": "K",
    "nfl": "PIT",
-   "injury": "OUT",
+   "injury": "QUESTIONABLE",
    "pts": 123.0,
    "avg": 9.46,
    "projAvg": 9.61,
@@ -31834,7 +31788,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 47.5,
+   "owned": 47.3,
    "bye": false
   },
   {
@@ -31870,14 +31824,14 @@
    "name": "Harrison Butker",
    "pos": "K",
    "nfl": "KC",
-   "injury": "OUT",
+   "injury": null,
    "pts": 79.0,
    "avg": 7.18,
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
    "owned": 29.6,
-   "bye": false
+   "bye": true
   },
   {
    "id": 4360234,
@@ -31979,6 +31933,42 @@
   }
  ],
  "transactions": [
+  {
+   "id": "dabc4db3-c190-49c5-819b-9b7623de445e",
+   "date": 1797944839412,
+   "types": [
+    "drop"
+   ],
+   "moves": [
+    {
+     "player": 4241985,
+     "action": "drop",
+     "team": 6,
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "nfl": "JAX",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "6c73ee29-14a9-409c-b107-fafabaf79dc3",
+   "date": 1797944530107,
+   "types": [
+    "drop"
+   ],
+   "moves": [
+    {
+     "player": 4568024,
+     "action": "drop",
+     "team": 6,
+     "name": "Josh Williams",
+     "pos": "RB",
+     "nfl": "TB",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "bf29af69-99d0-4b3a-a1c0-533c5cc656df",
    "date": 1797781472759,
@@ -44234,7 +44224,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.2,
      "avg": 11.56,
      "projAvg": 20.13,
@@ -44298,7 +44288,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "OUT",
+     "injury": "DOUBTFUL",
      "pts": 94.7,
      "avg": 8.61,
      "projAvg": 9.56,
@@ -45595,7 +45585,7 @@
      "pos": "QB",
      "slot": "QB",
      "nfl": "JAX",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 220.88,
      "avg": 16.99,
      "projAvg": 12.76,
@@ -45715,7 +45705,7 @@
      "pos": "RB",
      "slot": "IR",
      "nfl": "TB",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 238.4,
      "avg": 18.34,
      "projAvg": 18.68,
@@ -45778,34 +45768,6 @@
      "gp": 12,
      "projWeek": 17.95,
      "how": "waiver"
-    },
-    {
-     "id": 4568024,
-     "name": "Josh Williams",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "TB",
-     "injury": null,
-     "pts": 15.9,
-     "avg": 2.27,
-     "projAvg": 4.35,
-     "gp": 7,
-     "projWeek": 8.2,
-     "how": "fa"
-    },
-    {
-     "id": 4241985,
-     "name": "J.K. Dobbins",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "JAX",
-     "injury": null,
-     "pts": 79.8,
-     "avg": 6.65,
-     "projAvg": 5.92,
-     "gp": 12,
-     "projWeek": 6.7,
-     "how": "fa"
     }
    ]
   },
@@ -46299,7 +46261,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 2.88,
@@ -46458,7 +46420,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 127.7,
      "avg": 10.64,
      "projAvg": 19.02,
@@ -46514,7 +46476,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 50.3,
      "avg": 3.87,
      "projAvg": 3.68,
@@ -46653,7 +46615,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 11.67,
@@ -46725,7 +46687,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "OUT",
+     "injury": "QUESTIONABLE",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 9.63,
