@@ -144,12 +144,13 @@ export type FreeAgent = Omit<RosterPlayer, 'slot'> & { owned?: number | null; by
 export type Move = {
   player: number;
   action: 'add' | 'drop' | 'trade' | string;
-  team: number;
+  team?: number; // adds and drops
   name: string;
   pos: string;
   nfl: string;
   since?: number; // for drops: points the player has scored since
-  from?: number;
+  from?: number; // trades
+  to?: number; // trades
 };
 export type Transaction = { id: string; date: number; types: string[]; moves: Move[] };
 

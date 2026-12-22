@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { PlayerName, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -17,7 +17,7 @@ function PickRow({ p, i, showTeam = true }: { p: DraftPick; i: number; showTeam?
  const stripe = useStripes();
  const moved = p.posDraft && p.posFinish ? `${p.pos}${p.posDraft} → ${p.pos}${p.posFinish}` : p.pos;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 9, ...stripe(i) }}>
+    <PlayerPress id={p.playerId} name={p.player} style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 9, ...stripe(i) }}>
       <T kind="small" muted style={{ width: 42 }}>
         {p.round}.{String(p.pick).padStart(2, '0')}
       </T>
@@ -36,7 +36,7 @@ function PickRow({ p, i, showTeam = true }: { p: DraftPick; i: number; showTeam?
       <T kind="num" style={{ fontSize: 15 }}>
         {f1(p.pts)}
       </T>
-    </View>
+    </PlayerPress>
   );
 }
 
@@ -112,7 +112,8 @@ export default function DraftScreen() {
                   {blurb ? <T style={{ fontSize: 15, lineHeight: 21 }}>{blurb}</T> : null}
                   {best ? (
                     <T kind="small" muted>
-                      Best pick: {best.player} ({best.round}.{String(best.pick).padStart(2, '0')}) · Worst: {worst?.player ?? '–'}
+                      Best pick: <PlayerName small id={best.playerId}>{best.player}</PlayerName> ({best.round}.{String(best.pick).padStart(2, '0')}) · Worst:{' '}
+                      {worst ? <PlayerName small id={worst.playerId}>{worst.player}</PlayerName> : '–'}
                     </T>
                   ) : null}
                   {t.keepers?.length ? (
@@ -121,8 +122,13 @@ export default function DraftScreen() {
                       {t.keepers
                         .map((n) => byOverall.get(n))
                         .filter(Boolean)
-                        .map((k) => `${k!.player} (${k!.pos}${k!.posFinish ?? ''})`)
-                        .join(', ')}
+                        .map((k, j) => (
+                          <T kind="small" muted key={k!.overall}>
+                            {j ? ', ' : ''}
+                            <PlayerName small id={k!.playerId}>{k!.player}</PlayerName> ({k!.pos}
+                            {k!.posFinish ?? ''})
+                          </T>
+                        ))}
                     </T>
                   ) : null}
                   {expanded ? (
@@ -168,9 +174,7 @@ export default function DraftScreen() {
             {d.picks
               .filter((p) => p.round === round)
               .map((p, i) => (
-                <Pressable key={p.overall} onPress={() => p.manager && router.push({ pathname: '/manager/[id]', params: { id: p.manager } })}>
-                  <PickRow p={p} i={i} />
-                </Pressable>
+                <PickRow key={p.overall} p={p} i={i} />
               ))}
           </Card>
           <T kind="small" muted>

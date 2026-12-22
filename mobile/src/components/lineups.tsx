@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { PlayerPress } from '@/components/player-link';
 import { Avatar, Card, PlayerImage, T } from '@/components/ui';
 import { f2, managerName, slotName, slotRank, statusLabel } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -22,7 +23,7 @@ function PlayerCell({ p, align, best }: { p?: Player; align: 'left' | 'right'; b
   const right = align === 'right';
   const tag = statusLabel(p.status);
   return (
-    <View style={{ flex: 1, flexDirection: right ? 'row-reverse' : 'row', alignItems: 'center', gap: 6 }}>
+    <PlayerPress id={p.id} name={p.name} style={{ flex: 1, flexDirection: right ? 'row-reverse' : 'row', alignItems: 'center', gap: 6 }}>
       <PlayerImage p={p} size={24} />
       <View style={{ flex: 1, alignItems: right ? 'flex-end' : 'flex-start' }}>
         <T kind="small" numberOfLines={1} style={{ fontWeight: '600', fontSize: 12 }}>
@@ -41,7 +42,7 @@ function PlayerCell({ p, align, best }: { p?: Player; align: 'left' | 'right'; b
           {f2(p.proj)}
         </T>
       </View>
-    </View>
+    </PlayerPress>
   );
 }
 
@@ -101,8 +102,10 @@ export function Bench({ side }: { side: Side }) {
       </T>
       <Card style={{ gap: 0, paddingVertical: 0 }}>
         {side.bench.map((p, i) => (
-          <View
+          <PlayerPress
             key={`${p.id}-${i}`}
+            id={p.id}
+            name={p.name}
             style={{
               flexDirection: 'row',
               alignItems: 'center',
@@ -122,7 +125,7 @@ export function Bench({ side }: { side: Side }) {
             <T kind="num" style={{ fontSize: 15 }}>
               {f2(p.pts)}
             </T>
-          </View>
+          </PlayerPress>
         ))}
       </Card>
     </View>

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { PlayerName, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Empty, Kicker, Loading, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName, rec, slotName, slotRank, standingsSort } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -24,7 +25,9 @@ function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
  const tag = p.injury ? INJURY[p.injury] : undefined;
   const slot = STARTING.has(p.slot) ? slotName(p.slot) : p.pos;
   return (
-    <View
+    <PlayerPress
+      id={p.id}
+      name={p.name}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
@@ -55,7 +58,7 @@ function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
           {f1(p.pts)} total
         </T>
       </View>
-    </View>
+    </PlayerPress>
   );
 }
 
@@ -82,9 +85,10 @@ function MoveRow({ x, i }: { x: Transaction; i: number }) {
   const { season, managers } = useLeague();
   const c = useColors();
   const stripe = useStripes();
- const team = (id: number) => season?.teams.find((t) => t.espnId === id);
+ const team = (id: number | undefined) => season?.teams.find((t) => t.espnId === id);
   const kind = x.types.includes('trade') ? 'Trade' : x.types.includes('waiver') ? 'Waivers' : 'Free agent';
-  const teams = [...new Set(x.moves.map((m) => m.team))];
+  // Trades list where each player went; adds and drops list the team that made the move.
+  const teams = [...new Set(x.moves.map((m) => m.team ?? m.to))];
   return (
     <View style={{ paddingVertical: 10, ...stripe(i), gap: 6 }}>
       <T kind="small" muted>
@@ -97,13 +101,13 @@ function MoveRow({ x, i }: { x: Transaction; i: number }) {
             <Avatar id={t?.manager ?? null} size={24} />
             <View style={{ flex: 1 }}>
               {x.moves
-                .filter((m) => m.team === tid)
+                .filter((m) => (m.team ?? m.to) === tid)
                 .map((m) => (
                   <T key={`${m.player}${m.action}`} style={{ fontSize: 15, lineHeight: 21 }}>
                     <T style={{ fontSize: 15, fontWeight: '700' }} color={m.action === 'drop' ? c.down : m.action === 'add' ? c.up : c.text}>
                       {m.action === 'add' ? 'Added' : m.action === 'drop' ? 'Dropped' : 'Got'}
                     </T>{' '}
-                    {m.name}{' '}
+                    <PlayerName id={m.player} bold={false}>{m.name}</PlayerName>{' '}
                     <T kind="small" muted>
                       {m.pos} · {m.nfl}
                     </T>

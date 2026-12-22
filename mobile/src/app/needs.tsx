@@ -2,6 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { openPlayer, PlayerName, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Divider, Empty, Heading, HowItWorks, Kicker, Loading, More, Page, Pill, PlayerImage, T } from '@/components/ui';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { f1, managerName, ord } from '@/lib/format';
@@ -31,7 +32,7 @@ function Flags({ p }: { p: Rated }) {
 
 function PlayerLine({ p, right, sub }: { p: Rated; right?: ReactNode; sub?: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 8 }}>
+    <PlayerPress id={p.id} name={p.name} style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 8 }}>
       <PlayerImage p={p} size={34} />
       <View style={{ flex: 1 }}>
         <T style={{ fontWeight: '700' }} numberOfLines={1}>
@@ -44,7 +45,7 @@ function PlayerLine({ p, right, sub }: { p: Rated; right?: ReactNode; sub?: stri
         <Flags p={p} />
       </View>
       {right}
-    </View>
+    </PlayerPress>
   );
 }
 
@@ -139,7 +140,7 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
       />
       {u.from === 'trade' && u.offer ? (
         <T kind="small" muted style={{ marginLeft: 46, marginTop: -2, marginBottom: 6 }}>
-          Offer {u.offer.player.name} ({u.offer.player.pos}). Their lineup goes up {f1(u.offer.theirGain)} too
+          Offer <PlayerName small id={u.offer.player.id}>{u.offer.player.name}</PlayerName> ({u.offer.player.pos}). Their lineup goes up {f1(u.offer.theirGain)} too
           {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.{' '}
           <T
             kind="small"
@@ -165,7 +166,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
     <Card style={{ padding: Space.lg, gap: Space.md }}>
       <View style={{ gap: 4 }}>
         <Kicker label={`${n.spot.slot}${n.thin ? ' · no healthy backup' : ''}`} />
-        <T kind="display" style={{ fontSize: 24, lineHeight: 26 }}>
+        <T kind="display" onPress={p ? () => openPlayer(p.id) : undefined} suppressHighlighting style={{ fontSize: 24, lineHeight: 26 }}>
           {p ? `${p.name}: ${ppg(p.q)} a game` : 'Empty spot'}
         </T>
         <T kind="small" muted>

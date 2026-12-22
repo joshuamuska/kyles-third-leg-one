@@ -45,6 +45,7 @@ const PAGES: [string, string][] = [
   ['draft', 'Draft'],
   ['bank', 'League bank'],
   ['bracket', 'Playoffs'],
+  ['analytics', 'Analytics'],
 ];
 
 function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void }) {
@@ -100,6 +101,7 @@ function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void
         <Stack.Screen name="week/[week]" options={{ headerShown: false }} />
         <Stack.Screen name="article/[week]" options={{ title: 'Roundup' }} />
         <Stack.Screen name="manager/[id]" options={{ title: 'Manager' }} />
+        <Stack.Screen name="player/[id]" options={{ title: 'Player' }} />
         <Stack.Screen name="thread/[id]" options={{ title: 'Thread' }} />
         <Stack.Screen name="site" options={{ title: 'League website' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings', headerRight: undefined }} />

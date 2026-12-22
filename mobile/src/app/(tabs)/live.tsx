@@ -317,6 +317,7 @@ export default function Live() {
         <LinkRow i={2} label="Weekly roundups" onPress={() => router.push('/articles')} />
         <LinkRow i={3} label="Power rankings" onPress={() => router.push('/rankings')} />
         <LinkRow i={4} label="Rosters and moves" onPress={() => router.push('/rosters')} />
+        <LinkRow i={5} label="Analytics" onPress={() => router.push('/analytics')} />
       </Card>
 
       <OddsCard season={season} />

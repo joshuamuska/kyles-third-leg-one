@@ -1,7 +1,9 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { openPlayer, PlayerName } from '@/components/player-link';
 import { Avatar, Card, Divider, Empty, EspnButton, Heading, HowItWorks, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { espnLinks } from '@/lib/espn';
 import { f1, managerName } from '@/lib/format';
@@ -109,6 +111,9 @@ function RosterPick({ t, picked, onToggle }: { t: TeamAnalysis; picked: number[]
             <T kind="num" style={{ fontSize: 15 }}>
               {f1(p.q)}
             </T>
+            <Pressable accessibilityRole="button" accessibilityLabel={`${p.name} stats`} hitSlop={{ top: 12, bottom: 12, left: 8, right: 14 }} onPress={() => openPlayer(p.id)}>
+              <SymbolView name="info.circle" size={20} tintColor={c.muted} fallback={<T muted>ⓘ</T>} />
+            </Pressable>
           </Pressable>
         );
       })}
@@ -163,7 +168,15 @@ function SideCard({ s }: { s: Side }) {
             {managerName(managers, s.team.team.manager, s.team.team.owner)}
           </T>
           <T kind="small" muted>
-            Gets {s.gets.map((p) => p.name).join(', ') || 'nothing'}
+            Gets{' '}
+            {s.gets.length
+              ? s.gets.map((p, i) => (
+                  <T kind="small" muted key={p.id}>
+                    {i ? ', ' : ''}
+                    <PlayerName small id={p.id}>{p.name}</PlayerName>
+                  </T>
+                ))
+              : 'nothing'}
           </T>
         </View>
         <View style={{ alignItems: 'center' }}>

@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { useSplit } from '@/components/game-hero';
 import { usePlayoffs } from '@/components/playoffs';
+import { PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Empty, Heading, Note, Page, T } from '@/components/ui';
 import { f1, f2, gameColors, managerName, ord, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -19,7 +20,7 @@ const scoresOf = (season: Season, id: number) =>
 
 // The three starters with the best average over the season (at least four starts).
 function best(season: Season, id: number) {
-  const by = new Map<number | string, { name: string; pos: string; pts: number; n: number }>();
+  const by = new Map<number, { id: number; name: string; pos: string; pts: number; n: number }>();
   for (const w of season.weeks)
     if (w.final)
       for (const m of w.matchups)
@@ -27,7 +28,7 @@ function best(season: Season, id: number) {
           if (s?.espnId === id)
             for (const p of s.starters) {
               if (p.id == null) continue;
-              const x = by.get(p.id) ?? { name: p.name, pos: p.pos, pts: 0, n: 0 };
+              const x = by.get(p.id) ?? { id: p.id, name: p.name, pos: p.pos, pts: 0, n: 0 };
               by.set(p.id, { ...x, pts: x.pts + p.pts, n: x.n + 1 });
             }
   return [...by.values()].filter((x) => x.n >= 4).sort((a, b) => b.pts / b.n - a.pts / a.n).slice(0, 3);
@@ -156,14 +157,14 @@ export default function Preview() {
             <Card key={t.espnId} style={{ flex: 1, gap: 10, padding: 14, borderTopWidth: 5, borderTopColor: k ? cb : ca }}>
               <T style={{ fontWeight: '700' }}>{name(t)}</T>
               {tops[k].map((p) => (
-                <View key={p.name}>
+                <PlayerPress key={p.id} id={p.id} name={p.name}>
                   <T numberOfLines={1} style={{ fontWeight: '600', fontSize: 14 }}>
                     {p.name}
                   </T>
                   <T kind="small" muted>
                     {p.pos} · <T kind="small" color={c.text}>{f1(p.pts / p.n)}</T> a game
                   </T>
-                </View>
+                </PlayerPress>
               ))}
             </Card>
           ))}

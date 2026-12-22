@@ -4,6 +4,7 @@ import { useMemo, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { GameHero } from '@/components/game-hero';
+import { openPlayer, PlayerName, PlayerPress } from '@/components/player-link';
 import { SiteHeader } from '@/components/site-header';
 import { Avatar, Button, Card, EspnButton, Heading, Kicker, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
 import { f1, managerColor, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
@@ -26,7 +27,9 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
   if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail].toUpperCase(), p.avail === 'questionable' ? c.champ : c.accent]);
   if (p.byeThisWeek) tags.push(['BYE', c.muted]);
   return (
-    <View
+    <PlayerPress
+      id={p.id}
+      name={p.name}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
@@ -64,7 +67,7 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
           </T>
         </View>
       )}
-    </View>
+    </PlayerPress>
   );
 }
 
@@ -134,7 +137,7 @@ export default function MyTeam() {
   const pfRank = [...season.teams].sort((a, b) => b.pf - a.pf).indexOf(team) + 1;
   const need = teamNeeds(league, team.espnId, 1)[0];
   const moves = (season.transactions ?? [])
-    .filter((x) => x.moves.some((m) => m.team === team.espnId || (m as { to?: number }).to === team.espnId))
+    .filter((x) => x.moves.some((m) => m.team === team.espnId || m.to === team.espnId))
     .slice(0, 6);
   const name = managerName(managers, me.id, team.owner);
   // This week's points once he has any, otherwise his projection. No game this week: season average.
@@ -186,14 +189,15 @@ export default function MyTeam() {
             <Kicker label="Lineup check" />
             {swaps.map((s) => (
               <T key={s.out.id} style={{ fontSize: 15, lineHeight: 21 }}>
-                Start <T style={{ fontWeight: '700', fontSize: 15 }}>{s.in.name}</T> over {s.out.name} at {slotName(s.slot)}
+                Start <PlayerName id={s.in.id}>{s.in.name}</PlayerName> over{' '}
+                <PlayerName id={s.out.id} bold={false}>{s.out.name}</PlayerName> at {slotName(s.slot)}
                 {playsNow(s.out) ? '' : ` (${s.out.byeThisWeek ? 'bye' : AVAIL_LABEL[s.out.avail].toLowerCase()})`}: ESPN projects about{' '}
                 {f1(s.gain)} more points this week.
               </T>
             ))}
             {stuck.map((s) => (
               <T key={s.p.id} style={{ fontSize: 15, lineHeight: 21 }}>
-                <T style={{ fontWeight: '700', fontSize: 15 }}>{s.p.name}</T> ({slotName(s.slot)}) is{' '}
+                <PlayerName id={s.p.id}>{s.p.name}</PlayerName> ({slotName(s.slot)}) is{' '}
                 {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()} and nobody on your bench can fill in. Team needs has
                 waiver options.
               </T>
@@ -215,7 +219,7 @@ export default function MyTeam() {
               const w = thisWeek.get(p.id);
               const tag = p.byeThisWeek ? 'BYE' : p.avail !== 'ok' ? AVAIL_LABEL[p.avail].toUpperCase() : '';
               return (
-                <Card key={p.id} style={{ width: 132, padding: Space.md, gap: 2, borderRadius: 14 }}>
+                <Card key={p.id} onPress={() => openPlayer(p.id)} style={{ width: 132, padding: Space.md, gap: 2, borderRadius: 14 }}>
                   <T kind="small" muted style={{ fontSize: 12, fontWeight: '700' }} numberOfLines={1}>
                     {p.pos}
                     {tag ? <T style={{ fontSize: 11, fontWeight: '700' }} color={c.live}> {tag}</T> : null}
@@ -254,7 +258,7 @@ export default function MyTeam() {
           {need ? (
             <T>
               Weakest spot: <T style={{ fontWeight: '700' }}>{need.spot.slot}</T>
-              {need.spot.player ? ` ${need.spot.player.name}` : ''}, {f1(Math.abs(need.spot.gap))} pts a game under league average.
+              {need.spot.player ? <> <PlayerName id={need.spot.player.id}>{need.spot.player.name}</PlayerName></> : ''}, {f1(Math.abs(need.spot.gap))} pts a game under league average.
             </T>
           ) : (
             <T>Every spot is at or above the league average.</T>
@@ -287,15 +291,14 @@ export default function MyTeam() {
                 </T>
                 <T style={{ fontSize: 15, lineHeight: 21 }}>
                   {x.moves
-                    .filter((m) => m.team === team.espnId || (m as { to?: number }).to === team.espnId || x.types.includes('trade'))
-                    .map((m) =>
-                      m.action === 'add'
-                        ? `Added ${m.name}`
-                        : m.action === 'drop'
-                          ? `Dropped ${m.name}`
-                          : `${(m as { to?: number }).to === team.espnId ? 'Got' : 'Sent'} ${m.name}`,
-                    )
-                    .join(' · ')}
+                    .filter((m) => m.team === team.espnId || m.to === team.espnId || x.types.includes('trade'))
+                    .map((m, j) => (
+                      <T key={`${m.player}${m.action}`} style={{ fontSize: 15, lineHeight: 21 }}>
+                        {j ? ' · ' : ''}
+                        {m.action === 'add' ? 'Added' : m.action === 'drop' ? 'Dropped' : m.to === team.espnId ? 'Got' : 'Sent'}{' '}
+                        <PlayerName id={m.player} bold={false}>{m.name}</PlayerName>
+                      </T>
+                    ))}
                 </T>
               </View>
             ))}

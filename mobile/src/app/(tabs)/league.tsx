@@ -114,6 +114,17 @@ export default function League() {
         </View>
       </Card>
 
+      <Card onPress={go('/analytics')} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <SymbolView name="chart.line.uptrend.xyaxis" size={26} tintColor={c.text} fallback={<View style={{ width: 26 }} />} />
+        <View style={{ flex: 1 }}>
+          <T style={{ fontWeight: '700', fontSize: 16.5 }}>Analytics</T>
+          <T kind="small" muted>
+            Luck, lineup calls, projections and player charts
+          </T>
+        </View>
+        <T muted>›</T>
+      </Card>
+
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {TILES.map(([title, icon, path]) => (
           <Card key={path} onPress={go(path)} style={{ flexGrow: 1, flexBasis: '45%', minHeight: 112, justifyContent: 'space-between', backgroundColor: c.alt, borderRadius: Radius.lg }}>
