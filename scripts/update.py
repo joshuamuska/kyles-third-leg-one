@@ -1231,7 +1231,9 @@ def fill_projections(league, players, saved):
                 ask.setdefault(int(wk), []).append(int(pid))
     for wk, ids in sorted(ask.items()):
         for i in range(0, len(ids), 50):
-            filters = {"players": {"filterIds": {"value": ids[i:i + 50]}, "limit": 50}}
+            # ESPN turns down a limit without a sort.
+            filters = {"players": {"filterIds": {"value": ids[i:i + 50]}, "limit": 50,
+                                   "sortPercOwned": {"sortPriority": 1, "sortAsc": False}}}
             got = league.espn_request.league_get(params={"view": "kona_player_info", "scoringPeriodId": wk},
                                                  headers={"x-fantasy-filter": json.dumps(filters)})
             for entry in got.get("players", []):
