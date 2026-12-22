@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T16:46+00:00",
+ "updated": "2026-12-22T17:07+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26643,6 +26643,16 @@
         "projLive": 15.76
        },
        {
+        "id": 4608686,
+        "name": "Kyle Monangai",
+        "pos": "RB",
+        "nfl": "CHI",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 11.66,
+        "projLive": 11.66
+       },
+       {
         "id": 4429096,
         "name": "Blake Corum",
         "pos": "RB",
@@ -26672,16 +26682,6 @@
         "pts": 0,
         "proj": 15.11,
         "projLive": 15.11
-       },
-       {
-        "id": 4575131,
-        "name": "Jacory Croskey-Merritt",
-        "pos": "RB",
-        "nfl": "WSH",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 9.82,
-        "projLive": 9.82
        },
        {
         "id": -16026,
@@ -26747,16 +26747,6 @@
         "projLive": 13.68
        },
        {
-        "id": 4608686,
-        "name": "Kyle Monangai",
-        "pos": "RB",
-        "nfl": "CHI",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 11.66,
-        "projLive": 11.66
-       },
-       {
         "id": 3953687,
         "name": "Brandon Aubrey",
         "pos": "K",
@@ -26778,6 +26768,16 @@
         "projLive": 0
        },
        {
+        "id": 4575131,
+        "name": "Jacory Croskey-Merritt",
+        "pos": "RB",
+        "nfl": "WSH",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 9.82,
+        "projLive": 9.82
+       },
+       {
         "id": 4576297,
         "name": "AJ Barner",
         "pos": "TE",
@@ -26788,14 +26788,14 @@
         "projLive": 7.1
        }
       ],
-      "projLive": 137.23
+      "projLive": 139.07
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "Keith and Josh are playing for a spot against Cody or Kyle in the title game, and the loser is out. Keith is the top seed and averages 16 more points a week. Trevor Lawrence is questionable on his team and scored 7.2 last time out, while Josh's Bryce Young has topped 20 in four straight.",
-     "previewStyle": "c0a4a7f46b",
+     "preview": "The winner of Keith vs. Josh meets the Cody-Kyle winner in the championship, and the loser is eliminated. Keith, the top seed, averages about 16 points a game more than Josh and beat him in Week 8. Josh has scored more in each of his last three games, while Keith had a 94-point week in between.\n\nBryce Young has averaged 26.3 over his last three for Josh, but the Steelers allow the second-fewest points to quarterbacks. Trevor Lawrence is questionable and slumping on Keith's team, though the Cowboys allow the fourth-most to quarterbacks. Deebo Samuel is questionable for Josh and faces the Chiefs, who allow the fewest points to receivers.",
+     "previewStyle": "c746d587e4",
      "previewNames": {
       "Trevor Lawrence": false,
       "Bryce Young": false
@@ -27019,7 +27019,7 @@
         "name": "Amon-Ra St. Brown",
         "pos": "WR",
         "nfl": "DET",
-        "slot": "WR",
+        "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 18.6,
         "status": "questionable",
@@ -27040,7 +27040,7 @@
         "name": "Malik Nabers",
         "pos": "WR",
         "nfl": "NYG",
-        "slot": "RB/WR/TE",
+        "slot": "WR",
         "pts": 0,
         "proj": 15.01,
         "projLive": 15.01
@@ -28740,7 +28740,7 @@
      "id": 4608686,
      "name": "Kyle Monangai",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CHI",
      "injury": null,
      "pts": 113.9,
@@ -28818,7 +28818,7 @@
      "id": 4575131,
      "name": "Jacory Croskey-Merritt",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 104.0,
@@ -30270,7 +30270,7 @@
      "id": 4374302,
      "name": "Amon-Ra St. Brown",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "DET",
      "injury": "QUESTIONABLE",
      "pts": 263.4,
@@ -30296,7 +30296,7 @@
      "id": 4595348,
      "name": "Malik Nabers",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "NYG",
      "injury": null,
      "pts": 207.1,
@@ -44570,7 +44570,7 @@
      "id": 4608686,
      "name": "Kyle Monangai",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CHI",
      "injury": null,
      "pts": 113.9,
@@ -44662,7 +44662,7 @@
      "id": 4575131,
      "name": "Jacory Croskey-Merritt",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "WSH",
      "injury": null,
      "pts": 104.0,
@@ -46339,7 +46339,7 @@
      "id": 4374302,
      "name": "Amon-Ra St. Brown",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "DET",
      "injury": "QUESTIONABLE",
      "pts": 263.4,
@@ -46371,7 +46371,7 @@
      "id": 4595348,
      "name": "Malik Nabers",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "NYG",
      "injury": null,
      "pts": 207.1,
