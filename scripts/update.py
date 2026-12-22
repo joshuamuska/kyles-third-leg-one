@@ -247,8 +247,17 @@ PREVIEW_STYLE = (
     "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
     "never treat it as a title game."
 )
+PREVIEW_CHECK = (
+    "Fact-check this fantasy football matchup preview against the data below, one claim at a time: every number, "
+    "rank, week, \"last game\", \"week before\", streak, trend, home or away, injury tag, and which manager's team "
+    "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
+    "data, fix it or cut it, and change nothing else. In the data, "
+    "matchup_rank 1 means that NFL defense allows the most points to the position and 32 the fewest; @ means the "
+    "player's NFL team is away; usage is targets plus carries per game. "
+    "Reply with only the final preview text: no notes, no list of changes."
+)
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + "2").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "3").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -301,7 +310,7 @@ def player_outlook(p, wk, stats, ranks):
             out["earlier_vs_this_opponent"] = before
     if played:
         # Every NFL game he played, not just weeks he was on a team in this league.
-        out["recent_points"] = [g.get("pts") for _, g in played[-4:]]
+        out["recent_points"] = [{"week": k, "points": g.get("pts")} for k, g in played[-4:]]
     if len(played) >= 4:
         def per(games, *keys):
             return round(sum(g["stats"].get(k, 0) for _, g in games for k in keys) / len(games), 1)
@@ -326,7 +335,7 @@ def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks)
 
     def team(s):
         t = season.get(s["espnId"], {})
-        scores = [x["score"] for w in done for g in w["matchups"] for x in (g["home"], g["away"])
+        scores = [{"week": w["week"], "score": x["score"]} for w in done for g in w["matchups"] for x in (g["home"], g["away"])
                   if x["espnId"] == s["espnId"]]
         games = t.get("w", 0) + t.get("l", 0) + t.get("t", 0)
         return {"manager": who(s), "place" if wk <= reg else "seed": t.get("seed"),
@@ -373,6 +382,9 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
             facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
                                   reg, playoff_teams, stats, ranks)
             text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
+            if text:  # a second look catches the odd wrong week or mixed-up stat; unchecked drafts aren't used
+                text = ask_claude(f"{PREVIEW_CHECK}\n\nPreview:\n{text}\n\nData:\n{json.dumps(facts)}",
+                                  f"preview check for {m['key']}", max_tokens=12000)
             if text:
                 m["preview"], m["previewStyle"], m["previewNames"] = text, PREVIEW_STYLE_ID, preview_names(text, m)
                 continue
