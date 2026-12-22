@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T04:20+00:00",
+ "updated": "2026-12-22T04:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 15,
@@ -25066,7 +25066,7 @@
         "slot": "RB/WR/TE",
         "pts": 16.4,
         "proj": 13.57,
-        "projLive": 17.07
+        "projLive": 16.4
        },
        {
         "id": 4429096,
@@ -25214,7 +25214,7 @@
         "projLive": 8.0
        }
       ],
-      "projLive": 150.23
+      "projLive": 150.2
      },
      "away": {
       "espnId": 1,
@@ -25302,7 +25302,7 @@
         "slot": "QB",
         "pts": 6.46,
         "proj": 18.19,
-        "projLive": 7.35
+        "projLive": 6.46
        },
        {
         "id": -16007,
@@ -25390,7 +25390,7 @@
         "projLive": 3.6
        }
       ],
-      "projLive": 76.0
+      "projLive": 75.96
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -25424,7 +25424,7 @@
         "slot": "RB",
         "pts": 24.8,
         "proj": 22.58,
-        "projLive": 25.91
+        "projLive": 24.8
        },
        {
         "id": 4595348,
@@ -25571,7 +25571,7 @@
         "projLive": 21.4
        }
       ],
-      "projLive": 163.53
+      "projLive": 163.48
      },
      "away": {
       "espnId": 5,
@@ -25777,7 +25777,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.7,
         "proj": 9.55,
-        "projLive": 3.17
+        "projLive": 2.7
        },
        {
         "id": 4239996,
@@ -25943,7 +25943,7 @@
         "projLive": 19.0
        }
       ],
-      "projLive": 107.02
+      "projLive": 107.0
      },
      "away": {
       "espnId": 8,
@@ -26030,7 +26030,7 @@
         "slot": "TE",
         "pts": 11.2,
         "proj": 11.58,
-        "projLive": 11.77
+        "projLive": 11.2
        },
        {
         "id": 4258173,
@@ -26093,7 +26093,7 @@
         "slot": "BE",
         "pts": 4.5,
         "proj": 7.33,
-        "projLive": 4.86
+        "projLive": 4.5
        },
        {
         "id": 4869645,
@@ -26127,7 +26127,7 @@
         "projLive": 13.0
        }
       ],
-      "projLive": 129.43
+      "projLive": 129.4
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -26397,7 +26397,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 8.34,
-        "projLive": 6.41
+        "projLive": 6.0
        },
        {
         "id": 3917232,
@@ -26517,7 +26517,7 @@
         "projLive": 1.9
        }
       ],
-      "projLive": 141.75
+      "projLive": 141.74
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30145,8 +30145,8 @@
    "pos": "K",
    "nfl": "KC",
    "injury": null,
-   "pts": 27.0,
-   "avg": 9.0,
+   "pts": 26.0,
+   "avg": 8.67,
    "projAvg": 9.65,
    "gp": 3,
    "projWeek": 9.62,
