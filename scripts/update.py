@@ -247,7 +247,8 @@ PREVIEW_STYLE = (
     "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
     "never treat it as a title game."
 )
-PREVIEW_STYLE_ID = hashlib.md5(PREVIEW_STYLE.encode()).hexdigest()[:10]
+# Raise the number when the facts previews are given change enough to rewrite the current week's.
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + "2").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -298,6 +299,9 @@ def player_outlook(p, wk, stats, ranks):
         before = [{"week": k, "where": "away" if g["opp"].startswith("@") else "home", "points": g.get("pts")} for k, g in played if (g.get("opp") or "").lstrip("@") == team]
         if before:
             out["earlier_vs_this_opponent"] = before
+    if played:
+        # Every NFL game he played, not just weeks he was on a team in this league.
+        out["recent_points"] = [g.get("pts") for _, g in played[-4:]]
     if len(played) >= 4:
         def per(games, *keys):
             return round(sum(g["stats"].get(k, 0) for _, g in games for k in keys) / len(games), 1)
