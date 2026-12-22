@@ -1170,6 +1170,8 @@ def player_week_stats(league, ids, last_week):
     from espn_api.football.constant import PRO_TEAM_MAP
     ids, out, year = sorted(ids), {}, league.year
     schedule = league._get_all_pro_schedule()
+    # Weekly projections only come when asked for by ESPN's own ids: "11", the season, the week.
+    projections = [f"11{year}{wk}" for wk in range(1, last_week + 1)]
 
     def opponent(team, wk):
         games = (schedule.get(team) or {}).get(str(wk)) or (schedule.get(team) or {}).get(wk)
@@ -1180,7 +1182,7 @@ def player_week_stats(league, ids, last_week):
         return other and ("" if home else "@") + other
 
     for i in range(0, len(ids), 50):
-        data = league.espn_request.get_player_card(ids[i:i + 50], league.finalScoringPeriod)
+        data = league.espn_request.get_player_card(ids[i:i + 50], league.finalScoringPeriod, projections)
         for entry in data.get("players", []):
             p = entry.get("player") or (entry.get("playerPoolEntry") or {}).get("player") or {}
             pos = DEFAULT_POS.get(p.get("defaultPositionId"))
