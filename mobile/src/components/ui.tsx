@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
-import { useState, type ReactNode } from 'react';
+import { useScrollToTop } from 'expo-router';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -156,6 +157,9 @@ export function Page({
   footnote?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
 }) {
+  // Tapping the tab you're already on goes back to the top, so a double tap on any tab does too.
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useScrollToTop(scroll);
   const c = useColors();
   const league = useLeague();
   const error = onRefresh ? null : league.error;
@@ -172,6 +176,7 @@ export function Page({
   };
   return (
     <ScrollView
+      ref={scroll}
       style={{ flex: 1, backgroundColor: c.bg }}
       contentContainerStyle={{ paddingBottom: Space.xxl }}
       contentInsetAdjustmentBehavior={header ? 'never' : 'automatic'}
