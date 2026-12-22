@@ -1170,8 +1170,9 @@ def player_week_stats(league, ids, last_week):
     from espn_api.football.constant import PRO_TEAM_MAP
     ids, out, year = sorted(ids), {}, league.year
     schedule = league._get_all_pro_schedule()
-    # Weekly projections only come when asked for by ESPN's own ids: "11", the season, the week.
-    projections = [f"11{year}{wk}" for wk in range(1, last_week + 1)]
+    # Player cards only include a projection for the current week, and only when asked for by ESPN's
+    # own id ("11", the season, the week). fill_projections() handles the weeks before it.
+    projections = [f"11{year}{last_week}"]
 
     def opponent(team, wk):
         games = (schedule.get(team) or {}).get(str(wk)) or (schedule.get(team) or {}).get(wk)
@@ -1214,6 +1215,33 @@ def player_week_stats(league, ids, last_week):
     return out
 
 
+def fill_projections(league, players, saved):
+    """Past weeks' projections: the ones already saved, and for anyone new to the file, one request per
+    week (50 players each) to ESPN's player feed. Players already in the file aren't asked about again."""
+    year, ask = league.year, {}
+    old = saved.get("players") or {}
+    for pid, p in players.items():
+        for wk, row in p["weeks"].items():
+            if "proj" in row:
+                continue
+            before = ((old.get(pid) or {}).get("weeks") or {}).get(wk) or {}
+            if "proj" in before:
+                row["proj"] = before["proj"]
+            elif pid not in old or not saved.get("filled"):
+                ask.setdefault(int(wk), []).append(int(pid))
+    for wk, ids in sorted(ask.items()):
+        for i in range(0, len(ids), 50):
+            filters = {"players": {"filterIds": {"value": ids[i:i + 50]}, "limit": 50}}
+            got = league.espn_request.league_get(params={"view": "kona_player_info", "scoringPeriodId": wk},
+                                                 headers={"x-fantasy-filter": json.dumps(filters)})
+            for entry in got.get("players", []):
+                p = entry.get("player") or {}
+                for st in p.get("stats") or []:
+                    if (st.get("seasonId") == year and st.get("scoringPeriodId") == wk
+                            and st.get("statSourceId") == 1 and st.get("statSplitTypeId") != 2):
+                        players[str(p["id"])]["weeks"][str(wk)].setdefault("proj", round(st.get("appliedTotal") or 0, 2))
+
+
 def update_player_stats(league, data, last_week):
     """Saves data/players/<season>.json, one player per line so each run changes little."""
     ids = {p["id"] for r in data["rosters"] for p in r["players"]} | {p["id"] for p in data["freeAgents"]}
@@ -1225,9 +1253,19 @@ def update_player_stats(league, data, last_week):
     if not players:
         raise ValueError("ESPN sent no player stats")
     path = ROOT / "data" / "players" / f"{data['season']}.json"
+    try:
+        saved = json.loads(path.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    filled = True
+    try:
+        fill_projections(league, players, saved)
+    except Exception as e:
+        filled = bool(saved.get("filled"))
+        print(f"::warning::Couldn't read past projections ({e}); trying again next run.")
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in players.items())
-    path.write_text(f'{{"season":{data["season"]},"players":{{\n{rows}\n}}}}\n')
+    path.write_text(f'{{"season":{data["season"]},"filled":{json.dumps(filled)},"players":{{\n{rows}\n}}}}\n')
     print(f"Saved weekly stats for {len(players)} players.")
 
 
