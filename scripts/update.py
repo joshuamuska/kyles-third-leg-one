@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 
@@ -240,8 +241,10 @@ PREVIEW_STYLE = (
     "away). matchup_rank ranks the 32 NFL defenses by fantasy points allowed to his position: 1 allows the most "
     "(best matchup), 32 the fewest (toughest). Say it in words, like \"the Steelers allow the third-most points to "
     "quarterbacks\", and only bring up ranks in the top or bottom 8. earlier_vs_this_opponent is only this "
-    "season's games; never imply anything about past seasons. One big or bad game isn't a trend. Records and points cover the regular season; "
-    "last_three_scores may include playoff games. For a consolation or placement game, say so plainly and "
+    "season's games; never imply anything about past seasons. When a player you're "
+    "covering has an earlier game against this opponent, include it. One big or bad game isn't a trend. Records and points cover the regular season; "
+    "last_three_scores are the team's own scores, oldest first, and may include playoff games; only mention them if "
+    "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
     "never treat it as a title game."
 )
 PREVIEW_STYLE_ID = hashlib.md5(PREVIEW_STYLE.encode()).hexdigest()[:10]
@@ -255,7 +258,9 @@ def not_playing(p):
 def preview_names(text, m):
     """The game's players the preview mentions, and whether each was unavailable when it was written."""
     squad = [p for s in (m["home"], m["away"]) for p in s["starters"] + s["bench"]]
-    return {p["name"]: not_playing(p) for p in squad if p["name"] in text}
+    # Claude often drops the suffix: "Deebo Samuel" for "Deebo Samuel Sr."
+    return {p["name"]: not_playing(p) for p in squad
+            if re.sub(r" (Jr\.?|Sr\.?|II|III|IV|V)$", "", p["name"]) in text}
 
 
 def preview_is_stale(prev, m):
@@ -357,7 +362,7 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
                     print(f"::warning::Couldn't read the NFL matchup ranks ({e}); previews go without them.")
             facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
                                   reg, playoff_teams, stats, ranks)
-            text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=1500)
+            text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
             if text:
                 m["preview"], m["previewStyle"], m["previewNames"] = text, PREVIEW_STYLE_ID, preview_names(text, m)
                 continue
