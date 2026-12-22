@@ -166,7 +166,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
     <Card style={{ padding: Space.lg, gap: Space.md }}>
       <View style={{ gap: 4 }}>
         <Kicker label={`${n.spot.slot}${n.thin ? ' · no healthy backup' : ''}`} />
-        <T kind="display" onPress={p ? () => openPlayer(p.id) : undefined} suppressHighlighting style={{ fontSize: 24, lineHeight: 26 }}>
+        <T kind="name" onPress={p ? () => openPlayer(p.id) : undefined} suppressHighlighting>
           {p ? `${p.name}: ${ppg(p.q)} a game` : 'Empty spot'}
         </T>
         <T kind="small" muted>
@@ -176,7 +176,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
 
       <Divider />
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <T kind="kicker" muted style={{ fontSize: 11 }}>
+        <T kind="kicker" muted>
           On waivers
         </T>
         <Pressable onPress={() => openEspn(espnLinks.addPlayers())} hitSlop={8}>
@@ -194,7 +194,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
       )}
 
       <Divider />
-      <T kind="kicker" muted style={{ fontSize: 11 }}>
+      <T kind="kicker" muted>
         Trade ideas
       </T>
       {n.trades.length ? (
@@ -215,7 +215,7 @@ function HoleCard({ h, hasFreeAgents }: { h: Hole; hasFreeAgents: boolean }) {
       <PlayerLine p={h.starter} sub={`${ppg(h.starter.q)} a game when he plays`} />
       {h.pickups.length ? (
         <>
-          <T kind="kicker" muted style={{ fontSize: 11 }}>
+          <T kind="kicker" muted>
             This week only, on waivers
           </T>
           {h.pickups.map((u) => (

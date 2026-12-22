@@ -68,7 +68,7 @@ export function RoadToTitle({ myId }: { myId: string }) {
     <View style={{ gap: Space.md }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <T kind="h2" color={c.champ} accessibilityRole="header">
-          ROAD TO THE TITLE
+          Road to the title
         </T>
         <More label="Bracket" color={c.champ} onPress={() => router.push('/bracket')} />
       </View>
@@ -81,7 +81,7 @@ export function RoadToTitle({ myId }: { myId: string }) {
               accessibilityRole="button"
               onPress={s.go}
               style={({ pressed }) => ({ flex: 1, padding: 11, borderRadius: Radius.md, borderWidth: 1, borderColor: s.on ? c.gold : c.goldLine, backgroundColor: s.on ? c.gold : c.goldSoft, opacity: pressed ? 0.6 : 1 })}>
-              <T kind="display" color={col} style={{ fontSize: 12.5, letterSpacing: 1 }}>
+              <T kind="kicker" color={col}>
                 {s.when}
               </T>
               <T color={col} style={{ fontWeight: '700', fontSize: 14.5 }} numberOfLines={1}>
@@ -115,7 +115,7 @@ export function PlayoffsBox() {
         <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c.gold, alignItems: 'center', justifyContent: 'center' }}>
           <SymbolView name="trophy.fill" size={19} tintColor="#3A2A00" fallback={<T style={{ fontSize: 17 }}>🏆</T>} />
         </View>
-        <T kind="display" style={{ flex: 1 }} numberOfLines={1}>
+        <T kind="name" style={{ flex: 1 }} numberOfLines={1}>
           {champ ? `${managerName(managers, champ.team.manager, champ.team.name)} wins it all` : b.names[now]}
         </T>
         <T color={c.champ}>›</T>

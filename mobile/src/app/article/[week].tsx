@@ -27,7 +27,7 @@ export default function ArticleScreen() {
       <Stack.Screen options={{ title: `Week ${a.week} roundup` }} />
       <View style={{ gap: Space.md }}>
         <Kicker label={`Week ${a.week} roundup · ${season?.season ?? ''}`} />
-        <T kind="title" style={{ fontSize: 44, lineHeight: 42 }}>
+        <T kind="title" style={{ fontSize: 36 }}>
           {a.headline ?? `Week ${a.week}`}
         </T>
         <View style={{ height: 5, backgroundColor: c.ink, width: 64 }} />

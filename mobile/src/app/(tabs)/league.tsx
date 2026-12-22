@@ -57,7 +57,7 @@ function ReigningChamp() {
         <T kind="kicker" color={c.champ}>
           Reigning champ
         </T>
-        <T kind="display">{managerName(managers, champ.id, champ.id)}</T>
+        <T kind="name">{managerName(managers, champ.id, champ.id)}</T>
         <T kind="small" color={c.champ} numberOfLines={1}>
           {line}
         </T>
@@ -85,7 +85,7 @@ export default function League() {
       <Card featured style={{ padding: 18, gap: 14, borderRadius: 20 }}>
         <Pressable accessibilityRole="button" onPress={go('/ledger')} style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
           <SymbolView name="book.closed" size={24} tintColor={c.onTurf} fallback={<T color={c.onTurf}>▤</T>} />
-          <T kind="display" color={c.onTurf} style={{ flex: 1 }}>
+          <T kind="name" color={c.onTurf} style={{ flex: 1 }}>
             The Ledger
           </T>
           <T color={c.onTurfMuted}>›</T>
@@ -119,7 +119,7 @@ export default function League() {
         <View style={{ flex: 1 }}>
           <T style={{ fontWeight: '700', fontSize: 16.5 }}>Analytics</T>
           <T kind="small" muted>
-            Luck, lineup calls, projections and player charts
+            Luck, lineup calls, usage and projections
           </T>
         </View>
         <T muted>›</T>

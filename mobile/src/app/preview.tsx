@@ -101,17 +101,17 @@ export default function Preview() {
       {!settled ? <Note>If you win this week.</Note> : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="HOW YOU COMPARE" />
+        <Heading title="How you compare" />
         <Card style={{ gap: 0, paddingVertical: 0 }}>
           {rows.map(([label, [a, b], show], i) => (
             <View key={label} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11 }, stripe(i)]}>
-              <T kind="display" muted={a < b} style={{ width: 76, fontSize: 19, fontWeight: a >= b ? '700' : '500' }}>
+              <T kind="num" muted={a < b} style={{ width: 76, fontSize: 17, fontWeight: a >= b ? '700' : '500' }}>
                 {show(a)}
               </T>
               <T kind="small" muted style={{ flex: 1, textAlign: 'center', fontWeight: '600' }}>
                 {label}
               </T>
-              <T kind="display" muted={b < a} style={{ width: 76, textAlign: 'right', fontSize: 19, fontWeight: b >= a ? '700' : '500' }}>
+              <T kind="num" muted={b < a} style={{ width: 76, textAlign: 'right', fontSize: 17, fontWeight: b >= a ? '700' : '500' }}>
                 {show(b)}
               </T>
             </View>
@@ -120,7 +120,7 @@ export default function Preview() {
       </View>
 
       <View style={{ gap: Space.md }}>
-        <Heading title="THIS SEASON" />
+        <Heading title="This season" />
         {past.length ? (
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {past.map(({ week: w, m }, i) => {
@@ -151,7 +151,7 @@ export default function Preview() {
       </View>
 
       <View style={{ gap: Space.md }}>
-        <Heading title="TOP SCORERS" />
+        <Heading title="Top scorers" />
         <View style={{ flexDirection: 'row', gap: 10 }}>
           {[mine, other].map((t, k) => (
             <Card key={t.espnId} style={{ flex: 1, gap: 10, padding: 14, borderTopWidth: 5, borderTopColor: k ? cb : ca }}>

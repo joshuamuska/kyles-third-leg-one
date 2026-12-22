@@ -35,7 +35,7 @@ export default function MatchupScreen() {
       <GameHero m={m} week={w.week} myId={me.id} open={false} />
 
       {m.recap ? (
-        <Section title="RECAP">
+        <Section title="Recap">
           <T style={{ fontSize: 16, lineHeight: 25 }}>{m.recap}</T>
         </Section>
       ) : !m.final ? (
@@ -45,7 +45,7 @@ export default function MatchupScreen() {
       ) : null}
 
       {away ? (
-        <Section title="LINEUPS">
+        <Section title="Lineups">
           <Lineups m={m} myId={me.id} />
         </Section>
       ) : null}

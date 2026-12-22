@@ -38,7 +38,7 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
         <Avatar id={r.manager} size={52} />
       </View>
       <View>
-        <T kind="display" color={on.text} style={{ fontSize: 24 }}>
+        <T kind="name" color={on.text}>
           {managerName(managers, r.manager, r.name)}
         </T>
         <T kind="small" color={on.muted}>
@@ -79,7 +79,7 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
         </View>
         <Avatar id={r.manager} size={46} />
         <View style={{ flex: 1 }}>
-          <T kind="display" style={{ fontSize: 26, lineHeight: 28 }}>
+          <T kind="name">
             {managerName(managers, r.manager, r.name)}
           </T>
           <T kind="small" muted>
@@ -121,7 +121,7 @@ export function GameCard({ m }: { m: Matchup }) {
                 {s.name.trim()}
               </T>
             </Pressable>
-            <T kind="num" style={{ fontSize: 26, lineHeight: 30, fontWeight: win ? '800' : '600' }} color={win ? c.text : c.muted}>
+            <T kind="display" style={{ fontSize: 26, fontVariant: ['tabular-nums'], fontWeight: win ? '700' : '600' }} color={win ? c.text : c.muted}>
               {f2(s.score)}
             </T>
           </View>
@@ -182,7 +182,7 @@ export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void
         <T kind="display" color="#1A1300" style={{ fontSize: 32 }}>
           {row.year}
         </T>
-        <T kind="display" color="#1A1300" style={{ fontSize: 19, fontWeight: '600', marginTop: 4 }}>
+        <T kind="name" color="#1A1300" style={{ fontSize: 17, marginTop: 4 }}>
           {managerName(managers, row.id, row.id)}
         </T>
         <T kind="small" color="#4A3500" numberOfLines={1} style={{ paddingHorizontal: 8, fontSize: 12 }}>

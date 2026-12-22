@@ -25,7 +25,7 @@ function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
   if (!season || !games.length) return null;
   return (
     <View style={{ gap: Space.md }}>
-      <Heading title="AROUND THE LEAGUE" action={<More label="All games" color={c.muted} onPress={() => goSection(`/live?week=${week.week}`)} />} />
+      <Heading title="Around the league" action={<More label="All games" color={c.muted} onPress={() => goSection(`/live?week=${week.week}`)} />} />
       <Card style={{ padding: 0, gap: 0 }}>
         {games.map((m, i) => {
           const [a, b] = m.home.score >= m.away!.score ? [m.home, m.away!] : [m.away!, m.home];
@@ -54,7 +54,7 @@ function AroundTheLeague({ week, myId }: { week: Week; myId: string | null }) {
                     Final
                   </T>
                 ) : started && playing ? (
-                  <T kind="display" color={c.live} style={{ fontSize: 14, letterSpacing: 0.5 }}>
+                  <T kind="kicker" color={c.live}>
                     LIVE
                   </T>
                 ) : null}
@@ -73,7 +73,7 @@ function PanelHead({ label, title }: { label: string; title: string }) {
   return (
     <View style={{ backgroundColor: c.head, paddingHorizontal: Space.xl, paddingTop: 14, paddingBottom: 12, gap: 2 }}>
       <Kicker label={label} color={c.onTurfMuted} />
-      <T kind="display" color={c.onHead}>
+      <T kind="h2" color={c.onHead}>
         {title}
       </T>
     </View>
@@ -209,7 +209,7 @@ function WirePanel() {
       <T style={{ fontWeight: '700', paddingHorizontal: Space.xl, paddingTop: 14, paddingBottom: 6 }}>{w.fresh ? 'Last 7 days' : 'Latest moves'}</T>
       {w.items.map(([label, text], i) => (
         <View key={label} style={{ gap: 3, paddingHorizontal: Space.xl, paddingVertical: Space.md, backgroundColor: i % 2 ? c.surface : c.alt, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line }}>
-          <T kind="kicker" style={{ fontSize: 11.5 }}>
+          <T kind="kicker">
             {label}
           </T>
           <T style={{ fontSize: 15, lineHeight: 21 }}>{text}</T>
@@ -298,7 +298,7 @@ export default function Home() {
       {week ? <AroundTheLeague week={week} myId={me.id} /> : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="HALL OF CHAMPIONS" />
+        <Heading title="Hall of champions" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
           {champs.map((r) => (
             <Banner key={r.year} row={r} onPress={() => goSection(`/seasons?year=${r.year}`)} />
@@ -316,7 +316,7 @@ export default function Home() {
         <View style={{ gap: Space.lg }}>
           <Heading
             kicker={`After week ${ranked.week}`}
-            title="POWER RANKINGS"
+            title="Power rankings"
             action={<More label="All" onPress={() => goSection('/rankings')} />}
           />
           {ranked.rankings.slice(0, 5).map((r) => (
@@ -327,7 +327,7 @@ export default function Home() {
 
       <View style={{ gap: Space.lg }}>
         <Heading
-          title="ALL-TIME STANDINGS"
+          title="All-time standings"
           lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? season.season : years.at(-1)}`}
         />
         <AllTimeTable />

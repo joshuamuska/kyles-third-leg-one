@@ -41,7 +41,7 @@ export default function Seasons() {
               <Avatar id={champ.id} size={64} ring={c.gold} />
               <View style={{ flex: 1, gap: 2 }}>
                 <Kicker label={`${year} champion`} color={c.gold} />
-                <T kind="display" color={c.onTurf} style={{ fontSize: 34, lineHeight: 36 }}>
+                <T kind="name" color={c.onTurf} style={{ fontSize: 26 }}>
                   {managerName(managers, champ.id, champ.id)}
                 </T>
                 <T color={c.onTurfMuted}>

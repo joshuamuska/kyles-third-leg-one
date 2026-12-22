@@ -43,11 +43,11 @@ function ManagerCard({ id }: { id: string }) {
         {m.photo ? <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       </View>
       <View style={{ padding: Space.md, gap: 2 }}>
-        <T kind="display" style={{ fontSize: 24, lineHeight: 26 }}>
+        <T kind="name">
           {m.name}
         </T>
         {m.role ? (
-          <T kind="kicker" style={{ fontSize: 10.5 }}>
+          <T kind="kicker">
             {m.role}
           </T>
         ) : null}

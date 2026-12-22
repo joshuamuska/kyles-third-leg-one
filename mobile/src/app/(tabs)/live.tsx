@@ -45,7 +45,7 @@ function NextWeekCard({ season }: { season: Season }) {
                 style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
                 <Avatar id={opp.manager} size={56} />
                 <View style={{ flex: 1 }}>
-                  <T kind="display" color="#fff" style={{ fontSize: 28 }}>
+                  <T kind="name" color="#fff">
                     {name(opp)}
                   </T>
                   <T color={c.onTurfMuted}>{opp.name.trim()}</T>
@@ -132,7 +132,7 @@ function OddsCard({ season }: { season: Season }) {
   );
   return (
     <View style={{ gap: Space.md }}>
-      <Heading title="PLAYOFF ODDS" />
+      <Heading title="Playoff odds" />
       <Card style={{ gap: 0, paddingVertical: 0 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, marginHorizontal: -Space.lg, paddingHorizontal: Space.lg, backgroundColor: c.head }}>
           <View style={{ flex: 1 }} />
@@ -230,7 +230,7 @@ function Standings({ season }: { season: Season }) {
               {sort === 'rec' && i === cut ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 6, backgroundColor: c.goldSoft }}>
                   <View style={{ flex: 1, height: 1, backgroundColor: c.goldLine }} />
-                  <T kind="kicker" color={c.champ} style={{ fontSize: 11 }}>
+                  <T kind="kicker" color={c.champ}>
                     Playoff line
                   </T>
                   <View style={{ flex: 1, height: 1, backgroundColor: c.goldLine }} />
@@ -323,7 +323,7 @@ export default function Live() {
       <OddsCard season={season} />
 
       <View style={{ gap: Space.lg }}>
-        <T kind="h2" style={{ fontSize: 28 }}>
+        <T kind="h2" accessibilityRole="header">
           {w?.playoff ? 'Playoffs, week' : 'Week'} {week}
         </T>
         <Chips

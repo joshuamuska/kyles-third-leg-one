@@ -5,12 +5,13 @@ import { Button, Card, Note, T } from '@/components/ui';
 import { useMe } from '@/lib/me';
 import { DEFAULT_PREFS, disablePush, enablePush, loadPrefs } from '@/lib/push';
 import { changePin, credential, memberSignIn, type PushPrefs } from '@/lib/supabase';
-import { Radius, Space, useColors } from '@/lib/theme';
+import { fontFor, Radius, Space, useColors } from '@/lib/theme';
 
 function useInputStyle() {
   const c = useColors();
   return {
     color: c.text,
+    fontFamily: fontFor('body', 400),
     fontSize: 16,
     backgroundColor: c.surface,
     borderWidth: 1,

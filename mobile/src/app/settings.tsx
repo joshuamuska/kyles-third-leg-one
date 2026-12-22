@@ -43,7 +43,7 @@ export default function Settings() {
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Space.lg }}>
             <Avatar id={me.id} size={64} />
             <View style={{ flex: 1 }}>
-              <T kind="display" style={{ fontSize: 30 }}>
+              <T kind="name">
                 {managerName(managers, me.id, me.id)}
               </T>
               {team ? (

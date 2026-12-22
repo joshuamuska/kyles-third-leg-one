@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { LeagueName, Logo, T } from '@/components/ui';
+import { Logo, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { Space, useColors } from '@/lib/theme';
@@ -84,7 +84,9 @@ export function SiteHeader({ title, kicker, left, sub }: { active?: Section; tit
   return (
     <View style={wrap}>
       <View style={{ flex: 1, gap: 2 }}>
-        <LeagueName size={34} />
+        <T kind="title" numberOfLines={1} adjustsFontSizeToFit accessibilityRole="header">
+          Kyle’s 3rd Leg
+        </T>
         <T kind="small" muted numberOfLines={1}>
           Established 2018{commissioner ? ` · Commissioner: ${commissioner.full || commissioner.name}` : ''}
         </T>

@@ -131,10 +131,9 @@ export function useStripes(pad: number = Space.lg) {
 export const Space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 32 } as const;
 export const Radius = { sm: 9, md: 12, lg: 18, xl: 22 } as const;
 
-// Oswald for headlines and big numbers, Inter for everything else, and Bricolage Grotesque for the
-// league's name only. On iOS each weight is its own font file, so the weight picks the family.
+// Oswald for titles, headings and big numbers, Inter for everything else (components/ui.tsx says which
+// is which). On iOS each weight is its own font file, so the weight picks the family.
 export const Fonts = {
-  name: 'BricolageGrotesque_700Bold',
   display: { 500: 'Oswald_500Medium', 600: 'Oswald_600SemiBold', 700: 'Oswald_700Bold' },
   body: { 400: 'Inter_400Regular', 500: 'Inter_500Medium', 600: 'Inter_600SemiBold', 700: 'Inter_700Bold' },
 } as const;

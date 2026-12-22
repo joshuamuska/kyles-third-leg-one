@@ -19,16 +19,22 @@ import { SITE_URL } from '@/lib/config';
 import { initials, managerColor, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { openEspn } from '@/lib/espn';
-import { fontFor, Fonts, Radius, Space, textOn, useColors, useStripes } from '@/lib/theme';
+import { fontFor, Radius, Space, textOn, useColors, useStripes } from '@/lib/theme';
 import type { Player } from '@/lib/types';
 
 // Building blocks shared by every screen.
 
-type Kind = 'title' | 'display' | 'h2' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
+// One job per kind, so every screen reads the same:
+//  Oswald: title (the page's title), h2 (a section's heading, always in capitals), display (headlines,
+//  and the big numbers on cards).
+//  Inter: name (people and titles inside cards), h3, body, small, kicker (small capitals over something),
+//  num (numbers in rows and tables).
+type Kind = 'title' | 'display' | 'h2' | 'name' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
 const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
   title: { family: 'display', style: { fontSize: 38, lineHeight: 46, fontWeight: '700' } },
   display: { family: 'display', style: { fontSize: 25, lineHeight: 31, fontWeight: '700' } },
-  h2: { family: 'display', style: { fontSize: 24, lineHeight: 31, fontWeight: '700' } },
+  h2: { family: 'display', style: { fontSize: 24, lineHeight: 31, fontWeight: '700', textTransform: 'uppercase' } },
+  name: { family: 'body', style: { fontSize: 20, lineHeight: 26, fontWeight: '700' } },
   h3: { family: 'body', style: { fontSize: 16, lineHeight: 22, fontWeight: '700' } },
   body: { family: 'body', style: { fontSize: 15, lineHeight: 22, fontWeight: '400' } },
   small: { family: 'body', style: { fontSize: 13, lineHeight: 18, fontWeight: '400' } },
@@ -76,19 +82,6 @@ export function Logo({ size = 28, color }: { size?: number; color?: string }) {
       {bar(52)}
       {bar(34)}
     </View>
-  );
-}
-
-// The league's name in its own lettering.
-export function LeagueName({ size = 32, color }: { size?: number; color?: string }) {
-  const c = useColors();
-  return (
-    <Text
-      numberOfLines={1}
-      adjustsFontSizeToFit
-      style={{ fontFamily: Fonts.name, fontSize: size, lineHeight: size * 1.25, letterSpacing: -size * 0.032, color: color ?? c.text }}>
-      Kyle’s 3rd Leg
-    </Text>
   );
 }
 

@@ -164,7 +164,7 @@ function SideCard({ s }: { s: Side }) {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
         <Avatar id={s.team.team.manager} size={44} />
         <View style={{ flex: 1 }}>
-          <T kind="display" style={{ fontSize: 24, lineHeight: 26 }}>
+          <T kind="name">
             {managerName(managers, s.team.team.manager, s.team.team.owner)}
           </T>
           <T kind="small" muted>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ActivityIndicator, Linking, Platform, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { T } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
 import { initials, managerColor } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -31,7 +32,7 @@ export function SiteWeb({ path }: { path: string }) {
   if (Platform.OS === 'web') {
     return (
       <View style={{ flex: 1, padding: 24 }}>
-        <Text style={{ color: c.muted }}>This page opens from the league website inside the iPhone app.</Text>
+        <T muted>This page opens from the league website inside the iPhone app.</T>
       </View>
     );
   }

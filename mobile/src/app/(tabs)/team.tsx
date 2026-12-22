@@ -148,7 +148,7 @@ export default function MyTeam() {
     return {
       sub: scored || !playsNow(p) ? undefined : `proj ${f1(w.proj)}`,
       right: (
-        <T kind="display" muted={!scored} style={{ fontSize: 20, fontWeight: '600' }}>
+        <T kind="num" muted={!scored} style={{ fontSize: 17 }}>
           {scored ? f1(w.pts) : '–'}
         </T>
       ),
@@ -182,7 +182,7 @@ export default function MyTeam() {
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="LINEUP" />
+        <Heading title="Lineup" />
         <EspnButton kind="primary" label="Set lineup in ESPN" url={espnLinks.team(team.espnId, season.season)} />
         {swaps.length || stuck.length ? (
           <Card style={{ gap: Space.sm, borderColor: c.accent }}>
@@ -212,7 +212,7 @@ export default function MyTeam() {
       </View>
 
       <View style={{ gap: Space.md }}>
-        <Heading title="BENCH" />
+        <Heading title="Bench" />
         {bench.length ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
             {bench.map(({ p }) => {
@@ -227,7 +227,7 @@ export default function MyTeam() {
                   <T numberOfLines={1} style={{ fontWeight: '600', fontSize: 14 }}>
                     {p.name}
                   </T>
-                  <T kind="display" style={{ fontSize: 20, fontWeight: '600' }}>
+                  <T kind="num" style={{ fontSize: 17 }}>
                     {w && (w.pts !== 0 || game?.final) ? f1(w.pts) : '–'}
                   </T>
                 </Card>
@@ -281,7 +281,7 @@ export default function MyTeam() {
 
       {moves.length ? (
         <View style={{ gap: Space.md }}>
-          <Heading title="RECENT MOVES" />
+          <Heading title="Recent moves" />
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {moves.map((x, i) => (
               <View key={x.id} style={{ paddingVertical: 10, ...stripe(i), gap: 2 }}>

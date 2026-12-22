@@ -194,12 +194,12 @@ export function DivergeBar({ value, max, color }: { value: number; max: number; 
 }
 
 // A bar that fills from the left, with an optional marker (a league average).
-export function FillBar({ value, max, color, mark }: { value: number; max: number; color: string; mark?: number }) {
+export function FillBar({ value, max, color, mark, thin }: { value: number; max: number; color: string; mark?: number; thin?: boolean }) {
   const c = useColors();
   const at = (v: number) => `${Math.max(0, Math.min(100, (v / (max || 1)) * 100))}%` as const;
   return (
-    <View style={{ flex: 1, height: 22, justifyContent: 'center' }}>
-      <View style={{ height: 14, width: at(value), backgroundColor: color, borderTopRightRadius: 4, borderBottomRightRadius: 4 }} />
+    <View style={{ flex: 1, height: thin ? 8 : 22, justifyContent: 'center' }}>
+      <View style={{ height: thin ? 8 : 14, width: at(value), backgroundColor: color, borderTopRightRadius: 4, borderBottomRightRadius: 4 }} />
       {mark != null ? <View style={{ position: 'absolute', left: at(mark), marginLeft: -2, width: 4.5, height: 22, backgroundColor: c.text, borderWidth: 1, borderColor: c.surface }} /> : null}
     </View>
   );

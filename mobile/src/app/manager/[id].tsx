@@ -26,7 +26,7 @@ function Stats({ items }: { items: [string, string][] }) {
             borderColor: c.line,
             alignItems: 'center',
           }}>
-          <T kind="h2">{value}</T>
+          <T kind="display">{value}</T>
           <T kind="small" muted>
             {label}
           </T>

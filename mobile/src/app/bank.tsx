@@ -6,7 +6,7 @@ import { Avatar, Button, Card, Chips, Divider, Empty, Heading, Kicker, Loading, 
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { bankAdd, bankList, bankRemove, type BankEntry, type BankKind } from '@/lib/supabase';
-import { Radius, Space, useColors, useStripes } from '@/lib/theme';
+import { fontFor, Radius, Space, useColors, useStripes } from '@/lib/theme';
 
 // The league bank: dues, pick'em pots and payouts, tracked only. No money moves through the app;
 // people pay by Venmo or Cash App and anyone with the league passcode records it here. Every entry
@@ -299,7 +299,7 @@ export default function Bank() {
               placeholder="Amount ($)"
               placeholderTextColor={c.muted}
               keyboardType="decimal-pad"
-              style={{ color: c.text, fontSize: 18, backgroundColor: c.row, borderRadius: Radius.md, padding: Space.md }}
+              style={{ fontFamily: fontFor('body', 400), color: c.text, fontSize: 18, backgroundColor: c.row, borderRadius: Radius.md, padding: Space.md }}
             />
             <TextInput
               value={note}
@@ -307,7 +307,7 @@ export default function Bank() {
               placeholder="Note (Dues, Pick’em week 15, Champion…)"
               placeholderTextColor={c.muted}
               maxLength={120}
-              style={{ color: c.text, fontSize: 16, backgroundColor: c.row, borderRadius: Radius.md, padding: Space.md }}
+              style={{ fontFamily: fontFor('body', 400), color: c.text, fontSize: 16, backgroundColor: c.row, borderRadius: Radius.md, padding: Space.md }}
             />
             <T kind="small" muted>
               {name(who)} {KINDS.find((k) => k.key === kind)!.verb} {amount ? `$${amount.replace(/^\$/, '')}` : '…'}

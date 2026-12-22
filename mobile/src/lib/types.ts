@@ -116,6 +116,7 @@ export type Season = {
   liveUpdated?: string; // set in the app when near-live scores (Supabase) are newer than this file
   settings?: {
     slots?: { slot: string; count: number }[];
+    scoring?: { id: number; points: number }[]; // ESPN stat ids
     tradeDeadline?: number | null; // ms since epoch
     tradeReviewHours?: number;
     vetoVotes?: number;

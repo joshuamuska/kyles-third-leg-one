@@ -45,7 +45,7 @@ export default function BracketScreen() {
             <T kind="small" color={c.onTurfMuted}>
               {season.season} champion
             </T>
-            <T kind="display" color="#fff" style={{ fontSize: 30 }}>
+            <T kind="name" color="#fff" style={{ fontSize: 26 }}>
               {managerName(managers, b.champion.team.manager, b.champion.team.name)}
             </T>
           </View>

@@ -9,7 +9,9 @@ import { analytics, MIN_GAMES, POSITIONS, type Analytics, type Ranked, type Team
 import { f1, f2, managerColor, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
+import { usePlayerStats } from '@/lib/player-stats';
 import { Space, useColors, useScheme, useStripes } from '@/lib/theme';
+import { MIN_POINTS, MIN_TOUCHES, usage, type Usage } from '@/lib/usage';
 
 const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
 const pct = (a: number, b: number) => `${b ? Math.round((a / b) * 100) : 0}%`;
@@ -150,7 +152,7 @@ function Teams({ a }: { a: Analytics }) {
       </View>
 
       {a.regular.length > 1 ? (
-        <Chart title="POINTS RACE" note="Total points above or below the league average, regular season.">
+        <Chart title="Points race" note="Total points above or below the league average, regular season.">
           <T>
             <T style={{ fontWeight: '700' }}>{name(f)}</T> after week {a.regular[at]}: {signed(f.total[at])}, {place === 1 ? 'most' : `#${place}`} in the league
           </T>
@@ -164,7 +166,7 @@ function Teams({ a }: { a: Analytics }) {
         </Chart>
       ) : null}
 
-      <Chart title="LUCK" note="Wins above or below what each team’s scores earned against an average schedule.">
+      <Chart title="Luck" note="Wins above or below what each team’s scores earned against an average schedule.">
         <View>
           {by(luck).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={signed(luck(t))} sub={`${t.wins} vs ${f1(t.expected)}`} valueWidth={58}>
@@ -177,11 +179,11 @@ function Teams({ a }: { a: Analytics }) {
         </T>
       </Chart>
 
-      <Chart title="EVERY SCORE" note={`${dark ? 'Brighter' : 'Darker'} is higher.`}>
+      <Chart title="Every score" note={`${dark ? 'Brighter' : 'Darker'} is higher.`}>
         <HeatMap a={a} teams={by((t) => t.avg)} focus={focus} onFocus={setPicked} />
       </Chart>
 
-      <Chart title="HIGHS AND LOWS" note="Lowest week, average (the dot) and highest week.">
+      <Chart title="Highs and lows" note="Lowest week, average (the dot) and highest week.">
         <View>
           {by((t) => t.avg).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={f1(t.avg)} sub={`${Math.round(t.low)}–${Math.round(t.high)}`} valueWidth={56}>
@@ -191,7 +193,7 @@ function Teams({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="LINEUP CALLS" note="Points a week left on the bench. Shorter is better.">
+      <Chart title="Lineup calls" note="Points a week left on the bench. Shorter is better.">
         <View>
           {by((t) => -t.left).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={f1(t.left)} sub={pct(t.actual, t.best)} valueWidth={44}>
@@ -204,7 +206,7 @@ function Teams({ a }: { a: Analytics }) {
         </T>
       </Chart>
 
-      <Chart title="POINTS BY POSITION" note={`${name(f)}’s starters, points a week. The line is the league average.`}>
+      <Chart title="Points by position" note={`${name(f)}’s starters, points a week. The line is the league average.`}>
         <View>
           {POSITIONS.map((p) => {
             const v = f.byPos[p] ?? 0;
@@ -220,7 +222,7 @@ function Teams({ a }: { a: Analytics }) {
         </T>
       </Chart>
 
-      <Chart title="AGAINST PROJECTIONS" note="Points a week over or under what ESPN projected.">
+      <Chart title="Against projections" note="Points a week over or under what ESPN projected.">
         <View>
           {by((t) => t.proj).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={signed(t.proj)} sub={`${t.beat} of ${t.games}`} valueWidth={56}>
@@ -233,7 +235,7 @@ function Teams({ a }: { a: Analytics }) {
         </T>
       </Chart>
 
-      <Chart title="WHERE POINTS COME FROM" note="How each team got the players who scored its points.">
+      <Chart title="Where points come from" note="How each team got the players who scored its points.">
         <Key items={src.map(([label, col]) => ({ label, color: col }))} />
         <View>
           {by((t) => t.source.draft / (t.actual || 1)).map((t) => (
@@ -292,7 +294,7 @@ function Players({ a }: { a: Analytics }) {
     <>
       <Chips options={['All', ...POSITIONS].map((p) => ({ key: p, label: posLabel(p) }))} value={pos} onChange={setPos} />
 
-      <Chart title="PROJECTED VS ACTUAL" note="Each dot is a player. Above the line, he’s beating ESPN’s projections.">
+      <Chart title="Projected vs actual" note="Each dot is a player. Above the line, he’s beating ESPN’s projections.">
         <Pressable disabled={!sel} onPress={() => sel && openPlayer(sel.id)} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           {sel ? (
             <>
@@ -315,7 +317,7 @@ function Players({ a }: { a: Analytics }) {
         <Key items={[{ color: c.up, label: 'Over projection' }, { color: c.down, label: 'Under projection' }]} />
       </Chart>
 
-      <Section title="LEADERBOARDS">
+      <Section title="Leaderboards">
         <Chips options={BOARDS.map(({ key, label }) => ({ key, label }))} value={board} onChange={setBoard} />
         <T muted>{BOARDS.find((b) => b.key === board)!.note}</T>
         {ranked.length ? (
@@ -367,7 +369,7 @@ function Projections({ a }: { a: Analytics }) {
   const maxDiff = Math.max(...a.proj.map((p) => Math.abs(p.diff)));
   return (
     <>
-      <Section title="HOW GOOD ARE THEY?">
+      <Section title="ESPN’s projections">
         <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Stat big value={pct(all.b, all.g)} label="Players beat it" align="center" />
           <Stat big value={all.g ? f1(all.m / all.g) : '–'} label="Average miss" align="center" />
@@ -378,7 +380,7 @@ function Projections({ a }: { a: Analytics }) {
         </T>
       </Section>
 
-      <Chart title="HOW OFTEN PLAYERS BEAT IT" note="Share of games over ESPN’s projection.">
+      <Chart title="How often players beat it" note="Share of games over ESPN’s projection.">
         <Key items={[{ color: c.up, label: 'Over' }, { color: c.down, label: 'Under' }]} />
         <View>
           {a.proj.map((p) => (
@@ -389,7 +391,7 @@ function Projections({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="WHICH WAY THEY MISS" note="Average points over or under the projection.">
+      <Chart title="Which way they miss" note="Average points over or under the projection.">
         <View>
           {a.proj.map((p) => (
             <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={signed(p.diff)}>
@@ -399,7 +401,7 @@ function Projections({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="HOW FAR OFF" note="Average gap between projected and actual points, either way.">
+      <Chart title="How far off" note="Average gap between projected and actual points, either way.">
         <View>
           {a.proj.map((p) => (
             <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={f1(p.miss)}>
@@ -416,10 +418,120 @@ function Projections({ a }: { a: Analytics }) {
   );
 }
 
-// The season in charts: teams, players, and ESPN's projections.
+const USAGE_POS = ['All', 'RB', 'WR', 'TE'];
+
+// Ten players, each with a bar under his name. Tap one for his page.
+function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }[]; bar: (p: Usage) => ReactNode }) {
+  const { season, managers } = useLeague();
+  const ownerOf = (id: number | null) => {
+    const t = season?.teams.find((x) => x.espnId === id);
+    return t ? managerName(managers, t.manager, t.owner) : 'Free agent';
+  };
+  if (!rows.length) return <T muted>Nobody qualifies yet.</T>;
+  return (
+    <View style={{ gap: 14 }}>
+      {rows.map(({ p, value, sub }, i) => (
+        <PlayerPress key={p.id} id={p.id} name={`${p.name}: ${value}, ${sub}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <T kind="num" muted style={{ width: 20, fontSize: 14 }}>
+            {i + 1}
+          </T>
+          <PlayerImage p={p} size={34} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <T numberOfLines={1} style={{ fontWeight: '600', fontSize: 14.5, lineHeight: 19 }}>
+              {p.name}
+            </T>
+            <View style={{ flexDirection: 'row' }}>{bar(p)}</View>
+            <T muted numberOfLines={1} style={{ fontSize: 11.5, lineHeight: 15 }}>
+              {p.pos} · {ownerOf(p.owner)}
+              {sub ? ` · ${sub}` : ''}
+            </T>
+          </View>
+          <T kind="num" style={{ width: 44, textAlign: 'right' }}>
+            {value}
+          </T>
+        </PlayerPress>
+      ))}
+    </View>
+  );
+}
+
+function UsageCharts() {
+  const { season } = useLeague();
+  const dark = useScheme() === 'dark';
+  const { file, loading } = usePlayerStats(season);
+  const [pos, setPos] = useState('All');
+  const all = useMemo(() => (season && file ? usage(file, season) : []), [season, file]);
+  if (!file) return loading ? <Loading /> : <Empty title="Couldn’t load NFL stats" body="Check your connection and try again." />;
+  const list = all.filter((p) => pos === 'All' || p.pos === pos);
+  const top = (v: (p: Usage) => number, ok: (p: Usage) => boolean = () => true) =>
+    list.filter((p) => ok(p) && v(p) > 0).sort((x, y) => v(y) - v(x)).slice(0, 10);
+  const [first, second] = dark ? ['#5B9BF5', '#F0A93B'] : ['#2563C9', '#C77700'];
+
+  const targets = top((p) => p.targets);
+  const work = top((p) => (p.carries + p.targets) / p.games, (p) => p.games >= MIN_GAMES);
+  const perTouch = top((p) => p.perTouch, (p) => p.touches >= MIN_TOUCHES);
+  const tds = top((p) => p.tdShare, (p) => p.pts >= MIN_POINTS);
+  const maxWork = work.length ? (work[0].carries + work[0].targets) / work[0].games : 1;
+  return (
+    <>
+      <Chips options={USAGE_POS.map((p) => ({ key: p, label: p }))} value={pos} onChange={setPos} />
+
+      <Chart title="Target leaders" note="Passes thrown his way this season.">
+        <TopList
+          rows={targets.map((p) => ({ p, value: String(p.targets), sub: `${f1(p.targets / p.games)} a game` }))}
+          bar={(p) => <FillBar thin value={p.targets} max={targets[0].targets} color={first} />}
+        />
+      </Chart>
+
+      <Chart title="Points per touch" note={`Fantasy points for every carry or catch, at least ${MIN_TOUCHES} touches.`}>
+        <TopList
+          rows={perTouch.map((p) => ({ p, value: p.perTouch.toFixed(2), sub: `${p.touches} touches` }))}
+          bar={(p) => <FillBar thin value={p.perTouch} max={perTouch[0].perTouch} color={first} />}
+        />
+        {pos === 'All' ? (
+          <T kind="small" muted>
+            A catch is worth a point on its own, so receivers fill this list. Pick RB to compare backs.
+          </T>
+        ) : null}
+      </Chart>
+
+      <Chart title="Workload" note="Carries and targets a game.">
+        <Key items={[{ label: 'Carries', color: first }, { label: 'Targets', color: second }]} />
+        <TopList
+          rows={work.map((p) => ({ p, value: f1((p.carries + p.targets) / p.games), sub: `${f1(p.carries / p.games)} car, ${f1(p.targets / p.games)} tgt` }))}
+          bar={(p) => {
+            const share = (p.carries + p.targets) / p.games / maxWork;
+            return (
+              <>
+                <View style={{ flex: share, flexDirection: 'row' }}>
+                  <StackBar height={8} parts={[{ value: p.carries, color: first }, { value: p.targets, color: second }]} />
+                </View>
+                <View style={{ flex: 1 - share }} />
+              </>
+            );
+          }}
+        />
+      </Chart>
+
+      <Chart title="Touchdown dependent" note={`Share of his points that came from touchdowns, at least ${MIN_POINTS} points.`}>
+        <TopList
+          rows={tds.map((p) => ({ p, value: `${Math.round(p.tdShare * 100)}%`, sub: `${p.tds} TD${p.tds === 1 ? '' : 's'}` }))}
+          bar={(p) => <FillBar thin value={p.tdShare} max={1} color={first} />}
+        />
+      </Chart>
+      <HowItWorks>
+        Running backs, receivers and tight ends in finished games, on a team or not. It covers anyone who’s been drafted, rostered or added this
+        season, plus the most-owned free agents. A touch is a carry or a catch. Touchdowns count rushing and receiving scores at the league’s
+        points per touchdown.
+      </HowItWorks>
+    </>
+  );
+}
+
+// The season in charts: teams, players, how players are used, and ESPN's projections.
 export default function AnalyticsScreen() {
   const { season } = useLeague();
-  const [view, setView] = useState<'teams' | 'players' | 'proj'>('teams');
+  const [view, setView] = useState<'teams' | 'players' | 'usage' | 'proj'>('teams');
   const a = useMemo(() => (season ? analytics(season) : null), [season]);
   if (!season || !a)
     return (
@@ -439,12 +551,13 @@ export default function AnalyticsScreen() {
         options={[
           { key: 'teams', label: 'Teams' },
           { key: 'players', label: 'Players' },
-          { key: 'proj', label: 'Projections' },
+          { key: 'usage', label: 'Usage' },
+          { key: 'proj', label: 'ESPN' },
         ]}
         value={view}
         onChange={setView}
       />
-      {view === 'teams' ? <Teams a={a} /> : view === 'players' ? <Players a={a} /> : <Projections a={a} />}
+      {view === 'teams' ? <Teams a={a} /> : view === 'players' ? <Players a={a} /> : view === 'usage' ? <UsageCharts /> : <Projections a={a} />}
     </Page>
   );
 }

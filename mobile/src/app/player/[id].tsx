@@ -22,7 +22,7 @@ function AgainstCard({ kind, n, of, by }: { kind: 'over' | 'under'; n: number; o
   const over = kind === 'over';
   return (
     <Card style={{ flex: 1, gap: 2, padding: 14, borderTopWidth: 5, borderTopColor: over ? c.up : c.down }}>
-      <T kind="kicker" muted style={{ letterSpacing: 0.8 }}>
+      <T kind="kicker" muted>
         {over ? '▲ Over' : '▼ Under'}
       </T>
       <T kind="display" style={{ fontSize: 36 }}>
@@ -180,7 +180,7 @@ export default function PlayerScreen() {
         </Card>
       ) : null}
 
-      <Section title={`${season.season} SEASON`}>
+      <Section title={`${season.season} season`}>
         <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Stat big value={f1(total)} label="Points" align="center" />
           <Stat big value={gp ? f1(perGame) : '–'} label="Per game" align="center" />
@@ -190,7 +190,7 @@ export default function PlayerScreen() {
       </Section>
 
       {totals.length ? (
-        <Section title="NFL STATS">
+        <Section title="NFL stats">
           <Card style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: Space.lg, columnGap: 0 }}>
             {totals.map(([label, value, sub]) => (
               <View key={label} style={{ width: '33.33%', alignItems: 'center' }}>
@@ -212,7 +212,7 @@ export default function PlayerScreen() {
       ) : null}
 
       {rated ? (
-        <Section title="AGAINST PROJECTIONS">
+        <Section title="Against projections">
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <AgainstCard kind="over" n={s.over.length} of={rated} by={s.overBy} />
             <AgainstCard kind="under" n={s.under.length} of={rated} by={s.underBy} />
@@ -234,7 +234,7 @@ export default function PlayerScreen() {
       ) : null}
 
       {n ? (
-        <Section title="WEEK BY WEEK">
+        <Section title="Week by week">
           <Card style={{ gap: Space.md }}>
             <Pressable disabled={!selRow?.key} onPress={() => selRow && openGame(selRow.key)} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40 }}>
               <View style={{ flex: 1 }}>
@@ -296,7 +296,7 @@ export default function PlayerScreen() {
       ) : null}
 
       {log.length ? (
-        <Section title="GAME LOG">
+        <Section title="Game log">
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             <View style={{ flexDirection: 'row', gap: Space.sm, paddingVertical: 9, marginHorizontal: -Space.lg, paddingHorizontal: Space.lg, backgroundColor: c.head }}>
               {(['Wk', 'Game', 'Pts', 'Proj', '+/−'] as const).map((h, i) => (
@@ -362,7 +362,7 @@ export default function PlayerScreen() {
       ) : null}
 
       {p.pick || p.moves.length ? (
-        <Section title="DRAFT AND MOVES">
+        <Section title="Draft and moves">
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {[
               ...p.moves.map((m) => ({

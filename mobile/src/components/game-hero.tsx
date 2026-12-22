@@ -15,7 +15,7 @@ const alpha = (hex: string, a: number) => hex + Math.round(a * 255).toString(16)
 // "Quarterfinal", "Semifinal"... for a playoff week, "Consolation", or "Week 7".
 export function roundName(season: Season, week: number, m?: Matchup): string {
   if (week <= season.regularSeasonWeeks) return `Week ${week}`;
-  if (m && !/WINNER/.test(m.type)) return 'Consolation';
+  if (m && m.type !== 'WINNERS_BRACKET') return 'Consolation';
   const rw = season.settings?.playoffRoundWeeks || 1;
   // One game, so "Quarterfinal" rather than the round's "Quarterfinals".
   return (buildBracket(season)?.names[Math.floor((week - season.regularSeasonWeeks - 1) / rw)] ?? 'Playoffs').replace(/finals$/, 'final');
@@ -87,7 +87,7 @@ export function GameHero({ m, week, myId, label, open = true }: { m: Matchup; we
   const body = (
     <View style={split}>
       <View style={{ paddingHorizontal: 18, paddingTop: Space.lg, minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <T kind="kicker" muted numberOfLines={1} style={{ flexShrink: 1, marginRight: 10, letterSpacing: 1.1 }}>
+        <T kind="kicker" muted numberOfLines={1} style={{ flexShrink: 1, marginRight: 10 }}>
           {label ? `${label} · ${round}` : round}
         </T>
         {m.final ? (
@@ -133,7 +133,7 @@ export function GameHero({ m, week, myId, label, open = true }: { m: Matchup; we
       ) : (
         <View style={{ padding: 18, flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
           <Avatar id={me.manager} size={54} />
-          <T kind="display">Bye week</T>
+          <T kind="name">Bye week</T>
         </View>
       )}
     </View>
