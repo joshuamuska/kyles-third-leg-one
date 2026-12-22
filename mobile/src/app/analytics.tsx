@@ -280,7 +280,7 @@ function Players({ a }: { a: Analytics }) {
   const ranked = [...list].filter((p) => Number.isFinite(val[board](p)) && (board === 'steady' || val[board](p) > 0)).sort((x, y) => val[board](y) - val[board](x)).slice(0, 10);
   const show = (p: Ranked): [string, string] =>
     board === 'over' || board === 'under'
-      ? [signed(p.s.diff), `${board === 'over' ? p.s.over.length : p.s.under.length} of ${p.s.games.length} ${board}`]
+      ? [signed(p.s.diff), `${board === 'over' ? p.s.over.length : p.s.under.length} of ${p.s.rated.length} ${board}`]
       : board === 'hot'
         ? [signed(p.s.last3 - p.s.avg), `${f1(p.s.last3)} last 3`]
         : [`±${f1(p.s.sd)}`, `${f1(p.s.avg)} a game`];

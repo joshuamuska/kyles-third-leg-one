@@ -1,16 +1,19 @@
 // Everything the app knows about one player, put together from the weekly lineups (points and ESPN's
 // projection for every week he was on a team in a league game), rosters, free agents, the draft and moves.
+import type { StatLine } from '@/lib/player-stats';
 import type { DraftPick, Player, Season, Transaction } from '@/lib/types';
 
 export type LogRow = {
   week: number;
   final: boolean;
-  key: string; // the matchup
-  espnId: number; // whose team he was on
+  key: string | null; // the matchup, if he was in a league game
+  espnId: number | null; // whose team he was on
   started: boolean;
   slot: string;
   pts: number;
-  proj: number;
+  proj: number; // 0 when ESPN had none
+  opp?: string; // NFL opponent, "@DAL" on the road
+  stats?: StatLine;
   status?: string;
   played: boolean; // had a game and wasn't out. A player who suited up and scored 0 counts.
 };
@@ -51,6 +54,7 @@ export const spread = (xs: number[]) => {
 
 export type Summary = {
   games: LogRow[]; // finished weeks he played, oldest first
+  rated: LogRow[]; // the ones ESPN had a projection for
   avg: number;
   avgProj: number;
   over: LogRow[];
@@ -66,18 +70,20 @@ export type Summary = {
 
 export function summarize(log: LogRow[]): Summary {
   const games = log.filter((g) => g.final && g.played);
-  const over = games.filter((g) => g.pts > g.proj);
-  const under = games.filter((g) => g.pts < g.proj);
+  const rated = games.filter((g) => g.proj > 0);
+  const over = rated.filter((g) => g.pts > g.proj);
+  const under = rated.filter((g) => g.pts < g.proj);
   const byPts = [...games].sort((a, b) => b.pts - a.pts);
   return {
     games,
+    rated,
     avg: mean(games.map((g) => g.pts)),
-    avgProj: mean(games.map((g) => g.proj)),
+    avgProj: mean(rated.map((g) => g.proj)),
     over,
     under,
     overBy: mean(over.map((g) => g.pts - g.proj)),
     underBy: mean(under.map((g) => g.proj - g.pts)),
-    diff: mean(games.map((g) => g.pts - g.proj)),
+    diff: mean(rated.map((g) => g.pts - g.proj)),
     sd: spread(games.map((g) => g.pts)),
     last3: mean(games.slice(-3).map((g) => g.pts)),
     best: byPts[0],

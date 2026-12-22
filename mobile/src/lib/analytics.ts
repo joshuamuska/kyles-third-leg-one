@@ -137,7 +137,7 @@ export function analytics(season: Season): Analytics {
   season.rosters?.forEach((r) => r.players.forEach((p) => owner.set(p.id, r.espnId)));
   const everyone = [...playerLogs(season).values()].map((p) => ({ ...p, s: summarize(p.log), rank: posRank(season, p.id), owner: owner.get(p.id) ?? null }));
   const proj = POSITIONS.map((pos): ProjStats => {
-    const g = everyone.filter((p) => p.pos === pos).flatMap((p) => p.s.games);
+    const g = everyone.filter((p) => p.pos === pos).flatMap((p) => p.s.rated);
     return {
       pos,
       games: g.length,

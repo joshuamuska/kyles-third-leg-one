@@ -8,6 +8,7 @@ A native iPhone app for the league, built with Expo (the same setup as Stride). 
 - **News**: weekly roundups and every game recap, week by week.
 - **Matchup pages**: score, recap, both lineups side by side with projections, and both benches.
 - **Player pages** (`src/app/player/[id].tsx`): season points, projections, how often he goes over or under, a week-by-week chart, game log, draft and moves. Open one with `PlayerPress` or `PlayerName` from `src/components/player-link.tsx`.
+  NFL stats and weeks off a roster come from `data/players/<season>.json` (`src/lib/player-stats.ts`), downloaded only when a player page opens.
 - **Analytics** (`src/app/analytics.tsx`): team, player and projection charts. Numbers come from `src/lib/analytics.ts` and `src/lib/players.ts`; charts are plain views in `src/components/charts.tsx`, so they need no new build.
 - **Forum**: read, post and reply. Uses the same Supabase forum and passcode as the website.
 - **League**: manager pages (bio, career numbers, this season's games, season by season), league history and champions, rules and payouts, and the Ledger pages (head-to-head, rivalries, trophies, records, brackets, draft recap, rosters, transactions) shown from the website.
