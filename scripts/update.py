@@ -226,11 +226,14 @@ PREVIEW_STYLE = (
     "Paragraph 2, the first manager's players, and paragraph 3, the second manager's: one or two players each, the "
     "ones with the most interesting weeks. Name the manager once, at the start of the paragraph (\"For Sam, ...\" or "
     "\"Sam has ...\"), and after that use only the players' names.\n"
-    "Paragraph 4, the closer: one or two short sentences, the way a sportswriter signs off. Point to one player on "
-    "each team to keep an eye on, ideally ones you haven't covered yet, with a quick reason for each, or one other "
-    "short detail from the data worth knowing, such as an injury to check before kickoff. It has to add something "
-    "new: no summing up, no hype, no prediction. For example: \"Keep an eye on Cy Dunn, who has 20 carries a game "
-    "since Week 13. Sam should also check on Hill's status before Sunday.\"\n"
+    "Paragraph 4, the closer: one or two sentences, the way a sportswriter signs off, naming one player on each team "
+    "to watch and why. Pick players you haven't covered yet, and prefer an under-the-radar one: a bench or flex "
+    "player heating up, a great matchup, a big game against this opponent before. An injury can be the reason only "
+    "if it's the biggest question in the game, and then say what makes it big. Never tell a manager to check a "
+    "status or tag. It has to add something new: no summing up, no hype, no prediction. Vary the wording, for "
+    "example: \"Two to watch: Cy Dunn, who has carried 20 times a game since Week 13, and Sam's Lee Cole, who "
+    "burned Chicago for 140 yards last season.\" or \"Dunn is the sleeper here. He has scored in double figures "
+    "three weeks running, and Houston allows the second-most points to running backs.\"\n"
     "For each player, make one clear point in a full sentence and say why it's good or bad news for this week: his "
     "NFL matchup, his scoring or workload going up or down, how he did against the same NFL team, or an injury. "
     "Someone who hasn't seen the data has to follow every sentence on the first read. Finish with one player before "
@@ -256,7 +259,7 @@ PREVIEW_STYLE = (
     "healthy. recent_points are his last games, oldest first. season_average and last_3_average are fantasy points "
     "per game played; targets and carries are per game. nfl_opponent is this week's NFL opponent (@ means away). "
     "matchup says how many fantasy points that NFL defense allows to his position compared with the other 31; copy "
-    "its wording exactly, and only bring it up when it's in the top or bottom 8. earlier_vs_this_opponent is only "
+    "its wording exactly, and no matchup means the defense is about average, so don't mention it. earlier_vs_this_opponent is only "
     "this season's games. past_seasons_vs_this_opponent is his NFL regular season games against that team over the "
     "last three seasons, as real stats, not fantasy points: when a player you're covering has a standout game or a "
     "clear pattern there, include it, and always say it was last season or give the year. Cover at least one in the "
@@ -277,7 +280,7 @@ PREVIEW_CHECK = (
     "Reply with only the final preview text: no notes, no list of changes."
 )
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "7").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "8").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -391,7 +394,7 @@ def matchup_words(rank, of, pos):
         return f"allows the {NTH[rank - 1]}most points to {POS_WORDS[pos]} (good matchup)"
     if rank > of - 8:
         return f"allows the {NTH[of - rank]}fewest points to {POS_WORDS[pos]} (tough matchup)"
-    return "about average, not worth a mention"
+    return None
 
 
 def preview_errors(text, facts):
@@ -406,6 +409,8 @@ def preview_errors(text, facts):
         out.append(f'"{x}" sounds wrong: just use the player\'s name')
     for x in set(re.findall(r"\b(?:chances|usage|opportunities|lately|(?:that|the|those) same)\b", text, re.I)):
         out.append(f'reword the sentence with "{x}"')
+    if re.search(r"\b(?:check|monitor)\b|\btag\b|about average", text, re.I):
+        out.append('take out any advice to check or monitor someone, the word "tag", and "about average"')
     for p in players:
         for g in p.get("past_seasons_vs_this_opponent") or []:
             for k in ("rushingYards", "receivingYards", "passingYards"):
@@ -428,7 +433,9 @@ def player_outlook(p, wk, stats, ranks):
     if opp:
         out["nfl_opponent"] = opp
         if (ranks.get(p["pos"]) or {}).get(team):
-            out["matchup"] = matchup_words(ranks[p["pos"]][team], len(ranks[p["pos"]]), p["pos"])
+            words = matchup_words(ranks[p["pos"]][team], len(ranks[p["pos"]]), p["pos"])
+            if words:  # left out when it's about average
+                out["matchup"] = words
         before = [{"week": k, "where": "away" if g["opp"].startswith("@") else "home", "points": g.get("pts")} for k, g in played if (g.get("opp") or "").lstrip("@") == team]
         if before:
             out["earlier_vs_this_opponent"] = before
