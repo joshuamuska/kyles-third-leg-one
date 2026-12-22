@@ -21,7 +21,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
   - `draftRosters`: each team's roster straight out of the draft, with round and pick (starters filled in draft order). Saved once the draft is complete and never redone.
   - `rosters`: each team's current roster with season points and, for the app's team-needs tool, `avg` (points per game), `projAvg` (ESPN's rest-of-season projection per game), `gp` and `projWeek` (this week's projection).
   - each week's `kickoff`: the first NFL game among league lineups, in UTC (pick'em locks then).
-  - each unfinished game's `preview`: a 2–3 sentence preview Claude writes when the week opens. It's rewritten only if `PREVIEW_STYLE` changes or a player it mentions (`previewNames`) is ruled out or leaves, and it locks at the week's first kickoff. The recap replaces it once the game is final.
+  - each unfinished game's `preview`: a short preview Claude writes when the week opens, using each player's NFL matchup, scoring trend and earlier games this season against the same team. It's rewritten only if `PREVIEW_STYLE` changes or a player it mentions (`previewNames`) is ruled out or leaves, and it locks at the week's first kickoff. The recap replaces it once the game is final.
   - `upcoming`: games ESPN has scheduled after the current week (`week`, `home` and `away` ESPN team ids, `playoff`). Playoff games show up once ESPN seeds them.
   - `freeAgents`: the top 15 available players at each position with the same numbers plus `owned` (% rostered across ESPN) and `bye`.
   - `finalRosters`: the current roster with how each player got there (`draft`, `waiver`, `fa`, `trade`). It stops changing when the season ends, so it becomes the final-week roster.
