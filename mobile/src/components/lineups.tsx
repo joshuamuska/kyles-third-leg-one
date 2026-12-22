@@ -119,7 +119,7 @@ export function Bench({ side }: { side: Side }) {
               <T kind="small" muted>
                 {p.pos} · {p.nfl}
                 {p.slot === 'IR' ? ' · IR' : ''}
-                {p.status ? ` · ${statusLabel(p.status)}` : ''}
+                {p.status && !(p.slot === 'IR' && /^(ir|injury.?reserve)$/i.test(p.status)) ? ` · ${statusLabel(p.status)}` : ''}
               </T>
             </T>
             <T kind="num" style={{ fontSize: 15 }}>
