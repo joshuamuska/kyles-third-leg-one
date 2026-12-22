@@ -218,51 +218,60 @@ def ai_recap(m, week, fallback, records=None, stakes=None):
 
 
 PREVIEW_STYLE = (
-    "You write short matchup previews for this friends' fantasy football league's app. Preview the game below, "
-    "which hasn't been played: two short paragraphs, 110 words at most in total, plain text, no headline. "
-    "First paragraph: what's at stake if it's a playoff game or a tight race, and the real difference between the "
-    "two teams. Second paragraph: the two to four players with the most interesting weeks ahead, covering both "
-    "teams. Give the reason, not the projection: a good or bad NFL matchup, scoring or usage trending up or down, "
-    "how he did against the same NFL team earlier this season, or an injury. "
-    "Write like a beat reporter texting an editor: plain, specific, no filler. Use at most seven numbers. Don't "
-    "list stats, don't open with both managers' records, don't restate the projected score unless it's unusually "
-    "close or lopsided, and don't end on a summary line. Never write things like \"look to\", \"all eyes on\", "
-    "\"sets the stage\", \"will need to\", "
-    "\"swing\", \"on paper\", \"bragging rights\", \"pride on the line\" or \"in what promises to be\", and don't "
-    "tell the reader that something matters or could decide the game: state the fact and stop. Don't mention a "
-    "kicker or a defense unless one is out with nobody to replace him. Vague praise like \"has depth\" is out; "
-    "name the player. Don't predict a winner. "
+    "You write matchup previews for this friends' fantasy football league's app. Preview the game below, which "
+    "hasn't been played: three short paragraphs separated by blank lines, 120 words at most in total, plain text, "
+    "no headline.\n"
+    "Paragraph 1, the game: what's at stake if it's a playoff game or a tight race, and the real difference between "
+    "the two teams. For a consolation or placement game, say so plainly and never treat it as a title game.\n"
+    "Paragraph 2, the first manager's players, and paragraph 3, the second manager's: one or two players each, the "
+    "ones with the most interesting weeks. Name the manager once, at the start of the paragraph (\"For Sam, ...\" or "
+    "\"Sam has ...\"), and after that use only the players' names.\n"
+    "For each player, make one clear point in a full sentence and say why it's good or bad news for this week: his "
+    "NFL matchup, his scoring or workload going up or down, how he did against the same NFL team, or an injury. "
+    "Someone who hasn't seen the data has to follow every sentence on the first read. Finish with one player before "
+    "starting the next. An example of the style, with made-up names: \"Sam has two receivers going in opposite "
+    "directions. Al Reed has averaged 24 points over his last three games, up from 16 on the season, and Denver "
+    "allows the third-most points to receivers. Bo Hill is questionable, and he had only two catches against Miami "
+    "last season.\"\n"
+    "Write like a good beat reporter: plain, specific, natural sentences, no filler. Read each one aloud in your "
+    "head. Never put a possessive in front of a player's full name after a pronoun (\"His Trevor Lawrence\"), and "
+    "don't start sentence after sentence with \"Keith's\" or \"Josh's\". Don't write \"the same defense\" or \"those "
+    "same Giants\": name the NFL team. Say \"over his last three games\", not \"lately\". Workload is targets for "
+    "receivers and tight ends and carries for running backs (\"he's up to 12 targets a game over his last three\"); "
+    "never say chances, usage or opportunities. Use at most eight numbers. Don't open with both managers' records, "
+    "don't restate the projected score unless it's unusually close or lopsided, and don't end on a summary line. "
+    "Never write things like \"look to\", \"all eyes on\", \"sets the stage\", \"will need to\", \"swing\", \"on "
+    "paper\", \"bragging rights\", \"pride on the line\" or \"in what promises to be\". Don't mention a kicker or a "
+    "defense unless one is out with nobody to replace him. Don't predict a winner. "
     "No roasts, and treat both managers the same. Refer to people by manager name, never by team name. "
     "Use only facts in the data; don't invent injuries, trades, quotes or history. "
-    "Lineups can still change, so talk about players as being on a manager's team, not as locked-in starters. "
-    "A player's status is his ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
-    "healthy. recent_points are his last games, oldest first; season_average and last_3_average are fantasy points "
-    "per game played, and usage is targets plus carries per game (call them chances, never touches). nfl_opponent is this week's NFL opponent (@ means "
-    "away). matchup says how many fantasy points that NFL defense allows to his position compared with the "
-    "other 31; copy its wording exactly, and only bring it up when it's in the top or bottom 8. earlier_vs_this_opponent is only this "
-    "season's games, and where says if he was home or away. past_seasons_vs_this_opponent is his NFL regular "
-    "season games against the same team over the last three seasons, as real stats, not fantasy points: when "
-    "one of these players has a standout game or a clear pattern there, include it, and always say it was last season "
-    "or give the year. This season's games need no year. Cover at least one if there is one. Use standard terms "
-    "(catches, yards, touchdowns), and don't call one game a history. Never mention past seasons for a player "
-    "without it, or say he hasn't faced a team before. When a player you're "
-    "covering has an earlier game against this opponent, include it. One big or bad game isn't a trend. Records and points cover the regular season; "
-    "last_three_scores are the team's own scores, oldest first, and may include playoff games; only mention them if "
-    "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
-    "never treat it as a title game."
+    "Lineups can still change, so talk about players as being on a manager's team, not as locked-in starters.\n"
+    "The data: status is a player's ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
+    "healthy. recent_points are his last games, oldest first. season_average and last_3_average are fantasy points "
+    "per game played; targets and carries are per game. nfl_opponent is this week's NFL opponent (@ means away). "
+    "matchup says how many fantasy points that NFL defense allows to his position compared with the other 31; copy "
+    "its wording exactly, and only bring it up when it's in the top or bottom 8. earlier_vs_this_opponent is only "
+    "this season's games. past_seasons_vs_this_opponent is his NFL regular season games against that team over the "
+    "last three seasons, as real stats, not fantasy points: when a player you're covering has a standout game or a "
+    "clear pattern there, include it, and always say it was last season or give the year. Cover at least one in the "
+    "preview if there is one. Never mention past seasons for a player without it, or say he hasn't faced a team "
+    "before. One big or bad game isn't a trend. Records and points cover the regular season; last_three_scores are "
+    "the team's own scores, oldest first, and may include playoff games: only mention them if there's a clear "
+    "pattern, and make clear whose scores you're comparing."
 )
 PREVIEW_CHECK = (
     "Fact-check this fantasy football matchup preview against the data below, one claim at a time: every number, "
     "rank, week, \"last game\", \"week before\", streak, trend, home or away, injury tag, and which manager's team "
     "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
-    "data, fix it or cut it, and change nothing else. In the data, "
+    "data, fix it or cut it. Also fix any sentence a reader couldn't follow on the first read or that sounds unnatural out "
+    "loud. Keep the three paragraphs and change nothing else. In the data, "
     "matchup compares that NFL defense with the other 31 and its wording must be copied exactly; @ means the "
-    "player's NFL team is away; usage is targets plus carries per game; "
+    "player's NFL team is away; targets and carries are per game; "
     "past_seasons_vs_this_opponent is real NFL stats from the last three seasons, and any mention of one must say the year or last season. "
     "Reply with only the final preview text: no notes, no list of changes."
 )
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "5").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "6").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -380,11 +389,17 @@ def matchup_words(rank, of, pos):
 
 
 def preview_errors(text, facts):
-    """Things in a preview that can be checked exactly: defense ranks, and past seasons without a year."""
+    """Things in a preview that can be checked exactly: defense ranks, past seasons without a year, and wording Josh asked to avoid."""
     players = [p for t in facts["teams"] for p in t["players"]]
     said = {"".join(x).lower() for x in re.findall(r"allow\w* the (\w+-)?(most|fewest)", text)}
     true = {"".join(x) for p in players for x in re.findall(r"the (\w+-)?(most|fewest)", p.get("matchup") or "")}
     out = [f"no defense in the data allows the {x}" for x in sorted(said - true)]
+    if len([x for x in text.split("\n") if x.strip()]) != 3:
+        out.append("it must be three paragraphs: the game, then one for each manager's players")
+    for x in re.findall(r"\b[Hh]is [A-Z][\w'.]+ [A-Z][\w'-]+", text):
+        out.append(f'"{x}" sounds wrong: just use the player\'s name')
+    for x in set(re.findall(r"\b(?:chances|usage|opportunities|lately|(?:that|the|those) same)\b", text, re.I)):
+        out.append(f'reword the sentence with "{x}"')
     for p in players:
         for g in p.get("past_seasons_vs_this_opponent") or []:
             for k in ("rushingYards", "receivingYards", "passingYards"):
@@ -418,8 +433,8 @@ def player_outlook(p, wk, stats, ranks):
         out["season_average"] = round(sum(g.get("pts") or 0 for _, g in played) / len(played), 1)
         out["last_3_average"] = round(sum(g.get("pts") or 0 for _, g in played[-3:]) / 3, 1)
         if p["pos"] in ("RB", "WR", "TE"):
-            out["usage"] = {"season_targets_plus_carries": per(played, "tgt", "car"),
-                            "last_3_targets_plus_carries": per(played[-3:], "tgt", "car")}
+            for name, key in (("targets", "tgt"), ("carries", "car"))[:2 if p["pos"] == "RB" else 1]:
+                out[name] = {"season": per(played, key), "last_3": per(played[-3:], key)}
     return out
 
 
