@@ -118,7 +118,7 @@ export default function ManagerScreen() {
           <View style={{ borderRadius: 60, borderWidth: 4, borderColor: c.surface, backgroundColor: c.surface }}>
             <Avatar id={id} size={100} />
           </View>
-          <T kind="title" style={{ textAlign: 'center', fontSize: 34, lineHeight: 42 }}>
+          <T kind="title" style={{ textAlign: 'center', fontSize: 29 }}>
             {m.full || m.name}
           </T>
           <View style={{ flexDirection: 'row', gap: Space.sm }}>

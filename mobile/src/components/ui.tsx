@@ -25,15 +25,15 @@ import type { Player } from '@/lib/types';
 // Building blocks shared by every screen.
 
 // One job per kind, so every screen reads the same:
-//  Oswald: title (the page's title), h2 (a section's heading, always in capitals), display (headlines,
+//  Bricolage Grotesque: title (the page's title), h2 (a section's heading, always in capitals), display (headlines,
 //  and the big numbers on cards).
 //  Inter: name (people and titles inside cards), h3, body, small, kicker (small capitals over something),
 //  num (numbers in rows and tables).
 type Kind = 'title' | 'display' | 'h2' | 'name' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
 const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
-  title: { family: 'display', style: { fontSize: 38, lineHeight: 46, fontWeight: '700' } },
-  display: { family: 'display', style: { fontSize: 25, lineHeight: 31, fontWeight: '700' } },
-  h2: { family: 'display', style: { fontSize: 24, lineHeight: 31, fontWeight: '700', textTransform: 'uppercase' } },
+  title: { family: 'display', style: { fontSize: 33, lineHeight: 41, fontWeight: '700' } },
+  display: { family: 'display', style: { fontSize: 22, lineHeight: 28, fontWeight: '700' } },
+  h2: { family: 'display', style: { fontSize: 20, lineHeight: 26, fontWeight: '700', textTransform: 'uppercase' } },
   name: { family: 'body', style: { fontSize: 20, lineHeight: 26, fontWeight: '700' } },
   h3: { family: 'body', style: { fontSize: 16, lineHeight: 22, fontWeight: '700' } },
   body: { family: 'body', style: { fontSize: 15, lineHeight: 22, fontWeight: '400' } },
@@ -54,6 +54,8 @@ export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
   const minRatio = k.family === 'display' ? 1.24 : 1.22;
   if (without.fontSize && (!without.lineHeight || without.lineHeight < without.fontSize * minRatio))
     without.lineHeight = Math.ceil(without.fontSize * minRatio);
+  // The headline font is drawn a little loose, so it's pulled in at every size.
+  if (k.family === 'display' && without.letterSpacing == null) without.letterSpacing = -(without.fontSize ?? 20) * 0.025;
   // The weight chooses the font file; passing fontWeight too would make iOS fake a bolder version.
   return (
     <Text
@@ -104,7 +106,7 @@ export function Heading({
     <View style={{ gap: 4 }}>
       {kicker ? <Kicker label={kicker} /> : null}
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: Space.md }}>
-        <T kind={big ? 'title' : 'h2'} style={big ? { fontSize: 34, lineHeight: 42 } : undefined} accessibilityRole="header">
+        <T kind={big ? 'title' : 'h2'} style={big ? { fontSize: 30, lineHeight: 38 } : undefined} accessibilityRole="header">
           {title}
         </T>
         {lede || title.length > 20 ? null : action}
@@ -362,7 +364,7 @@ export function Avatar({ id, size = 36, ring }: { id: string | null | undefined;
   const bg = managerColor(managers, id);
   const dot = (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.4 }}>
+      <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.38 }}>
         {m ? initials(m.full || m.name) : '?'}
       </Text>
       {m?.photo ? (

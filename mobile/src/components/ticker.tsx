@@ -68,7 +68,7 @@ export function Ticker() {
 
   if (!show) return null;
 
-  const text = { fontFamily: fontFor('display', 600), fontSize: 14.5, letterSpacing: 0.8, color: '#FFFFFF' } as const;
+  const text = { fontFamily: fontFor('display', 600), fontSize: 14, letterSpacing: 0, color: '#FFFFFF' } as const;
   const name = (s: Side) => managerName(managers, s.manager, s.name).toUpperCase();
   const strip = (copy: number) => (
     <View key={copy} style={{ flexDirection: 'row' }} onLayout={copy ? undefined : (e) => setWidth(Math.round(e.nativeEvent.layout.width))}>

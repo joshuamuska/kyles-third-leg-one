@@ -180,7 +180,7 @@ export default function Rosters() {
             onPress={() => team.manager && router.push({ pathname: '/manager/[id]', params: { id: team.manager } })}
             style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
             <View style={{ flex: 1 }}>
-              <T kind="title" style={{ fontSize: 34 }}>
+              <T kind="title" style={{ fontSize: 29 }}>
                 {team.name.trim()}
               </T>
               <T muted>

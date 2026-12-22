@@ -105,7 +105,7 @@ export default function DraftScreen() {
                         {f1(t.total)} points from the draft
                       </T>
                     </View>
-                    <T kind="display" style={{ fontSize: 34, lineHeight: 36 }} color={t.grade.startsWith('A') ? c.up : t.grade.startsWith('D') || t.grade.startsWith('F') ? c.down : undefined}>
+                    <T kind="display" style={{ fontSize: 29 }} color={t.grade.startsWith('A') ? c.up : t.grade.startsWith('D') || t.grade.startsWith('F') ? c.down : undefined}>
                       {t.grade}
                     </T>
                   </View>

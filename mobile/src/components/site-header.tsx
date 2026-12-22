@@ -68,7 +68,7 @@ export function SiteHeader({ title, kicker, left, sub }: { active?: Section; tit
               {kicker}
             </T>
           ) : null}
-          <T kind="title" numberOfLines={1} adjustsFontSizeToFit style={left ? { fontSize: 32, lineHeight: 40 } : undefined} accessibilityRole="header">
+          <T kind="title" numberOfLines={1} adjustsFontSizeToFit style={left ? { fontSize: 27.5 } : undefined} accessibilityRole="header">
             {title}
           </T>
           {sub ? (

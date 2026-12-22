@@ -64,7 +64,7 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
       root.setAttribute('data-theme', ${JSON.stringify(scheme)});
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;600;700&display=swap';
       var s = document.createElement('style');
       s.textContent = ${JSON.stringify(css)};
       (document.head || root).appendChild(l);
@@ -78,10 +78,11 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           if (!st) continue;
           var f = st.fontFamily || '';
           if (/Big Shoulders|Barlow Condensed/.test(f)) {
-            st.fontFamily = 'Oswald, Impact, sans-serif';
+            st.fontFamily = '"Bricolage Grotesque", system-ui, sans-serif';
+            st.letterSpacing = '-.025em';
             if (/Big Shoulders/.test(f)) {
-              // Oswald is wider and taller than the site's headline font.
-              if (st.fontSize) st.fontSize = 'calc((' + st.fontSize + ') * 0.82)';
+              // It's much wider than the site's headline font.
+              if (st.fontSize) st.fontSize = 'calc((' + st.fontSize + ') * 0.72)';
               if (parseFloat(st.lineHeight) < 1.18) st.lineHeight = '1.18';
               if (parseInt(st.fontWeight, 10) > 700) st.fontWeight = '700';
             }

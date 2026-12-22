@@ -77,7 +77,7 @@ export function GameHero({ m, week, myId, label, open = true }: { m: Matchup; we
           {managerName(managers, s.manager, s.name)}
           {!right && seed ? <T style={{ fontSize: 13.5 }} muted> · {seed} seed</T> : null}
         </T>
-        <T kind="display" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 46, lineHeight: 57, fontVariant: ['tabular-nums'] }} color={lead ? c.text : c.muted}>
+        <T kind="display" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 39.5, fontVariant: ['tabular-nums'] }} color={lead ? c.text : c.muted}>
           {f2(s.score)}
         </T>
       </View>
@@ -104,7 +104,7 @@ export function GameHero({ m, week, myId, label, open = true }: { m: Matchup; we
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingTop: Space.md }}>
             {side(me, false, !started || me.score >= opp.score)}
-            <T kind="display" muted style={{ fontSize: 17, fontWeight: '600', paddingHorizontal: 4 }}>
+            <T kind="display" muted style={{ fontSize: 14.5, fontWeight: '600', paddingHorizontal: 4 }}>
               VS
             </T>
             {side(opp, true, !started || opp.score >= me.score)}

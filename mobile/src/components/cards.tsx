@@ -32,7 +32,7 @@ export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
   return (
     <Card featured={first} onPress={() => openManager(r.manager)} style={{ gap: 6, borderTopWidth: 4, borderTopColor: mc }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <T kind="display" color={on.text} style={{ fontSize: 44, lineHeight: 54 }}>
+        <T kind="display" color={on.text} style={{ fontSize: 38 }}>
           {r.rank}
         </T>
         <Avatar id={r.manager} size={52} />
@@ -72,7 +72,7 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
       style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: managerColor(managers, r.manager) }]}>
       <View style={{ flexDirection: 'row', gap: Space.md, alignItems: 'center' }}>
         <View style={{ width: 36, alignItems: 'center' }}>
-          <T kind="display" style={{ fontSize: 34 }}>
+          <T kind="display" style={{ fontSize: 29 }}>
             {r.rank}
           </T>
           <Move r={r} />
@@ -121,7 +121,7 @@ export function GameCard({ m }: { m: Matchup }) {
                 {s.name.trim()}
               </T>
             </Pressable>
-            <T kind="display" style={{ fontSize: 26, fontVariant: ['tabular-nums'], fontWeight: win ? '700' : '600' }} color={win ? c.text : c.muted}>
+            <T kind="display" style={{ fontSize: 22.5, fontVariant: ['tabular-nums'], fontWeight: win ? '700' : '600' }} color={win ? c.text : c.muted}>
               {f2(s.score)}
             </T>
           </View>
@@ -179,7 +179,7 @@ export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ width: W, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, borderTopWidth: 6, borderTopColor: rod, paddingTop: 12, paddingBottom: 14, alignItems: 'center' }}>
-        <T kind="display" color="#1A1300" style={{ fontSize: 32 }}>
+        <T kind="display" color="#1A1300" style={{ fontSize: 27.5 }}>
           {row.year}
         </T>
         <T kind="name" color="#1A1300" style={{ fontSize: 17, marginTop: 4 }}>

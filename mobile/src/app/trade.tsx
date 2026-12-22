@@ -180,7 +180,7 @@ function SideCard({ s }: { s: Side }) {
           </T>
         </View>
         <View style={{ alignItems: 'center' }}>
-          <T kind="display" color={tone} style={{ fontSize: 40, lineHeight: 40, fontWeight: '900' }}>
+          <T kind="display" color={tone} style={{ fontSize: 34.5, fontWeight: '900' }}>
             {s.grade}
           </T>
         </View>

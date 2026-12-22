@@ -39,7 +39,7 @@ function ManagerCard({ id }: { id: string }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Text style={{ fontFamily: fontFor('display', 700), fontSize: 56, color: textOn(bg) }}>{initials(m.full || m.name)}</Text>
+        <Text style={{ fontFamily: fontFor('display', 700), fontSize: 50, color: textOn(bg) }}>{initials(m.full || m.name)}</Text>
         {m.photo ? <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       </View>
       <View style={{ padding: Space.md, gap: 2 }}>

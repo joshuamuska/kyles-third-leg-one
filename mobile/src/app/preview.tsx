@@ -75,7 +75,7 @@ export default function Preview() {
     <View style={{ flex: 1, alignItems: right ? 'flex-end' : 'flex-start', gap: 4 }}>
       <Avatar id={t.manager} size={56} />
       <T style={{ fontWeight: '700', fontSize: 17 }}>{name(t)}</T>
-      <T kind="display" style={{ fontSize: 32, lineHeight: 40 }}>
+      <T kind="display" style={{ fontSize: 27.5 }}>
         {rec(t)}
       </T>
       <T kind="small" muted>
@@ -92,7 +92,7 @@ export default function Preview() {
         </T>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {side(mine, false)}
-          <T kind="display" muted style={{ fontSize: 17, fontWeight: '600' }}>
+          <T kind="display" muted style={{ fontSize: 14.5, fontWeight: '600' }}>
             VS
           </T>
           {side(other, true)}

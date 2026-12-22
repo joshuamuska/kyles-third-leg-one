@@ -195,7 +195,7 @@ export default function Bank() {
 
       <Card featured style={{ gap: Space.md }}>
         <Kicker label="In the pot" color="rgba(243,245,239,0.8)" />
-        <T kind="display" color="#fff" style={{ fontSize: 48 }}>
+        <T kind="display" color="#fff" style={{ fontSize: 41.5 }}>
           {money(collected - paidOut)}
         </T>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>

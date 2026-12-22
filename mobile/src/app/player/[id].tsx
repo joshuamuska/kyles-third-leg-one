@@ -25,7 +25,7 @@ function AgainstCard({ kind, n, of, by }: { kind: 'over' | 'under'; n: number; o
       <T kind="kicker" muted>
         {over ? '▲ Over' : '▼ Under'}
       </T>
-      <T kind="display" style={{ fontSize: 36 }}>
+      <T kind="display" style={{ fontSize: 31 }}>
         {of ? `${Math.round((n / of) * 100)}%` : '–'}
       </T>
       <T kind="small" style={{ fontWeight: '600' }}>
@@ -131,7 +131,7 @@ export default function PlayerScreen() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
           <PlayerImage p={p} size={84} />
           <View style={{ flex: 1, gap: 3 }}>
-            <T kind="display" numberOfLines={2} style={{ fontSize: 28 }} accessibilityRole="header">
+            <T kind="display" numberOfLines={2} style={{ fontSize: 24 }} accessibilityRole="header">
               {p.name}
             </T>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -194,7 +194,7 @@ export default function PlayerScreen() {
           <Card style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: Space.lg, columnGap: 0 }}>
             {totals.map(([label, value, sub]) => (
               <View key={label} style={{ width: '33.33%', alignItems: 'center' }}>
-                <T kind="display" style={{ fontSize: 24 }}>
+                <T kind="display" style={{ fontSize: 20.5 }}>
                   {value}
                 </T>
                 <T kind="small" style={{ fontWeight: '600', fontSize: 12.5 }}>
@@ -248,7 +248,7 @@ export default function PlayerScreen() {
               </View>
               {selRow?.played ? (
                 <T kind="small" muted>
-                  <T kind="display" style={{ fontSize: 22 }}>
+                  <T kind="display" style={{ fontSize: 19 }}>
                     {f2(selRow.pts)}
                   </T>{' '}
                   {selRow.proj ? `proj ${f1(selRow.proj)}` : 'no projection'}
@@ -282,7 +282,7 @@ export default function PlayerScreen() {
               <T kind="small" muted style={{ fontWeight: '600' }}>
                 {label}
               </T>
-              <T kind="display" style={{ fontSize: 26 }}>
+              <T kind="display" style={{ fontSize: 22.5 }}>
                 {value}
               </T>
               {sub ? (

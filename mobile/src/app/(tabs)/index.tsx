@@ -111,7 +111,7 @@ function Feature() {
               </View>
             ) : null}
           </View>
-          <T kind="title" color={c.onTurf} style={{ fontSize: 31, lineHeight: 40 }}>
+          <T kind="title" color={c.onTurf} style={{ fontSize: 26.5 }}>
             {a.headline}
           </T>
         </View>
@@ -197,7 +197,7 @@ function WirePanel() {
           <View
             key={String(l)}
             style={{ flex: 1, alignItems: 'center', paddingVertical: 10, borderLeftWidth: i ? 1 : 0, borderLeftColor: c.line }}>
-            <T kind="display" style={{ fontSize: 26 }}>
+            <T kind="display" style={{ fontSize: 22.5 }}>
               {n}
             </T>
             <T kind="small" muted>

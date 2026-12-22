@@ -61,7 +61,7 @@ npx tsc --noEmit             # type check
 npx expo lint                # lint
 EXPO_PUBLIC_SITE_URL=http://localhost:8000/ npm run web   # preview against a local copy of the site
 ```
-- Fonts: Oswald for page titles, section headings (always capitals) and big numbers; Inter for everything else. Use `T` with a `kind` (listed in `src/components/ui.tsx`) and never a bare `Text`.
+- Fonts: Bricolage Grotesque for the league's name, page titles, section headings (always capitals) and big numbers; Inter for everything else. Use `T` with a `kind` (listed in `src/components/ui.tsx`) and never a bare `Text`.
 - Code lives in `src/`: screens in `src/app/` (Expo Router), shared pieces in `src/components/` and `src/lib/`.
 - `src/lib/config.ts` has the website URL and the Supabase project.
 - `src/data/history.json` is the hand-entered 2021–2025 history, copied from `index.html` by `node scripts/sync-history.mjs`. That history is final; never estimate or fill it in.

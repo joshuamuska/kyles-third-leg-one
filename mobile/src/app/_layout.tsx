@@ -26,9 +26,9 @@ const FONTS = {
   Inter_500Medium: require('@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf'),
   Inter_600SemiBold: require('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
   Inter_700Bold: require('@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf'),
-  Oswald_500Medium: require('@expo-google-fonts/oswald/500Medium/Oswald_500Medium.ttf'),
-  Oswald_600SemiBold: require('@expo-google-fonts/oswald/600SemiBold/Oswald_600SemiBold.ttf'),
-  Oswald_700Bold: require('@expo-google-fonts/oswald/700Bold/Oswald_700Bold.ttf'),
+  BricolageGrotesque_500Medium: require('@expo-google-fonts/bricolage-grotesque/500Medium/BricolageGrotesque_500Medium.ttf'),
+  BricolageGrotesque_600SemiBold: require('@expo-google-fonts/bricolage-grotesque/600SemiBold/BricolageGrotesque_600SemiBold.ttf'),
+  BricolageGrotesque_700Bold: require('@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf'),
 };
 
 // The five tabs live in (tabs); everything else slides in on top with a back button.
@@ -88,7 +88,7 @@ function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void
           statusBarStyle: scheme === 'dark' ? 'light' : 'dark',
           // The logo opens Settings. iPhones with iOS 26 draw their own round button behind it.
           headerRight: () => <SettingsLogo plain />,
-          headerTitleStyle: { fontFamily: fontFor('display', 800), fontSize: 21, color: p.text },
+          headerTitleStyle: { fontFamily: fontFor('display', 700), fontSize: 18.5, color: p.text },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: p.bg },
         }}>

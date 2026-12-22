@@ -65,7 +65,7 @@ function GroupStrip({ t, teams }: { t: TeamAnalysis; teams: number }) {
             <T kind="small" muted style={{ fontWeight: '700' }}>
               {g.group}
             </T>
-            <T kind="display" color={col} style={{ fontSize: 24, lineHeight: 26 }}>
+            <T kind="display" color={col} style={{ fontSize: 20.5 }}>
               {ord(g.rank)}
             </T>
             <T muted style={{ fontSize: 11 }}>
