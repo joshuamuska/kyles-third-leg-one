@@ -499,9 +499,11 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
                     print(f"::warning::Preview for {m['key']} still had mistakes ({'; '.join(wrong)}); not used.")
                     text = None
             if text:
+                text = re.sub(r" \((good|tough) matchup\)", "", text)  # a note to Claude, not for readers
                 m["preview"], m["previewStyle"], m["previewNames"] = text, PREVIEW_STYLE_ID, preview_names(text, m)
                 continue
         if keep:
+            keep = re.sub(r" \((good|tough) matchup\)", "", keep)
             m["preview"], m["previewStyle"] = keep, prev.get("previewStyle")
             m["previewNames"] = {**preview_names(keep, m), **(prev.get("previewNames") or {})}
 
