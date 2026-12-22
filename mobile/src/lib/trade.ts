@@ -160,45 +160,39 @@ function side(
 
   // Plain-language reasons, most important first.
   const reasons: string[] = [];
-  const before = bestLineup(team.players, league.plan, fullStrength).spots;
   const after = bestLineup(roster, league.plan, fullStrength).spots;
   const gotStarting = gets.filter((p) => after.some((s) => s.player?.id === p.id));
-  const lostStarters = gives.filter((p) => before.some((s) => s.player?.id === p.id));
-  if (Math.abs(perGame) < 0.5) reasons.push(`Barely moves your lineup (${perGame >= 0 ? '+' : '−'}${f1(perGame)} a game).`);
+  if (Math.abs(perGame) < 0.5) reasons.push(`Lineup: ${perGame >= 0 ? '+' : '−'}${f1(perGame)} a game`);
   else
     reasons.push(
-      `Your best lineup ${perGame > 0 ? 'gains' : 'loses'} ${f1(perGame)} expected points a game${
-        weeks ? `, about ${f1(perGame * weeks)} over the ${weeks} week${weeks === 1 ? '' : 's'} left` : ''
-      }.`,
+      `Lineup: ${perGame > 0 ? '+' : '−'}${f1(perGame)} a game${weeks ? `, ${perGame > 0 ? '+' : '−'}${f1(perGame * weeks)} the rest of the way` : ''}`,
     );
   if (gotStarting.length)
     reasons.push(
-      `${names(gotStarting)} would start for you${gotStarting.length === 1 ? ` at ${after.find((s) => s.player?.id === gotStarting[0].id)?.slot}` : ''}.`,
+      `${names(gotStarting)} ${gotStarting.length === 1 ? 'starts' : 'start'}${gotStarting.length === 1 ? ` at ${after.find((s) => s.player?.id === gotStarting[0].id)?.slot}` : ''}`,
     );
   const benchGets = gets.filter((p) => !gotStarting.includes(p) && !drops.includes(p));
-  if (benchGets.length) reasons.push(`${names(benchGets)} wouldn't crack your lineup, so ${benchGets.length === 1 ? 'he’s' : 'they’re'} depth only.`);
-  if (lostStarters.length && perGame > 0) reasons.push(`You can absorb losing ${names(lostStarters)}: the lineup still comes out ahead.`);
-  else if (lostStarters.length) reasons.push(`Losing ${names(lostStarters)} from your lineup hurts more than what comes back.`);
+  if (benchGets.length) reasons.push(`${names(benchGets)} ${benchGets.length === 1 ? 'is' : 'are'} bench depth`);
   for (const g of Object.keys(groupsAfter)) {
     const b = groupsBefore[g];
     const a = groupsAfter[g];
-    if (b && a && Math.abs(a - b) >= 2) reasons.push(`${g} goes from ${ord(b)} in the league to ${ord(a)}.`);
+    if (b && a && Math.abs(a - b) >= 2) reasons.push(`${g}: ${ord(b)} to ${ord(a)} in the league`);
   }
-  if (drops.length) reasons.push(`Roster limit: you’d have to drop ${names(drops)}.`);
-  if (pickup) reasons.push(`The open roster spot could go to ${pickup.name} (${pickup.pos}) off waivers.`);
-  else if (gives.length > gets.length) reasons.push('It frees a roster spot, though nobody on waivers right now would improve your lineup.');
+  if (drops.length) reasons.push(`Roster limit: drops ${names(drops)}`);
+  if (pickup) reasons.push(`Open spot: ${pickup.name} (${pickup.pos}) off waivers`);
+  else if (gives.length > gets.length) reasons.push('Opens a roster spot');
   const hurt = gets.filter((p) => p.avail !== 'ok');
   for (const p of hurt)
     reasons.push(
       longTermOut(p)
-        ? `${p.name} is ${AVAIL_LABEL[p.avail].toLowerCase() === 'ir' ? 'on IR' : AVAIL_LABEL[p.avail].toLowerCase()}, so he adds nothing until he’s back.`
-        : `${p.name} is ${AVAIL_LABEL[p.avail].toLowerCase()} right now; the rest-of-season math assumes he returns.`,
+        ? `${p.name} is ${AVAIL_LABEL[p.avail].toLowerCase() === 'ir' ? 'on IR' : AVAIL_LABEL[p.avail].toLowerCase()}`
+        : `${p.name} is ${AVAIL_LABEL[p.avail].toLowerCase()}`,
     );
   if (Math.abs(thisWeek - perGame) >= 2)
     reasons.push(
       thisWeek < perGame
-        ? `This week is worse (${thisWeek >= 0 ? '+' : '−'}${f1(thisWeek)}) because of injuries or byes.`
-        : `It helps more this week (${thisWeek >= 0 ? '+' : '−'}${f1(thisWeek)}) than over the rest of the season.`,
+        ? `Only ${thisWeek >= 0 ? '+' : '−'}${f1(thisWeek)} this week (injuries or byes)`
+        : `${thisWeek >= 0 ? '+' : '−'}${f1(thisWeek)} this week`,
     );
 
   return {
@@ -248,38 +242,27 @@ export function evaluateTrade(
   const fairness = lopsided
     ? {
         label: 'Lopsided',
-        detail: `${nameOf(winner.team)} gets far more value over a waiver pickup (${f1(Math.max(a.vorIn, a.vorOut))} vs ${f1(
+        detail: `${nameOf(winner.team)} gets far more value (${f1(Math.max(a.vorIn, a.vorOut))} vs ${f1(
           Math.min(a.vorIn, a.vorOut),
-        )} a game). In a league that votes on trades, this could draw veto votes.`,
+        )} a game over waivers)`,
         lopsided,
       }
     : skew > 0.15
       ? {
-          label: 'Uneven but defensible',
-          detail: `${nameOf(winner.team)} gets a bit more value over a waiver pickup (${f1(Math.max(a.vorIn, a.vorOut))} vs ${f1(
+          label: 'Slightly uneven',
+          detail: `${nameOf(winner.team)} gets a bit more value (${f1(Math.max(a.vorIn, a.vorOut))} vs ${f1(
             Math.min(a.vorIn, a.vorOut),
-          )} a game), close enough that roster fit can justify it.`,
+          )} a game over waivers)`,
           lopsided,
         }
-      : { label: 'Fair', detail: `Value over a waiver pickup is close: ${f1(a.vorIn)} vs ${f1(a.vorOut)} a game each way.`, lopsided };
+      : { label: 'Fair', detail: `${f1(a.vorIn)} vs ${f1(a.vorOut)} a game over waivers`, lopsided };
 
   const dl = season.settings?.tradeDeadline;
   const deadline = dl ? new Date(dl) : null;
   const deadlinePassed = !!deadline && Date.now() > deadline.getTime();
   const notes: string[] = [];
-  if (season.seasonOver) notes.push('The season is over, so this only shows how the rosters stack up.');
-  else if (deadlinePassed)
-    notes.push(
-      `The trade deadline passed on ${deadline!.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}, so this can't happen this season.`,
-    );
-  if (season.settings?.tradeReviewHours)
-    notes.push(
-      `Trades sit in review for ${season.settings.tradeReviewHours} hours${
-        season.settings.vetoVotes ? ` and ${season.settings.vetoVotes} veto votes cancel one` : ''
-      }.`,
-    );
-  if (a.perGame > 0.5 && b.perGame > 0.5) notes.push('Both lineups get better: the kind of deal that gets accepted.');
-  else if (a.perGame > 0.5 && b.perGame < -0.5) notes.push('Good for one side only; expect a no unless the other manager sees it differently.');
+  if (season.settings?.tradeReviewHours && !season.seasonOver && !deadlinePassed)
+    notes.push(`${season.settings.tradeReviewHours}-hour review${season.settings.vetoVotes ? `, ${season.settings.vetoVotes} votes to veto` : ''}`);
 
   return { a, b, weeksLeft: weeks, deadlinePassed, deadline, fairness, notes };
 }

@@ -99,8 +99,7 @@ export default function Bank() {
   if (!signedIn) {
     return (
       <Page>
-        <Heading big title="League bank" lede="Sign in to see the bank." />
-        <Button label="Open Settings" onPress={() => router.push('/settings')} />
+        <Button label="Sign in" onPress={() => router.push('/settings')} />
       </Page>
     );
   }
@@ -185,12 +184,6 @@ export default function Bank() {
 
   return (
     <Page onRefresh={load} footnote={false}>
-      <Heading
-        big
-        kicker={`${season.season} season`}
-        title="League bank"
-
-      />
       {err ? <Note tone="warn">{err}</Note> : null}
 
       <Card featured style={{ gap: Space.md }}>
@@ -219,7 +212,7 @@ export default function Bank() {
       {mine ? (
         <Card style={{ gap: Space.md }}>
           <T style={{ fontSize: 17, fontWeight: '700' }}>
-            {mine.owes > 0.004 ? `You owe ${money(mine.owes)}` : mine.owed > 0.004 ? `The pot owes you ${money(mine.owed)}` : 'You’re all square'}
+            {mine.owes > 0.004 ? `You owe ${money(mine.owes)}` : mine.owed > 0.004 ? `The pot owes you ${money(mine.owed)}` : 'Nothing owed'}
           </T>
           {mine.owes > 0.004 && (v || cash) ? (
             <View style={{ gap: Space.sm }}>
@@ -235,7 +228,7 @@ export default function Bank() {
               ) : null}
               {cash ? <Button kind="plain" label={`Pay ${payTo} with Cash App`} onPress={() => Linking.openURL(`https://cash.app/$${cash}/${mine.owes.toFixed(2)}`)} /> : null}
               <T kind="small" muted>
-                After you pay, record it below (or ask {payTo} to).
+                Record it below after you pay.
               </T>
             </View>
           ) : null}
@@ -268,7 +261,7 @@ export default function Bank() {
           })}
         </Card>
         {buyIn && ACTIVE.some((id) => !dues.has(id)) ? (
-          <Button kind="plain" label={`Charge ${money(buyIn)} dues to everyone not charged yet`} onPress={chargeDues} disabled={busy} />
+          <Button kind="plain" label={`Charge ${money(buyIn)} dues`} onPress={chargeDues} disabled={busy} />
         ) : null}
       </View>
 
@@ -317,7 +310,7 @@ export default function Bank() {
             <Button kind="plain" label="Cancel" onPress={() => setShowForm(false)} />
           </Card>
         ) : (
-          <Button label="Record a payment, charge or payout" onPress={() => setShowForm(true)} />
+          <Button label="Add entry" onPress={() => setShowForm(true)} />
         )}
       </View>
 
@@ -347,7 +340,7 @@ export default function Bank() {
           <Empty title="Nothing recorded yet" />
         )}
         <T kind="small" muted>
-          Press and hold an entry to remove it.{' '}
+          Hold an entry to remove it.{' '}
           <T kind="small" onPress={() => setShowRemoved(!showRemoved)}>
             {showRemoved ? 'Hide removed' : 'Show removed'}
           </T>

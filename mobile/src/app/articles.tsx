@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { Card, Empty, Heading, Kicker, Page, T } from '@/components/ui';
+import { Card, Empty, Kicker, Page, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
 
@@ -10,12 +10,7 @@ export default function Articles() {
   const c = useColors();
   const list = (articles?.weeks ?? []).filter((a) => a.headline).reverse();
   return (
-    <Page footnote>
-      <Heading
-        big
-        title="Articles"
-
-      />
+    <Page>
       {list.length ? (
         <View style={{ gap: Space.lg }}>
           {list.map((a, i) => (
@@ -40,7 +35,7 @@ export default function Articles() {
           ))}
         </View>
       ) : (
-        <Empty title="No articles yet" body="A roundup is written after each week finishes." />
+        <Empty title="No articles yet" />
       )}
     </Page>
   );

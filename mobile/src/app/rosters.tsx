@@ -128,7 +128,6 @@ function MoveRow({ x, i }: { x: Transaction; i: number }) {
 export default function Rosters() {
   const { season, managers } = useLeague();
   const me = useMe();
-  const c = useColors();
   const params = useLocalSearchParams<{ team?: string }>();
   const [view, setView] = useState<'rosters' | 'moves'>('rosters');
   const [picked, setPicked] = useState<number | null>(null);
@@ -209,11 +208,6 @@ export default function Rosters() {
       ) : (
         <Empty title="No moves yet" />
       )}
-      {view === 'rosters' && roster.length ? (
-        <T kind="small" color={c.muted}>
-          Q questionable · D doubtful · OUT · IR injured reserve · SUSP suspended
-        </T>
-      ) : null}
     </Page>
   );
 }

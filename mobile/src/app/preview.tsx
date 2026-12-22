@@ -98,7 +98,7 @@ export default function Preview() {
           {side(other, true)}
         </View>
       </View>
-      {!settled ? <Note>If you win this week.</Note> : null}
+      {!settled ? <Note>If you win this week</Note> : null}
 
       <View style={{ gap: Space.md }}>
         <Heading title="How you compare" />
@@ -146,7 +146,7 @@ export default function Preview() {
             })}
           </Card>
         ) : (
-          <T muted>You haven’t played {name(other)} this season.</T>
+          <T muted>First meeting this season</T>
         )}
       </View>
 

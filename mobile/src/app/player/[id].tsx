@@ -32,7 +32,7 @@ function AgainstCard({ kind, n, of, by }: { kind: 'over' | 'under'; n: number; o
         {n} of {plural(of, 'game')}
       </T>
       <T kind="small" muted>
-        {n ? `by ${f1(by)} on average` : over ? 'Hasn’t beaten one yet' : 'Hasn’t missed one yet'}
+        {n ? `by ${f1(by)} on average` : ' '}
       </T>
     </Card>
   );
@@ -228,7 +228,7 @@ export default function PlayerScreen() {
             />
           </View>
           <T kind="small" muted>
-            Overall, {f1(Math.abs(s.diff))} points a game {s.diff >= 0 ? 'better' : 'worse'} than projected.
+            {signed(s.diff)} a game overall
           </T>
         </Section>
       ) : null}
@@ -350,12 +350,12 @@ export default function PlayerScreen() {
           </Card>
           {log.some((g) => !g.key) ? (
             <T kind="small" muted>
-              An empty circle means a week outside any league matchup.
+              Empty circle = not in a league game
             </T>
           ) : null}
           {missing && !nfl ? (
             <T kind="small" muted>
-              {missing === 1 ? 'One game isn’t' : `${missing} games aren’t`} listed because {p.pos === 'D/ST' ? 'they weren’t' : 'he wasn’t'} in a league matchup that week. Season points and per game count {missing === 1 ? 'it' : 'them'}.
+              {plural(missing, 'game')} outside league matchups not listed
             </T>
           ) : null}
         </Section>
@@ -402,9 +402,8 @@ export default function PlayerScreen() {
       ) : null}
 
       <HowItWorks>
-        Projections are ESPN’s from before each game. Over, under and the weekly numbers cover finished games, on a team or not. Byes and
-        missed games don’t count, and neither do games ESPN had no projection for. Proj/game is the average for those same weeks. Rank is by season points among rostered
-        players, drafted players and the most-owned free agents. Typical swing is the standard deviation of the weekly points.
+        ESPN’s pregame projections. Byes, missed games and games with no projection don’t count. Rank covers rostered, drafted and top free agents. Swing
+        is the standard deviation of weekly points.
       </HowItWorks>
     </Page>
   );

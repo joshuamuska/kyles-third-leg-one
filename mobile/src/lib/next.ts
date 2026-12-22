@@ -37,10 +37,10 @@ export function nextWeek(season: Season | null): NextWeek | null {
       playoff: true,
       projected: true,
       games,
-      note: `If the standings hold after week ${reg}. ESPN sets the bracket (and the consolation games) once week ${reg} is final.`,
+      note: 'If the standings hold',
     };
   }
-  return { week, playoff: true, projected: true, games: [], note: `The next round is set once week ${season.currentWeek}'s games are final.` };
+  return { week, playoff: true, projected: true, games: [], note: `Set after week ${season.currentWeek}` };
 }
 
 // Games two teams have already played this season, most recent first.

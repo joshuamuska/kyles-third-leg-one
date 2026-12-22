@@ -1,25 +1,24 @@
 import { router } from 'expo-router';
 
-import { Card, Heading, LinkRow, Page } from '@/components/ui';
+import { Card, LinkRow, Page } from '@/components/ui';
 import { Space } from '@/lib/theme';
 
 // The site's Ledger menu. Each page opens from the website inside the app.
-const PAGES: [string, string, string][] = [
-  ['Versus', 'Head-to-head and career, side by side', 'ledger/versus'],
-  ['Rivalries', '', 'ledger/rivalries'],
-  ['Trophies', '', 'ledger/trophies'],
-  ['Records', 'Bests, worsts and streaks', 'ledger/records'],
-  ['Brackets', 'Playoffs, consolation and final places', 'ledger/brackets'],
-  ['Draft Recap', 'Draft board, report cards, steals and busts', 'ledger/draft'],
+const PAGES: [string, string][] = [
+  ['Versus', 'ledger/versus'],
+  ['Rivalries', 'ledger/rivalries'],
+  ['Trophies', 'ledger/trophies'],
+  ['Records', 'ledger/records'],
+  ['Brackets', 'ledger/brackets'],
+  ['Draft Recap', 'ledger/draft'],
 ];
 
 export default function Ledger() {
   return (
     <Page footnote>
-      <Heading big title="The Ledger" />
       <Card style={{ paddingVertical: Space.xs, gap: 0 }}>
-        {PAGES.map(([label, sub, path], i) => (
-          <LinkRow key={path} i={i} label={label} sub={sub} onPress={() => router.push({ pathname: '/site', params: { path, title: label } })} />
+        {PAGES.map(([label, path], i) => (
+          <LinkRow key={path} i={i} label={label} onPress={() => router.push({ pathname: '/site', params: { path, title: label } })} />
         ))}
       </Card>
     </Page>

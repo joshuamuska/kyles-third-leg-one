@@ -129,10 +129,6 @@ export function GameCard({ m }: { m: Matchup }) {
       })}
       {m.recap ? (
         <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.recap}</T>
-      ) : !m.final ? (
-        <T kind="small" muted>
-          Recap after the games are final.
-        </T>
       ) : null}
       {m.away ? (
         <Pressable onPress={() => setOpen((v) => !v)} hitSlop={8}>
@@ -148,7 +144,7 @@ export function GameCard({ m }: { m: Matchup }) {
             kind="small"
             style={{ fontWeight: '700' }}
             onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}>
-            Benches and full matchup ›
+            Full matchup ›
           </T>
         </View>
       ) : null}

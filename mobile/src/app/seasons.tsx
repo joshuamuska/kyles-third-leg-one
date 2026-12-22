@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Table } from '@/components/cards';
 import { goSection } from '@/components/site-header';
-import { Avatar, Card, Chips, Heading, Kicker, More, Page, T } from '@/components/ui';
+import { Avatar, Card, Chips, Kicker, More, Page, T } from '@/components/ui';
 import { managerName, ord } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
@@ -26,12 +26,11 @@ export default function Seasons() {
 
   return (
     <Page footnote>
-      <Heading big title={`${year} season`} lede={year === live ? 'In progress.' : 'Final standings.'} />
       <Chips options={[...years].reverse().map((y) => ({ key: y, label: String(y) }))} value={year} onChange={setPicked} />
 
       {year === live ? (
         <Card style={{ padding: Space.xl, gap: Space.md }}>
-          <T>The {year} season is still being played. Standings, every game and the recaps are on This season.</T>
+          <T>In progress</T>
           <More label="This season" onPress={() => goSection('/live')} />
         </Card>
       ) : (
@@ -58,13 +57,8 @@ export default function Seasons() {
             onPressRow={(i) => router.push({ pathname: '/manager/[id]', params: { id: rows[i].id } })}
           />
           <T kind="small" muted>
-            PO = made the playoffs.
+            PO = playoffs
           </T>
-          {year < 2026 ? (
-            <T kind="small" muted>
-              Only final standings exist for {year}.
-            </T>
-          ) : null}
         </>
       )}
     </Page>

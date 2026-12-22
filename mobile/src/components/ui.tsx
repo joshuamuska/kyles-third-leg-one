@@ -127,7 +127,7 @@ export function More({ label, onPress, color }: { label: string; onPress: () => 
 }
 
 export const FOOTNOTE =
-  'Seasons 2021–2025 were rebuilt by hand from saved league records. Points and matchup stats begin with the 2026 ESPN season.';
+  '2021–2025: final standings only. Points and matchups start in 2026.';
 
 // Scrollable page with pull-to-refresh. `header` goes above the padded content (the site header).
 export function Page({

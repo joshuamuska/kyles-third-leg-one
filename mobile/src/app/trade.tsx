@@ -273,7 +273,7 @@ export default function TradeCalculator() {
   if (!league.ready) {
     return (
       <Page>
-        <Empty title="Not enough data yet" body="Rosters load with the ESPN update." />
+        <Empty title="Not enough data yet" />
       </Page>
     );
   }
@@ -287,14 +287,9 @@ export default function TradeCalculator() {
   return (
     <Page footnote={false}>
       <Stack.Screen options={{ title: 'Trade calculator' }} />
-      <Heading
-        big
-        kicker="Trade calculator"
-        title="Who wins the deal?"
-      />
       {dl && now > dl.getTime() && !season.seasonOver ? (
         <Note tone="warn">
-          The trade deadline passed {dl.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.
+          Trade deadline passed {dl.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}
         </Note>
       ) : null}
 
@@ -355,7 +350,7 @@ export default function TradeCalculator() {
             })
           ) : (
             <T muted style={{ paddingVertical: Space.md }}>
-              {mode === 'team' ? `Nothing that helps both you and ${nameOf(tB)}.` : 'Nothing that helps both sides.'}
+              {mode === 'team' ? `Nothing that helps you both` : 'Nothing that helps both sides'}
             </T>
           )}
         </Card>
@@ -380,9 +375,6 @@ export default function TradeCalculator() {
             label={`Propose to ${nameOf(tB)} in ESPN`}
             url={espnLinks.otherTeam(tB.team.espnId, season.season)}
           />
-          <T kind="small" muted>
-            Use “Propose trade” there and pick the same players.
-          </T>
           {result.notes.map((n, i) => (
             <T key={i} kind="small" muted>
               {n}
@@ -391,7 +383,7 @@ export default function TradeCalculator() {
         </View>
       ) : (
         <Card>
-          <T muted>Tap players below to build a trade. The verdict shows up here.</T>
+          <T muted>Tap players to build a trade</T>
         </Card>
       )}
 
@@ -405,10 +397,8 @@ export default function TradeCalculator() {
       </View>
 
       <HowItWorks>
-        Numbers are expected points per game, the same ones Team needs uses. Grades come from how much each team’s best lineup
-        changes. Fairness compares what each side gives up against the best free agent at that position. Suggested trades try every
-        one-for-one, two-for-one and one-for-two swap and keep the ones that help both teams. Uneven trades drop the least useful
-        player over the roster limit, or fill the open spot from waivers.
+        Expected points a game, same as Team needs. Grades: how much each best lineup changes. Fairness: what each side gives up vs. the best free
+        agent at that position.
       </HowItWorks>
     </Page>
   );

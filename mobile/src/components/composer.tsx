@@ -29,9 +29,6 @@ export function Composer({
     return (
       <Card onPress={() => router.push('/settings')}>
         <T kind="h3">Sign in to post</T>
-        <T kind="small" muted>
-          League passcode and your PIN.
-        </T>
       </Card>
     );
   }

@@ -54,7 +54,8 @@ export function allTimeRows(managers: Managers, history: HistoryRow[], live: Sea
     .filter((s) => s.seasons);
 }
 
-const firstSentenceRe = /^(.+?[.!?])(\s|$)/;
+// "No. 4 seed" isn't the end of a sentence.
+const firstSentenceRe = /^((?:No\. |.)+?[.!?])(?<!\bNo\.)(\s|$)/;
 export const firstSentence = (s: string) => (s.match(firstSentenceRe)?.[1] ?? s).trim();
 
 export type WireReport = {

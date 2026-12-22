@@ -105,7 +105,7 @@ function Lineup({ t }: { t: TeamAnalysis }) {
               />
             ) : (
               <T muted style={{ paddingVertical: 14 }}>
-                Nobody healthy to start here
+                Nobody healthy
               </T>
             )}
           </View>
@@ -140,8 +140,8 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
       />
       {u.from === 'trade' && u.offer ? (
         <T kind="small" muted style={{ marginLeft: 46, marginTop: -2, marginBottom: 6 }}>
-          Offer <PlayerName small id={u.offer.player.id}>{u.offer.player.name}</PlayerName> ({u.offer.player.pos}). Their lineup goes up {f1(u.offer.theirGain)} too
-          {u.owner?.manager ? `, so it's worth pitching to ${managerName(managers, u.owner.manager)}` : ''}.{' '}
+          Offer <PlayerName small id={u.offer.player.id}>{u.offer.player.name}</PlayerName> ({u.offer.player.pos}). {u.owner?.manager ? managerName(managers, u.owner.manager) : 'They'}
+          {u.owner?.manager ? ' gains' : ' gain'} {f1(u.offer.theirGain)} too.{' '}
           <T
             kind="small"
            
@@ -152,7 +152,7 @@ function UpgradeRow({ u, mine }: { u: Upgrade; mine?: string | null }) {
                 params: { a: mine ?? '', b: u.owner?.manager ?? '', give: String(u.offer!.player.id), get: String(u.player.id) },
               })
             }>
-            Check this trade →
+            Open trade ›
           </T>
         </T>
       ) : null}
@@ -170,7 +170,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
           {p ? `${p.name}: ${ppg(p.q)} a game` : 'Empty spot'}
         </T>
         <T kind="small" muted>
-          {f1(Math.abs(n.spot.gap))} below the league’s average {n.spot.slot} ({ppg(n.spot.leagueAvg)}).
+          {f1(Math.abs(n.spot.gap))} below average ({ppg(n.spot.leagueAvg)})
         </T>
       </View>
 
@@ -189,7 +189,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
         n.waivers.map((u) => <UpgradeRow key={u.player.id} u={u} />)
       ) : (
         <T kind="small" muted>
-          {hasFreeAgents ? 'Nobody available who’d improve your lineup.' : 'Free agents show up after the next ESPN update.'}
+          {hasFreeAgents ? 'Nobody better available' : 'Waiting on the next ESPN update'}
         </T>
       )}
 
@@ -201,7 +201,7 @@ function NeedCard({ n, hasFreeAgents, mine }: { n: Need; hasFreeAgents: boolean;
         n.trades.map((u) => <UpgradeRow key={`${u.player.id}-${u.offer?.player.id}`} u={u} mine={mine} />)
       ) : (
         <T kind="small" muted>
-          No trade that makes both lineups better.
+          None that help both teams
         </T>
       )}
     </Card>
@@ -216,7 +216,7 @@ function HoleCard({ h, hasFreeAgents }: { h: Hole; hasFreeAgents: boolean }) {
       {h.pickups.length ? (
         <>
           <T kind="kicker" muted>
-            This week only, on waivers
+            On waivers, this week
           </T>
           {h.pickups.map((u) => (
             <UpgradeRow key={u.player.id} u={u} />
@@ -224,7 +224,7 @@ function HoleCard({ h, hasFreeAgents }: { h: Hole; hasFreeAgents: boolean }) {
         </>
       ) : (
         <T kind="small" muted>
-          {hasFreeAgents ? 'Your bench covers this one; no free agent would do better.' : 'Free agents show up after the next ESPN update.'}
+          {hasFreeAgents ? 'Your bench covers this' : 'Waiting on the next ESPN update'}
         </T>
       )}
     </Card>
@@ -253,7 +253,7 @@ export default function Needs() {
   if (!t || !league.ready) {
     return (
       <Page>
-        <Empty title="Not enough data yet" body="Rosters and weekly scores load with the ESPN update." />
+        <Empty title="Not enough data yet" />
       </Page>
     );
   }
@@ -282,31 +282,30 @@ export default function Needs() {
 
       <Heading
         big
-        kicker="Upgrade finder"
         title={`${name}’s team`}
-        lede={`${f1(t.total)} points a game at full strength (${ord(t.totalRank)}).${week.holes.length ? ` This week: ${f1(t.nowTotal)}.` : ''}`}
+        lede={`${f1(t.total)} a game at full strength (${ord(t.totalRank)})${week.holes.length ? ` · ${f1(t.nowTotal)} this week` : ''}`}
         action={<More label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: t.team.manager ?? '' } })} />}
       />
 
       <View style={{ gap: Space.md }}>
-        <Heading title="By position" lede="Compared with the league average." />
+        <Heading title="By position" lede="Vs. league average" />
         <GroupStrip t={t} teams={league.teams.length} />
       </View>
 
       <View style={{ gap: Space.md }}>
         <Heading
           title="Biggest needs"
-          lede={`Waiver wire as of ${new Date(season.updated.replace(/\+00:00$/, 'Z')).toLocaleString(undefined, {
+          lede={`Waivers as of ${new Date(season.updated.replace(/\+00:00$/, 'Z')).toLocaleString(undefined, {
             weekday: 'short',
             hour: 'numeric',
             minute: '2-digit',
-          })}.`}
+          })}`}
         />
         {needs.length ? (
           needs.map((n) => <NeedCard key={n.spot.slot} n={n} hasFreeAgents={league.hasFreeAgents} mine={t.team.manager} />)
         ) : (
           <Card>
-            <T>No spot is well below the league average.</T>
+            <T>No weak spots</T>
           </Card>
         )}
       </View>
@@ -315,7 +314,7 @@ export default function Needs() {
         <View style={{ gap: Space.md }}>
           <Heading
             title="This week"
-            lede={`Out or on bye: about ${f1(week.drop)} points lost.`}
+            lede={`${f1(week.drop)} points lost to injuries and byes`}
           />
           {week.holes.map((h) => (
             <HoleCard key={h.slot} h={h} hasFreeAgents={league.hasFreeAgents} />
@@ -325,28 +324,26 @@ export default function Needs() {
 
       {longTerm.length || questionable.length ? (
         <View style={{ gap: Space.md }}>
-          <Heading title="Injuries and availability" />
+          <Heading title="Injuries" />
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {questionable.map((s) => (
               <PlayerLine key={`q${s.player!.id}`} p={s.player!} sub={`Starts at ${s.slot} if he plays`} />
             ))}
             {longTerm.map((p) => (
-              <PlayerLine key={`l${p.id}`} p={p} sub="Not counted until he's back" />
+              <PlayerLine key={`l${p.id}`} p={p} sub="Not counted" />
             ))}
           </Card>
         </View>
       ) : null}
 
       <View style={{ gap: Space.md }}>
-        <Heading title="Full-strength lineup" lede="Everyone healthy except IR and suspensions." />
+        <Heading title="Full-strength lineup" lede="Everyone but IR and suspensions" />
         <Lineup t={t} />
       </View>
 
       <HowItWorks>
-        Expected points per game blend the season average (40%), ESPN’s rest-of-season projection (35%) and the last three games
-        (25%). Lineups use each team’s best players regardless of ESPN slots: WR1 is the best receiver, FLEX the best RB, WR or TE
-        left. Needs compare full-strength lineups (only IR and suspensions missing) with the league average. Trade ideas only list
-        swaps that make both lineups better.
+        Points a game blend season average (40%), ESPN’s projection (35%) and the last three games (25%). Lineups use each team’s best players, wherever
+        they’re slotted on ESPN.
       </HowItWorks>
     </Page>
   );

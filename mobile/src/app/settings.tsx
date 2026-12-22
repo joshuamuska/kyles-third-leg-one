@@ -55,14 +55,13 @@ export default function Settings() {
             </View>
           </Card>
           <View style={{ gap: Space.md }}>
-            <Heading title="Notifications" />
             <IdentityForm />
           </View>
           <ChangePin />
           {appearance}
           <Button
             kind="plain"
-            label="Sign out on this phone"
+            label="Sign out"
             onPress={async () => {
               await disablePush();
               await me.signOut();
@@ -72,10 +71,7 @@ export default function Settings() {
       ) : (
         <>
           <View style={{ gap: Space.md }}>
-            <Heading
-              title="Sign in"
-              lede="League passcode and your 6-digit PIN."
-            />
+            <Heading title="Sign in" />
             <IdentityForm />
           </View>
           {appearance}
@@ -89,7 +85,7 @@ export default function Settings() {
             <View style={{ flex: 1 }}>
               <T style={{ fontWeight: '600' }}>Show the live ticker now</T>
               <T kind="small" muted>
-                Uses this week’s scores. Off, it only shows during games.
+                Off = only during games
               </T>
             </View>
             <Switch accessibilityLabel="Show the live ticker now" value={preview} onValueChange={setTickerPreview} />
@@ -103,7 +99,7 @@ export default function Settings() {
           {updated ? ` · updated ${updated}` : ''}
         </T>
         <T kind="small" muted>
-          Data comes from ESPN: every hour, and about every minute during games.
+          ESPN data, hourly. Every minute during games.
         </T>
       </Card>
     </Page>

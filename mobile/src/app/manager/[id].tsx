@@ -152,9 +152,6 @@ export default function ManagerScreen() {
         <Card onPress={() => router.push({ pathname: '/needs', params: { team: id } })} style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1, gap: 2 }}>
             <T style={{ fontWeight: '700' }}>Team needs and upgrades</T>
-            <T kind="small" muted>
-              Weakest spots, waiver pickups and trade ideas
-            </T>
           </View>
           <T muted>›</T>
         </Card>
@@ -163,9 +160,6 @@ export default function ManagerScreen() {
         <Card onPress={() => router.push({ pathname: '/trade', params: { b: id } })} style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1, gap: 2 }}>
             <T style={{ fontWeight: '700' }}>Trade calculator</T>
-            <T kind="small" muted>
-              Test a trade with {m.name}
-            </T>
           </View>
           <T muted>›</T>
         </Card>

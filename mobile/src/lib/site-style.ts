@@ -126,6 +126,7 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
       // Avatars and the cards around them take the manager's color.
       function colorOf(el) { var m = el && el.firstElementChild && MANAGERS[el.firstElementChild.textContent.trim()]; return m || null; }
       function paint() {
+        trim();
         document.querySelectorAll('.ava:not([data-mc])').forEach(function (el) {
           var m = colorOf(el);
           el.setAttribute('data-mc', '');
@@ -203,6 +204,31 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           .concat(rows(x.bench, y.bench, false)));
         box.replaceChildren(d);
         box.style.gridTemplateColumns = 'minmax(0, 1fr)';
+      }
+      // The site explains itself more than the app does: drop its long captions and shorten the rest.
+      function trim() {
+        // The app's own header already names the page.
+        document.querySelectorAll('.kicker:not([data-t])').forEach(function (e) {
+          e.setAttribute('data-t', '');
+          var h = e.nextElementSibling;
+          if (e.textContent.trim() !== 'The Ledger') return;
+          e.style.display = 'none';
+          if (h && h.tagName === 'H2') h.style.display = 'none';
+        });
+        document.querySelectorAll('.lede:not([data-t]), .note:not([data-t]), .adv-card p:not([data-t])').forEach(function (e) {
+          e.setAttribute('data-t', '');
+          var t = e.textContent.trim();
+          if (e.closest('.empty') || e.classList.contains('warn')) return;
+          if (e.closest('.adv-card')) {
+            // "Josh outscored Brett in 8 of 15 weeks. Josh has won..." keeps its first sentence.
+            var one = /^(.+? weeks\\.) /.exec(t);
+            if (one) e.textContent = one[1];
+            return;
+          }
+          if (/^Records and seasons run from/.test(t)) e.textContent = 'Points stats start in 2026.';
+          else if (/^Game-by-game results/.test(t)) e.textContent = 'Final places only.';
+          else if (t.length > 45 && !e.querySelector('a')) e.style.display = 'none';
+        });
       }
       // Tapping a player anywhere on the page opens his page in the app.
       document.addEventListener('click', function (e) {

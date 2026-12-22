@@ -71,17 +71,17 @@ function NextWeekCard({ season }: { season: Season }) {
                 </T>
               ) : (
                 <T color={c.onTurfMuted} style={{ fontSize: 14.5 }}>
-                  You haven’t played {name(opp)} this season.
+                  First meeting this season.
                 </T>
               )}
             </>
           ) : mine ? (
             <T color="#fff" style={{ fontSize: 17, fontWeight: '700' }}>
-              You’d have a first-round bye.
+              First-round bye
             </T>
           ) : (
             <T color="#fff" style={{ fontSize: 16 }}>
-              {nw.projected ? 'You’re outside the playoff spots right now.' : 'You don’t have a game scheduled yet.'}
+              {nw.projected ? 'Outside the playoffs' : 'No game scheduled'}
             </T>
           )}
         </Card>
@@ -175,8 +175,8 @@ function OddsCard({ season }: { season: Season }) {
         })}
       </Card>
       <HowItWorks>
-        {season.espnOdds && Object.keys(season.espnOdds).length ? 'Playoff chances come from ESPN. ' : ''}
-        Bye and title chances come from playing out the rest of the season and the bracket 4,000 times, based on each team’s scoring.
+        {season.espnOdds && Object.keys(season.espnOdds).length ? 'Playoffs: ESPN. ' : ''}
+        Bye and title: 4,000 simulations of the rest of the season.
       </HowItWorks>
     </View>
   );
@@ -300,7 +300,7 @@ export default function Live() {
   const updated = new Date(season.updated.replace(/\+00:00$/, 'Z'));
 
   return (
-    <Page header={<SiteHeader active="live" title="Season" kicker={`${season.season}${season.currentWeek > season.regularSeasonWeeks ? ' · Playoffs' : ` · Week ${season.currentWeek}`}`} />} footnote>
+    <Page header={<SiteHeader active="live" title="Season" kicker={`${season.season}${season.currentWeek > season.regularSeasonWeeks ? ' · Playoffs' : ` · Week ${season.currentWeek}`}`} />}>
       <View style={{ gap: Space.sm }}>
         <Standings season={season} />
         <T kind="small" muted>

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { Card, Empty, Heading, LinkRow, Page, Section, T } from '@/components/ui';
+import { Card, Empty, LinkRow, Page, Section, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space } from '@/lib/theme';
 
@@ -13,13 +13,13 @@ export default function Rules() {
   if (!rules) {
     return (
       <Page>
-        <Empty title="Rules didn't load" body="Pull down to try again." />
+        <Empty title="Rules didn't load" body="Pull down to refresh" />
       </Page>
     );
   }
   return (
-    <Page footnote>
-      <Heading big kicker={real(rules.updated) ? `Agreed ${rules.updated}` : 'House rules'} title="Rules" />
+    <Page>
+      {real(rules.updated) ? <T muted>Agreed {rules.updated}</T> : null}
       {rules.buyIn || rules.payouts?.length ? (
         <Section title="Money">
           <Card style={{ gap: Space.sm }}>
@@ -66,7 +66,6 @@ export default function Rules() {
       <Card style={{ paddingVertical: Space.xs, gap: 0 }}>
         <LinkRow
           label="ESPN league settings"
-          detail="Scoring, roster, waivers"
           onPress={() => router.push({ pathname: '/site', params: { path: 'rules', title: 'League settings' } })}
         />
       </Card>

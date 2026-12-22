@@ -166,7 +166,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
       setError(null);
     } catch {
       lastFetch.current = 0;
-      setError("Couldn't reach the league site. Showing the last saved data.");
+      setError("Can't reach the league site. Showing saved data.");
     } finally {
       setLoading(false);
     }

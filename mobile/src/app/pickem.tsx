@@ -36,7 +36,7 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
   if (!list.length)
     return (
       <Card>
-        <T muted>The leaderboard starts once the first week of picks has final scores.</T>
+        <T muted>Starts after the first week of picks</T>
       </Card>
     );
   return (
@@ -196,32 +196,24 @@ export default function Pickem() {
 
   return (
     <Page onRefresh={load} footnote={false}>
-      <Heading
-        big
-        kicker={wk ? `Week ${wk.week}` : 'Pick’em'}
-        title="Pick’em"
-        lede="Picks lock at the week’s first kickoff."
-      />
       {err ? <Note tone="warn">{err}</Note> : null}
       {!me.id ? (
         <Card style={{ gap: Space.md }}>
-          <T>Sign in from Settings (league passcode and your PIN) to make picks.</T>
-          <Button label="Open Settings" onPress={() => router.push('/settings')} />
+          <Button label="Sign in to pick" onPress={() => router.push('/settings')} />
         </Card>
       ) : null}
 
       {!wk || !lockAt ? (
         <Empty
           title="Picks aren’t open yet"
-          body="Each week opens once ESPN posts the matchups (usually Tuesday) and locks at the first NFL kickoff."
+          body="Usually Tuesday"
         />
       ) : (
         <View style={{ gap: Space.md }}>
-          <Kicker label={isLocked ? 'Locked: everyone’s picks' : `Locks ${lockText}`} />
+          <Kicker label={`Week ${wk.week} · ${isLocked ? 'Locked' : `Locks ${lockText}`}`} />
           {open && me.id ? (
             <T kind="small" muted>
-              {games.filter((m) => mine.has(m.key)).length} of {games.length} picked. Picks save when you tap; change them any
-              time before the lock.
+              {games.filter((m) => mine.has(m.key)).length} of {games.length} picked. Change them until the lock.
             </T>
           ) : null}
           {games.map((m) => (
@@ -246,8 +238,8 @@ export default function Pickem() {
             {isLocked
               ? ''
               : whoPicked.length
-                ? `Picked so far: ${whoPicked.map((id) => managers[id]?.name ?? id).join(', ')}.`
-                : 'Nobody has picked yet.'}
+                ? `Picked: ${whoPicked.map((id) => managers[id]?.name ?? id).join(', ')}`
+                : 'No picks yet'}
           </T>
         </View>
       )}

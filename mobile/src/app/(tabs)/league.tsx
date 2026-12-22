@@ -118,9 +118,6 @@ export default function League() {
         <SymbolView name="chart.line.uptrend.xyaxis" size={26} tintColor={c.text} fallback={<View style={{ width: 26 }} />} />
         <View style={{ flex: 1 }}>
           <T style={{ fontWeight: '700', fontSize: 16.5 }}>Analytics</T>
-          <T kind="small" muted>
-            Luck, lineup calls, usage and projections
-          </T>
         </View>
         <T muted>›</T>
       </Card>

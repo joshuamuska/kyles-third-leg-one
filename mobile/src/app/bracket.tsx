@@ -1,7 +1,7 @@
 import { ScrollView, View } from 'react-native';
 
 import { BracketGameCard } from '@/components/bracket';
-import { Avatar, Card, Empty, Heading, Loading, Page, T } from '@/components/ui';
+import { Avatar, Card, Empty, Loading, Page, T } from '@/components/ui';
 import { buildBracket } from '@/lib/bracket';
 import { managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -36,7 +36,7 @@ export default function BracketScreen() {
 
   return (
     <Page footnote={false}>
-      <Heading big kicker={`${season.season} playoffs`} title="Bracket" lede={b.projected ? 'If the standings hold.' : undefined} />
+      {b.projected ? <T muted>If the standings hold</T> : null}
       {b.champion ? (
         <Card featured style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
           <T style={{ fontSize: 34 }}>🏆</T>
@@ -70,8 +70,7 @@ export default function BracketScreen() {
         ))}
       </ScrollView>
       <T kind="small" muted>
-        Top {season.playoffTeams} make it{byes ? `; the top ${byes === 1 ? 'seed gets a bye' : `${byes} seeds get byes`}` : ''}. No reseeding. Tap a
-        game for lineups.
+        Top {season.playoffTeams} make it{byes ? `, top ${byes === 1 ? 'seed gets a bye' : `${byes} get byes`}` : ''}. No reseeding.
       </T>
     </Page>
   );

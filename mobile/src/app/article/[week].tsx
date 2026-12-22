@@ -16,14 +16,14 @@ export default function ArticleScreen() {
     return (
       <Page>
         <Stack.Screen options={{ title: `Week ${week}` }} />
-        <Empty title="This roundup isn't here yet" body="Pull down to refresh." />
+        <Empty title="This roundup isn't here yet" body="Pull down to refresh" />
       </Page>
     );
   }
   const paras = a.paragraphs ?? [];
 
   return (
-    <Page footnote>
+    <Page>
       <Stack.Screen options={{ title: `Week ${a.week} roundup` }} />
       <View style={{ gap: Space.md }}>
         <Kicker label={`Week ${a.week} roundup · ${season?.season ?? ''}`} />
@@ -43,7 +43,7 @@ export default function ArticleScreen() {
             </T>
           ),
         )}
-        {!paras.length ? <T muted>The write-up for this week hasn’t been published yet.</T> : null}
+        {!paras.length ? <T muted>Not published yet</T> : null}
       </View>
 
       <View style={{ gap: Space.md }}>

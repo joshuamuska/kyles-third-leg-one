@@ -3,30 +3,23 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { RankRow } from '@/components/cards';
-import { Chips, Empty, Heading, HowItWorks, More, Page } from '@/components/ui';
+import { Chips, Empty, HowItWorks, More, Page } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space } from '@/lib/theme';
 
 export default function Rankings() {
-  const { articles, season } = useLeague();
+  const { articles } = useLeague();
   const weeks = articles?.weeks ?? [];
   const [picked, setPicked] = useState<number | null>(null);
   const a = weeks.find((w) => w.week === picked) ?? weeks.at(-1);
 
   return (
-    <Page footnote>
+    <Page>
       {a ? (
         <>
-          <Heading
-            big
-            kicker={`${season?.season ?? ''} season`}
-            title={`Power rankings after week ${a.week}`}
-            action={
-              a.headline ? (
-                <More label={`Week ${a.week} roundup`} onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })} />
-              ) : undefined
-            }
-          />
+          {a.headline ? (
+            <More label={`Week ${a.week} roundup`} onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })} />
+          ) : null}
           <Chips
             options={weeks.map((w) => ({ key: w.week, label: `Week ${w.week}` }))}
             value={a.week}
@@ -38,15 +31,11 @@ export default function Rankings() {
             ))}
           </View>
           <HowItWorks>
-            Score is out of 100: 40% all-play record (each week’s score against every other team), 35% points per week and 25% the
-            last three weeks. Arrows compare with the week before.
-          </HowItWorks>
+        Out of 100: all-play record 40%, points per week 35%, last three weeks 25%.
+      </HowItWorks>
         </>
       ) : (
-        <>
-          <Heading big title="Power rankings" />
-          <Empty title="No rankings yet" body="They start after week 1." />
-        </>
+        <Empty title="No rankings yet" />
       )}
     </Page>
   );

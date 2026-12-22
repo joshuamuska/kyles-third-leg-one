@@ -28,18 +28,12 @@ function NotificationSwitches({ prefs, setPrefs }: { prefs: PushPrefs; setPrefs:
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
         <View style={{ flex: 1 }}>
           <T>Recaps, roundups & lineup alerts</T>
-          <T kind="small" muted>
-            Including when a starter is ruled out
-          </T>
         </View>
         <Switch value={prefs.recaps} onValueChange={(v) => setPrefs((p) => ({ ...p, recaps: v }))} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
         <View style={{ flex: 1 }}>
           <T>Chat</T>
-          <T kind="small" muted>
-            New posts and replies
-          </T>
         </View>
         <Switch value={prefs.forum} onValueChange={(v) => setPrefs((p) => ({ ...p, forum: v }))} />
       </View>

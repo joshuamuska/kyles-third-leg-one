@@ -51,15 +51,13 @@ export default function Forum() {
               <T kind="small" style={{ paddingLeft: 46, fontWeight: '700' }}>
                 {t.replies.length > 2
                   ? `View all ${t.replies.length} replies ›`
-                  : t.replies.length
-                    ? 'Reply ›'
-                    : 'Be the first to reply ›'}
+                  : 'Reply ›'}
               </T>
             </Card>
           ))}
         </View>
       ) : (
-        <Empty title="No posts yet" body="Somebody has to start it." />
+        <Empty title="No posts yet" />
       )}
     </Page>
   );

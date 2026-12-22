@@ -90,7 +90,7 @@ export default function MyTeam() {
   if (!me.id || !mine) {
     return (
       <Page header={<SiteHeader active="team" title="My team" />}>
-        <Heading big title="My team" lede="Sign in to see your team." />
+        <Heading big title="My team" />
         <Button label="Sign in" onPress={() => router.push('/settings')} />
       </Page>
     );
@@ -164,14 +164,13 @@ export default function MyTeam() {
           left={<Avatar id={me.id} size={58} ring={managerColor(managers, me.id)} />}
           sub={`${name} · ${rec(team)}${team.seed ? ` · ${team.seed} seed` : ''} · ${team.pf.toLocaleString('en-US', { minimumFractionDigits: 2 })} pts`}
         />
-      }
-      footnote>
+      }>
       {game && week ? (
         <View style={{ gap: Space.sm }}>
           <GameHero m={game} week={week.week} myId={me.id} label="Your game" />
           {!game.final ? (
             <T kind="small" muted style={{ textAlign: 'center' }}>
-              {season.liveUpdated ? 'Live from ESPN as of ' : 'Scores from ESPN as of '}
+              Updated{' '}
               {new Date(season.liveUpdated ?? season.updated.replace(/\+00:00$/, 'Z')).toLocaleTimeString(undefined, {
                 hour: 'numeric',
                 minute: '2-digit',
@@ -191,15 +190,13 @@ export default function MyTeam() {
               <T key={s.out.id} style={{ fontSize: 15, lineHeight: 21 }}>
                 Start <PlayerName id={s.in.id}>{s.in.name}</PlayerName> over{' '}
                 <PlayerName id={s.out.id} bold={false}>{s.out.name}</PlayerName> at {slotName(s.slot)}
-                {playsNow(s.out) ? '' : ` (${s.out.byeThisWeek ? 'bye' : AVAIL_LABEL[s.out.avail].toLowerCase()})`}: ESPN projects about{' '}
-                {f1(s.gain)} more points this week.
+                {playsNow(s.out) ? '' : ` (${s.out.byeThisWeek ? 'bye' : AVAIL_LABEL[s.out.avail].toLowerCase()})`}: +{f1(s.gain)} projected
               </T>
             ))}
             {stuck.map((s) => (
               <T key={s.p.id} style={{ fontSize: 15, lineHeight: 21 }}>
                 <PlayerName id={s.p.id}>{s.p.name}</PlayerName> ({slotName(s.slot)}) is{' '}
-                {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()} and nobody on your bench can fill in. Team needs has
-                waiver options.
+                {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()}. Nobody on your bench fits.
               </T>
             ))}
           </Card>
@@ -235,7 +232,7 @@ export default function MyTeam() {
             })}
           </ScrollView>
         ) : (
-          <T muted>Nobody on the bench.</T>
+          <T muted>Empty</T>
         )}
         {ir.length ? (
           <>
@@ -258,10 +255,10 @@ export default function MyTeam() {
           {need ? (
             <T>
               Weakest spot: <T style={{ fontWeight: '700' }}>{need.spot.slot}</T>
-              {need.spot.player ? <> <PlayerName id={need.spot.player.id}>{need.spot.player.name}</PlayerName></> : ''}, {f1(Math.abs(need.spot.gap))} pts a game under league average.
+              {need.spot.player ? <> <PlayerName id={need.spot.player.id}>{need.spot.player.name}</PlayerName></> : ''}, {f1(Math.abs(need.spot.gap))} a game below average
             </T>
           ) : (
-            <T>Every spot is at or above the league average.</T>
+            <T>No weak spots</T>
           )}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 18, rowGap: 8, marginTop: 2 }}>
             <More label="Upgrades" onPress={() => router.push({ pathname: '/needs', params: { team: me.id! } })} />

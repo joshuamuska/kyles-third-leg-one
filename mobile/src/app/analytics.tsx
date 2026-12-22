@@ -6,7 +6,7 @@ import { ChartRow, DivergeBar, FillBar, Key, Lines, RangeBar, Scatter, StackBar 
 import { openPlayer, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Chips, Empty, HowItWorks, Loading, Page, PlayerImage, Section, Segments, Stat, T } from '@/components/ui';
 import { analytics, MIN_GAMES, POSITIONS, type Analytics, type Ranked, type TeamStats } from '@/lib/analytics';
-import { f1, f2, managerColor, managerName } from '@/lib/format';
+import { f1, f2, managerColor, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { usePlayerStats } from '@/lib/player-stats';
@@ -26,12 +26,14 @@ function useNames() {
 }
 
 // A chart with its title and a line saying what it shows.
-function Chart({ title, note, children }: { title: string; note: string; children: ReactNode }) {
+function Chart({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <Section title={title}>
-      <T muted style={{ marginTop: -Space.sm }}>
-        {note}
-      </T>
+      {note ? (
+        <T muted style={{ marginTop: -Space.sm }}>
+          {note}
+        </T>
+      ) : null}
       <Card style={{ gap: Space.md }}>{children}</Card>
     </Section>
   );
@@ -66,7 +68,7 @@ function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[
             {key ? '  ›' : ''}
           </T>
         ) : (
-          <T muted>Tap a square for the score.</T>
+          <T muted>Tap a square</T>
         )}
       </Pressable>
       <View style={{ gap: 2 }}>
@@ -152,9 +154,9 @@ function Teams({ a }: { a: Analytics }) {
       </View>
 
       {a.regular.length > 1 ? (
-        <Chart title="Points race" note="Total points above or below the league average, regular season.">
+        <Chart title="Points race" note="Points above or below league average">
           <T>
-            <T style={{ fontWeight: '700' }}>{name(f)}</T> after week {a.regular[at]}: {signed(f.total[at])}, {place === 1 ? 'most' : `#${place}`} in the league
+            <T style={{ fontWeight: '700' }}>{name(f)}</T>, week {a.regular[at]}: {signed(f.total[at])} ({ord(place)})
           </T>
           <Lines
             weeks={a.regular}
@@ -166,7 +168,7 @@ function Teams({ a }: { a: Analytics }) {
         </Chart>
       ) : null}
 
-      <Chart title="Luck" note="Wins above or below what each team’s scores earned against an average schedule.">
+      <Chart title="Luck" note="Actual wins vs. earned wins">
         <View>
           {by(luck).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={signed(luck(t))} sub={`${t.wins} vs ${f1(t.expected)}`} valueWidth={58}>
@@ -174,16 +176,13 @@ function Teams({ a }: { a: Analytics }) {
             </ChartRow>
           ))}
         </View>
-        <T kind="small" muted>
-          Under each number: actual wins vs earned wins.
-        </T>
       </Chart>
 
-      <Chart title="Every score" note={`${dark ? 'Brighter' : 'Darker'} is higher.`}>
+      <Chart title="Every score">
         <HeatMap a={a} teams={by((t) => t.avg)} focus={focus} onFocus={setPicked} />
       </Chart>
 
-      <Chart title="Highs and lows" note="Lowest week, average (the dot) and highest week.">
+      <Chart title="Highs and lows" note="Worst week, average, best week">
         <View>
           {by((t) => t.avg).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={f1(t.avg)} sub={`${Math.round(t.low)}–${Math.round(t.high)}`} valueWidth={56}>
@@ -193,7 +192,7 @@ function Teams({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="Lineup calls" note="Points a week left on the bench. Shorter is better.">
+      <Chart title="Lineup calls" note="Points left on the bench a week, and share of the best possible score">
         <View>
           {by((t) => -t.left).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={f1(t.left)} sub={pct(t.actual, t.best)} valueWidth={44}>
@@ -201,12 +200,9 @@ function Teams({ a }: { a: Analytics }) {
             </ChartRow>
           ))}
         </View>
-        <T kind="small" muted>
-          Under each number: share of the best possible score.
-        </T>
       </Chart>
 
-      <Chart title="Points by position" note={`${name(f)}’s starters, points a week. The line is the league average.`}>
+      <Chart title="Points by position" note={`${name(f)}, points a week. The line is league average.`}>
         <View>
           {POSITIONS.map((p) => {
             const v = f.byPos[p] ?? 0;
@@ -217,12 +213,9 @@ function Teams({ a }: { a: Analytics }) {
             );
           })}
         </View>
-        <T kind="small" muted>
-          The FLEX counts toward the position of whoever started there.
-        </T>
       </Chart>
 
-      <Chart title="Against projections" note="Points a week over or under what ESPN projected.">
+      <Chart title="Against projections" note="Points a week over or under, and weeks over">
         <View>
           {by((t) => t.proj).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={signed(t.proj)} sub={`${t.beat} of ${t.games}`} valueWidth={56}>
@@ -230,12 +223,9 @@ function Teams({ a }: { a: Analytics }) {
             </ChartRow>
           ))}
         </View>
-        <T kind="small" muted>
-          Under each number: weeks over the projection.
-        </T>
       </Chart>
 
-      <Chart title="Where points come from" note="How each team got the players who scored its points.">
+      <Chart title="Where points come from">
         <Key items={src.map(([label, col]) => ({ label, color: col }))} />
         <View>
           {by((t) => t.source.draft / (t.actual || 1)).map((t) => (
@@ -246,9 +236,8 @@ function Teams({ a }: { a: Analytics }) {
         </View>
       </Chart>
       <HowItWorks>
-        Finished weeks only. Earned wins: each regular-season week, the share of the other nine teams your score would have beaten, added up. Lineup
-        calls compare what you started with the best lineup from your starters and bench that week, not counting IR. Drafted includes keepers. A player
-        you drafted, dropped and added back counts as drafted.
+        Earned wins: the share of the other nine teams you’d have beaten each week, added up. Best score uses starters and bench, not IR. FLEX points
+        count at the player’s position. Keepers count as drafted.
       </HowItWorks>
     </>
   );
@@ -256,11 +245,11 @@ function Teams({ a }: { a: Analytics }) {
 
 type Board = 'over' | 'under' | 'hot' | 'steady' | 'swingy';
 const BOARDS: { key: Board; label: string; note: string }[] = [
-  { key: 'over', label: 'Beating it', note: 'Most points a game over projection.' },
-  { key: 'under', label: 'Falling short', note: 'Most points a game under projection.' },
-  { key: 'hot', label: 'Hot', note: 'Last three games against his own average.' },
-  { key: 'steady', label: 'Steady', note: 'Smallest swing for his scoring, at least 10 points a game.' },
-  { key: 'swingy', label: 'Boom or bust', note: 'Biggest week-to-week swing, in points.' },
+  { key: 'over', label: 'Beating it', note: 'Points a game over projection' },
+  { key: 'under', label: 'Falling short', note: 'Points a game under projection' },
+  { key: 'hot', label: 'Hot', note: 'Last 3 games vs. his average' },
+  { key: 'steady', label: 'Steady', note: 'Smallest swing for his average, 10+ a game' },
+  { key: 'swingy', label: 'Boom or bust', note: 'Biggest week-to-week swing' },
 ];
 
 function Players({ a }: { a: Analytics }) {
@@ -294,7 +283,7 @@ function Players({ a }: { a: Analytics }) {
     <>
       <Chips options={['All', ...POSITIONS].map((p) => ({ key: p, label: posLabel(p) }))} value={pos} onChange={setPos} />
 
-      <Chart title="Projected vs actual" note="Each dot is a player. Above the line, he’s beating ESPN’s projections.">
+      <Chart title="Projected vs actual" note="Above the line beats the projection">
         <Pressable disabled={!sel} onPress={() => sel && openPlayer(sel.id)} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           {sel ? (
             <>
@@ -310,7 +299,7 @@ function Players({ a }: { a: Analytics }) {
               <T muted>›</T>
             </>
           ) : (
-            <T muted>Tap a dot to see who it is.</T>
+            <T muted>Tap a dot</T>
           )}
         </Pressable>
         <Scatter dots={list.map((p) => ({ id: p.id, x: p.s.avgProj, y: p.s.avg }))} selected={dot} onSelect={setDot} />
@@ -351,12 +340,11 @@ function Players({ a }: { a: Analytics }) {
             })}
           </Card>
         ) : (
-          <T muted>Nobody qualifies yet.</T>
+          <T muted>Nobody yet</T>
         )}
       </Section>
       <HowItWorks>
-        Players with at least {MIN_GAMES} finished games while on a team in the league. Byes and weeks a player was out don’t count. The swing is the
-        standard deviation of his weekly points; Steady ranks it against his average so high scorers aren’t penalized.
+        {MIN_GAMES}+ games on a league team. Byes and missed games don’t count. Swing is the standard deviation of weekly points.
       </HowItWorks>
     </>
   );
@@ -376,11 +364,11 @@ function Projections({ a }: { a: Analytics }) {
           <Stat big value={pct(a.favorites.won, a.favorites.games)} label="Favorite wins" align="center" />
         </Card>
         <T kind="small" muted>
-          {all.g.toLocaleString('en-US')} player games. ESPN’s projected winner won {a.favorites.won} of {a.favorites.games} league games.
+          {all.g.toLocaleString('en-US')} player games · favorites are {a.favorites.won}-{a.favorites.games - a.favorites.won}
         </T>
       </Section>
 
-      <Chart title="How often players beat it" note="Share of games over ESPN’s projection.">
+      <Chart title="How often players beat it">
         <Key items={[{ color: c.up, label: 'Over' }, { color: c.down, label: 'Under' }]} />
         <View>
           {a.proj.map((p) => (
@@ -391,7 +379,7 @@ function Projections({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="Which way they miss" note="Average points over or under the projection.">
+      <Chart title="Which way they miss" note="Average points over or under">
         <View>
           {a.proj.map((p) => (
             <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={signed(p.diff)}>
@@ -401,7 +389,7 @@ function Projections({ a }: { a: Analytics }) {
         </View>
       </Chart>
 
-      <Chart title="How far off" note="Average gap between projected and actual points, either way.">
+      <Chart title="How far off" note="Average miss, either way">
         <View>
           {a.proj.map((p) => (
             <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={f1(p.miss)}>
@@ -411,8 +399,7 @@ function Projections({ a }: { a: Analytics }) {
         </View>
       </Chart>
       <HowItWorks>
-        Every finished game by a player on a team in a league matchup, starters and bench. Byes and players ruled out don’t count. The favorite is the
-        team whose starters had the higher projected total.
+        Starters and bench, finished games. The favorite is the team projected higher.
       </HowItWorks>
     </>
   );
@@ -427,7 +414,7 @@ function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }
     const t = season?.teams.find((x) => x.espnId === id);
     return t ? managerName(managers, t.manager, t.owner) : 'Free agent';
   };
-  if (!rows.length) return <T muted>Nobody qualifies yet.</T>;
+  if (!rows.length) return <T muted>Nobody yet</T>;
   return (
     <View style={{ gap: 14 }}>
       {rows.map(({ p, value, sub }, i) => (
@@ -461,7 +448,7 @@ function UsageCharts() {
   const { file, loading } = usePlayerStats(season);
   const [pos, setPos] = useState('All');
   const all = useMemo(() => (season && file ? usage(file, season) : []), [season, file]);
-  if (!file) return loading ? <Loading /> : <Empty title="Couldn’t load NFL stats" body="Check your connection and try again." />;
+  if (!file) return loading ? <Loading /> : <Empty title="Couldn’t load NFL stats" />;
   const list = all.filter((p) => pos === 'All' || p.pos === pos);
   const top = (v: (p: Usage) => number, ok: (p: Usage) => boolean = () => true) =>
     list.filter((p) => ok(p) && v(p) > 0).sort((x, y) => v(y) - v(x)).slice(0, 10);
@@ -476,26 +463,21 @@ function UsageCharts() {
     <>
       <Chips options={USAGE_POS.map((p) => ({ key: p, label: p }))} value={pos} onChange={setPos} />
 
-      <Chart title="Target leaders" note="Passes thrown his way this season.">
+      <Chart title="Target leaders">
         <TopList
           rows={targets.map((p) => ({ p, value: String(p.targets), sub: `${f1(p.targets / p.games)} a game` }))}
           bar={(p) => <FillBar thin value={p.targets} max={targets[0].targets} color={first} />}
         />
       </Chart>
 
-      <Chart title="Points per touch" note={`Fantasy points for every carry or catch, at least ${MIN_TOUCHES} touches.`}>
+      <Chart title="Points per touch" note={`Carries and catches, ${MIN_TOUCHES}+ touches`}>
         <TopList
           rows={perTouch.map((p) => ({ p, value: p.perTouch.toFixed(2), sub: `${p.touches} touches` }))}
           bar={(p) => <FillBar thin value={p.perTouch} max={perTouch[0].perTouch} color={first} />}
         />
-        {pos === 'All' ? (
-          <T kind="small" muted>
-            A catch is worth a point on its own, so receivers fill this list. Pick RB to compare backs.
-          </T>
-        ) : null}
       </Chart>
 
-      <Chart title="Workload" note="Carries and targets a game.">
+      <Chart title="Workload" note="Carries and targets a game">
         <Key items={[{ label: 'Carries', color: first }, { label: 'Targets', color: second }]} />
         <TopList
           rows={work.map((p) => ({ p, value: f1((p.carries + p.targets) / p.games), sub: `${f1(p.carries / p.games)} car, ${f1(p.targets / p.games)} tgt` }))}
@@ -513,16 +495,15 @@ function UsageCharts() {
         />
       </Chart>
 
-      <Chart title="Touchdown dependent" note={`Share of his points that came from touchdowns, at least ${MIN_POINTS} points.`}>
+      <Chart title="Touchdown dependent" note={`Share of points from touchdowns, ${MIN_POINTS}+ points`}>
         <TopList
           rows={tds.map((p) => ({ p, value: `${Math.round(p.tdShare * 100)}%`, sub: `${p.tds} TD${p.tds === 1 ? '' : 's'}` }))}
           bar={(p) => <FillBar thin value={p.tdShare} max={1} color={first} />}
         />
       </Chart>
       <HowItWorks>
-        Running backs, receivers and tight ends in finished games, on a team or not. It covers anyone who’s been drafted, rostered or added this
-        season, plus the most-owned free agents. A touch is a carry or a catch. Touchdowns count rushing and receiving scores at the league’s
-        points per touchdown.
+        Finished games, on a team or not. Catches are worth a point each, so receivers lead points per touch. Covers rostered, drafted and top free
+        agents.
       </HowItWorks>
     </>
   );

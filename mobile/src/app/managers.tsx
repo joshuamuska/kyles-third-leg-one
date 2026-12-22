@@ -79,7 +79,6 @@ export default function Managers() {
   const former = ids.filter((id) => managers[id].status === 'former');
   return (
     <Page footnote>
-      <Heading big title="Managers" />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Space.md }}>
         {active.map((id) => (
           <ManagerCard key={id} id={id} />

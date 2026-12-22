@@ -68,12 +68,6 @@ export default function DraftScreen() {
 
   return (
     <Page footnote={false}>
-      <Heading
-        big
-        kicker={`${season.season} draft`}
-        title="Draft recap"
-
-      />
       <Segments
         options={[
           { key: 'cards', label: 'Report cards' },
@@ -162,9 +156,8 @@ export default function DraftScreen() {
             </Card>
           </View>
           <HowItWorks>
-            Grades count the points every drafted player and keeper has scored, against the league average. Values and busts compare
-            where a player went at his position with where he ranks now. Keepers count toward grades but not values or busts.
-          </HowItWorks>
+        Grades: points from picks and keepers vs. the league average. Values and busts: draft spot vs. rank now at his position, keepers excluded.
+      </HowItWorks>
         </>
       ) : (
         <View style={{ gap: Space.md }}>
@@ -178,7 +171,7 @@ export default function DraftScreen() {
               ))}
           </Card>
           <T kind="small" muted>
-            Season points. “Gone” = no longer on the team.
+            Gone = no longer on the team
           </T>
         </View>
       )}

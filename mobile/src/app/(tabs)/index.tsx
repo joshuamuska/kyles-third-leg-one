@@ -121,7 +121,7 @@ function Feature() {
             <DropCap key={i} text={p} />
           ))}
           <T style={{ fontWeight: '700' }}>
-            Read the full story ›
+            Full roundup ›
           </T>
         </View>
       </View>
@@ -174,7 +174,7 @@ function RecapsPanel() {
         );
       })}
       <View style={{ paddingHorizontal: Space.xl, paddingVertical: 14, borderTopWidth: 1, borderTopColor: c.line }}>
-        <More label="Full recaps and lineups" onPress={() => goSection(`/live?week=${wk.week}`)} />
+        <More label="All recaps" onPress={() => goSection(`/live?week=${wk.week}`)} />
       </View>
     </Card>
   );
@@ -217,7 +217,7 @@ function WirePanel() {
       ))}
       <View style={{ paddingHorizontal: Space.xl, paddingVertical: 14, borderTopWidth: 1, borderTopColor: c.line }}>
       <More
-        label="Every transaction"
+        label="All moves"
         onPress={() => router.push({ pathname: '/site', params: { path: 'rosters/transactions', title: 'Transactions' } })}
       />
       </View>
@@ -328,7 +328,7 @@ export default function Home() {
       <View style={{ gap: Space.lg }}>
         <Heading
           title="All-time standings"
-          lede={`Regular-season records, ${years[0]}–${inProgress(season, all) ? season.season : years.at(-1)}`}
+          lede={`Regular season, ${years[0]}–${inProgress(season, all) ? season.season : years.at(-1)}`}
         />
         <AllTimeTable />
       </View>
