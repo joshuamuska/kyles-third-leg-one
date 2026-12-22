@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Linking, Platform, View } from 'react-native';
 import { WebView } from 'react-native-webview';
@@ -10,6 +11,30 @@ import { useLeague } from '@/lib/league';
 import { findPlayer } from '@/lib/players';
 import { siteSetup } from '@/lib/site-style';
 import { textOn, useColors, useScheme } from '@/lib/theme';
+
+const TITLES: Record<string, string> = {
+  versus: 'Versus',
+  rivalries: 'Rivalries',
+  trophies: 'Trophies',
+  records: 'Records',
+  brackets: 'Brackets',
+  draft: 'Draft Recap',
+  articles: 'Weekly roundups',
+  rankings: 'Power rankings',
+  live: 'Season',
+  rosters: 'Rosters',
+  rules: 'League settings',
+  forum: 'Chat',
+};
+
+// A link tapped on a website page opens on top of it, so back returns to where it was tapped.
+// Managers and seasons have their own screens in the app; the rest open as another website page.
+function openSitePage(path: string) {
+  const [page, id] = path.split('/');
+  if (page === 'managers') router.push(id ? { pathname: '/manager/[id]', params: { id } } : '/managers');
+  else if (page === 'seasons') router.push({ pathname: '/seasons', params: { year: id } });
+  else router.push({ pathname: '/site', params: { path, title: TITLES[page === 'ledger' ? id || 'versus' : page] ?? 'League website' } });
+}
 
 // A page of the league website shown inside the app, for the pages without their own screen yet
 // (the Ledger, rosters). The site's own header and footer are hidden so it sits under the app's,
@@ -47,14 +72,14 @@ export function SiteWeb({ path }: { path: string }) {
         injectedJavaScriptBeforeContentLoaded={setup}
         onLoadEnd={() => setLoading(false)}
         onMessage={(e) => {
-          if (!season || !e.nativeEvent.url.startsWith(SITE_URL)) return;
+          if (!e.nativeEvent.url.startsWith(SITE_URL)) return;
           try {
-            const m = JSON.parse(e.nativeEvent.data) as { player?: string; id?: number | null };
-            openPlayer(findPlayer(season, m.player ?? '', m.id));
+            const m = JSON.parse(e.nativeEvent.data) as { open?: string; player?: string; id?: number | null };
+            if (m.open != null) openSitePage(m.open);
+            else if (season) openPlayer(findPlayer(season, m.player ?? '', m.id));
           } catch {}
         }}
         pullToRefreshEnabled
-        allowsBackForwardNavigationGestures
         onShouldStartLoadWithRequest={(req) => {
           if (req.url.startsWith(SITE_URL) || req.url === 'about:blank') return true;
           Linking.openURL(req.url);

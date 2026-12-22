@@ -32,6 +32,7 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
   const css = `
     body > header, body > footer, #foot { display: none !important; }
     main { padding-top: 6px; }
+    a.back { display: none !important; } /* the app's header has the back button */
     :root:root:root { ${vars} }
 
     .ava.ava { border-color: rgba(255,255,255,.28); }
@@ -230,6 +231,21 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           else if (t.length > 45 && !e.querySelector('a')) e.style.display = 'none';
         });
       }
+      // Which page a link belongs to. Links within one page (another season or week, series or career)
+      // switch in place. Any other link opens as its own screen, so the back button returns here.
+      function pageOf(hash) {
+        var p = hash.replace(/^#\\/?/, '').split('/');
+        if (p[0] === 'ledger') return p[1] && p[1] !== 'versus' ? 'ledger/' + p[1] : ['ledger/versus', p[2] || '', p[3] || ''].join('/');
+        return p[0] === 'articles' && p[2] ? 'article' : p[0];
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#/"]');
+        if (!a || !window.ReactNativeWebView) return;
+        var to = a.getAttribute('href');
+        if (pageOf(to) === pageOf(location.hash)) return;
+        e.preventDefault();
+        window.ReactNativeWebView.postMessage(JSON.stringify({ open: to.slice(2) }));
+      });
       // Tapping a player anywhere on the page opens his page in the app.
       document.addEventListener('click', function (e) {
         var p = e.target.closest('[data-player], .plyr, .board .bc, .dp');
