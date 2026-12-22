@@ -241,7 +241,10 @@ PREVIEW_STYLE = (
     "away). matchup_rank ranks the 32 NFL defenses by fantasy points allowed to his position: 1 allows the most "
     "(best matchup), 32 the fewest (toughest). Say it in words, like \"the Steelers allow the third-most points to "
     "quarterbacks\", and only bring up ranks in the top or bottom 8. earlier_vs_this_opponent is only this "
-    "season's games, and where says if he was home or away; never imply anything about past seasons. When a player you're "
+    "season's games, and where says if he was home or away. past_seasons_vs_this_opponent is his NFL regular "
+    "season games against the same team over the last three seasons, as real stats, not fantasy points: use it when "
+    "it says something, give the year, and don't call one game a history. Never mention past seasons for a player "
+    "without it, or say he hasn't faced a team before. When a player you're "
     "covering has an earlier game against this opponent, include it. One big or bad game isn't a trend. Records and points cover the regular season; "
     "last_three_scores are the team's own scores, oldest first, and may include playoff games; only mention them if "
     "there's a clear pattern, and make clear whether a comparison is to his own scores or the opponent's. For a consolation or placement game, say so plainly and "
@@ -253,11 +256,12 @@ PREVIEW_CHECK = (
     "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
     "data, fix it or cut it, and change nothing else. In the data, "
     "matchup_rank 1 means that NFL defense allows the most points to the position and 32 the fewest; @ means the "
-    "player's NFL team is away; usage is targets plus carries per game. "
+    "player's NFL team is away; usage is targets plus carries per game; "
+    "past_seasons_vs_this_opponent is real NFL stats from the last three seasons. "
     "Reply with only the final preview text: no notes, no list of changes."
 )
 # Raise the number when the facts previews are given change enough to rewrite the current week's.
-PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "3").encode()).hexdigest()[:10]
+PREVIEW_STYLE_ID = hashlib.md5((PREVIEW_STYLE + PREVIEW_CHECK + "4").encode()).hexdigest()[:10]
 
 
 def not_playing(p):
@@ -295,6 +299,71 @@ def matchup_ranks(league, week):
     return out
 
 
+PAST_STATS = {"QB": ("passingYards", "passingTouchdowns", "interceptions", "rushingYards", "rushingTouchdowns"),
+              "RB": ("rushingYards", "rushingTouchdowns", "receptions", "receivingYards", "receivingTouchdowns"),
+              "WR": ("receptions", "receivingYards", "receivingTouchdowns"),
+              "TE": ("receptions", "receivingYards", "receivingTouchdowns")}
+
+
+def past_games(player_id, pos, team, year):
+    """His regular-season games against an NFL team (by ESPN id) in one past season, from ESPN's public game log."""
+    r = requests.get(f"https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{player_id}/gamelog",
+                     params={"season": year}, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+    if r.status_code in (400, 404):  # no games that season
+        return []
+    r.raise_for_status()
+    log = r.json()
+    names, events, out = log.get("names") or [], log.get("events") or {}, []
+    for part in log.get("seasonTypes") or []:
+        # ESPN lists every season he has when he missed the one asked for, so check the name.
+        if part.get("displayName") != f"{year} Regular Season":
+            continue
+        for row in (e for c in part.get("categories") or [] for e in c.get("events") or []):
+            game = events.get(row.get("eventId")) or {}
+            if str((game.get("opponent") or {}).get("id")) != str(team):
+                continue
+            line = dict(zip(names, row.get("stats") or []))
+            got = {k: int(line[k].replace(",", "")) for k in PAST_STATS[pos]
+                   if re.fullmatch(r"-?[\d,]+", str(line.get(k, "")))}
+            if got:
+                out.append({"season": year, "week": game.get("week"),
+                            "where": "away" if game.get("atVs") == "@" else "home", **got})
+    return sorted(out, key=lambda g: g["week"] or 0)
+
+
+def past_meetings(m, wk, stats, season):
+    """{player id: games against this week's NFL opponent in the last three seasons} for both lineups."""
+    from concurrent.futures import ThreadPoolExecutor
+    from espn_api.football.constant import PRO_TEAM_MAP
+    ids = {v: k for k, v in PRO_TEAM_MAP.items() if k}
+    jobs = []
+    for p in m["home"]["starters"] + m["away"]["starters"]:
+        week = ((stats.get(str(p["id"])) or {}).get("weeks") or {}).get(str(wk)) or {}
+        team = ids.get((week.get("opp") or "").lstrip("@"))
+        if team and p["pos"] in PAST_STATS:
+            jobs += [(p["id"], p["pos"], team, y) for y in range(season - 3, season)]
+
+    def one(job):
+        try:
+            return past_games(*job)
+        except Exception as e:
+            return e
+    out, failed = {}, []
+    with ThreadPoolExecutor(6) as pool:
+        for job, got in zip(jobs, pool.map(one, jobs)):
+            if isinstance(got, Exception):
+                failed.append(got)
+            elif got:
+                out.setdefault(job[0], []).extend(got)
+    if failed:
+        print(f"::warning::Couldn't read {len(failed)} of {len(jobs)} past NFL game logs ({failed[0]}).")
+    print(f"Past NFL games for {m['key']}: {sum(map(len, out.values()))} across {len(out)} players.")
+    for p in m["home"]["starters"] + m["away"]["starters"]:
+        for g in out.get(p["id"], []):
+            print("  ", p["name"], json.dumps(g))
+    return out
+
+
 def player_outlook(p, wk, stats, ranks):
     """This week's NFL opponent, how that defense does against his position, and how he's trending."""
     weeks = (stats.get(str(p["id"])) or {}).get("weeks") or {}
@@ -322,7 +391,7 @@ def player_outlook(p, wk, stats, ranks):
     return out
 
 
-def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks):
+def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks, past):
     done = [w for w in weeks if w["final"]]
     season = {t["espnId"]: t for t in teams}
     by_pf = sorted(teams, key=lambda t: -t["pf"])
@@ -347,6 +416,7 @@ def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks)
                 "players": [{"name": p["name"], "pos": p["pos"], "projected": p["proj"],
                              "in_lineup_now": p in s["starters"], "recent_points": recent.get(p["id"], [])[-4:],
                              **player_outlook(p, wk, stats, ranks),
+                             **({"past_seasons_vs_this_opponent": past[p["id"]]} if past.get(p["id"]) else {}),
                              **({"status": p["status"]} if p.get("status") else {})}
                             for p in s["starters"] + s["bench"]]}
 
@@ -360,7 +430,7 @@ def preview_facts(m, wk, weeks, teams, stakes, reg, playoff_teams, stats, ranks)
     return out
 
 
-def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now, name_of, stats, get_ranks):
+def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now, name_of, stats, get_ranks, season):
     """A short preview for each of this week's games: written when the week opens, then left alone unless
     it mentions someone who has since been ruled out or left. Frozen at the week's first kickoff."""
     lock = week.get("kickoff")
@@ -380,7 +450,8 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
                     ranks = {}
                     print(f"::warning::Couldn't read the NFL matchup ranks ({e}); previews go without them.")
             facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
-                                  reg, playoff_teams, stats, ranks)
+                                  reg, playoff_teams, stats, ranks,
+                                  past_meetings(m, week["week"], stats, season))
             text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
             if text:  # a second look catches the odd wrong week or mixed-up stat; unchecked drafts aren't used
                 text = ask_claude(f"{PREVIEW_CHECK}\n\nPreview:\n{text}\n\nData:\n{json.dumps(facts)}",
@@ -1711,7 +1782,7 @@ def main():
             write_previews(weeks[-1], weeks, old, teams, league.settings.reg_season_count or 0,
                            league.settings.playoff_team_count, (settings or {}).get("playoffRoundWeeks") or 1,
                            now_utc, lambda t: who(by_id.get(t, {})), stats,
-                           lambda: matchup_ranks(league, last))
+                           lambda: matchup_ranks(league, last), season)
         except Exception as e:  # previews are extras: never let them break the update
             print(f"::warning::Couldn't write the matchup previews ({e}).")
         out_path.write_text(json.dumps(data, indent=1))
