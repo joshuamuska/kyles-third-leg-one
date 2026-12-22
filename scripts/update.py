@@ -12,6 +12,7 @@ It also saves the league settings (for the Rules page) and the draft with each p
 points so far; Claude's draft-grade blurbs are rewritten at most once per NFL week.
 Each finished week gets its weekly awards (high score, lucky win and so on) for the manager
 pages, and each season keeps its roster straight out of the draft and its final roster.
+Every league player's weekly NFL stats go in data/players/<season>.json for the app's player pages.
 """
 import datetime
 import hashlib
@@ -1154,6 +1155,80 @@ def final_rosters(rosters, transactions, draft):
     return out
 
 
+# Weekly NFL stats kept for the app's player pages: short name -> ESPN stat id. Read by id because
+# espn_api gives several ids the same name.
+OFFENSE = {"cmp": 1, "att": 0, "payd": 3, "patd": 4, "int": 20, "car": 23, "ruyd": 24, "rutd": 25,
+           "tgt": 58, "rec": 53, "reyd": 42, "retd": 43, "fum": 72}
+WEEK_STATS = {"K": {"fgm": 83, "fga": 84, "xpm": 86, "xpa": 87},
+              "D/ST": {"sack": 99, "dint": 95, "fr": 96, "dtd": 105, "pa": 120, "ya": 127}}
+
+
+def player_week_stats(league, ids, last_week):
+    """Each player's weeks this season, whether or not he was on a team: fantasy points, ESPN's
+    projection, NFL opponent and the stats behind the points. Zeros are left out except for a
+    defense's points and yards allowed. A week he didn't play and wasn't projected isn't listed."""
+    from espn_api.football.constant import PRO_TEAM_MAP
+    ids, out, year = sorted(ids), {}, league.year
+    schedule = league._get_all_pro_schedule()
+
+    def opponent(team, wk):
+        games = (schedule.get(team) or {}).get(str(wk)) or (schedule.get(team) or {}).get(wk)
+        if not games:
+            return None
+        home = games[0]["homeProTeamId"] == team
+        other = PRO_TEAM_MAP.get(games[0]["awayProTeamId" if home else "homeProTeamId"])
+        return other and ("" if home else "@") + other
+
+    for i in range(0, len(ids), 50):
+        data = league.espn_request.get_player_card(ids[i:i + 50], league.finalScoringPeriod)
+        for entry in data.get("players", []):
+            p = entry.get("player") or (entry.get("playerPoolEntry") or {}).get("player") or {}
+            pos = DEFAULT_POS.get(p.get("defaultPositionId"))
+            if not p.get("id") or not pos:
+                continue
+            keep, weeks = WEEK_STATS.get(pos, OFFENSE), {}
+            for st in p.get("stats") or []:
+                wk = st.get("scoringPeriodId") or 0
+                if st.get("seasonId") != year or st.get("statSplitTypeId") == 2 or not 1 <= wk <= last_week:
+                    continue
+                row = weeks.setdefault(wk, {})
+                if st.get("statSourceId") == 1:
+                    row["proj"] = round(st.get("appliedTotal") or 0, 2)
+                elif st.get("statSourceId") == 0 and st.get("stats"):
+                    raw = st["stats"]
+                    row["pts"] = round(st.get("appliedTotal") or 0, 2)
+                    row["stats"] = {k: round(raw[str(n)]) for k, n in keep.items()
+                                    if str(n) in raw and (raw[str(n)] or k in ("pa", "ya"))}
+                    row["team"] = st.get("proTeamId")
+            shown = {}
+            for wk, row in sorted(weeks.items()):
+                team = row.pop("team", None) or p.get("proTeamId")
+                if "pts" not in row and not row.get("proj"):
+                    continue
+                opp = opponent(team, wk)
+                shown[str(wk)] = {**row, **({"opp": opp} if opp else {})}
+            if shown:
+                out[str(p["id"])] = {"name": p.get("fullName"), "pos": pos, "weeks": shown}
+    return out
+
+
+def update_player_stats(league, data, last_week):
+    """Saves data/players/<season>.json, one player per line so each run changes little."""
+    ids = {p["id"] for r in data["rosters"] for p in r["players"]} | {p["id"] for p in data["freeAgents"]}
+    ids |= {p["playerId"] for p in (data["draft"] or {}).get("picks") or []}
+    ids |= {m["player"] for t in data["transactions"] for m in t["moves"]}
+    ids |= {p["id"] for w in data["weeks"] for m in w["matchups"] for s in (m["home"], m["away"])
+            for p in s["starters"] + s["bench"]}
+    players = player_week_stats(league, ids - {None}, last_week)
+    if not players:
+        raise ValueError("ESPN sent no player stats")
+    path = ROOT / "data" / "players" / f"{data['season']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in players.items())
+    path.write_text(f'{{"season":{data["season"]},"players":{{\n{rows}\n}}}}\n')
+    print(f"Saved weekly stats for {len(players)} players.")
+
+
 def main():
     s2, swid = os.environ.get("ESPN_S2"), os.environ.get("ESPN_SWID")
     if not s2 or not swid:
@@ -1403,6 +1478,10 @@ def main():
                         (settings or {}).get("playoffRoundWeeks") or 1)
     except Exception as e:  # articles are extras: never let them break the update
         print(f"::warning::Couldn't update the weekly articles ({e}).")
+    try:
+        update_player_stats(league, data, last)
+    except Exception as e:  # extras too: the last saved copy stays
+        print(f"::warning::Couldn't update the players' weekly stats ({e}).")
     seasons = sorted(int(f.stem) for f in out_path.parent.glob("*.json") if f.stem.isdigit())
     (out_path.parent / "index.json").write_text(json.dumps({"seasons": seasons}))
     print(f"Saved {out_path.name}: {len(teams)} teams, {len(weeks)} weeks, {len(transactions)} transactions, "
