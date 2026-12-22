@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T14:17+00:00",
+ "updated": "2026-12-22T15:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27776,7 +27776,7 @@
         "name": "DJ Moore",
         "pos": "WR",
         "nfl": "BUF",
-        "slot": "RB/WR/TE",
+        "slot": "WR",
         "pts": 0,
         "proj": 12.7,
         "projLive": 12.7
@@ -27826,7 +27826,7 @@
         "name": "Mike Evans",
         "pos": "WR",
         "nfl": "SF",
-        "slot": "WR",
+        "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 12.41,
         "status": "questionable",
@@ -29811,7 +29811,7 @@
      "id": 3915416,
      "name": "DJ Moore",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "BUF",
      "injury": null,
      "pts": 162.3,
@@ -29941,7 +29941,7 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 145.6,
@@ -30724,7 +30724,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 54.7,
+   "owned": 54.6,
    "bye": false
   },
   {
@@ -30738,7 +30738,7 @@
    "projAvg": 6.75,
    "gp": 11,
    "projWeek": 12.85,
-   "owned": 40.6,
+   "owned": 40.5,
    "bye": false
   },
   {
@@ -30752,7 +30752,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 39.8,
+   "owned": 39.7,
    "bye": false
   },
   {
@@ -30780,7 +30780,7 @@
    "projAvg": 7.52,
    "gp": 13,
    "projWeek": 17.32,
-   "owned": 33.1,
+   "owned": 33.2,
    "bye": false
   },
   {
@@ -30948,7 +30948,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 29.8,
+   "owned": 29.7,
    "bye": false
   },
   {
@@ -31088,7 +31088,7 @@
    "projAvg": 4.35,
    "gp": 7,
    "projWeek": 8.2,
-   "owned": 9.2,
+   "owned": 9.1,
    "bye": false
   },
   {
@@ -31102,7 +31102,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 60.4,
+   "owned": 60.3,
    "bye": false
   },
   {
@@ -31144,7 +31144,7 @@
    "projAvg": 7.99,
    "gp": 14,
    "projWeek": 7.61,
-   "owned": 33.1,
+   "owned": 33.0,
    "bye": false
   },
   {
@@ -31256,7 +31256,7 @@
    "projAvg": 7.37,
    "gp": 8,
    "projWeek": 7.94,
-   "owned": 22.8,
+   "owned": 22.7,
    "bye": false
   },
   {
@@ -31382,7 +31382,7 @@
    "projAvg": 6.59,
    "gp": 14,
    "projWeek": 6.62,
-   "owned": 31.1,
+   "owned": 31.0,
    "bye": false
   },
   {
@@ -31578,7 +31578,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 50.9,
+   "owned": 50.8,
    "bye": false
   },
   {
@@ -31620,7 +31620,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.99,
-   "owned": 33.5,
+   "owned": 33.4,
    "bye": false
   },
   {
@@ -31788,7 +31788,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 47.2,
+   "owned": 47.0,
    "bye": false
   },
   {
@@ -31914,7 +31914,7 @@
    "projAvg": 9.29,
    "gp": 3,
    "projWeek": 8.75,
-   "owned": 12.3,
+   "owned": 12.2,
    "bye": false
   },
   {
@@ -45826,7 +45826,7 @@
      "id": 3915416,
      "name": "DJ Moore",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "BUF",
      "injury": null,
      "pts": 162.3,
@@ -45980,7 +45980,7 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 145.6,
