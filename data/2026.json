@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T16:43+00:00",
+ "updated": "2026-12-22T16:46+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26794,8 +26794,8 @@
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "Semifinal: the winner faces the Cody-Kyle winner, and the loser is out. Keith has been the better scoring team all year and beat Josh in Week 8, but Josh has Bryce Young, who has topped 20 four games running. Trevor Lawrence is questionable on Keith's team, and that's the swing spot.",
-     "previewStyle": "5cce02cbc5",
+     "preview": "Keith and Josh are playing for a spot against Cody or Kyle in the title game, and the loser is out. Keith is the top seed and averages 16 more points a week. Trevor Lawrence is questionable on his team and scored 7.2 last time out, while Josh's Bryce Young has topped 20 in four straight.",
+     "previewStyle": "c0a4a7f46b",
      "previewNames": {
       "Trevor Lawrence": false,
       "Bryce Young": false
@@ -27185,11 +27185,13 @@
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "Winner advances to the championship against Keith or Josh, and the projections are less than a point apart. Cody has the league's top scoring average and leans on Jahmyr Gibbs. Kyle counts on RB and WR depth and won their Week 6 meeting. Amon-Ra St. Brown is questionable on Kyle's team, and that could swing it.",
-     "previewStyle": "5cce02cbc5",
+     "preview": "The winner of Cody vs. Kyle faces the Keith-Josh winner in the title game, and the loser is out. Cody's team led the league in scoring and has Jahmyr Gibbs, while Kyle has Kenneth Walker III and Christian McCaffrey at running back. Projections are 143.9 to 143.2, and Amon-Ra St. Brown is questionable on Kyle's team.",
+     "previewStyle": "c0a4a7f46b",
      "previewNames": {
       "Jahmyr Gibbs": false,
-      "Amon-Ra St. Brown": false
+      "Amon-Ra St. Brown": false,
+      "Kenneth Walker III": false,
+      "Christian McCaffrey": false
      }
     },
     {
@@ -27558,8 +27560,8 @@
      "type": "WINNERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "This is a placement game with no title at stake, and the projections are basically tied. Tyler has topped 140 in each of his last three games, while Brett fell to 75.96 last time out and has an out kicker, Michael Badgley, in his lineup. Carnell Tate is questionable on Tyler's team and currently projects at zero.",
-     "previewStyle": "5cce02cbc5",
+     "preview": "Placement game between two teams already out of title contention, with projections just 0.6 apart. Brett's kicker Michael Badgley is out and Brett has no other kicker rostered. Tyler's Carnell Tate is questionable and projects zero, but Tyler has topped 140 in all three recent games.",
+     "previewStyle": "c0a4a7f46b",
      "previewNames": {
       "Michael Badgley": true,
       "Carnell Tate": false
@@ -27952,15 +27954,10 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Consolation game, nothing but pride on the line. Noah's team has the stronger backfield, with Ashton Jeanty, Bhayshul Tuten and Jonah Coleman, and he already beat Brad in Week 7. Drake London is the swing: he's questionable after a zero last time out, and Brad has Josh Jacobs and Mike Evans carrying the same tag.",
-     "previewStyle": "5cce02cbc5",
+     "preview": "This is a consolation game between two teams that missed the playoffs. Noah has outscored Brad over the season and won their Week 7 meeting. Drake London is questionable on Noah's team after a zero in his latest game.",
+     "previewStyle": "c0a4a7f46b",
      "previewNames": {
-      "Drake London": false,
-      "Bhayshul Tuten": false,
-      "Jonah Coleman": false,
-      "Ashton Jeanty": false,
-      "Josh Jacobs": false,
-      "Mike Evans": false
+      "Drake London": false
      }
     },
     {
@@ -28337,10 +28334,13 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Week 16 consolation game, so nothing is on the line except bragging rights; Brandon won the Week 10 meeting and Reis won Week 1. Brandon's depth at running back (Pollard, Etienne, Williams) is the biggest edge on paper, with a projected 130 to 118.2. Reis has a hole at kicker, since Dominic Zvada is out, and Bijan Robinson is questionable.",
-     "previewStyle": "5cce02cbc5",
+     "preview": "Consolation game between two teams already out of the playoffs, and Brandon and Reis have split the season series. Brandon's projected edge comes from a backfield of Tony Pollard, Javonte Williams and Travis Etienne Jr., while Reis has Josh Allen, who is coming off two 30-plus games. Reis's kicker Dominic Zvada is out, and he has no other kicker rostered.",
+     "previewStyle": "c0a4a7f46b",
      "previewNames": {
-      "Bijan Robinson": false,
+      "Travis Etienne Jr.": false,
+      "Tony Pollard": false,
+      "Javonte Williams": false,
+      "Josh Allen": false,
       "Dominic Zvada": true
      }
     }
