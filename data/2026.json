@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-23T00:17+00:00",
+ "updated": "2026-12-23T01:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27402,6 +27402,16 @@
         "projLive": 15.38
        },
        {
+        "id": 4430737,
+        "name": "Kyren Williams",
+        "pos": "RB",
+        "nfl": "LAR",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 9.2,
+        "projLive": 9.2
+       },
+       {
         "id": 4685382,
         "name": "Omarion Hampton",
         "pos": "RB",
@@ -27410,17 +27420,6 @@
         "pts": 0,
         "proj": 14.1,
         "projLive": 14.1
-       },
-       {
-        "id": 4871023,
-        "name": "Carnell Tate",
-        "pos": "WR",
-        "nfl": "TEN",
-        "slot": "WR",
-        "pts": 0,
-        "proj": 0,
-        "status": "questionable",
-        "projLive": 0
        },
        {
         "id": 4360248,
@@ -27477,7 +27476,7 @@
         "name": "Justin Jefferson",
         "pos": "WR",
         "nfl": "MIN",
-        "slot": "RB/WR/TE",
+        "slot": "WR",
         "pts": 0,
         "proj": 19.65,
         "projLive": 19.65
@@ -27495,16 +27494,6 @@
       ],
       "bench": [
        {
-        "id": 4430737,
-        "name": "Kyren Williams",
-        "pos": "RB",
-        "nfl": "LAR",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 9.2,
-        "projLive": 9.2
-       },
-       {
         "id": 3121422,
         "name": "Terry McLaurin",
         "pos": "WR",
@@ -27513,6 +27502,17 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "projLive": 0
+       },
+       {
+        "id": 4871023,
+        "name": "Carnell Tate",
+        "pos": "WR",
+        "nfl": "TEN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 0,
+        "status": "questionable",
         "projLive": 0
        },
        {
@@ -27566,7 +27566,7 @@
         "projLive": 6.21
        }
       ],
-      "projLive": 122.98
+      "projLive": 132.18
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29386,7 +29386,7 @@
      "id": 4430737,
      "name": "Kyren Williams",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "LAR",
      "injury": null,
      "pts": 200.7,
@@ -29425,7 +29425,7 @@
      "id": 4871023,
      "name": "Carnell Tate",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": "QUESTIONABLE",
      "pts": 172.2,
@@ -29542,7 +29542,7 @@
      "id": 4262921,
      "name": "Justin Jefferson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "MIN",
      "injury": null,
      "pts": 216.3,
@@ -30959,7 +30959,7 @@
    "projAvg": 4.5,
    "gp": 6,
    "projWeek": 2.93,
-   "owned": 39.1,
+   "owned": 39.0,
    "bye": false
   },
   {
@@ -31687,7 +31687,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 4.89,
-   "owned": 31.3,
+   "owned": 31.2,
    "bye": false
   },
   {
@@ -31841,7 +31841,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 45.7,
+   "owned": 45.6,
    "bye": false
   },
   {
@@ -31911,7 +31911,7 @@
    "projAvg": 10.05,
    "gp": 14,
    "projWeek": 10.78,
-   "owned": 21.8,
+   "owned": 21.9,
    "bye": false
   },
   {
@@ -45319,7 +45319,7 @@
      "id": 4430737,
      "name": "Kyren Williams",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "LAR",
      "injury": null,
      "pts": 200.7,
@@ -45367,7 +45367,7 @@
      "id": 4871023,
      "name": "Carnell Tate",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": "QUESTIONABLE",
      "pts": 172.2,
@@ -45511,7 +45511,7 @@
      "id": 4262921,
      "name": "Justin Jefferson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "MIN",
      "injury": null,
      "pts": 216.3,
