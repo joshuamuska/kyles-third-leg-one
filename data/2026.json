@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-22T23:17+00:00",
+ "updated": "2026-12-23T00:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25208,8 +25208,7 @@
         "nfl": "PHI",
         "slot": "RB/WR/TE",
         "pts": 19.9,
-        "proj": 14.73,
-        "status": "questionable"
+        "proj": 14.73
        },
        {
         "id": 4612826,
@@ -26136,7 +26135,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4569603,
@@ -27243,7 +27242,6 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 15.05,
-        "status": "questionable",
         "projLive": 15.05
        },
        {
@@ -28294,7 +28292,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.54,
-        "status": "questionable",
         "projLive": 7.54
        },
        {
@@ -28474,7 +28471,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 157.0,
      "avg": 17.44,
      "projAvg": 23.2,
@@ -30560,7 +30557,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 11.67,
@@ -30780,7 +30777,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 54.4,
+   "owned": 54.3,
    "bye": false
   },
   {
@@ -31012,7 +31009,7 @@
    "name": "Samaje Perine",
    "pos": "RB",
    "nfl": "CIN",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 91.3,
    "avg": 6.52,
    "projAvg": 9.49,
@@ -31278,7 +31275,7 @@
    "name": "Xavier Hutchinson",
    "pos": "WR",
    "nfl": "HOU",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 122.9,
    "avg": 8.78,
    "projAvg": 14.66,
@@ -31424,7 +31421,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 40.3,
+   "owned": 40.2,
    "bye": false
   },
   {
@@ -31592,7 +31589,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 64.5,
+   "owned": 64.4,
    "bye": false
   },
   {
@@ -31606,7 +31603,7 @@
    "projAvg": 0.83,
    "gp": 14,
    "projWeek": 4.8,
-   "owned": 55.1,
+   "owned": 55.0,
    "bye": false
   },
   {
@@ -44248,7 +44245,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 157.0,
      "avg": 17.44,
      "projAvg": 23.2,
@@ -46671,7 +46668,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 80.7,
      "avg": 8.97,
      "projAvg": 11.67,
