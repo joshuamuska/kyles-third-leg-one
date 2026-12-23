@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-23T20:17+00:00",
+ "updated": "2026-12-23T21:18+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26352,7 +26352,7 @@
         "slot": "BE",
         "pts": 22.8,
         "proj": 10.86,
-        "status": "doubtful"
+        "status": "out"
        },
        {
         "id": 4596334,
@@ -26941,17 +26941,6 @@
       ],
       "bench": [
        {
-        "id": 3929630,
-        "name": "Saquon Barkley",
-        "pos": "RB",
-        "nfl": "PHI",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 12.43,
-        "status": "questionable",
-        "projLive": 12.43
-       },
-       {
         "id": 4685512,
         "name": "Jadarian Price",
         "pos": "RB",
@@ -27033,6 +27022,16 @@
         "pts": 0,
         "proj": 8.15,
         "projLive": 8.15
+       },
+       {
+        "id": 3929645,
+        "name": "Juwan Johnson",
+        "pos": "TE",
+        "nfl": "NO",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 9.5,
+        "projLive": 9.5
        }
       ],
       "projLive": 148.67
@@ -27170,16 +27169,6 @@
         "projLive": 13.28
        },
        {
-        "id": 4710855,
-        "name": "Konata Mumpfield",
-        "pos": "WR",
-        "nfl": "LAR",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 6.37,
-        "projLive": 6.37
-       },
-       {
         "id": 4600981,
         "name": "Pat Bryant",
         "pos": "WR",
@@ -27209,6 +27198,16 @@
         "pts": 0,
         "proj": 5.38,
         "projLive": 5.38
+       },
+       {
+        "id": 4429013,
+        "name": "Tank Bigsby",
+        "pos": "RB",
+        "nfl": "PHI",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 2.04,
+        "projLive": 2.04
        }
       ],
       "projLive": 142.45
@@ -27970,7 +27969,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful",
+        "status": "out",
         "projLive": 0
        },
        {
@@ -28927,19 +28926,6 @@
      "projWeek": 26.49
     },
     {
-     "id": 3929630,
-     "name": "Saquon Barkley",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "PHI",
-     "injury": "QUESTIONABLE",
-     "pts": 110.4,
-     "avg": 9.2,
-     "projAvg": 18.07,
-     "gp": 12,
-     "projWeek": 12.43
-    },
-    {
      "id": 4361370,
      "name": "Chris Olave",
      "pos": "WR",
@@ -29159,6 +29145,19 @@
      "projAvg": 10.05,
      "gp": 14,
      "projWeek": 10.78
+    },
+    {
+     "id": 3929645,
+     "name": "Juwan Johnson",
+     "pos": "TE",
+     "slot": "BE",
+     "nfl": "NO",
+     "injury": null,
+     "pts": 109.5,
+     "avg": 8.42,
+     "projAvg": 9.54,
+     "gp": 13,
+     "projWeek": 9.5
     }
    ]
   },
@@ -30083,7 +30082,7 @@
      "pos": "QB",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 84.8,
      "avg": 14.13,
      "projAvg": 0,
@@ -30465,19 +30464,6 @@
      "projWeek": 19.24
     },
     {
-     "id": 4710855,
-     "name": "Konata Mumpfield",
-     "pos": "WR",
-     "slot": "BE",
-     "nfl": "LAR",
-     "injury": null,
-     "pts": 88.1,
-     "avg": 6.29,
-     "projAvg": 6.52,
-     "gp": 14,
-     "projWeek": 6.37
-    },
-    {
      "id": -16005,
      "name": "Browns D/ST",
      "pos": "D/ST",
@@ -30541,6 +30527,19 @@
      "projAvg": 5.52,
      "gp": 7,
      "projWeek": 5.38
+    },
+    {
+     "id": 4429013,
+     "name": "Tank Bigsby",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "PHI",
+     "injury": null,
+     "pts": 18.9,
+     "avg": 3.15,
+     "projAvg": 2.01,
+     "gp": 6,
+     "projWeek": 2.04
     }
    ]
   },
@@ -30797,7 +30796,7 @@
    "projAvg": 7.27,
    "gp": 15,
    "projWeek": 14.45,
-   "owned": 64.4,
+   "owned": 64.3,
    "bye": false
   },
   {
@@ -30825,7 +30824,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 49.1,
+   "owned": 49.0,
    "bye": false
   },
   {
@@ -30853,7 +30852,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 37.5,
+   "owned": 37.7,
    "bye": false
   },
   {
@@ -30867,7 +30866,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 36.8,
+   "owned": 36.7,
    "bye": false
   },
   {
@@ -30895,7 +30894,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 26.9,
+   "owned": 26.8,
    "bye": false
   },
   {
@@ -30937,7 +30936,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 18.6,
+   "owned": 18.5,
    "bye": true
   },
   {
@@ -30980,6 +30979,20 @@
    "gp": 10,
    "projWeek": 0,
    "owned": 8.3,
+   "bye": false
+  },
+  {
+   "id": 3929630,
+   "name": "Saquon Barkley",
+   "pos": "RB",
+   "nfl": "PHI",
+   "injury": "INJURY_RESERVE",
+   "pts": 110.4,
+   "avg": 9.2,
+   "projAvg": 18.07,
+   "gp": 12,
+   "projWeek": 12.43,
+   "owned": 93.9,
    "bye": false
   },
   {
@@ -31035,7 +31048,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 30.4,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -31077,7 +31090,7 @@
    "projAvg": 5.08,
    "gp": 5,
    "projWeek": 4.58,
-   "owned": 24.5,
+   "owned": 24.4,
    "bye": false
   },
   {
@@ -31105,7 +31118,7 @@
    "projAvg": 2.46,
    "gp": 13,
    "projWeek": 2.52,
-   "owned": 19.5,
+   "owned": 19.4,
    "bye": false
   },
   {
@@ -31179,20 +31192,6 @@
    "bye": false
   },
   {
-   "id": 4431431,
-   "name": "Corey Kiner",
-   "pos": "RB",
-   "nfl": "NE",
-   "injury": null,
-   "pts": 42.2,
-   "avg": 3.01,
-   "projAvg": 2.69,
-   "gp": 14,
-   "projWeek": 2.59,
-   "owned": 7.7,
-   "bye": false
-  },
-  {
    "id": 4047646,
    "name": "A.J. Brown",
    "pos": "WR",
@@ -31203,7 +31202,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 59.6,
+   "owned": 59.5,
    "bye": false
   },
   {
@@ -31259,7 +31258,7 @@
    "projAvg": 7.99,
    "gp": 14,
    "projWeek": 7.61,
-   "owned": 31.1,
+   "owned": 31.0,
    "bye": false
   },
   {
@@ -31333,6 +31332,20 @@
    "bye": false
   },
   {
+   "id": 4710855,
+   "name": "Konata Mumpfield",
+   "pos": "WR",
+   "nfl": "LAR",
+   "injury": null,
+   "pts": 88.1,
+   "avg": 6.29,
+   "projAvg": 6.52,
+   "gp": 14,
+   "projWeek": 6.37,
+   "owned": 24.6,
+   "bye": false
+  },
+  {
    "id": 4429025,
    "name": "Quentin Johnston",
    "pos": "WR",
@@ -31385,21 +31398,7 @@
    "projAvg": 7.37,
    "gp": 8,
    "projWeek": 7.94,
-   "owned": 21.7,
-   "bye": false
-  },
-  {
-   "id": 4879194,
-   "name": "Josh Cameron",
-   "pos": "WR",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 85.1,
-   "avg": 6.08,
-   "projAvg": 4.86,
-   "gp": 14,
-   "projWeek": 5.27,
-   "owned": 20.4,
+   "owned": 21.6,
    "bye": false
   },
   {
@@ -31413,7 +31412,7 @@
    "projAvg": 7.4,
    "gp": 12,
    "projWeek": 6.78,
-   "owned": 53.2,
+   "owned": 53.0,
    "bye": false
   },
   {
@@ -31487,20 +31486,6 @@
    "bye": false
   },
   {
-   "id": 3929645,
-   "name": "Juwan Johnson",
-   "pos": "TE",
-   "nfl": "NO",
-   "injury": null,
-   "pts": 109.5,
-   "avg": 8.42,
-   "projAvg": 9.54,
-   "gp": 13,
-   "projWeek": 9.5,
-   "owned": 29.6,
-   "bye": false
-  },
-  {
    "id": 3117256,
    "name": "Dalton Schultz",
    "pos": "TE",
@@ -31525,7 +31510,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 25.5,
+   "owned": 25.4,
    "bye": false
   },
   {
@@ -31567,7 +31552,7 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 14.4,
+   "owned": 14.9,
    "bye": false
   },
   {
@@ -31595,7 +31580,7 @@
    "projAvg": 5.32,
    "gp": 14,
    "projWeek": 5.2,
-   "owned": 12.1,
+   "owned": 12.0,
    "bye": false
   },
   {
@@ -31613,6 +31598,20 @@
    "bye": false
   },
   {
+   "id": 4831959,
+   "name": "Eli Raridon",
+   "pos": "TE",
+   "nfl": "NE",
+   "injury": null,
+   "pts": 92.6,
+   "avg": 7.12,
+   "projAvg": 7.23,
+   "gp": 13,
+   "projWeek": 7.32,
+   "owned": 5.0,
+   "bye": false
+  },
+  {
    "id": -16034,
    "name": "Texans D/ST",
    "pos": "D/ST",
@@ -31623,7 +31622,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.35,
-   "owned": 79.1,
+   "owned": 79.3,
    "bye": false
   },
   {
@@ -31637,7 +31636,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 62.8,
+   "owned": 62.6,
    "bye": false
   },
   {
@@ -31651,7 +31650,7 @@
    "projAvg": 0.85,
    "gp": 14,
    "projWeek": 4.99,
-   "owned": 52.0,
+   "owned": 51.9,
    "bye": false
   },
   {
@@ -31665,7 +31664,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.11,
-   "owned": 51.5,
+   "owned": 51.8,
    "bye": false
   },
   {
@@ -31679,7 +31678,7 @@
    "projAvg": 1.01,
    "gp": 14,
    "projWeek": 4.24,
-   "owned": 49.9,
+   "owned": 49.8,
    "bye": false
   },
   {
@@ -31693,7 +31692,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 42.4,
+   "owned": 42.1,
    "bye": false
   },
   {
@@ -31735,7 +31734,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 30.3,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -31749,7 +31748,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 28.7,
+   "owned": 29.6,
    "bye": false
   },
   {
@@ -31777,7 +31776,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 6.33,
-   "owned": 26.0,
+   "owned": 25.9,
    "bye": false
   },
   {
@@ -31791,7 +31790,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 18.3,
+   "owned": 18.6,
    "bye": false
   },
   {
@@ -31879,20 +31878,6 @@
    "bye": false
   },
   {
-   "id": 5081335,
-   "name": "Drew Stevens",
-   "pos": "K",
-   "nfl": "WSH",
-   "injury": "INJURY_RESERVE",
-   "pts": 128.0,
-   "avg": 9.14,
-   "projAvg": 0,
-   "gp": 14,
-   "projWeek": 0,
-   "owned": 34.7,
-   "bye": false
-  },
-  {
    "id": 17427,
    "name": "Cairo Santos",
    "pos": "K",
@@ -31904,6 +31889,20 @@
    "gp": 14,
    "projWeek": 9.68,
    "owned": 34.5,
+   "bye": false
+  },
+  {
+   "id": 5081335,
+   "name": "Drew Stevens",
+   "pos": "K",
+   "nfl": "WSH",
+   "injury": "INJURY_RESERVE",
+   "pts": 128.0,
+   "avg": 9.14,
+   "projAvg": 0,
+   "gp": 14,
+   "projWeek": 0,
+   "owned": 34.3,
    "bye": false
   },
   {
@@ -32015,7 +32014,7 @@
    "projAvg": 8.31,
    "gp": 14,
    "projWeek": 8.0,
-   "owned": 11.8,
+   "owned": 11.7,
    "bye": false
   },
   {
@@ -32034,6 +32033,60 @@
   }
  ],
  "transactions": [
+  {
+   "id": "6ae47858-7d40-4034-ad3d-370c64664a9d",
+   "date": 1798059823576,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 3929630,
+     "action": "drop",
+     "team": 3,
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "nfl": "PHI",
+     "since": 0.0
+    },
+    {
+     "player": 3929645,
+     "action": "add",
+     "team": 3,
+     "name": "Juwan Johnson",
+     "pos": "TE",
+     "nfl": "NO"
+    }
+   ]
+  },
+  {
+   "id": "700204ac-f897-4dd9-bd86-a43d3bd63a26",
+   "date": 1798059680646,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4710855,
+     "action": "drop",
+     "team": 9,
+     "name": "Konata Mumpfield",
+     "pos": "WR",
+     "nfl": "LAR",
+     "since": 0.0
+    },
+    {
+     "player": 4429013,
+     "action": "add",
+     "team": 9,
+     "name": "Tank Bigsby",
+     "pos": "RB",
+     "nfl": "PHI"
+    }
+   ]
+  },
   {
    "id": "54745c34-01a2-40a0-aee7-90005074e745",
    "date": 1798034122875,
@@ -40159,7 +40212,7 @@
     "pos": "RB",
     "nfl": "PHI",
     "pts": 110.4,
-    "kept": true,
+    "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 10,
@@ -44975,22 +45028,6 @@
      "pick": 6
     },
     {
-     "id": 3929630,
-     "name": "Saquon Barkley",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "PHI",
-     "injury": "QUESTIONABLE",
-     "pts": 110.4,
-     "avg": 9.2,
-     "projAvg": 18.07,
-     "gp": 12,
-     "projWeek": 12.43,
-     "how": "draft",
-     "round": 2,
-     "pick": 5
-    },
-    {
      "id": 4361370,
      "name": "Chris Olave",
      "pos": "WR",
@@ -45249,6 +45286,20 @@
      "gp": 14,
      "projWeek": 10.78,
      "how": "waiver"
+    },
+    {
+     "id": 3929645,
+     "name": "Juwan Johnson",
+     "pos": "TE",
+     "slot": "BE",
+     "nfl": "NO",
+     "injury": null,
+     "pts": 109.5,
+     "avg": 8.42,
+     "projAvg": 9.54,
+     "gp": 13,
+     "projWeek": 9.5,
+     "how": "fa"
     }
    ]
   },
@@ -46322,7 +46373,7 @@
      "pos": "QB",
      "slot": "BE",
      "nfl": "PHI",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 84.8,
      "avg": 14.13,
      "projAvg": 0,
@@ -46755,20 +46806,6 @@
      "how": "trade"
     },
     {
-     "id": 4710855,
-     "name": "Konata Mumpfield",
-     "pos": "WR",
-     "slot": "BE",
-     "nfl": "LAR",
-     "injury": null,
-     "pts": 88.1,
-     "avg": 6.29,
-     "projAvg": 6.52,
-     "gp": 14,
-     "projWeek": 6.37,
-     "how": "waiver"
-    },
-    {
      "id": -16005,
      "name": "Browns D/ST",
      "pos": "D/ST",
@@ -46836,6 +46873,20 @@
      "projAvg": 5.52,
      "gp": 7,
      "projWeek": 5.38,
+     "how": "fa"
+    },
+    {
+     "id": 4429013,
+     "name": "Tank Bigsby",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "PHI",
+     "injury": null,
+     "pts": 18.9,
+     "avg": 3.15,
+     "projAvg": 2.01,
+     "gp": 6,
+     "projWeek": 2.04,
      "how": "fa"
     }
    ]
