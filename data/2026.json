@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-23T08:17+00:00",
+ "updated": "2026-12-23T09:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26595,6 +26595,26 @@
         "pts": 0,
         "proj": 11.88,
         "projLive": 11.88
+       },
+       {
+        "id": 4887558,
+        "name": "Emanuel Wilson",
+        "pos": "RB",
+        "nfl": "SEA",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 7.27,
+        "projLive": 7.27
+       },
+       {
+        "id": 4688380,
+        "name": "Cam Ward",
+        "pos": "QB",
+        "nfl": "TEN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 20.84,
+        "projLive": 20.84
        }
       ],
       "projLive": 129.02
@@ -26898,16 +26918,6 @@
         "projLive": 19.19
        },
        {
-        "id": 4869461,
-        "name": "Trey Smack",
-        "pos": "K",
-        "nfl": "GB",
-        "slot": "K",
-        "pts": 0,
-        "proj": 8.0,
-        "projLive": 8.0
-       },
-       {
         "id": 4699354,
         "name": "Harrison Wallace III",
         "pos": "WR",
@@ -26916,6 +26926,16 @@
         "pts": 0,
         "proj": 10.18,
         "projLive": 10.18
+       },
+       {
+        "id": 4249087,
+        "name": "Matt Gay",
+        "pos": "K",
+        "nfl": "LV",
+        "slot": "K",
+        "pts": 0,
+        "proj": 10.78,
+        "projLive": 10.78
        }
       ],
       "bench": [
@@ -26994,16 +27014,6 @@
         "projLive": 0
        },
        {
-        "id": 14880,
-        "name": "Kirk Cousins",
-        "pos": "QB",
-        "nfl": "MIN",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 14.45,
-        "projLive": 14.45
-       },
-       {
         "id": 4373626,
         "name": "Tyler Allgeier",
         "pos": "RB",
@@ -27012,9 +27022,19 @@
         "pts": 0,
         "proj": 8.15,
         "projLive": 8.15
+       },
+       {
+        "id": 4837248,
+        "name": "Fernando Mendoza",
+        "pos": "QB",
+        "nfl": "LV",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 21.2,
+        "projLive": 21.2
        }
       ],
-      "projLive": 143.61
+      "projLive": 146.39
      },
      "away": {
       "espnId": 9,
@@ -27159,16 +27179,6 @@
         "projLive": 6.37
        },
        {
-        "id": 4912274,
-        "name": "Sione Vaki",
-        "pos": "RB",
-        "nfl": "DET",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 2.52,
-        "projLive": 2.52
-       },
-       {
         "id": 4601080,
         "name": "Raheim Sanders",
         "pos": "RB",
@@ -27187,6 +27197,17 @@
         "pts": 0,
         "proj": 12.71,
         "projLive": 12.71
+       },
+       {
+        "id": 3116389,
+        "name": "Samaje Perine",
+        "pos": "RB",
+        "nfl": "CIN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 15.15,
+        "status": "questionable",
+        "projLive": 15.15
        }
       ],
       "projLive": 143.0
@@ -29087,32 +29108,6 @@
      "projWeek": 0.0
     },
     {
-     "id": 14880,
-     "name": "Kirk Cousins",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "MIN",
-     "injury": null,
-     "pts": 249.32,
-     "avg": 16.62,
-     "projAvg": 7.27,
-     "gp": 15,
-     "projWeek": 14.45
-    },
-    {
-     "id": 4869461,
-     "name": "Trey Smack",
-     "pos": "K",
-     "slot": "K",
-     "nfl": "GB",
-     "injury": null,
-     "pts": 109.0,
-     "avg": 7.79,
-     "projAvg": 8.31,
-     "gp": 14,
-     "projWeek": 8.0
-    },
-    {
      "id": 4699354,
      "name": "Harrison Wallace III",
      "pos": "WR",
@@ -29137,6 +29132,32 @@
      "projAvg": 8.17,
      "gp": 14,
      "projWeek": 8.15
+    },
+    {
+     "id": 4837248,
+     "name": "Fernando Mendoza",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "LV",
+     "injury": null,
+     "pts": 89.28,
+     "avg": 11.16,
+     "projAvg": 9.09,
+     "gp": 8,
+     "projWeek": 21.2
+    },
+    {
+     "id": 4249087,
+     "name": "Matt Gay",
+     "pos": "K",
+     "slot": "K",
+     "nfl": "LV",
+     "injury": null,
+     "pts": 142.0,
+     "avg": 10.14,
+     "projAvg": 10.05,
+     "gp": 14,
+     "projWeek": 10.78
     }
    ]
   },
@@ -29815,6 +29836,32 @@
      "projAvg": 8.04,
      "gp": 12,
      "projWeek": 17.95
+    },
+    {
+     "id": 4887558,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "SEA",
+     "injury": null,
+     "pts": 104.8,
+     "avg": 9.53,
+     "projAvg": 7.54,
+     "gp": 11,
+     "projWeek": 7.27
+    },
+    {
+     "id": 4688380,
+     "name": "Cam Ward",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 232.7,
+     "avg": 16.62,
+     "projAvg": 8.48,
+     "gp": 14,
+     "projWeek": 20.84
     }
    ]
   },
@@ -30430,19 +30477,6 @@
      "projWeek": 6.37
     },
     {
-     "id": 4912274,
-     "name": "Sione Vaki",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "DET",
-     "injury": null,
-     "pts": 50.3,
-     "avg": 3.87,
-     "projAvg": 2.46,
-     "gp": 13,
-     "projWeek": 2.52
-    },
-    {
      "id": -16005,
      "name": "Browns D/ST",
      "pos": "D/ST",
@@ -30493,6 +30527,19 @@
      "projAvg": 8.05,
      "gp": 14,
      "projWeek": 8.28
+    },
+    {
+     "id": 3116389,
+     "name": "Samaje Perine",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "CIN",
+     "injury": "QUESTIONABLE",
+     "pts": 91.3,
+     "avg": 6.52,
+     "projAvg": 9.49,
+     "gp": 14,
+     "projWeek": 15.15
     }
    ]
   },
@@ -30735,21 +30782,21 @@
    "projAvg": 8.81,
    "gp": 14,
    "projWeek": 17.15,
-   "owned": 71.0,
+   "owned": 70.8,
    "bye": false
   },
   {
-   "id": 4688380,
-   "name": "Cam Ward",
+   "id": 14880,
+   "name": "Kirk Cousins",
    "pos": "QB",
-   "nfl": "TEN",
+   "nfl": "MIN",
    "injury": null,
-   "pts": 232.7,
+   "pts": 249.32,
    "avg": 16.62,
-   "projAvg": 8.48,
-   "gp": 14,
-   "projWeek": 20.84,
-   "owned": 61.8,
+   "projAvg": 7.27,
+   "gp": 15,
+   "projWeek": 14.45,
+   "owned": 64.9,
    "bye": false
   },
   {
@@ -30763,7 +30810,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 58.6,
+   "owned": 58.4,
    "bye": false
   },
   {
@@ -30777,7 +30824,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 54.2,
+   "owned": 52.6,
    "bye": false
   },
   {
@@ -30791,7 +30838,7 @@
    "projAvg": 6.75,
    "gp": 11,
    "projWeek": 12.85,
-   "owned": 40.4,
+   "owned": 40.1,
    "bye": false
   },
   {
@@ -30805,21 +30852,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 39.4,
-   "bye": false
-  },
-  {
-   "id": 4837248,
-   "name": "Fernando Mendoza",
-   "pos": "QB",
-   "nfl": "LV",
-   "injury": null,
-   "pts": 89.28,
-   "avg": 11.16,
-   "projAvg": 9.09,
-   "gp": 8,
-   "projWeek": 21.2,
-   "owned": 36.8,
+   "owned": 38.6,
    "bye": false
   },
   {
@@ -30833,7 +30866,7 @@
    "projAvg": 7.52,
    "gp": 13,
    "projWeek": 17.32,
-   "owned": 33.2,
+   "owned": 34.4,
    "bye": false
   },
   {
@@ -30847,7 +30880,7 @@
    "projAvg": 8.09,
    "gp": 11,
    "projWeek": 0,
-   "owned": 30.4,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -30861,7 +30894,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 29.4,
+   "owned": 28.6,
    "bye": false
   },
   {
@@ -30875,7 +30908,7 @@
    "projAvg": 8.4,
    "gp": 10,
    "projWeek": 14.69,
-   "owned": 25.4,
+   "owned": 25.3,
    "bye": false
   },
   {
@@ -30917,7 +30950,7 @@
    "projAvg": 7.25,
    "gp": 14,
    "projWeek": 15.96,
-   "owned": 16.3,
+   "owned": 16.2,
    "bye": false
   },
   {
@@ -30935,6 +30968,20 @@
    "bye": false
   },
   {
+   "id": 3122840,
+   "name": "Deshaun Watson",
+   "pos": "QB",
+   "nfl": "CLE",
+   "injury": "INJURY_RESERVE",
+   "pts": 156.72,
+   "avg": 15.67,
+   "projAvg": 0,
+   "gp": 10,
+   "projWeek": 0,
+   "owned": 8.3,
+   "bye": false
+  },
+  {
    "id": 4241985,
    "name": "J.K. Dobbins",
    "pos": "RB",
@@ -30945,7 +30992,7 @@
    "projAvg": 5.92,
    "gp": 12,
    "projWeek": 6.7,
-   "owned": 44.0,
+   "owned": 43.9,
    "bye": false
   },
   {
@@ -30973,21 +31020,7 @@
    "projAvg": 2.9,
    "gp": 13,
    "projWeek": 2.74,
-   "owned": 38.6,
-   "bye": false
-  },
-  {
-   "id": 4887558,
-   "name": "Emanuel Wilson",
-   "pos": "RB",
-   "nfl": "SEA",
-   "injury": null,
-   "pts": 104.8,
-   "avg": 9.53,
-   "projAvg": 7.54,
-   "gp": 11,
-   "projWeek": 7.27,
-   "owned": 29.9,
+   "owned": 38.5,
    "bye": false
   },
   {
@@ -31001,21 +31034,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 29.6,
-   "bye": false
-  },
-  {
-   "id": 3116389,
-   "name": "Samaje Perine",
-   "pos": "RB",
-   "nfl": "CIN",
-   "injury": "QUESTIONABLE",
-   "pts": 91.3,
-   "avg": 6.52,
-   "projAvg": 9.49,
-   "gp": 14,
-   "projWeek": 15.15,
-   "owned": 26.3,
+   "owned": 29.2,
    "bye": false
   },
   {
@@ -31029,7 +31048,7 @@
    "projAvg": 5.08,
    "gp": 5,
    "projWeek": 4.58,
-   "owned": 24.9,
+   "owned": 24.8,
    "bye": false
   },
   {
@@ -31047,6 +31066,20 @@
    "bye": false
   },
   {
+   "id": 4912274,
+   "name": "Sione Vaki",
+   "pos": "RB",
+   "nfl": "DET",
+   "injury": null,
+   "pts": 50.3,
+   "avg": 3.87,
+   "projAvg": 2.46,
+   "gp": 13,
+   "projWeek": 2.52,
+   "owned": 21.2,
+   "bye": false
+  },
+  {
    "id": 4429023,
    "name": "MarShawn Lloyd",
    "pos": "RB",
@@ -31057,7 +31090,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 19.7,
+   "owned": 19.6,
    "bye": true
   },
   {
@@ -31071,7 +31104,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 18.8,
+   "owned": 18.7,
    "bye": true
   },
   {
@@ -31085,7 +31118,7 @@
    "projAvg": 0,
    "gp": 7,
    "projWeek": 0,
-   "owned": 13.7,
+   "owned": 13.6,
    "bye": false
   },
   {
@@ -31099,7 +31132,21 @@
    "projAvg": 5.4,
    "gp": 7,
    "projWeek": 5.8,
-   "owned": 12.9,
+   "owned": 13.1,
+   "bye": false
+  },
+  {
+   "id": 4241474,
+   "name": "Brian Robinson Jr.",
+   "pos": "RB",
+   "nfl": "ATL",
+   "injury": null,
+   "pts": 59.9,
+   "avg": 8.56,
+   "projAvg": 5.52,
+   "gp": 7,
+   "projWeek": 5.38,
+   "owned": 13.0,
    "bye": false
   },
   {
@@ -31117,20 +31164,6 @@
    "bye": false
   },
   {
-   "id": 4241474,
-   "name": "Brian Robinson Jr.",
-   "pos": "RB",
-   "nfl": "ATL",
-   "injury": null,
-   "pts": 59.9,
-   "avg": 8.56,
-   "projAvg": 5.52,
-   "gp": 7,
-   "projWeek": 5.38,
-   "owned": 11.9,
-   "bye": false
-  },
-  {
    "id": 4568024,
    "name": "Josh Williams",
    "pos": "RB",
@@ -31141,7 +31174,21 @@
    "projAvg": 4.35,
    "gp": 7,
    "projWeek": 8.2,
-   "owned": 9.0,
+   "owned": 8.7,
+   "bye": false
+  },
+  {
+   "id": 4431431,
+   "name": "Corey Kiner",
+   "pos": "RB",
+   "nfl": "NE",
+   "injury": null,
+   "pts": 42.2,
+   "avg": 3.01,
+   "projAvg": 2.69,
+   "gp": 14,
+   "projWeek": 2.59,
+   "owned": 7.8,
    "bye": false
   },
   {
@@ -31155,7 +31202,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 60.2,
+   "owned": 60.0,
    "bye": false
   },
   {
@@ -31169,7 +31216,7 @@
    "projAvg": 5.23,
    "gp": 14,
    "projWeek": 4.96,
-   "owned": 47.7,
+   "owned": 47.5,
    "bye": false
   },
   {
@@ -31183,21 +31230,7 @@
    "projAvg": 8.44,
    "gp": 9,
    "projWeek": 8.55,
-   "owned": 36.7,
-   "bye": false
-  },
-  {
-   "id": 4682648,
-   "name": "Malachi Fields",
-   "pos": "WR",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 97.4,
-   "avg": 6.96,
-   "projAvg": 7.99,
-   "gp": 14,
-   "projWeek": 7.61,
-   "owned": 32.9,
+   "owned": 36.5,
    "bye": false
   },
   {
@@ -31211,7 +31244,21 @@
    "projAvg": 4.76,
    "gp": 13,
    "projWeek": 4.92,
-   "owned": 32.8,
+   "owned": 32.7,
+   "bye": false
+  },
+  {
+   "id": 4682648,
+   "name": "Malachi Fields",
+   "pos": "WR",
+   "nfl": "NYG",
+   "injury": null,
+   "pts": 97.4,
+   "avg": 6.96,
+   "projAvg": 7.99,
+   "gp": 14,
+   "projWeek": 7.61,
+   "owned": 32.3,
    "bye": false
   },
   {
@@ -31225,7 +31272,7 @@
    "projAvg": 4.76,
    "gp": 14,
    "projWeek": 5.2,
-   "owned": 30.3,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -31267,7 +31314,7 @@
    "projAvg": 3.24,
    "gp": 7,
    "projWeek": 3.28,
-   "owned": 28.9,
+   "owned": 28.8,
    "bye": false
   },
   {
@@ -31281,7 +31328,7 @@
    "projAvg": 14.66,
    "gp": 14,
    "projWeek": 9.54,
-   "owned": 25.5,
+   "owned": 25.3,
    "bye": false
   },
   {
@@ -31295,21 +31342,7 @@
    "projAvg": 7.47,
    "gp": 13,
    "projWeek": 7.95,
-   "owned": 23.7,
-   "bye": false
-  },
-  {
-   "id": 4723820,
-   "name": "Omar Cooper Jr.",
-   "pos": "WR",
-   "nfl": "NYJ",
-   "injury": null,
-   "pts": 69.9,
-   "avg": 8.74,
-   "projAvg": 7.37,
-   "gp": 8,
-   "projWeek": 7.94,
-   "owned": 22.6,
+   "owned": 23.8,
    "bye": false
   },
   {
@@ -31324,6 +31357,20 @@
    "gp": 12,
    "projWeek": 8.75,
    "owned": 22.6,
+   "bye": false
+  },
+  {
+   "id": 4723820,
+   "name": "Omar Cooper Jr.",
+   "pos": "WR",
+   "nfl": "NYJ",
+   "injury": null,
+   "pts": 69.9,
+   "avg": 8.74,
+   "projAvg": 7.37,
+   "gp": 8,
+   "projWeek": 7.94,
+   "owned": 22.3,
    "bye": false
   },
   {
@@ -31351,7 +31398,7 @@
    "projAvg": 4.87,
    "gp": 14,
    "projWeek": 5.27,
-   "owned": 21.7,
+   "owned": 21.3,
    "bye": false
   },
   {
@@ -31365,7 +31412,7 @@
    "projAvg": 7.4,
    "gp": 12,
    "projWeek": 6.78,
-   "owned": 58.2,
+   "owned": 56.7,
    "bye": false
   },
   {
@@ -31379,7 +31426,7 @@
    "projAvg": 8.11,
    "gp": 14,
    "projWeek": 8.23,
-   "owned": 46.9,
+   "owned": 47.0,
    "bye": false
   },
   {
@@ -31393,7 +31440,7 @@
    "projAvg": 4.69,
    "gp": 14,
    "projWeek": 4.59,
-   "owned": 43.9,
+   "owned": 43.8,
    "bye": false
   },
   {
@@ -31407,7 +31454,7 @@
    "projAvg": 7.26,
    "gp": 14,
    "projWeek": 7.37,
-   "owned": 41.1,
+   "owned": 40.9,
    "bye": false
   },
   {
@@ -31421,7 +31468,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 40.2,
+   "owned": 40.0,
    "bye": false
   },
   {
@@ -31435,7 +31482,7 @@
    "projAvg": 6.54,
    "gp": 14,
    "projWeek": 6.48,
-   "owned": 30.9,
+   "owned": 30.6,
    "bye": false
   },
   {
@@ -31449,7 +31496,7 @@
    "projAvg": 8.29,
    "gp": 14,
    "projWeek": 8.12,
-   "owned": 25.9,
+   "owned": 25.8,
    "bye": false
   },
   {
@@ -31463,7 +31510,7 @@
    "projAvg": 7.04,
    "gp": 9,
    "projWeek": 4.54,
-   "owned": 25.7,
+   "owned": 25.6,
    "bye": false
   },
   {
@@ -31477,7 +31524,7 @@
    "projAvg": 9.53,
    "gp": 13,
    "projWeek": 9.5,
-   "owned": 23.9,
+   "owned": 25.4,
    "bye": false
   },
   {
@@ -31491,7 +31538,7 @@
    "projAvg": 7.09,
    "gp": 14,
    "projWeek": 6.74,
-   "owned": 22.6,
+   "owned": 23.2,
    "bye": false
   },
   {
@@ -31505,7 +31552,7 @@
    "projAvg": 7.44,
    "gp": 14,
    "projWeek": 8.12,
-   "owned": 19.5,
+   "owned": 19.3,
    "bye": false
   },
   {
@@ -31519,7 +31566,7 @@
    "projAvg": 5.32,
    "gp": 14,
    "projWeek": 5.2,
-   "owned": 13.7,
+   "owned": 13.2,
    "bye": false
   },
   {
@@ -31551,17 +31598,17 @@
    "bye": false
   },
   {
-   "id": 4367209,
-   "name": "Greg Dulcich",
+   "id": 4686728,
+   "name": "Gunnar Helm",
    "pos": "TE",
-   "nfl": "MIA",
+   "nfl": "TEN",
    "injury": null,
-   "pts": 90.6,
-   "avg": 6.47,
-   "projAvg": 7.42,
+   "pts": 82.1,
+   "avg": 5.86,
+   "projAvg": 8.1,
    "gp": 14,
-   "projWeek": 7.68,
-   "owned": 5.0,
+   "projWeek": 9.95,
+   "owned": 5.6,
    "bye": false
   },
   {
@@ -31575,7 +31622,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.35,
-   "owned": 71.3,
+   "owned": 73.5,
    "bye": false
   },
   {
@@ -31589,7 +31636,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 64.4,
+   "owned": 64.0,
    "bye": false
   },
   {
@@ -31603,7 +31650,7 @@
    "projAvg": 0.83,
    "gp": 14,
    "projWeek": 4.8,
-   "owned": 55.0,
+   "owned": 54.2,
    "bye": false
   },
   {
@@ -31617,7 +31664,7 @@
    "projAvg": 1.01,
    "gp": 14,
    "projWeek": 4.24,
-   "owned": 51.4,
+   "owned": 51.0,
    "bye": false
   },
   {
@@ -31631,7 +31678,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 50.2,
+   "owned": 48.0,
    "bye": false
   },
   {
@@ -31645,7 +31692,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.12,
-   "owned": 43.9,
+   "owned": 45.9,
    "bye": false
   },
   {
@@ -31659,7 +31706,7 @@
    "projAvg": 1.1,
    "gp": 14,
    "projWeek": 6.66,
-   "owned": 38.2,
+   "owned": 38.4,
    "bye": false
   },
   {
@@ -31673,7 +31720,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 33.3,
+   "owned": 32.5,
    "bye": false
   },
   {
@@ -31687,7 +31734,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 4.89,
-   "owned": 31.2,
+   "owned": 31.0,
    "bye": false
   },
   {
@@ -31701,7 +31748,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 6.33,
-   "owned": 27.9,
+   "owned": 27.4,
    "bye": false
   },
   {
@@ -31729,7 +31776,7 @@
    "projAvg": 0.98,
    "gp": 14,
    "projWeek": 6.08,
-   "owned": 15.2,
+   "owned": 15.3,
    "bye": false
   },
   {
@@ -31743,7 +31790,7 @@
    "projAvg": 0.75,
    "gp": 14,
    "projWeek": 2.76,
-   "owned": 14.5,
+   "owned": 14.2,
    "bye": false
   },
   {
@@ -31757,21 +31804,21 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 12.1,
+   "owned": 13.5,
    "bye": false
   },
   {
-   "id": -16013,
-   "name": "Raiders D/ST",
+   "id": -16018,
+   "name": "Saints D/ST",
    "pos": "D/ST",
-   "nfl": "LV",
+   "nfl": "NO",
    "injury": null,
-   "pts": 56.0,
-   "avg": 4.0,
-   "projAvg": 0.58,
+   "pts": 55.0,
+   "avg": 3.93,
+   "projAvg": 1.0,
    "gp": 14,
-   "projWeek": 3.03,
-   "owned": 9.6,
+   "projWeek": 7.86,
+   "owned": 10.6,
    "bye": false
   },
   {
@@ -31785,7 +31832,7 @@
    "projAvg": 9.3,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 72.6,
+   "owned": 72.7,
    "bye": false
   },
   {
@@ -31799,7 +31846,7 @@
    "projAvg": 7.92,
    "gp": 14,
    "projWeek": 8.34,
-   "owned": 57.5,
+   "owned": 57.3,
    "bye": false
   },
   {
@@ -31813,7 +31860,7 @@
    "projAvg": 9.21,
    "gp": 14,
    "projWeek": 9.17,
-   "owned": 53.0,
+   "owned": 53.4,
    "bye": false
   },
   {
@@ -31827,7 +31874,7 @@
    "projAvg": 9.61,
    "gp": 13,
    "projWeek": 9.88,
-   "owned": 50.5,
+   "owned": 50.1,
    "bye": false
   },
   {
@@ -31841,7 +31888,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 45.1,
+   "owned": 42.2,
    "bye": false
   },
   {
@@ -31855,7 +31902,7 @@
    "projAvg": 9.19,
    "gp": 14,
    "projWeek": 9.68,
-   "owned": 34.4,
+   "owned": 34.3,
    "bye": false
   },
   {
@@ -31869,7 +31916,7 @@
    "projAvg": 8.47,
    "gp": 14,
    "projWeek": 7.5,
-   "owned": 30.2,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -31883,7 +31930,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.6,
+   "owned": 29.5,
    "bye": true
   },
   {
@@ -31897,21 +31944,7 @@
    "projAvg": 8.49,
    "gp": 14,
    "projWeek": 8.22,
-   "owned": 24.6,
-   "bye": false
-  },
-  {
-   "id": 4249087,
-   "name": "Matt Gay",
-   "pos": "K",
-   "nfl": "LV",
-   "injury": null,
-   "pts": 142.0,
-   "avg": 10.14,
-   "projAvg": 10.05,
-   "gp": 14,
-   "projWeek": 10.78,
-   "owned": 21.9,
+   "owned": 24.8,
    "bye": false
   },
   {
@@ -31957,6 +31990,20 @@
    "bye": false
   },
   {
+   "id": 4869461,
+   "name": "Trey Smack",
+   "pos": "K",
+   "nfl": "GB",
+   "injury": null,
+   "pts": 109.0,
+   "avg": 7.79,
+   "projAvg": 8.31,
+   "gp": 14,
+   "projWeek": 8.0,
+   "owned": 12.4,
+   "bye": false
+  },
+  {
    "id": 15683,
    "name": "Justin Tucker",
    "pos": "K",
@@ -31986,6 +32033,121 @@
   }
  ],
  "transactions": [
+  {
+   "id": "4d3d2907-b98d-4c8b-af66-508c55eb535b",
+   "date": 1798014335955,
+   "types": [
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 4688380,
+     "action": "add",
+     "team": 6,
+     "name": "Cam Ward",
+     "pos": "QB",
+     "nfl": "TEN"
+    }
+   ]
+  },
+  {
+   "id": "d0ce28a3-c773-4ef1-92fe-935ec6a1a04e",
+   "date": 1798014335955,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 4869461,
+     "action": "drop",
+     "team": 3,
+     "name": "Trey Smack",
+     "pos": "K",
+     "nfl": "GB",
+     "since": 0.0
+    },
+    {
+     "player": 4249087,
+     "action": "add",
+     "team": 3,
+     "name": "Matt Gay",
+     "pos": "K",
+     "nfl": "LV"
+    }
+   ]
+  },
+  {
+   "id": "34616cd6-1ef5-4e18-813d-b674a5c2dabe",
+   "date": 1798014335955,
+   "types": [
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 4887558,
+     "action": "add",
+     "team": 6,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "nfl": "SEA"
+    }
+   ]
+  },
+  {
+   "id": "76b1fe48-501a-4f80-932a-6d78b5dcc203",
+   "date": 1798014335955,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 4837248,
+     "action": "add",
+     "team": 3,
+     "name": "Fernando Mendoza",
+     "pos": "QB",
+     "nfl": "LV"
+    },
+    {
+     "player": 14880,
+     "action": "drop",
+     "team": 3,
+     "name": "Kirk Cousins",
+     "pos": "QB",
+     "nfl": "MIN",
+     "since": 0.0
+    }
+   ]
+  },
+  {
+   "id": "0faad9a0-b13a-442e-ad56-bcee24ee2c56",
+   "date": 1798014335955,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 3116389,
+     "action": "add",
+     "team": 9,
+     "name": "Samaje Perine",
+     "pos": "RB",
+     "nfl": "CIN"
+    },
+    {
+     "player": 4912274,
+     "action": "drop",
+     "team": 9,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "nfl": "DET",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "dabc4db3-c190-49c5-819b-9b7623de445e",
    "date": 1797944839412,
@@ -44978,34 +45140,6 @@
      "how": "trade"
     },
     {
-     "id": 14880,
-     "name": "Kirk Cousins",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "MIN",
-     "injury": null,
-     "pts": 249.32,
-     "avg": 16.62,
-     "projAvg": 7.27,
-     "gp": 15,
-     "projWeek": 14.45,
-     "how": "fa"
-    },
-    {
-     "id": 4869461,
-     "name": "Trey Smack",
-     "pos": "K",
-     "slot": "K",
-     "nfl": "GB",
-     "injury": null,
-     "pts": 109.0,
-     "avg": 7.79,
-     "projAvg": 8.31,
-     "gp": 14,
-     "projWeek": 8.0,
-     "how": "waiver"
-    },
-    {
      "id": 4699354,
      "name": "Harrison Wallace III",
      "pos": "WR",
@@ -45032,6 +45166,34 @@
      "gp": 14,
      "projWeek": 8.15,
      "how": "fa"
+    },
+    {
+     "id": 4837248,
+     "name": "Fernando Mendoza",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "LV",
+     "injury": null,
+     "pts": 89.28,
+     "avg": 11.16,
+     "projAvg": 9.09,
+     "gp": 8,
+     "projWeek": 21.2,
+     "how": "waiver"
+    },
+    {
+     "id": 4249087,
+     "name": "Matt Gay",
+     "pos": "K",
+     "slot": "K",
+     "nfl": "LV",
+     "injury": null,
+     "pts": 142.0,
+     "avg": 10.14,
+     "projAvg": 10.05,
+     "gp": 14,
+     "projWeek": 10.78,
+     "how": "waiver"
     }
    ]
   },
@@ -45821,6 +45983,34 @@
      "gp": 12,
      "projWeek": 17.95,
      "how": "waiver"
+    },
+    {
+     "id": 4887558,
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "SEA",
+     "injury": null,
+     "pts": 104.8,
+     "avg": 9.53,
+     "projAvg": 7.54,
+     "gp": 11,
+     "projWeek": 7.27,
+     "how": "waiver"
+    },
+    {
+     "id": 4688380,
+     "name": "Cam Ward",
+     "pos": "QB",
+     "slot": "BE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 232.7,
+     "avg": 16.62,
+     "projAvg": 8.48,
+     "gp": 14,
+     "projWeek": 20.84,
+     "how": "waiver"
     }
    ]
   },
@@ -46524,20 +46714,6 @@
      "how": "waiver"
     },
     {
-     "id": 4912274,
-     "name": "Sione Vaki",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "DET",
-     "injury": null,
-     "pts": 50.3,
-     "avg": 3.87,
-     "projAvg": 2.46,
-     "gp": 13,
-     "projWeek": 2.52,
-     "how": "fa"
-    },
-    {
      "id": -16005,
      "name": "Browns D/ST",
      "pos": "D/ST",
@@ -46591,6 +46767,20 @@
      "projAvg": 8.05,
      "gp": 14,
      "projWeek": 8.28,
+     "how": "waiver"
+    },
+    {
+     "id": 3116389,
+     "name": "Samaje Perine",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "CIN",
+     "injury": "QUESTIONABLE",
+     "pts": 91.3,
+     "avg": 6.52,
+     "projAvg": 9.49,
+     "gp": 14,
+     "projWeek": 15.15,
      "how": "waiver"
     }
    ]
