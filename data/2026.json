@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-23T13:17+00:00",
+ "updated": "2026-12-23T14:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26420,17 +26420,6 @@
       "score": 0,
       "starters": [
        {
-        "id": 4362238,
-        "name": "Chase Brown",
-        "pos": "RB",
-        "nfl": "CIN",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 0,
-        "status": "questionable",
-        "projLive": 0
-       },
-       {
         "id": 4430878,
         "name": "Jaxon Smith-Njigba",
         "pos": "WR",
@@ -26502,6 +26491,16 @@
         "projLive": 11.63
        },
        {
+        "id": 4373678,
+        "name": "Khalil Shakir",
+        "pos": "WR",
+        "nfl": "BUF",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 11.88,
+        "projLive": 11.88
+       },
+       {
         "id": 4430871,
         "name": "Sean Tucker",
         "pos": "RB",
@@ -26523,6 +26522,17 @@
        }
       ],
       "bench": [
+       {
+        "id": 4362238,
+        "name": "Chase Brown",
+        "pos": "RB",
+        "nfl": "CIN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 0,
+        "status": "questionable",
+        "projLive": 0
+       },
        {
         "id": 4880281,
         "name": "Jordyn Tyson",
@@ -26587,16 +26597,6 @@
         "projLive": 5.13
        },
        {
-        "id": 4373678,
-        "name": "Khalil Shakir",
-        "pos": "WR",
-        "nfl": "BUF",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 11.88,
-        "projLive": 11.88
-       },
-       {
         "id": 4887558,
         "name": "Emanuel Wilson",
         "pos": "RB",
@@ -26617,7 +26617,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 129.32
+      "projLive": 141.2
      },
      "away": {
       "espnId": 2,
@@ -27179,16 +27179,6 @@
         "projLive": 6.37
        },
        {
-        "id": 4601080,
-        "name": "Raheim Sanders",
-        "pos": "RB",
-        "nfl": "CLE",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 0.45,
-        "projLive": 0.45
-       },
-       {
         "id": 4600981,
         "name": "Pat Bryant",
         "pos": "WR",
@@ -27208,6 +27198,16 @@
         "proj": 15.15,
         "status": "questionable",
         "projLive": 15.15
+       },
+       {
+        "id": 4241474,
+        "name": "Brian Robinson Jr.",
+        "pos": "RB",
+        "nfl": "ATL",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 5.38,
+        "projLive": 5.38
        }
       ],
       "projLive": 143.0
@@ -29620,7 +29620,7 @@
      "id": 4362238,
      "name": "Chase Brown",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "CIN",
      "injury": "QUESTIONABLE",
      "pts": 184.7,
@@ -29802,7 +29802,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
@@ -30490,19 +30490,6 @@
      "projWeek": 6.9
     },
     {
-     "id": 4601080,
-     "name": "Raheim Sanders",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "CLE",
-     "injury": null,
-     "pts": 58.9,
-     "avg": 6.54,
-     "projAvg": 0.51,
-     "gp": 9,
-     "projWeek": 0.45
-    },
-    {
      "id": 4600981,
      "name": "Pat Bryant",
      "pos": "WR",
@@ -30540,6 +30527,19 @@
      "projAvg": 9.49,
      "gp": 14,
      "projWeek": 15.15
+    },
+    {
+     "id": 4241474,
+     "name": "Brian Robinson Jr.",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "ATL",
+     "injury": null,
+     "pts": 59.9,
+     "avg": 8.56,
+     "projAvg": 5.52,
+     "gp": 7,
+     "projWeek": 5.38
     }
    ]
   },
@@ -30782,7 +30782,7 @@
    "projAvg": 8.81,
    "gp": 14,
    "projWeek": 17.15,
-   "owned": 70.6,
+   "owned": 70.7,
    "bye": false
   },
   {
@@ -30796,7 +30796,7 @@
    "projAvg": 7.27,
    "gp": 15,
    "projWeek": 14.45,
-   "owned": 64.5,
+   "owned": 64.6,
    "bye": false
   },
   {
@@ -30810,7 +30810,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 58.2,
+   "owned": 58.1,
    "bye": false
   },
   {
@@ -30824,7 +30824,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 50.1,
+   "owned": 50.2,
    "bye": false
   },
   {
@@ -30852,7 +30852,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 37.3,
+   "owned": 37.4,
    "bye": false
   },
   {
@@ -30866,7 +30866,7 @@
    "projAvg": 7.52,
    "gp": 13,
    "projWeek": 17.32,
-   "owned": 36.4,
+   "owned": 36.5,
    "bye": false
   },
   {
@@ -30908,7 +30908,7 @@
    "projAvg": 8.4,
    "gp": 10,
    "projWeek": 14.69,
-   "owned": 25.1,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -30922,7 +30922,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 23.3,
+   "owned": 23.2,
    "bye": false
   },
   {
@@ -30950,7 +30950,7 @@
    "projAvg": 7.25,
    "gp": 14,
    "projWeek": 15.96,
-   "owned": 15.9,
+   "owned": 16.0,
    "bye": false
   },
   {
@@ -31024,6 +31024,20 @@
    "bye": false
   },
   {
+   "id": 4601080,
+   "name": "Raheim Sanders",
+   "pos": "RB",
+   "nfl": "CLE",
+   "injury": null,
+   "pts": 58.9,
+   "avg": 6.54,
+   "projAvg": 0.51,
+   "gp": 9,
+   "projWeek": 0.45,
+   "owned": 31.9,
+   "bye": false
+  },
+  {
    "id": 4362619,
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
@@ -31034,7 +31048,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 28.7,
+   "owned": 28.8,
    "bye": false
   },
   {
@@ -31048,7 +31062,7 @@
    "projAvg": 0,
    "gp": 3,
    "projWeek": 0,
-   "owned": 24.8,
+   "owned": 24.7,
    "bye": false
   },
   {
@@ -31104,22 +31118,8 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 18.4,
+   "owned": 18.5,
    "bye": true
-  },
-  {
-   "id": 4241474,
-   "name": "Brian Robinson Jr.",
-   "pos": "RB",
-   "nfl": "ATL",
-   "injury": null,
-   "pts": 59.9,
-   "avg": 8.56,
-   "projAvg": 5.52,
-   "gp": 7,
-   "projWeek": 5.38,
-   "owned": 15.1,
-   "bye": false
   },
   {
    "id": 4428557,
@@ -31160,7 +31160,7 @@
    "projAvg": 6.33,
    "gp": 14,
    "projWeek": 7.24,
-   "owned": 12.3,
+   "owned": 12.4,
    "bye": false
   },
   {
@@ -31300,7 +31300,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 29.0,
+   "owned": 28.9,
    "bye": false
   },
   {
@@ -31314,7 +31314,7 @@
    "projAvg": 3.24,
    "gp": 7,
    "projWeek": 3.28,
-   "owned": 28.8,
+   "owned": 28.7,
    "bye": false
   },
   {
@@ -31398,7 +31398,7 @@
    "projAvg": 4.87,
    "gp": 14,
    "projWeek": 5.27,
-   "owned": 20.7,
+   "owned": 20.8,
    "bye": false
   },
   {
@@ -31426,7 +31426,7 @@
    "projAvg": 8.11,
    "gp": 14,
    "projWeek": 8.23,
-   "owned": 47.3,
+   "owned": 47.4,
    "bye": false
   },
   {
@@ -31468,7 +31468,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 39.5,
+   "owned": 39.6,
    "bye": false
   },
   {
@@ -31482,7 +31482,7 @@
    "projAvg": 6.54,
    "gp": 14,
    "projWeek": 6.48,
-   "owned": 30.0,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -31496,7 +31496,7 @@
    "projAvg": 9.53,
    "gp": 13,
    "projWeek": 9.5,
-   "owned": 28.0,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -31510,7 +31510,7 @@
    "projAvg": 8.29,
    "gp": 14,
    "projWeek": 8.12,
-   "owned": 25.7,
+   "owned": 25.8,
    "bye": false
   },
   {
@@ -31538,7 +31538,7 @@
    "projAvg": 7.09,
    "gp": 14,
    "projWeek": 6.74,
-   "owned": 24.1,
+   "owned": 24.2,
    "bye": false
   },
   {
@@ -31594,7 +31594,7 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 11.1,
+   "owned": 11.4,
    "bye": false
   },
   {
@@ -31622,7 +31622,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.35,
-   "owned": 77.1,
+   "owned": 77.2,
    "bye": false
   },
   {
@@ -31650,7 +31650,7 @@
    "projAvg": 0.83,
    "gp": 14,
    "projWeek": 4.8,
-   "owned": 52.8,
+   "owned": 52.9,
    "bye": false
   },
   {
@@ -31678,7 +31678,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.12,
-   "owned": 49.3,
+   "owned": 49.5,
    "bye": false
   },
   {
@@ -31762,7 +31762,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 6.33,
-   "owned": 26.5,
+   "owned": 26.6,
    "bye": false
   },
   {
@@ -31776,7 +31776,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 21.9,
+   "owned": 22.3,
    "bye": false
   },
   {
@@ -31790,7 +31790,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 16.1,
+   "owned": 16.3,
    "bye": false
   },
   {
@@ -31832,7 +31832,7 @@
    "projAvg": 9.3,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 72.9,
+   "owned": 73.1,
    "bye": false
   },
   {
@@ -31874,7 +31874,7 @@
    "projAvg": 9.61,
    "gp": 13,
    "projWeek": 9.88,
-   "owned": 49.5,
+   "owned": 49.6,
    "bye": false
   },
   {
@@ -31888,7 +31888,7 @@
    "projAvg": 9.4,
    "gp": 14,
    "projWeek": 0,
-   "owned": 37.6,
+   "owned": 37.4,
    "bye": false
   },
   {
@@ -31902,7 +31902,7 @@
    "projAvg": 9.19,
    "gp": 14,
    "projWeek": 9.68,
-   "owned": 34.3,
+   "owned": 34.4,
    "bye": false
   },
   {
@@ -31930,7 +31930,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.4,
+   "owned": 29.3,
    "bye": true
   },
   {
@@ -31944,7 +31944,7 @@
    "projAvg": 7.73,
    "gp": 14,
    "projWeek": 7.92,
-   "owned": 28.0,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -31958,7 +31958,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 14.5,
+   "owned": 14.4,
    "bye": true
   },
   {
@@ -31986,7 +31986,7 @@
    "projAvg": 8.75,
    "gp": 14,
    "projWeek": 8.72,
-   "owned": 13.4,
+   "owned": 13.5,
    "bye": false
   },
   {
@@ -32033,6 +32033,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "54745c34-01a2-40a0-aee7-90005074e745",
+   "date": 1798034122875,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4241474,
+     "action": "add",
+     "team": 9,
+     "name": "Brian Robinson Jr.",
+     "pos": "RB",
+     "nfl": "ATL"
+    },
+    {
+     "player": 4601080,
+     "action": "drop",
+     "team": 9,
+     "name": "Raheim Sanders",
+     "pos": "RB",
+     "nfl": "CLE",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "bc7c7e8c-ee21-46e1-829c-7c230d365c69",
    "date": 1798028467541,
@@ -45761,7 +45788,7 @@
      "id": 4362238,
      "name": "Chase Brown",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "CIN",
      "injury": "QUESTIONABLE",
      "pts": 184.7,
@@ -45973,7 +46000,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
@@ -46755,20 +46782,6 @@
      "how": "fa"
     },
     {
-     "id": 4601080,
-     "name": "Raheim Sanders",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "CLE",
-     "injury": null,
-     "pts": 58.9,
-     "avg": 6.54,
-     "projAvg": 0.51,
-     "gp": 9,
-     "projWeek": 0.45,
-     "how": "waiver"
-    },
-    {
      "id": 4600981,
      "name": "Pat Bryant",
      "pos": "WR",
@@ -46809,6 +46822,20 @@
      "gp": 14,
      "projWeek": 15.15,
      "how": "waiver"
+    },
+    {
+     "id": 4241474,
+     "name": "Brian Robinson Jr.",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "ATL",
+     "injury": null,
+     "pts": 59.9,
+     "avg": 8.56,
+     "projAvg": 5.52,
+     "gp": 7,
+     "projWeek": 5.38,
+     "how": "fa"
     }
    ]
   },
