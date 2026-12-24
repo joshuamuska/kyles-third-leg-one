@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T00:17+00:00",
+ "updated": "2026-12-24T01:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -30805,7 +30805,7 @@
    "projAvg": 7.27,
    "gp": 15,
    "projWeek": 14.45,
-   "owned": 64.2,
+   "owned": 64.1,
    "bye": false
   },
   {
@@ -30833,7 +30833,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 48.6,
+   "owned": 48.5,
    "bye": false
   },
   {
@@ -30889,7 +30889,7 @@
    "projAvg": 8.09,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.9,
+   "owned": 29.8,
    "bye": false
   },
   {
@@ -30903,7 +30903,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 26.6,
+   "owned": 26.5,
    "bye": false
   },
   {
@@ -31001,7 +31001,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 90.8,
+   "owned": 90.3,
    "bye": false
   },
   {
@@ -31029,7 +31029,7 @@
    "projAvg": 4.5,
    "gp": 6,
    "projWeek": 2.93,
-   "owned": 38.8,
+   "owned": 38.7,
    "bye": false
   },
   {
@@ -31043,7 +31043,7 @@
    "projAvg": 2.9,
    "gp": 13,
    "projWeek": 2.74,
-   "owned": 38.2,
+   "owned": 38.1,
    "bye": false
   },
   {
@@ -31057,7 +31057,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 29.4,
+   "owned": 29.2,
    "bye": false
   },
   {
@@ -31071,7 +31071,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 28.2,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -31099,7 +31099,7 @@
    "projAvg": 5.08,
    "gp": 5,
    "projWeek": 4.58,
-   "owned": 24.4,
+   "owned": 24.3,
    "bye": false
   },
   {
@@ -31141,22 +31141,8 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 18.2,
+   "owned": 18.1,
    "bye": true
-  },
-  {
-   "id": 4428557,
-   "name": "Tyjae Spears",
-   "pos": "RB",
-   "nfl": "TEN",
-   "injury": "INJURY_RESERVE",
-   "pts": 30.9,
-   "avg": 4.41,
-   "projAvg": 0,
-   "gp": 7,
-   "projWeek": 0,
-   "owned": 13.6,
-   "bye": false
   },
   {
    "id": 4569682,
@@ -31169,6 +31155,20 @@
    "projAvg": 5.4,
    "gp": 7,
    "projWeek": 5.8,
+   "owned": 13.6,
+   "bye": false
+  },
+  {
+   "id": 4428557,
+   "name": "Tyjae Spears",
+   "pos": "RB",
+   "nfl": "TEN",
+   "injury": "INJURY_RESERVE",
+   "pts": 30.9,
+   "avg": 4.41,
+   "projAvg": 0,
+   "gp": 7,
+   "projWeek": 0,
    "owned": 13.6,
    "bye": false
   },
@@ -31351,7 +31351,7 @@
    "projAvg": 7.39,
    "gp": 14,
    "projWeek": 9.01,
-   "owned": 24.4,
+   "owned": 24.3,
    "bye": false
   },
   {
@@ -31421,7 +31421,7 @@
    "projAvg": 7.4,
    "gp": 12,
    "projWeek": 6.78,
-   "owned": 52.4,
+   "owned": 52.3,
    "bye": false
   },
   {
@@ -31477,7 +31477,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 39.2,
+   "owned": 39.1,
    "bye": false
   },
   {
@@ -31561,7 +31561,7 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 15.9,
+   "owned": 16.2,
    "bye": false
   },
   {
@@ -31589,7 +31589,7 @@
    "projAvg": 5.51,
    "gp": 14,
    "projWeek": 5.78,
-   "owned": 11.9,
+   "owned": 11.8,
    "bye": false
   },
   {
@@ -31631,7 +31631,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.35,
-   "owned": 80.1,
+   "owned": 80.2,
    "bye": false
   },
   {
@@ -31645,7 +31645,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 62.4,
+   "owned": 62.3,
    "bye": false
   },
   {
@@ -31659,7 +31659,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.11,
-   "owned": 52.6,
+   "owned": 52.8,
    "bye": false
   },
   {
@@ -31673,7 +31673,7 @@
    "projAvg": 0.85,
    "gp": 14,
    "projWeek": 4.99,
-   "owned": 51.6,
+   "owned": 51.5,
    "bye": false
   },
   {
@@ -31701,7 +31701,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 41.5,
+   "owned": 41.3,
    "bye": false
   },
   {
@@ -31715,7 +31715,7 @@
    "projAvg": 1.1,
    "gp": 14,
    "projWeek": 6.66,
-   "owned": 39.1,
+   "owned": 39.2,
    "bye": false
   },
   {
@@ -31729,7 +31729,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 31.9,
+   "owned": 32.5,
    "bye": false
   },
   {
@@ -31743,7 +31743,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 4.88,
-   "owned": 30.3,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -31799,7 +31799,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 19.3,
+   "owned": 19.5,
    "bye": false
   },
   {
@@ -31827,7 +31827,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 2.76,
-   "owned": 13.5,
+   "owned": 13.4,
    "bye": false
   },
   {
@@ -31841,7 +31841,7 @@
    "projAvg": 9.3,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 73.3,
+   "owned": 73.4,
    "bye": false
   },
   {
@@ -31855,7 +31855,7 @@
    "projAvg": 7.92,
    "gp": 14,
    "projWeek": 8.34,
-   "owned": 56.5,
+   "owned": 56.4,
    "bye": false
   },
   {
@@ -31869,7 +31869,7 @@
    "projAvg": 9.21,
    "gp": 14,
    "projWeek": 9.17,
-   "owned": 54.9,
+   "owned": 55.0,
    "bye": false
   },
   {
@@ -31911,7 +31911,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 33.2,
+   "owned": 33.0,
    "bye": false
   },
   {
@@ -31925,7 +31925,7 @@
    "projAvg": 8.47,
    "gp": 14,
    "projWeek": 7.5,
-   "owned": 30.0,
+   "owned": 29.9,
    "bye": false
   },
   {
@@ -31939,7 +31939,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.2,
+   "owned": 29.1,
    "bye": true
   },
   {
