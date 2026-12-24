@@ -16,6 +16,8 @@ Every league player's weekly NFL stats go in data/players/<season>.json for the 
 """
 import datetime
 import hashlib
+import io
+import urllib.parse
 import json
 import os
 import pathlib
@@ -66,6 +68,36 @@ def team_logo(team):
     elif url.startswith("http://"):
         url = "https://" + url[7:]
     return url if url.startswith("https://") and "default_logos" not in url else None
+
+
+def save_logo(team_id, url, cookies):
+    """ESPN only shows uploaded pictures to people who are logged in, so keep a small copy the app can
+    load. Returns its path, or None. A picture is only downloaded again when its link changes."""
+    host = urllib.parse.urlparse(url).hostname or ""
+    folder = ROOT / "data" / "logos"
+    path = folder / f"{team_id}-{hashlib.md5(url.encode()).hexdigest()[:10]}.webp"
+    if not path.exists():
+        try:
+            from PIL import Image, ImageOps
+            # The login only ever goes to ESPN itself; a picture's link can point anywhere.
+            login = cookies if host == "espn.com" or host.endswith(".espn.com") else None
+            r = requests.get(url, cookies=login, timeout=20)
+            if not r.ok:
+                raise ValueError(f"ESPN answered {r.status_code}")
+            img = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGBA")
+            img = ImageOps.fit(img, (400, 400))
+            out = io.BytesIO()
+            img.save(out, "WEBP", quality=85)
+        except Exception as e:
+            print(f"::warning::Couldn't save the picture for ESPN team {team_id} ({type(e).__name__}: {e}).")
+            return None
+        folder.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(out.getvalue())
+        print(f"Saved a new picture for ESPN team {team_id}.")
+    for old in folder.glob(f"{team_id}-*.webp"):
+        if old != path:
+            old.unlink()
+    return path.relative_to(ROOT).as_posix()
 
 
 def owner_name(team):
@@ -1621,8 +1653,9 @@ def main():
                "name": t.team_name, "w": t.wins, "l": t.losses, "t": t.ties,
                "pf": round(t.points_for, 2), "pa": round(t.points_against, 2),
                "seed": t.standing, "final": t.final_standing or 0}
-        if team_logo(t):
-            rec["logo"] = team_logo(t)
+        logo = team_logo(t) and save_logo(t.team_id, team_logo(t), {"espn_s2": s2, "SWID": swid})
+        if logo:
+            rec["logo"] = logo
         teams.append(rec)
         by_id[t.team_id] = rec
     missing = [f"{t['name']} (ESPN team {t['espnId']}, owner {t['owner'] or 'unknown'})"
