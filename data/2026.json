@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T02:17+00:00",
+ "updated": "2026-12-24T03:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27282,6 +27282,17 @@
         "projLive": 13.42
        },
        {
+        "id": 4685702,
+        "name": "Quinshon Judkins",
+        "pos": "RB",
+        "nfl": "CLE",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 12.22,
+        "status": "questionable",
+        "projLive": 12.22
+       },
+       {
         "id": 4701936,
         "name": "Matthew Golden",
         "pos": "WR",
@@ -27290,17 +27301,6 @@
         "pts": 0,
         "proj": 16.51,
         "projLive": 16.51
-       },
-       {
-        "id": 4426385,
-        "name": "Zach Charbonnet",
-        "pos": "RB",
-        "nfl": "SEA",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 0,
-        "status": "questionable",
-        "projLive": 0
        },
        {
         "id": 4385690,
@@ -27333,29 +27333,18 @@
         "projLive": 4.01
        },
        {
-        "id": 3123052,
-        "name": "Michael Badgley",
+        "id": 17372,
+        "name": "Chris Boswell",
         "pos": "K",
         "nfl": "PIT",
         "slot": "K",
         "pts": 0,
-        "proj": 0,
-        "status": "out",
-        "projLive": 0
+        "proj": 9.88,
+        "status": "questionable",
+        "projLive": 9.88
        }
       ],
       "bench": [
-       {
-        "id": 4685702,
-        "name": "Quinshon Judkins",
-        "pos": "RB",
-        "nfl": "CLE",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 12.22,
-        "status": "questionable",
-        "projLive": 12.22
-       },
        {
         "id": 4432708,
         "name": "Marvin Harrison Jr.",
@@ -27398,6 +27387,17 @@
         "projLive": 10.53
        },
        {
+        "id": 4426385,
+        "name": "Zach Charbonnet",
+        "pos": "RB",
+        "nfl": "SEA",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 0,
+        "status": "questionable",
+        "projLive": 0
+       },
+       {
         "id": 4682745,
         "name": "Jaylen Wright",
         "pos": "RB",
@@ -27409,7 +27409,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 107.96
+      "projLive": 130.06
      },
      "away": {
       "espnId": 5,
@@ -28525,7 +28525,7 @@
      "id": 4685702,
      "name": "Quinshon Judkins",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CLE",
      "injury": "QUESTIONABLE",
      "pts": 127.2,
@@ -28603,7 +28603,7 @@
      "id": 4426385,
      "name": "Zach Charbonnet",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "SEA",
      "injury": "QUESTIONABLE",
      "pts": 86.0,
@@ -28665,17 +28665,17 @@
      "projWeek": 3.5
     },
     {
-     "id": 3123052,
-     "name": "Michael Badgley",
+     "id": 17372,
+     "name": "Chris Boswell",
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": null,
-     "pts": 7.0,
-     "avg": 7.0,
-     "projAvg": 0,
-     "gp": 1,
-     "projWeek": 0.0
+     "injury": "QUESTIONABLE",
+     "pts": 123.0,
+     "avg": 9.46,
+     "projAvg": 9.61,
+     "gp": 13,
+     "projWeek": 9.88
     }
    ]
   },
@@ -30833,7 +30833,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 48.4,
+   "owned": 48.3,
    "bye": false
   },
   {
@@ -30847,7 +30847,7 @@
    "projAvg": 6.75,
    "gp": 11,
    "projWeek": 12.86,
-   "owned": 38.9,
+   "owned": 38.8,
    "bye": false
   },
   {
@@ -30861,7 +30861,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 38.2,
+   "owned": 38.3,
    "bye": false
   },
   {
@@ -30903,7 +30903,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 26.5,
+   "owned": 26.4,
    "bye": false
   },
   {
@@ -31001,7 +31001,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 89.9,
+   "owned": 89.5,
    "bye": false
   },
   {
@@ -31057,7 +31057,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 29.0,
+   "owned": 28.8,
    "bye": false
   },
   {
@@ -31127,7 +31127,7 @@
    "projAvg": 2.46,
    "gp": 13,
    "projWeek": 2.52,
-   "owned": 19.0,
+   "owned": 18.9,
    "bye": false
   },
   {
@@ -31337,7 +31337,7 @@
    "projAvg": 9.77,
    "gp": 14,
    "projWeek": 9.54,
-   "owned": 24.9,
+   "owned": 24.8,
    "bye": false
   },
   {
@@ -31421,7 +31421,7 @@
    "projAvg": 7.4,
    "gp": 12,
    "projWeek": 6.78,
-   "owned": 52.2,
+   "owned": 52.1,
    "bye": false
   },
   {
@@ -31505,7 +31505,7 @@
    "projAvg": 8.29,
    "gp": 14,
    "projWeek": 8.11,
-   "owned": 25.7,
+   "owned": 25.6,
    "bye": false
   },
   {
@@ -31519,7 +31519,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 25.3,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -31561,7 +31561,7 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 16.4,
+   "owned": 16.7,
    "bye": false
   },
   {
@@ -31631,7 +31631,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.35,
-   "owned": 80.4,
+   "owned": 80.5,
    "bye": false
   },
   {
@@ -31659,7 +31659,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.11,
-   "owned": 53.0,
+   "owned": 53.2,
    "bye": false
   },
   {
@@ -31701,7 +31701,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 41.1,
+   "owned": 41.0,
    "bye": false
   },
   {
@@ -31729,7 +31729,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 33.0,
+   "owned": 33.5,
    "bye": false
   },
   {
@@ -31757,7 +31757,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 29.7,
+   "owned": 29.6,
    "bye": false
   },
   {
@@ -31799,7 +31799,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 19.6,
+   "owned": 19.8,
    "bye": false
   },
   {
@@ -31873,20 +31873,6 @@
    "bye": false
   },
   {
-   "id": 17372,
-   "name": "Chris Boswell",
-   "pos": "K",
-   "nfl": "PIT",
-   "injury": "QUESTIONABLE",
-   "pts": 123.0,
-   "avg": 9.46,
-   "projAvg": 9.61,
-   "gp": 13,
-   "projWeek": 9.88,
-   "owned": 48.8,
-   "bye": false
-  },
-  {
    "id": 17427,
    "name": "Cairo Santos",
    "pos": "K",
@@ -31911,7 +31897,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 32.7,
+   "owned": 32.5,
    "bye": false
   },
   {
@@ -31953,7 +31939,7 @@
    "projAvg": 7.73,
    "gp": 14,
    "projWeek": 7.92,
-   "owned": 27.7,
+   "owned": 27.6,
    "bye": false
   },
   {
@@ -32037,11 +32023,52 @@
    "projAvg": 9.07,
    "gp": 14,
    "projWeek": 8.95,
-   "owned": 11.1,
+   "owned": 11.2,
+   "bye": false
+  },
+  {
+   "id": 4363538,
+   "name": "Chad Ryland",
+   "pos": "K",
+   "nfl": "ARI",
+   "injury": null,
+   "pts": 115.0,
+   "avg": 8.21,
+   "projAvg": 7.68,
+   "gp": 14,
+   "projWeek": 7.43,
+   "owned": 7.3,
    "bye": false
   }
  ],
  "transactions": [
+  {
+   "id": "cc6a7f8b-8a84-4478-9230-cc6397a167d0",
+   "date": 1798078696333,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 17372,
+     "action": "add",
+     "team": 1,
+     "name": "Chris Boswell",
+     "pos": "K",
+     "nfl": "PIT"
+    },
+    {
+     "player": 3123052,
+     "action": "drop",
+     "team": 1,
+     "name": "Michael Badgley",
+     "pos": "K",
+     "nfl": "PIT",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "6ae47858-7d40-4034-ad3d-370c64664a9d",
    "date": 1798059823576,
@@ -44554,7 +44581,7 @@
      "id": 4685702,
      "name": "Quinshon Judkins",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "CLE",
      "injury": "QUESTIONABLE",
      "pts": 127.2,
@@ -44650,7 +44677,7 @@
      "id": 4426385,
      "name": "Zach Charbonnet",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "SEA",
      "injury": "QUESTIONABLE",
      "pts": 86.0,
@@ -44719,17 +44746,17 @@
      "how": "fa"
     },
     {
-     "id": 3123052,
-     "name": "Michael Badgley",
+     "id": 17372,
+     "name": "Chris Boswell",
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": null,
-     "pts": 7.0,
-     "avg": 7.0,
-     "projAvg": 0,
-     "gp": 1,
-     "projWeek": 0.0,
+     "injury": "QUESTIONABLE",
+     "pts": 123.0,
+     "avg": 9.46,
+     "projAvg": 9.61,
+     "gp": 13,
+     "projWeek": 9.88,
      "how": "fa"
     }
    ]
