@@ -83,7 +83,10 @@ export function gameColors(M: Managers, a: string | null | undefined, b: string 
 }
 
 // His ESPN Fantasy picture, or the photo in managers.json.
-export const managerPhoto = (m: Manager | undefined) => m?.logo || (m?.photo ? `${SITE_URL}${m.photo}` : null);
+export const managerPhoto = (m: Manager | undefined) => {
+  const p = m?.logo || m?.photo;
+  return p ? (p.startsWith('https://') ? p : `${SITE_URL}${p}`) : null;
+};
 
 export const initials = (full: string) =>
   full
