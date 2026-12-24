@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T17:17+00:00",
+ "updated": "2026-12-24T18:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27141,14 +27141,14 @@
         "projLive": 6.9
        },
        {
-        "id": 4243331,
-        "name": "Cade Otton",
+        "id": 4686728,
+        "name": "Gunnar Helm",
         "pos": "TE",
-        "nfl": "TB",
+        "nfl": "TEN",
         "slot": "TE",
         "pts": 0,
-        "proj": 8.28,
-        "projLive": 8.28
+        "proj": 9.95,
+        "projLive": 9.95
        }
       ],
       "bench": [
@@ -27216,7 +27216,7 @@
         "projLive": 11.62
        }
       ],
-      "projLive": 142.46
+      "projLive": 144.12
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -30499,19 +30499,6 @@
      "projWeek": 12.71
     },
     {
-     "id": 4243331,
-     "name": "Cade Otton",
-     "pos": "TE",
-     "slot": "TE",
-     "nfl": "TB",
-     "injury": null,
-     "pts": 93.4,
-     "avg": 6.67,
-     "projAvg": 8.05,
-     "gp": 14,
-     "projWeek": 8.28
-    },
-    {
      "id": 3116389,
      "name": "Samaje Perine",
      "pos": "RB",
@@ -30549,6 +30536,19 @@
      "projAvg": 9.84,
      "gp": 6,
      "projWeek": 11.62
+    },
+    {
+     "id": 4686728,
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "slot": "TE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 82.1,
+     "avg": 5.86,
+     "projAvg": 8.1,
+     "gp": 14,
+     "projWeek": 9.95
     }
    ]
   },
@@ -30805,7 +30805,7 @@
    "projAvg": 7.27,
    "gp": 15,
    "projWeek": 14.45,
-   "owned": 64.0,
+   "owned": 63.9,
    "bye": false
   },
   {
@@ -30819,7 +30819,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 57.5,
+   "owned": 57.4,
    "bye": false
   },
   {
@@ -30833,7 +30833,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 47.6,
+   "owned": 47.5,
    "bye": false
   },
   {
@@ -30847,7 +30847,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 39.3,
+   "owned": 39.5,
    "bye": false
   },
   {
@@ -30875,7 +30875,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 36.0,
+   "owned": 35.9,
    "bye": false
   },
   {
@@ -30889,7 +30889,7 @@
    "projAvg": 8.09,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.7,
+   "owned": 29.6,
    "bye": false
   },
   {
@@ -30903,7 +30903,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 26.0,
+   "owned": 25.9,
    "bye": false
   },
   {
@@ -30945,7 +30945,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 18.5,
+   "owned": 18.4,
    "bye": true
   },
   {
@@ -31001,7 +31001,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 86.8,
+   "owned": 86.2,
    "bye": false
   },
   {
@@ -31029,7 +31029,7 @@
    "projAvg": 4.5,
    "gp": 6,
    "projWeek": 2.93,
-   "owned": 38.7,
+   "owned": 38.6,
    "bye": false
   },
   {
@@ -31057,7 +31057,7 @@
    "projAvg": 2.39,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 27.7,
+   "owned": 27.6,
    "bye": false
   },
   {
@@ -31071,7 +31071,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 27.2,
+   "owned": 26.9,
    "bye": false
   },
   {
@@ -31127,7 +31127,7 @@
    "projAvg": 2.46,
    "gp": 13,
    "projWeek": 2.52,
-   "owned": 18.4,
+   "owned": 18.2,
    "bye": false
   },
   {
@@ -31239,7 +31239,7 @@
    "projAvg": 8.44,
    "gp": 9,
    "projWeek": 8.55,
-   "owned": 35.6,
+   "owned": 35.5,
    "bye": false
   },
   {
@@ -31267,7 +31267,7 @@
    "projAvg": 7.99,
    "gp": 14,
    "projWeek": 7.61,
-   "owned": 30.3,
+   "owned": 30.2,
    "bye": false
   },
   {
@@ -31407,7 +31407,7 @@
    "projAvg": 7.37,
    "gp": 8,
    "projWeek": 7.94,
-   "owned": 21.3,
+   "owned": 21.2,
    "bye": false
   },
   {
@@ -31421,7 +31421,7 @@
    "projAvg": 7.41,
    "gp": 12,
    "projWeek": 6.8,
-   "owned": 51.0,
+   "owned": 50.7,
    "bye": false
   },
   {
@@ -31436,6 +31436,20 @@
    "gp": 14,
    "projWeek": 8.23,
    "owned": 48.0,
+   "bye": false
+  },
+  {
+   "id": 4243331,
+   "name": "Cade Otton",
+   "pos": "TE",
+   "nfl": "TB",
+   "injury": null,
+   "pts": 93.4,
+   "avg": 6.67,
+   "projAvg": 8.05,
+   "gp": 14,
+   "projWeek": 8.28,
+   "owned": 43.7,
    "bye": false
   },
   {
@@ -31463,7 +31477,7 @@
    "projAvg": 10.89,
    "gp": 14,
    "projWeek": 7.37,
-   "owned": 39.7,
+   "owned": 39.6,
    "bye": false
   },
   {
@@ -31477,7 +31491,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 38.9,
+   "owned": 38.8,
    "bye": false
   },
   {
@@ -31537,20 +31551,6 @@
    "bye": false
   },
   {
-   "id": 4686728,
-   "name": "Gunnar Helm",
-   "pos": "TE",
-   "nfl": "TEN",
-   "injury": null,
-   "pts": 82.1,
-   "avg": 5.86,
-   "projAvg": 8.1,
-   "gp": 14,
-   "projWeek": 9.95,
-   "owned": 19.2,
-   "bye": false
-  },
-  {
    "id": 4429086,
    "name": "Michael Mayer",
    "pos": "TE",
@@ -31589,7 +31589,7 @@
    "projAvg": 5.51,
    "gp": 14,
    "projWeek": 5.78,
-   "owned": 11.5,
+   "owned": 11.4,
    "bye": false
   },
   {
@@ -31617,7 +31617,7 @@
    "projAvg": 7.23,
    "gp": 13,
    "projWeek": 7.32,
-   "owned": 5.1,
+   "owned": 5.2,
    "bye": false
   },
   {
@@ -31631,7 +31631,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.31,
-   "owned": 82.0,
+   "owned": 82.3,
    "bye": false
   },
   {
@@ -31645,7 +31645,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 61.7,
+   "owned": 61.5,
    "bye": false
   },
   {
@@ -31659,7 +31659,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.05,
-   "owned": 54.9,
+   "owned": 55.3,
    "bye": false
   },
   {
@@ -31673,7 +31673,7 @@
    "projAvg": 0.85,
    "gp": 14,
    "projWeek": 4.93,
-   "owned": 50.7,
+   "owned": 50.6,
    "bye": false
   },
   {
@@ -31687,21 +31687,21 @@
    "projAvg": 1.01,
    "gp": 14,
    "projWeek": 4.24,
-   "owned": 48.9,
+   "owned": 48.7,
    "bye": false
   },
   {
-   "id": -16009,
-   "name": "Packers D/ST",
+   "id": -16018,
+   "name": "Saints D/ST",
    "pos": "D/ST",
-   "nfl": "GB",
+   "nfl": "NO",
    "injury": null,
-   "pts": 93.0,
-   "avg": 6.64,
-   "projAvg": 0.69,
+   "pts": 55.0,
+   "avg": 3.93,
+   "projAvg": 1.0,
    "gp": 14,
-   "projWeek": 3.63,
-   "owned": 39.6,
+   "projWeek": 7.86,
+   "owned": 39.7,
    "bye": false
   },
   {
@@ -31719,17 +31719,17 @@
    "bye": false
   },
   {
-   "id": -16018,
-   "name": "Saints D/ST",
+   "id": -16009,
+   "name": "Packers D/ST",
    "pos": "D/ST",
-   "nfl": "NO",
+   "nfl": "GB",
    "injury": null,
-   "pts": 55.0,
-   "avg": 3.93,
-   "projAvg": 1.0,
+   "pts": 93.0,
+   "avg": 6.64,
+   "projAvg": 0.69,
    "gp": 14,
-   "projWeek": 7.86,
-   "owned": 38.5,
+   "projWeek": 3.63,
+   "owned": 39.2,
    "bye": false
   },
   {
@@ -31757,7 +31757,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 29.1,
+   "owned": 29.0,
    "bye": false
   },
   {
@@ -31785,7 +31785,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 6.27,
-   "owned": 25.2,
+   "owned": 25.1,
    "bye": false
   },
   {
@@ -31799,7 +31799,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 21.5,
+   "owned": 22.0,
    "bye": false
   },
   {
@@ -31813,7 +31813,7 @@
    "projAvg": 0.98,
    "gp": 14,
    "projWeek": 6.16,
-   "owned": 16.2,
+   "owned": 16.3,
    "bye": false
   },
   {
@@ -31827,7 +31827,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 2.76,
-   "owned": 13.2,
+   "owned": 13.1,
    "bye": false
   },
   {
@@ -31855,7 +31855,7 @@
    "projAvg": 7.92,
    "gp": 14,
    "projWeek": 8.34,
-   "owned": 56.1,
+   "owned": 56.0,
    "bye": false
   },
   {
@@ -31869,7 +31869,7 @@
    "projAvg": 9.21,
    "gp": 14,
    "projWeek": 9.17,
-   "owned": 55.5,
+   "owned": 55.6,
    "bye": false
   },
   {
@@ -31883,21 +31883,7 @@
    "projAvg": 9.19,
    "gp": 14,
    "projWeek": 9.68,
-   "owned": 34.9,
-   "bye": false
-  },
-  {
-   "id": 5081335,
-   "name": "Drew Stevens",
-   "pos": "K",
-   "nfl": "WSH",
-   "injury": "INJURY_RESERVE",
-   "pts": 128.0,
-   "avg": 9.14,
-   "projAvg": 0,
-   "gp": 14,
-   "projWeek": 0,
-   "owned": 30.1,
+   "owned": 35.0,
    "bye": false
   },
   {
@@ -31912,6 +31898,20 @@
    "gp": 14,
    "projWeek": 7.5,
    "owned": 29.9,
+   "bye": false
+  },
+  {
+   "id": 5081335,
+   "name": "Drew Stevens",
+   "pos": "K",
+   "nfl": "WSH",
+   "injury": "INJURY_RESERVE",
+   "pts": 128.0,
+   "avg": 9.14,
+   "projAvg": 0,
+   "gp": 14,
+   "projWeek": 0,
+   "owned": 29.2,
    "bye": false
   },
   {
@@ -31939,7 +31939,7 @@
    "projAvg": 7.73,
    "gp": 14,
    "projWeek": 7.92,
-   "owned": 27.5,
+   "owned": 27.4,
    "bye": false
   },
   {
@@ -32037,11 +32037,38 @@
    "projAvg": 7.68,
    "gp": 14,
    "projWeek": 7.43,
-   "owned": 7.3,
+   "owned": 7.2,
    "bye": false
   }
  ],
  "transactions": [
+  {
+   "id": "760469c7-dad6-4aab-8bbf-caa6619c54b7",
+   "date": 1798133683155,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4243331,
+     "action": "drop",
+     "team": 9,
+     "name": "Cade Otton",
+     "pos": "TE",
+     "nfl": "TB",
+     "since": 0.0
+    },
+    {
+     "player": 4686728,
+     "action": "add",
+     "team": 9,
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "nfl": "TEN"
+    }
+   ]
+  },
   {
    "id": "cc6a7f8b-8a84-4478-9230-cc6397a167d0",
    "date": 1798078696333,
@@ -46870,20 +46897,6 @@
      "how": "waiver"
     },
     {
-     "id": 4243331,
-     "name": "Cade Otton",
-     "pos": "TE",
-     "slot": "TE",
-     "nfl": "TB",
-     "injury": null,
-     "pts": 93.4,
-     "avg": 6.67,
-     "projAvg": 8.05,
-     "gp": 14,
-     "projWeek": 8.28,
-     "how": "waiver"
-    },
-    {
      "id": 3116389,
      "name": "Samaje Perine",
      "pos": "RB",
@@ -46923,6 +46936,20 @@
      "projAvg": 9.84,
      "gp": 6,
      "projWeek": 11.62,
+     "how": "fa"
+    },
+    {
+     "id": 4686728,
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "slot": "TE",
+     "nfl": "TEN",
+     "injury": null,
+     "pts": 82.1,
+     "avg": 5.86,
+     "projAvg": 8.1,
+     "gp": 14,
+     "projWeek": 9.95,
      "how": "fa"
     }
    ]
