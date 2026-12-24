@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T19:17+00:00",
+ "updated": "2026-12-24T19:28+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -44,7 +44,7 @@
    "pa": 1934.98,
    "seed": 2,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/d2da6660-a804-11f1-b3fa-cd9add676ca8"
+   "logo": "data/logos/3-06d7b41b11.webp"
   },
   {
    "espnId": 4,
@@ -58,7 +58,7 @@
    "pa": 1882.02,
    "seed": 7,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/9ffd0170-a2d8-11f1-8623-4f919cfbc4d9"
+   "logo": "data/logos/4-d4c5d22184.webp"
   },
   {
    "espnId": 5,
@@ -72,7 +72,7 @@
    "pa": 1798.8,
    "seed": 6,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/1ec653c0-9fbf-11f1-a6f4-1fb3ad51851a"
+   "logo": "data/logos/5-c4f16943ab.webp"
   },
   {
    "espnId": 6,
@@ -86,7 +86,7 @@
    "pa": 1764.44,
    "seed": 1,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/f03ed680-a158-11f1-9ea5-d574bdafef15"
+   "logo": "data/logos/6-beb267e659.webp"
   },
   {
    "espnId": 7,
@@ -113,7 +113,7 @@
    "pa": 1936.5,
    "seed": 8,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/345f9a20-be14-11f1-8e61-15b947311ad1"
+   "logo": "data/logos/8-2e2698be69.webp"
   },
   {
    "espnId": 9,
@@ -127,7 +127,7 @@
    "pa": 1831.6,
    "seed": 3,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/d52515c0-a019-11f1-a6f4-1fb3ad51851a"
+   "logo": "data/logos/9-69d3b826b6.webp"
   },
   {
    "espnId": 10,
@@ -141,7 +141,7 @@
    "pa": 1876.82,
    "seed": 9,
    "final": 0,
-   "logo": "https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/70d6dec0-95c2-11f1-9a0d-c9e90462e077"
+   "logo": "data/logos/10-69bc2f9fe0.webp"
   }
  ],
  "weeks": [
@@ -26552,7 +26552,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 8.08,
-        "status": "questionable",
         "projLive": 8.08
        },
        {
@@ -29713,7 +29712,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "NO",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 58.0,
      "avg": 8.29,
      "projAvg": 12.13,
@@ -46005,7 +46004,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "NO",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 58.0,
      "avg": 8.29,
      "projAvg": 12.13,
