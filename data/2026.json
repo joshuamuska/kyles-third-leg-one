@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T15:17+00:00",
+ "updated": "2026-12-24T16:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -30833,7 +30833,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 47.8,
+   "owned": 47.7,
    "bye": false
   },
   {
@@ -30847,7 +30847,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 39.0,
+   "owned": 39.1,
    "bye": false
   },
   {
@@ -30875,7 +30875,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 36.1,
+   "owned": 36.0,
    "bye": false
   },
   {
@@ -31001,7 +31001,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 87.5,
+   "owned": 87.2,
    "bye": false
   },
   {
@@ -31043,7 +31043,7 @@
    "projAvg": 2.9,
    "gp": 13,
    "projWeek": 2.75,
-   "owned": 38.1,
+   "owned": 38.0,
    "bye": false
   },
   {
@@ -31071,7 +31071,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 27.6,
+   "owned": 27.4,
    "bye": false
   },
   {
@@ -31141,7 +31141,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 18.0,
+   "owned": 17.9,
    "bye": true
   },
   {
@@ -31253,7 +31253,7 @@
    "projAvg": 4.76,
    "gp": 13,
    "projWeek": 4.91,
-   "owned": 32.4,
+   "owned": 32.3,
    "bye": false
   },
   {
@@ -31341,20 +31341,6 @@
    "bye": false
   },
   {
-   "id": 4710855,
-   "name": "Konata Mumpfield",
-   "pos": "WR",
-   "nfl": "LAR",
-   "injury": null,
-   "pts": 88.1,
-   "avg": 6.29,
-   "projAvg": 7.39,
-   "gp": 14,
-   "projWeek": 9.01,
-   "owned": 24.1,
-   "bye": false
-  },
-  {
    "id": 4429025,
    "name": "Quentin Johnston",
    "pos": "WR",
@@ -31366,6 +31352,20 @@
    "gp": 13,
    "projWeek": 8.48,
    "owned": 24.1,
+   "bye": false
+  },
+  {
+   "id": 4710855,
+   "name": "Konata Mumpfield",
+   "pos": "WR",
+   "nfl": "LAR",
+   "injury": null,
+   "pts": 88.1,
+   "avg": 6.29,
+   "projAvg": 7.39,
+   "gp": 14,
+   "projWeek": 9.01,
+   "owned": 24.0,
    "bye": false
   },
   {
@@ -31421,7 +31421,7 @@
    "projAvg": 7.41,
    "gp": 12,
    "projWeek": 6.8,
-   "owned": 51.3,
+   "owned": 51.2,
    "bye": false
   },
   {
@@ -31477,7 +31477,7 @@
    "projAvg": 6.73,
    "gp": 13,
    "projWeek": 7.35,
-   "owned": 39.0,
+   "owned": 38.9,
    "bye": false
   },
   {
@@ -31533,21 +31533,7 @@
    "projAvg": 7.09,
    "gp": 14,
    "projWeek": 6.74,
-   "owned": 24.4,
-   "bye": false
-  },
-  {
-   "id": 4429086,
-   "name": "Michael Mayer",
-   "pos": "TE",
-   "nfl": "LV",
-   "injury": "QUESTIONABLE",
-   "pts": 114.8,
-   "avg": 8.2,
-   "projAvg": 11.16,
-   "gp": 14,
-   "projWeek": 8.12,
-   "owned": 18.9,
+   "owned": 24.3,
    "bye": false
   },
   {
@@ -31561,7 +31547,21 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 18.6,
+   "owned": 18.9,
+   "bye": false
+  },
+  {
+   "id": 4429086,
+   "name": "Michael Mayer",
+   "pos": "TE",
+   "nfl": "LV",
+   "injury": "QUESTIONABLE",
+   "pts": 114.8,
+   "avg": 8.2,
+   "projAvg": 11.16,
+   "gp": 14,
+   "projWeek": 8.12,
+   "owned": 18.8,
    "bye": false
   },
   {
@@ -31631,7 +31631,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.31,
-   "owned": 81.7,
+   "owned": 81.8,
    "bye": false
   },
   {
@@ -31659,7 +31659,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.05,
-   "owned": 54.5,
+   "owned": 54.6,
    "bye": false
   },
   {
@@ -31673,7 +31673,7 @@
    "projAvg": 0.85,
    "gp": 14,
    "projWeek": 4.93,
-   "owned": 50.9,
+   "owned": 50.8,
    "bye": false
   },
   {
@@ -31701,7 +31701,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 39.9,
+   "owned": 39.8,
    "bye": false
   },
   {
@@ -31729,7 +31729,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 37.3,
+   "owned": 37.8,
    "bye": false
   },
   {
@@ -31757,7 +31757,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 29.3,
+   "owned": 29.2,
    "bye": false
   },
   {
@@ -31799,7 +31799,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 21.1,
+   "owned": 21.2,
    "bye": false
   },
   {
@@ -31855,7 +31855,7 @@
    "projAvg": 7.92,
    "gp": 14,
    "projWeek": 8.34,
-   "owned": 56.2,
+   "owned": 56.1,
    "bye": false
   },
   {
@@ -31869,7 +31869,7 @@
    "projAvg": 9.21,
    "gp": 14,
    "projWeek": 9.17,
-   "owned": 55.3,
+   "owned": 55.4,
    "bye": false
   },
   {
@@ -31897,7 +31897,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 30.8,
+   "owned": 30.6,
    "bye": false
   },
   {
@@ -31925,7 +31925,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 29.1,
+   "owned": 29.0,
    "bye": true
   },
   {
