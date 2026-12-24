@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-24T16:17+00:00",
+ "updated": "2026-12-24T17:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27303,14 +27303,14 @@
         "projLive": 16.51
        },
        {
-        "id": 4385690,
-        "name": "Dalton Kincaid",
+        "id": 4723086,
+        "name": "Colston Loveland",
         "pos": "TE",
-        "nfl": "BUF",
+        "nfl": "CHI",
         "slot": "TE",
         "pts": 0,
-        "proj": 7.71,
-        "projLive": 7.71
+        "proj": 9.92,
+        "projLive": 9.92
        },
        {
         "id": 3139477,
@@ -27366,16 +27366,6 @@
         "projLive": 9.65
        },
        {
-        "id": 4723086,
-        "name": "Colston Loveland",
-        "pos": "TE",
-        "nfl": "CHI",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 9.92,
-        "projLive": 9.92
-       },
-       {
         "id": 3042519,
         "name": "Aaron Jones Sr.",
         "pos": "RB",
@@ -27398,6 +27388,16 @@
         "projLive": 0
        },
        {
+        "id": 4385690,
+        "name": "Dalton Kincaid",
+        "pos": "TE",
+        "nfl": "BUF",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 7.71,
+        "projLive": 7.71
+       },
+       {
         "id": 4682745,
         "name": "Jaylen Wright",
         "pos": "RB",
@@ -27409,7 +27409,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 129.37
+      "projLive": 131.57
      },
      "away": {
       "espnId": 5,
@@ -28577,7 +28577,7 @@
      "id": 4723086,
      "name": "Colston Loveland",
      "pos": "TE",
-     "slot": "BE",
+     "slot": "TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 94.7,
@@ -28616,7 +28616,7 @@
      "id": 4385690,
      "name": "Dalton Kincaid",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 119.5,
@@ -30833,7 +30833,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 47.7,
+   "owned": 47.6,
    "bye": false
   },
   {
@@ -30847,7 +30847,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 39.1,
+   "owned": 39.3,
    "bye": false
   },
   {
@@ -30861,7 +30861,7 @@
    "projAvg": 6.75,
    "gp": 11,
    "projWeek": 12.86,
-   "owned": 38.6,
+   "owned": 38.5,
    "bye": false
   },
   {
@@ -30903,7 +30903,7 @@
    "projAvg": 7.8,
    "gp": 8,
    "projWeek": 14.96,
-   "owned": 26.1,
+   "owned": 26.0,
    "bye": false
   },
   {
@@ -30959,7 +30959,7 @@
    "projAvg": 7.25,
    "gp": 14,
    "projWeek": 15.96,
-   "owned": 15.7,
+   "owned": 15.6,
    "bye": false
   },
   {
@@ -31001,7 +31001,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 87.2,
+   "owned": 86.8,
    "bye": false
   },
   {
@@ -31057,7 +31057,7 @@
    "projAvg": 2.39,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 27.8,
+   "owned": 27.7,
    "bye": false
   },
   {
@@ -31071,7 +31071,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 27.4,
+   "owned": 27.2,
    "bye": false
   },
   {
@@ -31113,7 +31113,7 @@
    "projAvg": 0,
    "gp": 10,
    "projWeek": 0,
-   "owned": 19.5,
+   "owned": 19.4,
    "bye": true
   },
   {
@@ -31127,7 +31127,7 @@
    "projAvg": 2.46,
    "gp": 13,
    "projWeek": 2.52,
-   "owned": 18.5,
+   "owned": 18.4,
    "bye": false
   },
   {
@@ -31211,7 +31211,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 59.2,
+   "owned": 59.1,
    "bye": false
   },
   {
@@ -31225,7 +31225,7 @@
    "projAvg": 5.23,
    "gp": 14,
    "projWeek": 4.96,
-   "owned": 46.9,
+   "owned": 46.8,
    "bye": false
   },
   {
@@ -31267,7 +31267,7 @@
    "projAvg": 7.99,
    "gp": 14,
    "projWeek": 7.61,
-   "owned": 30.4,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -31281,7 +31281,7 @@
    "projAvg": 4.76,
    "gp": 14,
    "projWeek": 5.2,
-   "owned": 30.1,
+   "owned": 30.0,
    "bye": false
   },
   {
@@ -31295,7 +31295,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 29.6,
+   "owned": 29.5,
    "bye": false
   },
   {
@@ -31421,7 +31421,7 @@
    "projAvg": 7.41,
    "gp": 12,
    "projWeek": 6.8,
-   "owned": 51.2,
+   "owned": 51.0,
    "bye": false
   },
   {
@@ -31435,7 +31435,7 @@
    "projAvg": 8.11,
    "gp": 14,
    "projWeek": 8.23,
-   "owned": 47.9,
+   "owned": 48.0,
    "bye": false
   },
   {
@@ -31463,7 +31463,7 @@
    "projAvg": 10.89,
    "gp": 14,
    "projWeek": 7.37,
-   "owned": 39.8,
+   "owned": 39.7,
    "bye": false
   },
   {
@@ -31491,7 +31491,7 @@
    "projAvg": 6.59,
    "gp": 14,
    "projWeek": 6.62,
-   "owned": 29.2,
+   "owned": 29.1,
    "bye": false
   },
   {
@@ -31519,7 +31519,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 25.1,
+   "owned": 25.0,
    "bye": false
   },
   {
@@ -31547,7 +31547,7 @@
    "projAvg": 8.1,
    "gp": 14,
    "projWeek": 9.95,
-   "owned": 18.9,
+   "owned": 19.2,
    "bye": false
   },
   {
@@ -31631,7 +31631,7 @@
    "projAvg": 1.07,
    "gp": 14,
    "projWeek": 7.31,
-   "owned": 81.8,
+   "owned": 82.0,
    "bye": false
   },
   {
@@ -31645,7 +31645,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 61.8,
+   "owned": 61.7,
    "bye": false
   },
   {
@@ -31659,7 +31659,7 @@
    "projAvg": 1.03,
    "gp": 14,
    "projWeek": 7.05,
-   "owned": 54.6,
+   "owned": 54.9,
    "bye": false
   },
   {
@@ -31673,7 +31673,7 @@
    "projAvg": 0.85,
    "gp": 14,
    "projWeek": 4.93,
-   "owned": 50.8,
+   "owned": 50.7,
    "bye": false
   },
   {
@@ -31687,7 +31687,7 @@
    "projAvg": 1.01,
    "gp": 14,
    "projWeek": 4.24,
-   "owned": 49.0,
+   "owned": 48.9,
    "bye": false
   },
   {
@@ -31701,7 +31701,7 @@
    "projAvg": 0.69,
    "gp": 14,
    "projWeek": 3.63,
-   "owned": 39.8,
+   "owned": 39.6,
    "bye": false
   },
   {
@@ -31715,7 +31715,7 @@
    "projAvg": 1.1,
    "gp": 14,
    "projWeek": 6.66,
-   "owned": 39.4,
+   "owned": 39.5,
    "bye": false
   },
   {
@@ -31729,7 +31729,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 37.8,
+   "owned": 38.5,
    "bye": false
   },
   {
@@ -31743,7 +31743,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 4.82,
-   "owned": 30.1,
+   "owned": 30.0,
    "bye": false
   },
   {
@@ -31757,7 +31757,7 @@
    "projAvg": 0.96,
    "gp": 14,
    "projWeek": 6.9,
-   "owned": 29.2,
+   "owned": 29.1,
    "bye": false
   },
   {
@@ -31785,7 +31785,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 6.27,
-   "owned": 25.3,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -31799,7 +31799,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 7.0,
-   "owned": 21.2,
+   "owned": 21.5,
    "bye": false
   },
   {
@@ -31841,7 +31841,7 @@
    "projAvg": 9.3,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 73.6,
+   "owned": 73.7,
    "bye": false
   },
   {
@@ -31869,7 +31869,7 @@
    "projAvg": 9.21,
    "gp": 14,
    "projWeek": 9.17,
-   "owned": 55.4,
+   "owned": 55.5,
    "bye": false
   },
   {
@@ -31897,7 +31897,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 30.6,
+   "owned": 30.1,
    "bye": false
   },
   {
@@ -32009,7 +32009,7 @@
    "projAvg": 8.31,
    "gp": 14,
    "projWeek": 8.0,
-   "owned": 11.4,
+   "owned": 11.3,
    "bye": false
   },
   {
@@ -44645,7 +44645,7 @@
      "id": 4723086,
      "name": "Colston Loveland",
      "pos": "TE",
-     "slot": "BE",
+     "slot": "TE",
      "nfl": "CHI",
      "injury": null,
      "pts": 94.7,
@@ -44693,7 +44693,7 @@
      "id": 4385690,
      "name": "Dalton Kincaid",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 119.5,
