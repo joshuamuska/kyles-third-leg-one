@@ -58,6 +58,16 @@ def match_manager(team):
     return None
 
 
+def team_logo(team):
+    """The picture the manager set in ESPN Fantasy, or None if it's still ESPN's stock one."""
+    url = str(getattr(team, "logo_url", "") or "").strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    elif url.startswith("http://"):
+        url = "https://" + url[7:]
+    return url if url.startswith("https://") and "default_logos" not in url else None
+
+
 def owner_name(team):
     for owner in team.owners or []:
         name = " ".join(x for x in (owner.get("firstName"), owner.get("lastName")) if x)
@@ -1611,6 +1621,8 @@ def main():
                "name": t.team_name, "w": t.wins, "l": t.losses, "t": t.ties,
                "pf": round(t.points_for, 2), "pa": round(t.points_against, 2),
                "seed": t.standing, "final": t.final_standing or 0}
+        if team_logo(t):
+            rec["logo"] = team_logo(t)
         teams.append(rec)
         by_id[t.team_id] = rec
     missing = [f"{t['name']} (ESPN team {t['espnId']}, owner {t['owner'] or 'unknown'})"
