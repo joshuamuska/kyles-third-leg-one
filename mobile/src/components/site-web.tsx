@@ -6,7 +6,7 @@ import { WebView } from 'react-native-webview';
 import { openPlayer } from '@/components/player-link';
 import { T } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
-import { initials, managerColor } from '@/lib/format';
+import { initials, managerColor, managerPhoto } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { findPlayer } from '@/lib/players';
 import { siteSetup } from '@/lib/site-style';
@@ -51,7 +51,7 @@ export function SiteWeb({ path }: { path: string }) {
   const colors = Object.fromEntries(
     Object.entries(managers).map(([id, m]) => {
       const bg = managerColor(managers, id, c);
-      return [initials(m.full || m.name), [bg, textOn(bg)] as [string, string]];
+      return [initials(m.full || m.name), [bg, textOn(bg), managerPhoto(m) ?? ''] as [string, string, string]];
     }),
   );
   const setup = siteSetup(c, scheme, colors);

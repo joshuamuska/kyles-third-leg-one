@@ -54,6 +54,11 @@ export const isCredential = (s: string) => /#\d{6}$/.test(s);
 export const memberSignIn = (cred: string) => sb<string>('rpc/member_sign_in', { p_cred: cred });
 export const changePin = (cred: string, newPin: string) => sb<null>('rpc/member_change_pin', { p_cred: cred, p_new_pin: newPin });
 
+// Manager colors (supabase/colors.sql): manager -> color key.
+export const loadColors = async () =>
+  Object.fromEntries((await sb<{ manager: string; color: string }[]>('manager_colors?select=manager,color')).map((r) => [r.manager, r.color]));
+export const setColor = (color: string, cred: string) => sb<null>('rpc/color_set', { p_color: color, p_cred: cred });
+
 export type PushPrefs = { recaps: boolean; forum: boolean };
 
 export const registerPush = (token: string, manager: string, passcode: string, prefs: PushPrefs) =>

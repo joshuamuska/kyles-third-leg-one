@@ -15,8 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { SITE_URL } from '@/lib/config';
-import { initials, managerColor, playerImage } from '@/lib/format';
+import { initials, managerColor, managerPhoto, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { openEspn } from '@/lib/espn';
 import { fontFor, Radius, Space, textOn, useColors, useStripes } from '@/lib/theme';
@@ -362,13 +361,27 @@ export function Avatar({ id, size = 36, ring }: { id: string | null | undefined;
   const c = useColors();
   const m = id ? managers[id] : undefined;
   const bg = managerColor(managers, id, c);
+  const rim = Math.max(1.5, size * 0.05);
+  const photo = managerPhoto(m);
+  // Initials show until the picture is in, and stay if it can't load. Logos can be see-through, so
+  // they hide once it has.
+  const [shown, setShown] = useState<string | null>(null);
   const dot = (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.38 }}>
-        {m ? initials(m.full || m.name) : '?'}
-      </Text>
-      {m?.photo ? (
-        <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
+      {photo && shown === photo ? null : (
+        <Text allowFontScaling={false} style={{ color: textOn(bg), fontFamily: fontFor('display', 700), fontSize: size * 0.38 }}>
+          {m ? initials(m.full || m.name) : '?'}
+        </Text>
+      )}
+      {photo ? (
+        // The rim keeps his color showing around the picture.
+        <Image
+          source={{ uri: photo }}
+          onLoad={() => setShown(photo)}
+          style={{ position: 'absolute', top: rim, left: rim, right: rim, bottom: rim, borderRadius: size / 2 }}
+          contentFit="cover"
+          transition={150}
+        />
       ) : null}
     </View>
   );
@@ -378,7 +391,7 @@ export function Avatar({ id, size = 36, ring }: { id: string | null | undefined;
 
 export function PlayerImage({ p, size = 32 }: { p: Pick<Player, 'id' | 'pos' | 'nfl'>; size?: number }) {
   const c = useColors();
-  const uri = playerImage(p);
+  const uri = playerImage(p, size > 40);
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.row, overflow: 'hidden' }}>
       {uri ? <Image source={{ uri }} style={{ width: size, height: size }} contentFit="cover" /> : null}

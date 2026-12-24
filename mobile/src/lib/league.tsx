@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 import historyRows from '@/data/history.json';
 import { SITE_URL } from '@/lib/config';
 import { withLive } from '@/lib/live';
-import { loadLive, type LiveRow } from '@/lib/supabase';
+import { loadColors, loadLive, type LiveRow } from '@/lib/supabase';
 import type { Articles, HistoryRow, Managers, Rules, Season } from '@/lib/types';
 
 // Everything the app shows comes from these files on the website. The last good copy is kept on the
@@ -21,14 +21,17 @@ type League = {
   loading: boolean;
   error: string | null;
   refresh: (force?: boolean) => Promise<void>;
+  colorsOn: boolean; // the color picks have loaded at least once, so Settings can offer the picker
+  refreshColors: () => Promise<void>;
 };
 
-type Snapshot = Omit<League, 'ready' | 'loading' | 'error' | 'refresh' | 'history'>;
+type Snapshot = Omit<League, 'ready' | 'loading' | 'error' | 'refresh' | 'history' | 'colorsOn' | 'refreshColors'>;
 
 // The saved copy is each file's text, exactly as downloaded, under its own key. Comparing text with the
 // copy already on the phone skips the slow part (reading about 1 MB of JSON, redrawing, saving) when
 // nothing changed, which is most of the time.
 const FILE_KEY = 'league-file:';
+const COLORS_KEY = 'manager-colors';
 const OLD_CACHE_KEY = 'league-cache-v1';
 const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
 const EMPTY: Snapshot = { managers: {}, season: null, seasons: [], articles: null, rules: null };
@@ -140,6 +143,14 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [liveRow, setLiveRow] = useState<LiveRow | null>(null);
 
+  // The colors managers picked. Kept on the phone too, so the app opens in the right ones.
+  const [picks, setPicks] = useState<Record<string, string> | null>(null);
+  const refreshColors = useCallback(async () => {
+    const fresh = await loadColors();
+    setPicks((old) => (JSON.stringify(old) === JSON.stringify(fresh) ? old : fresh));
+    AsyncStorage.setItem(COLORS_KEY, JSON.stringify(fresh)).catch(() => {});
+  }, []);
+
   // The files behind snap. Takes new ones only if something changed, then saves just those.
   const files = useRef<Files>({});
   const take = useCallback((next: Files) => {
@@ -161,6 +172,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     if (!force && Date.now() - lastFetch.current < 5 * 60 * 1000) return;
     lastFetch.current = Date.now();
     setLoading(true);
+    refreshColors().catch(() => {});
     try {
       take(await download(files.current));
       setError(null);
@@ -170,7 +182,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [take]);
+  }, [take, refreshColors]);
 
   // After a failed download, keep trying every 30 seconds while the app is open.
   useEffect(() => {
@@ -184,8 +196,9 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // The loading screen waits for the saved copy, so the app opens on a finished screen.
     const limit = setTimeout(() => setReady(true), READY_LIMIT);
-    readSaved()
-      .then(async (saved) => {
+    Promise.all([readSaved(), AsyncStorage.getItem(COLORS_KEY).catch(() => null)])
+      .then(async ([saved, colors]) => {
+        if (colors) setPicks((now) => now ?? (JSON.parse(colors) as Record<string, string>));
         files.current = saved;
         if (Object.keys(saved).length) return setSnap(toSnapshot(saved));
         // The first open after this change: use the old-style copy once, until the download replaces it.
@@ -236,8 +249,13 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   const value = useMemo<League>(() => {
     const season = withLive(snap.season, liveRow);
     const seasons = season && season !== snap.season ? [season, ...snap.seasons.slice(1)] : snap.seasons;
-    return { ...snap, season, seasons, history: historyRows as HistoryRow[], ready, loading, error, refresh };
-  }, [snap, liveRow, ready, loading, error, refresh]);
+    // Each manager's ESPN picture and picked color ride along with him, so every screen gets them.
+    const managers: Managers = {};
+    for (const [id, m] of Object.entries(snap.managers)) {
+      managers[id] = { ...m, logo: snap.season?.teams.find((t) => t.manager === id)?.logo, pick: picks?.[id] };
+    }
+    return { ...snap, managers, colorsOn: !!picks, refreshColors, season, seasons, history: historyRows as HistoryRow[], ready, loading, error, refresh };
+  }, [snap, picks, liveRow, ready, loading, error, refresh, refreshColors]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
 import { Switch, View } from 'react-native';
 
+import { ColorPicker } from '@/components/color-picker';
 import { ChangePin, IdentityForm } from '@/components/identity-form';
 import { Avatar, Button, Card, Heading, Page, Segments, T } from '@/components/ui';
 import { managerName } from '@/lib/format';
@@ -54,6 +55,7 @@ export default function Settings() {
               ) : null}
             </View>
           </Card>
+          <ColorPicker />
           <View style={{ gap: Space.md }}>
             <IdentityForm />
           </View>

@@ -7,6 +7,8 @@ export type Manager = {
   nickname?: string;
   role?: string;
   photo?: string;
+  logo?: string; // his ESPN Fantasy picture (from the season file)
+  pick?: string; // the color he picked in the app (from Supabase)
   status: 'active' | 'former';
   left?: string;
   bio?: string;
@@ -25,6 +27,7 @@ export type Team = {
   pa: number;
   seed: number;
   final: number;
+  logo?: string; // the ESPN picture, when it isn't ESPN's stock one
 };
 
 export type Player = {

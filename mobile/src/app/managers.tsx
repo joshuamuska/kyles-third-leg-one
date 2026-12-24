@@ -3,8 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Heading, Page, T } from '@/components/ui';
-import { SITE_URL } from '@/lib/config';
-import { initials, managerColor, rec } from '@/lib/format';
+import { initials, managerColor, managerPhoto, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { allTimeRows } from '@/lib/stats';
 import { fontFor, Radius, textOn, Space, useColors } from '@/lib/theme';
@@ -15,6 +14,7 @@ function ManagerCard({ id }: { id: string }) {
   const c = useColors();
   const bg = managerColor(managers, id, c);
   const m = managers[id];
+  const photo = managerPhoto(m);
   const stats = allTimeRows(managers, history, season).find((s) => s.id === id);
   const live = season && !season.seasonOver ? season.teams.find((t) => t.manager === id) : undefined;
   const latest = history.filter((r) => r.id === id).sort((a, b) => b.year - a.year)[0];
@@ -40,7 +40,7 @@ function ManagerCard({ id }: { id: string }) {
           justifyContent: 'center',
         }}>
         <Text style={{ fontFamily: fontFor('display', 700), fontSize: 50, color: textOn(bg) }}>{initials(m.full || m.name)}</Text>
-        {m.photo ? <Image source={{ uri: `${SITE_URL}${m.photo}` }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+        {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
       </View>
       <View style={{ padding: Space.md, gap: 2 }}>
         <T kind="name">

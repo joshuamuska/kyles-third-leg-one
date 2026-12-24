@@ -2,8 +2,8 @@ import type { Colors } from '@/lib/theme';
 
 // Runs inside the website's Ledger pages when the app shows them, so they match the app without
 // touching the live site: the app's colors and fonts, no pinstripes, and each manager's own color.
-// `managers` maps the initials in the site's avatars to [color, text color].
-export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<string, [string, string]>): string {
+// `managers` maps the initials in the site's avatars to [color, text color, picture URL or ''].
+export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<string, [string, string, string]>): string {
   const dark = scheme === 'dark';
   const base = c.turf;
   const edge = c.edge;
@@ -134,6 +134,15 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           if (!m) return;
           el.style.background = m[0];
           el.style.color = m[1];
+          if (m[2] && !el.querySelector('img[data-pic]')) {
+            var pic = document.createElement('img');
+            pic.setAttribute('data-pic', '');
+            pic.alt = '';
+            pic.style.cssText = 'object-position:center;background:' + m[0];
+            pic.onerror = function () { this.remove(); };
+            pic.src = m[2];
+            el.appendChild(pic);
+          }
           var head = el.closest('.bh'), page = el.closest('.mp');
           if (head) { head.style.setProperty('--c', m[0]); head.style.color = m[1]; }
           if (page) page.style.setProperty('--mc', m[0]);
