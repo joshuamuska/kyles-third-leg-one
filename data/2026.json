@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T07:17+00:00",
+ "updated": "2026-12-25T08:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -30825,7 +30825,7 @@
    "projAvg": 7.49,
    "gp": 6,
    "projWeek": 17.61,
-   "owned": 46.8,
+   "owned": 46.7,
    "bye": false
   },
   {
@@ -30839,7 +30839,7 @@
    "projAvg": 7.51,
    "gp": 13,
    "projWeek": 17.31,
-   "owned": 40.6,
+   "owned": 40.7,
    "bye": false
   },
   {
@@ -31515,20 +31515,6 @@
    "bye": false
   },
   {
-   "id": 4242355,
-   "name": "Jake Ferguson",
-   "pos": "TE",
-   "nfl": "DAL",
-   "injury": "INJURY_RESERVE",
-   "pts": 54.6,
-   "avg": 6.07,
-   "projAvg": 0,
-   "gp": 9,
-   "projWeek": 0,
-   "owned": 24.8,
-   "bye": false
-  },
-  {
    "id": 4372780,
    "name": "Tommy Tremble",
    "pos": "TE",
@@ -31539,6 +31525,20 @@
    "projAvg": 8.05,
    "gp": 14,
    "projWeek": 9.63,
+   "owned": 24.8,
+   "bye": false
+  },
+  {
+   "id": 4242355,
+   "name": "Jake Ferguson",
+   "pos": "TE",
+   "nfl": "DAL",
+   "injury": "INJURY_RESERVE",
+   "pts": 54.6,
+   "avg": 6.07,
+   "projAvg": 0,
+   "gp": 9,
+   "projWeek": 0,
    "owned": 24.8,
    "bye": false
   },
@@ -31581,7 +31581,7 @@
    "projAvg": 5.51,
    "gp": 14,
    "projWeek": 5.78,
-   "owned": 11.1,
+   "owned": 11.0,
    "bye": false
   },
   {
@@ -31693,7 +31693,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 46.3,
+   "owned": 46.4,
    "bye": false
   },
   {
