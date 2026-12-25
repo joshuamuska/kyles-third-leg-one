@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T01:50+00:00",
+ "updated": "2026-12-25T01:54+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27209,7 +27209,7 @@
         "slot": "BE",
         "pts": 2.2,
         "proj": 11.61,
-        "projLive": 11.7
+        "projLive": 11.49
        }
       ],
       "projLive": 144.17
@@ -27265,7 +27265,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 15.09,
-        "projLive": 12.34
+        "projLive": 12.07
        },
        {
         "id": 4612826,
@@ -27348,7 +27348,7 @@
         "slot": "BE",
         "pts": 2.1,
         "proj": 9.36,
-        "projLive": 9.75
+        "projLive": 9.59
        },
        {
         "id": 4038815,
@@ -27403,7 +27403,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 127.72
+      "projLive": 127.36
      },
      "away": {
       "espnId": 5,
@@ -27490,7 +27490,7 @@
         "slot": "K",
         "pts": 1.0,
         "proj": 9.41,
-        "projLive": 8.7
+        "projLive": 8.53
        },
        {
         "id": 4262921,
@@ -27510,7 +27510,7 @@
         "slot": "D/ST",
         "pts": 8.0,
         "proj": 4.58,
-        "projLive": 11.75
+        "projLive": 11.66
        }
       ],
       "bench": [
@@ -27554,7 +27554,7 @@
         "slot": "BE",
         "pts": 1.7,
         "proj": 7.49,
-        "projLive": 7.83
+        "projLive": 7.69
        },
        {
         "id": 4429059,
@@ -27562,9 +27562,9 @@
         "pos": "RB",
         "nfl": "HOU",
         "slot": "BE",
-        "pts": 3.3,
+        "pts": 3.5,
         "proj": 12.15,
-        "projLive": 13.24
+        "projLive": 13.22
        },
        {
         "id": 12483,
@@ -27587,7 +27587,7 @@
         "projLive": 6.22
        }
       ],
-      "projLive": 132.63
+      "projLive": 132.49
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27700,7 +27700,7 @@
         "slot": "WR",
         "pts": 1.8,
         "proj": 13.09,
-        "projLive": 12.51
+        "projLive": 12.27
        },
        {
         "id": -16027,
@@ -27787,7 +27787,7 @@
         "projLive": 10.05
        }
       ],
-      "projLive": 136.36
+      "projLive": 136.05
      },
      "away": {
       "espnId": 7,
@@ -28106,7 +28106,7 @@
         "slot": "QB",
         "pts": 5.7,
         "proj": 17.38,
-        "projLive": 19.91
+        "projLive": 19.6
        }
       ],
       "bench": [
@@ -28182,7 +28182,7 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 130.67
+      "projLive": 130.26
      },
      "away": {
       "espnId": 10,
@@ -28314,7 +28314,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.19,
-        "projLive": 5.88
+        "projLive": 5.75
        },
        {
         "id": 4569603,
@@ -29541,8 +29541,8 @@
      "slot": "BE",
      "nfl": "HOU",
      "injury": null,
-     "pts": 111.5,
-     "avg": 7.96,
+     "pts": 111.7,
+     "avg": 7.98,
      "projAvg": 12.08,
      "gp": 14,
      "projWeek": 12.15
@@ -31618,8 +31618,8 @@
    "pos": "D/ST",
    "nfl": "HOU",
    "injury": null,
-   "pts": 87.0,
-   "avg": 5.8,
+   "pts": 88.0,
+   "avg": 5.87,
    "projAvg": 1.07,
    "gp": 15,
    "projWeek": 7.31,
@@ -34378,7 +34378,7 @@
      "name": "Texans D/ST",
      "pos": "D/ST",
      "nfl": "HOU",
-     "since": 41.0
+     "since": 42.0
     },
     {
      "player": 4600981,
@@ -35800,7 +35800,7 @@
      "name": "Texans D/ST",
      "pos": "D/ST",
      "nfl": "HOU",
-     "since": 58.0
+     "since": 59.0
     }
    ]
   },
@@ -42372,7 +42372,7 @@
     "playerId": 4429059,
     "pos": "RB",
     "nfl": "HOU",
-    "pts": 111.5,
+    "pts": 111.7,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42462,7 +42462,7 @@
     "playerId": -16034,
     "pos": "D/ST",
     "nfl": "HOU",
-    "pts": 87.0,
+    "pts": 88.0,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -42902,7 +42902,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 2,
-    "total": 2459.84,
+    "total": 2460.04,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -42977,7 +42977,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 2050.86,
+    "total": 2051.86,
     "grade": "C+",
     "best": 104,
     "worst": 64,
@@ -45805,8 +45805,8 @@
      "slot": "BE",
      "nfl": "HOU",
      "injury": null,
-     "pts": 111.5,
-     "avg": 7.96,
+     "pts": 111.7,
+     "avg": 7.98,
      "projAvg": 12.08,
      "gp": 14,
      "projWeek": 12.15,
