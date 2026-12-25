@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T21:00+00:00",
+ "updated": "2026-12-25T21:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25069,7 +25069,7 @@
         "slot": "WR",
         "pts": 9.5,
         "proj": 14.32,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4685720,
@@ -26279,7 +26279,7 @@
         "slot": "WR",
         "pts": 15.6,
         "proj": 14.39,
-        "status": "questionable"
+        "status": "out"
        },
        {
         "id": 4427366,
@@ -26443,7 +26443,7 @@
         "slot": "RB",
         "pts": 22.0,
         "proj": 15.91,
-        "projLive": 23.19
+        "projLive": 22.37
        },
        {
         "id": 4432620,
@@ -26622,7 +26622,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 147.66
+      "projLive": 147.27
      },
      "away": {
       "espnId": 2,
@@ -26649,6 +26649,16 @@
         "pts": 0,
         "proj": 14.65,
         "projLive": 14.65
+       },
+       {
+        "id": 4567750,
+        "name": "Emeka Egbuka",
+        "pos": "WR",
+        "nfl": "TB",
+        "slot": "WR",
+        "pts": 0,
+        "proj": 9.91,
+        "projLive": 9.91
        },
        {
         "id": 4426388,
@@ -26680,7 +26690,7 @@
         "pts": 8.3,
         "proj": 11.19,
         "status": "out",
-        "projLive": 9.14
+        "projLive": 8.56
        },
        {
         "id": 4429096,
@@ -26691,17 +26701,6 @@
         "pts": 0,
         "proj": 16.36,
         "projLive": 16.36
-       },
-       {
-        "id": 3126486,
-        "name": "Deebo Samuel Sr.",
-        "pos": "WR",
-        "nfl": "SF",
-        "slot": "WR",
-        "pts": 0,
-        "proj": 12.63,
-        "status": "questionable",
-        "projLive": 12.63
        },
        {
         "id": 4685720,
@@ -26747,16 +26746,6 @@
         "projLive": 9.65
        },
        {
-        "id": 4567750,
-        "name": "Emeka Egbuka",
-        "pos": "WR",
-        "nfl": "TB",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 9.91,
-        "projLive": 9.91
-       },
-       {
         "id": 4372016,
         "name": "Jaylen Waddle",
         "pos": "WR",
@@ -26785,6 +26774,17 @@
         "pts": 0,
         "proj": 8.44,
         "projLive": 8.44
+       },
+       {
+        "id": 3126486,
+        "name": "Deebo Samuel Sr.",
+        "pos": "WR",
+        "nfl": "SF",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 12.63,
+        "status": "out",
+        "projLive": 12.63
        },
        {
         "id": 4360078,
@@ -26818,7 +26818,7 @@
         "projLive": 7.15
        }
       ],
-      "projLive": 137.55
+      "projLive": 134.83
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26841,7 +26841,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 8.36,
+      "score": 10.06,
       "starters": [
        {
         "id": 4429795,
@@ -26879,9 +26879,9 @@
         "pos": "WR",
         "nfl": "GB",
         "slot": "WR",
-        "pts": 8.36,
+        "pts": 10.06,
         "proj": 16.3,
-        "projLive": 9.58
+        "projLive": 10.43
        },
        {
         "id": 4569987,
@@ -27039,7 +27039,7 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 141.2
+      "projLive": 142.5
      },
      "away": {
       "espnId": 9,
@@ -27096,7 +27096,7 @@
         "slot": "RB/WR/TE",
         "pts": 9.6,
         "proj": 12.47,
-        "projLive": 10.53
+        "projLive": 9.89
        },
        {
         "id": 3915511,
@@ -27212,7 +27212,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 141.72
+      "projLive": 141.41
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27295,7 +27295,7 @@
         "slot": "WR",
         "pts": 16.5,
         "proj": 16.51,
-        "projLive": 17.73
+        "projLive": 16.88
        },
        {
         "id": 4723086,
@@ -27305,7 +27305,7 @@
         "slot": "TE",
         "pts": 5.2,
         "proj": 9.92,
-        "projLive": 5.94
+        "projLive": 5.43
        },
        {
         "id": 3139477,
@@ -27402,13 +27402,13 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 119.95
+      "projLive": 119.31
      },
      "away": {
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 19.8,
+      "score": 19.6,
       "starters": [
        {
         "id": 3043078,
@@ -27456,9 +27456,9 @@
         "pos": "QB",
         "nfl": "CHI",
         "slot": "QB",
-        "pts": 7.6,
+        "pts": 7.4,
         "proj": 19.65,
-        "projLive": 9.07
+        "projLive": 7.85
        },
        {
         "id": 4685278,
@@ -27468,7 +27468,7 @@
         "slot": "WR",
         "pts": 5.2,
         "proj": 13.16,
-        "projLive": 6.18
+        "projLive": 5.5
        },
        {
         "id": 4241416,
@@ -27585,7 +27585,7 @@
         "projLive": 6.22
        }
       ],
-      "projLive": 107.22
+      "projLive": 106.21
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27606,7 +27606,7 @@
       "espnId": 8,
       "manager": "noah",
       "name": "Gno'msayin Mah-fkah",
-      "score": 13.7,
+      "score": 19.5,
       "starters": [
        {
         "id": 4426502,
@@ -27676,9 +27676,9 @@
         "pos": "QB",
         "nfl": "GB",
         "slot": "QB",
-        "pts": 9.4,
+        "pts": 15.2,
         "proj": 17.84,
-        "projLive": 10.73
+        "projLive": 15.61
        },
        {
         "id": 15847,
@@ -27785,7 +27785,7 @@
         "projLive": 10.05
        }
       ],
-      "projLive": 106.53
+      "projLive": 111.89
      },
      "away": {
       "espnId": 7,
@@ -27811,7 +27811,7 @@
         "slot": "RB",
         "pts": 5.6,
         "proj": 15.86,
-        "projLive": 6.79
+        "projLive": 5.96
        },
        {
         "id": 4429615,
@@ -27844,6 +27844,16 @@
         "projLive": 18.0
        },
        {
+        "id": 4429205,
+        "name": "Jordan Addison",
+        "pos": "WR",
+        "nfl": "MIN",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 11.33,
+        "projLive": 11.33
+       },
+       {
         "id": 3916433,
         "name": "Jakobi Meyers",
         "pos": "WR",
@@ -27874,17 +27884,6 @@
         "projLive": 9.0
        },
        {
-        "id": 16737,
-        "name": "Mike Evans",
-        "pos": "WR",
-        "nfl": "SF",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 12.41,
-        "status": "questionable",
-        "projLive": 12.41
-       },
-       {
         "id": 4427366,
         "name": "Breece Hall",
         "pos": "RB",
@@ -27896,16 +27895,6 @@
        }
       ],
       "bench": [
-       {
-        "id": 4429205,
-        "name": "Jordan Addison",
-        "pos": "WR",
-        "nfl": "MIN",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 11.33,
-        "projLive": 11.33
-       },
        {
         "id": 4430027,
         "name": "Sam LaPorta",
@@ -27949,6 +27938,17 @@
         "projLive": 7.32
        },
        {
+        "id": 16737,
+        "name": "Mike Evans",
+        "pos": "WR",
+        "nfl": "SF",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 12.41,
+        "status": "out",
+        "projLive": 12.41
+       },
+       {
         "id": 4035538,
         "name": "David Montgomery",
         "pos": "RB",
@@ -27981,7 +27981,7 @@
         "projLive": 4.81
        }
       ],
-      "projLive": 116.99
+      "projLive": 115.53
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -27993,9 +27993,9 @@
       "Bhayshul Tuten": false,
       "Braelon Allen": false,
       "Jordan Love": false,
+      "Jordan Addison": false,
       "Jakobi Meyers": false,
-      "Breece Hall": false,
-      "Jordan Addison": false
+      "Breece Hall": false
      }
     },
     {
@@ -28714,7 +28714,7 @@
      "id": 4567750,
      "name": "Emeka Egbuka",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "TB",
      "injury": null,
      "pts": 125.9,
@@ -28818,9 +28818,9 @@
      "id": 3126486,
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 134.6,
      "avg": 13.46,
      "projAvg": 20.58,
@@ -28969,8 +28969,8 @@
      "slot": "WR",
      "nfl": "GB",
      "injury": null,
-     "pts": 263.16,
-     "avg": 17.54,
+     "pts": 264.86,
+     "avg": 17.66,
      "projAvg": 16.35,
      "gp": 15,
      "projWeek": 16.3
@@ -29486,8 +29486,8 @@
      "slot": "QB",
      "nfl": "CHI",
      "injury": null,
-     "pts": 228.16,
-     "avg": 19.01,
+     "pts": 227.96,
+     "avg": 19.0,
      "projAvg": 9.1,
      "gp": 12,
      "projWeek": 19.65
@@ -29935,7 +29935,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "MIN",
      "injury": null,
      "pts": 93.6,
@@ -30039,9 +30039,9 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 19.98,
@@ -30216,8 +30216,8 @@
      "slot": "QB",
      "nfl": "GB",
      "injury": null,
-     "pts": 294.18,
-     "avg": 19.61,
+     "pts": 299.98,
+     "avg": 20.0,
      "projAvg": 9.12,
      "gp": 15,
      "projWeek": 17.84
@@ -31657,8 +31657,8 @@
    "pos": "D/ST",
    "nfl": "CHI",
    "injury": null,
-   "pts": 106.0,
-   "avg": 7.07,
+   "pts": 103.0,
+   "avg": 6.87,
    "projAvg": 0.84,
    "gp": 15,
    "projWeek": 4.85,
@@ -32546,7 +32546,7 @@
      "name": "Bears D/ST",
      "pos": "D/ST",
      "nfl": "CHI",
-     "since": 12.0
+     "since": 9.0
     },
     {
      "player": 4699354,
@@ -33972,7 +33972,7 @@
      "name": "Bears D/ST",
      "pos": "D/ST",
      "nfl": "CHI",
-     "since": 22.0
+     "since": 19.0
     }
    ]
   },
@@ -34795,7 +34795,7 @@
      "name": "Bears D/ST",
      "pos": "D/ST",
      "nfl": "CHI",
-     "since": 37.0
+     "since": 34.0
     }
    ]
   },
@@ -36603,7 +36603,7 @@
      "name": "Jordan Love",
      "pos": "QB",
      "nfl": "GB",
-     "since": 183.82
+     "since": 189.62
     }
    ]
   },
@@ -40088,8 +40088,8 @@
     "keeper": true,
     "bid": null,
     "posDraft": 3,
-    "posFinish": 4,
-    "value": -1
+    "posFinish": 5,
+    "value": -2
    },
    {
     "overall": 6,
@@ -41181,13 +41181,13 @@
     "playerId": 4248528,
     "pos": "WR",
     "nfl": "GB",
-    "pts": 263.16,
+    "pts": 264.86,
     "kept": true,
     "keeper": false,
     "bid": null,
     "posDraft": 34,
-    "posFinish": 5,
-    "value": 29
+    "posFinish": 4,
+    "value": 30
    },
    {
     "overall": 67,
@@ -41595,7 +41595,7 @@
     "playerId": 4431611,
     "pos": "QB",
     "nfl": "CHI",
-    "pts": 228.16,
+    "pts": 227.96,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42887,7 +42887,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2630.66,
+    "total": 2632.36,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -42899,7 +42899,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 2,
-    "total": 2487.94,
+    "total": 2487.74,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -43006,9 +43006,9 @@
   ],
   "values": [
    109,
+   66,
    71,
    159,
-   66,
    122
   ],
   "busts": [
@@ -44832,7 +44832,7 @@
      "id": 4567750,
      "name": "Emeka Egbuka",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "TB",
      "injury": null,
      "pts": 125.9,
@@ -44960,9 +44960,9 @@
      "id": 3126486,
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 134.6,
      "avg": 13.46,
      "projAvg": 20.58,
@@ -45134,8 +45134,8 @@
      "slot": "WR",
      "nfl": "GB",
      "injury": null,
-     "pts": 263.16,
-     "avg": 17.54,
+     "pts": 264.86,
+     "avg": 17.66,
      "projAvg": 16.35,
      "gp": 15,
      "projWeek": 16.3,
@@ -45738,8 +45738,8 @@
      "slot": "QB",
      "nfl": "CHI",
      "injury": null,
-     "pts": 228.16,
-     "avg": 19.01,
+     "pts": 227.96,
+     "avg": 19.0,
      "projAvg": 9.1,
      "gp": 12,
      "projWeek": 19.65,
@@ -46259,7 +46259,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "MIN",
      "injury": null,
      "pts": 93.6,
@@ -46381,9 +46381,9 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 19.98,
@@ -46579,8 +46579,8 @@
      "slot": "QB",
      "nfl": "GB",
      "injury": null,
-     "pts": 294.18,
-     "avg": 19.61,
+     "pts": 299.98,
+     "avg": 20.0,
      "projAvg": 9.12,
      "gp": 15,
      "projWeek": 17.84,
