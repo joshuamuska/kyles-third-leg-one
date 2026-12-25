@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T02:50+00:00",
+ "updated": "2026-12-25T03:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25653,7 +25653,8 @@
         "nfl": "HOU",
         "slot": "BE",
         "pts": 4.6,
-        "proj": 9.11
+        "proj": 9.11,
+        "status": "questionable"
        },
        {
         "id": 12483,
@@ -26868,7 +26869,7 @@
         "name": "Tee Higgins",
         "pos": "WR",
         "nfl": "CIN",
-        "slot": "WR",
+        "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 13.96,
         "projLive": 13.96
@@ -26878,7 +26879,7 @@
         "name": "Christian Watson",
         "pos": "WR",
         "nfl": "GB",
-        "slot": "RB/WR/TE",
+        "slot": "WR",
         "pts": 0,
         "proj": 16.3,
         "projLive": 16.3
@@ -27209,7 +27210,7 @@
         "slot": "BE",
         "pts": 11.5,
         "proj": 11.61,
-        "projLive": 17.43
+        "projLive": 16.81
        }
       ],
       "projLive": 144.17
@@ -27265,7 +27266,7 @@
         "slot": "RB/WR/TE",
         "pts": 1.9,
         "proj": 15.09,
-        "projLive": 9.6
+        "projLive": 8.8
        },
        {
         "id": 4612826,
@@ -27346,9 +27347,9 @@
         "pos": "WR",
         "nfl": "HOU",
         "slot": "BE",
-        "pts": 3.4,
+        "pts": 4.8,
         "proj": 9.36,
-        "projLive": 8.18
+        "projLive": 9.08
        },
        {
         "id": 4038815,
@@ -27403,7 +27404,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 125.85
+      "projLive": 125.07
      },
      "away": {
       "espnId": 5,
@@ -27490,7 +27491,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 9.41,
-        "projLive": 8.8
+        "projLive": 8.31
        },
        {
         "id": 4262921,
@@ -27510,7 +27511,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 4.58,
-        "projLive": 8.34
+        "projLive": 8.1
        }
       ],
       "bench": [
@@ -27554,7 +27555,7 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 7.49,
-        "projLive": 7.12
+        "projLive": 6.73
        },
        {
         "id": 4429059,
@@ -27564,7 +27565,8 @@
         "slot": "BE",
         "pts": 7.2,
         "proj": 12.15,
-        "projLive": 13.4
+        "status": "questionable",
+        "projLive": 12.76
        },
        {
         "id": 12483,
@@ -27587,7 +27589,7 @@
         "projLive": 6.22
        }
       ],
-      "projLive": 133.13
+      "projLive": 132.71
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27700,7 +27702,7 @@
         "slot": "WR",
         "pts": 4.3,
         "proj": 13.09,
-        "projLive": 10.98
+        "projLive": 10.29
        },
        {
         "id": -16027,
@@ -27787,7 +27789,7 @@
         "projLive": 10.05
        }
       ],
-      "projLive": 135.59
+      "projLive": 134.91
      },
      "away": {
       "espnId": 7,
@@ -28006,7 +28008,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 7.38,
+      "score": 7.7,
       "starters": [
        {
         "id": 4428331,
@@ -28104,9 +28106,9 @@
         "pos": "QB",
         "nfl": "HOU",
         "slot": "QB",
-        "pts": 7.38,
+        "pts": 7.7,
         "proj": 17.38,
-        "projLive": 16.25
+        "projLive": 15.65
        }
       ],
       "bench": [
@@ -28182,7 +28184,7 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 128.01
+      "projLive": 127.43
      },
      "away": {
       "espnId": 10,
@@ -28314,7 +28316,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 7.19,
-        "projLive": 3.67
+        "projLive": 3.29
        },
        {
         "id": 4569603,
@@ -28533,8 +28535,8 @@
      "slot": "BE",
      "nfl": "HOU",
      "injury": null,
-     "pts": 90.6,
-     "avg": 7.55,
+     "pts": 92.0,
+     "avg": 7.67,
      "projAvg": 9.47,
      "gp": 12,
      "projWeek": 9.36
@@ -28943,7 +28945,7 @@
      "id": 4239993,
      "name": "Tee Higgins",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "CIN",
      "injury": null,
      "pts": 212.9,
@@ -28969,7 +28971,7 @@
      "id": 4248528,
      "name": "Christian Watson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "GB",
      "injury": null,
      "pts": 254.8,
@@ -29328,8 +29330,8 @@
      "slot": "QB",
      "nfl": "HOU",
      "injury": null,
-     "pts": 270.84,
-     "avg": 18.06,
+     "pts": 271.16,
+     "avg": 18.08,
      "projAvg": 9.22,
      "gp": 15,
      "projWeek": 17.38
@@ -29540,7 +29542,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 115.4,
      "avg": 8.24,
      "projAvg": 12.08,
@@ -31324,8 +31326,8 @@
    "pos": "WR",
    "nfl": "HOU",
    "injury": null,
-   "pts": 124.2,
-   "avg": 8.28,
+   "pts": 125.6,
+   "avg": 8.37,
    "projAvg": 9.81,
    "gp": 15,
    "projWeek": 9.67,
@@ -33639,7 +33641,7 @@
      "name": "Xavier Hutchinson",
      "pos": "WR",
      "nfl": "HOU",
-     "since": 36.7
+     "since": 38.1
     }
    ]
   },
@@ -33904,7 +33906,7 @@
      "name": "Xavier Hutchinson",
      "pos": "WR",
      "nfl": "HOU",
-     "since": 38.8
+     "since": 40.2
     }
    ]
   },
@@ -36426,7 +36428,7 @@
      "name": "C.J. Stroud",
      "pos": "QB",
      "nfl": "HOU",
-     "since": 142.16
+     "since": 142.48
     }
    ]
   },
@@ -37008,7 +37010,7 @@
      "name": "C.J. Stroud",
      "pos": "QB",
      "nfl": "HOU",
-     "since": 181.66
+     "since": 181.98
     }
    ]
   },
@@ -39550,7 +39552,7 @@
      "name": "C.J. Stroud",
      "pos": "QB",
      "nfl": "HOU",
-     "since": 270.84
+     "since": 271.16
     }
    ]
   },
@@ -40914,7 +40916,7 @@
     "playerId": 4432708,
     "pos": "WR",
     "nfl": "HOU",
-    "pts": 90.6,
+    "pts": 92.0,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42939,7 +42941,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2273.02,
+    "total": 2274.42,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -44619,8 +44621,8 @@
      "slot": "BE",
      "nfl": "HOU",
      "injury": null,
-     "pts": 90.6,
-     "avg": 7.55,
+     "pts": 92.0,
+     "avg": 7.67,
      "projAvg": 9.47,
      "gp": 12,
      "projWeek": 9.36,
@@ -45102,7 +45104,7 @@
      "id": 4239993,
      "name": "Tee Higgins",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "RB/WR/TE",
      "nfl": "CIN",
      "injury": null,
      "pts": 212.9,
@@ -45134,7 +45136,7 @@
      "id": 4248528,
      "name": "Christian Watson",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "WR",
      "nfl": "GB",
      "injury": null,
      "pts": 254.8,
@@ -45552,8 +45554,8 @@
      "slot": "QB",
      "nfl": "HOU",
      "injury": null,
-     "pts": 270.84,
-     "avg": 18.06,
+     "pts": 271.16,
+     "avg": 18.08,
      "projAvg": 9.22,
      "gp": 15,
      "projWeek": 17.38,
@@ -45804,7 +45806,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 115.4,
      "avg": 8.24,
      "projAvg": 12.08,
