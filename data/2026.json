@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T19:10+00:00",
+ "updated": "2026-12-25T19:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26444,7 +26444,7 @@
         "slot": "RB",
         "pts": 5.3,
         "proj": 15.91,
-        "projLive": 15.45
+        "projLive": 14.89
        },
        {
         "id": 4432620,
@@ -26623,7 +26623,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 139.71
+      "projLive": 139.47
      },
      "away": {
       "espnId": 2,
@@ -26680,7 +26680,7 @@
         "slot": "RB",
         "pts": 3.6,
         "proj": 11.19,
-        "projLive": 10.74
+        "projLive": 10.35
        },
        {
         "id": 4429096,
@@ -26818,7 +26818,7 @@
         "projLive": 7.15
        }
       ],
-      "projLive": 139.38
+      "projLive": 139.22
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26881,7 +26881,7 @@
         "slot": "WR",
         "pts": 5.8,
         "proj": 16.3,
-        "projLive": 16.2
+        "projLive": 15.63
        },
        {
         "id": 4569987,
@@ -27039,7 +27039,7 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 147.6
+      "projLive": 147.36
      },
      "away": {
       "espnId": 9,
@@ -27096,7 +27096,7 @@
         "slot": "RB/WR/TE",
         "pts": 7.1,
         "proj": 12.47,
-        "projLive": 15.06
+        "projLive": 14.62
        },
        {
         "id": 3915511,
@@ -27212,7 +27212,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 146.08
+      "projLive": 145.89
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27296,7 +27296,7 @@
         "slot": "WR",
         "pts": 11.4,
         "proj": 16.51,
-        "projLive": 21.94
+        "projLive": 21.35
        },
        {
         "id": 4723086,
@@ -27306,7 +27306,7 @@
         "slot": "TE",
         "pts": 4.1,
         "proj": 9.92,
-        "projLive": 10.43
+        "projLive": 10.08
        },
        {
         "id": 3139477,
@@ -27403,7 +27403,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 128.29
+      "projLive": 127.9
      },
      "away": {
       "espnId": 5,
@@ -27460,7 +27460,7 @@
         "slot": "QB",
         "pts": 4.46,
         "proj": 19.65,
-        "projLive": 17.0
+        "projLive": 16.31
        },
        {
         "id": 4685278,
@@ -27470,7 +27470,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 13.16,
-        "projLive": 8.4
+        "projLive": 7.93
        },
        {
         "id": 4241416,
@@ -27587,7 +27587,7 @@
         "projLive": 6.22
        }
       ],
-      "projLive": 116.92
+      "projLive": 116.44
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27680,7 +27680,7 @@
         "slot": "QB",
         "pts": 6.0,
         "proj": 17.84,
-        "projLive": 17.38
+        "projLive": 16.76
        },
        {
         "id": 15847,
@@ -27787,7 +27787,7 @@
         "projLive": 10.05
        }
       ],
-      "projLive": 127.61
+      "projLive": 127.35
      },
      "away": {
       "espnId": 7,
@@ -27813,7 +27813,7 @@
         "slot": "RB",
         "pts": 1.0,
         "proj": 15.86,
-        "projLive": 11.12
+        "projLive": 10.56
        },
        {
         "id": 4429615,
@@ -27983,7 +27983,7 @@
         "projLive": 4.81
        }
       ],
-      "projLive": 121.12
+      "projLive": 120.88
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -31716,8 +31716,8 @@
    "pos": "D/ST",
    "nfl": "GB",
    "injury": null,
-   "pts": 102.0,
-   "avg": 6.8,
+   "pts": 103.0,
+   "avg": 6.87,
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 3.63,
@@ -33033,7 +33033,7 @@
      "name": "Packers D/ST",
      "pos": "D/ST",
      "nfl": "GB",
-     "since": 19.0
+     "since": 20.0
     }
    ]
   },
