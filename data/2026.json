@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T12:17+00:00",
+ "updated": "2026-12-25T13:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26497,16 +26497,6 @@
         "projLive": 11.63
        },
        {
-        "id": 4373678,
-        "name": "Khalil Shakir",
-        "pos": "WR",
-        "nfl": "BUF",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 11.89,
-        "projLive": 11.89
-       },
-       {
         "id": 4430871,
         "name": "Sean Tucker",
         "pos": "RB",
@@ -26515,6 +26505,16 @@
         "pts": 0,
         "proj": 17.94,
         "projLive": 17.94
+       },
+       {
+        "id": 4887558,
+        "name": "Emanuel Wilson",
+        "pos": "RB",
+        "nfl": "SEA",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 13.31,
+        "projLive": 13.31
        },
        {
         "id": 4360234,
@@ -26603,14 +26603,14 @@
         "projLive": 5.13
        },
        {
-        "id": 4887558,
-        "name": "Emanuel Wilson",
-        "pos": "RB",
-        "nfl": "SEA",
+        "id": 4373678,
+        "name": "Khalil Shakir",
+        "pos": "WR",
+        "nfl": "BUF",
         "slot": "BE",
         "pts": 0,
-        "proj": 13.31,
-        "projLive": 13.31
+        "proj": 11.89,
+        "projLive": 11.89
        },
        {
         "id": 4688380,
@@ -26623,7 +26623,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 141.03
+      "projLive": 142.45
      },
      "away": {
       "espnId": 2,
@@ -29803,7 +29803,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
@@ -29829,7 +29829,7 @@
      "id": 4887558,
      "name": "Emanuel Wilson",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SEA",
      "injury": null,
      "pts": 104.8,
@@ -31693,7 +31693,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.86,
-   "owned": 46.5,
+   "owned": 46.6,
    "bye": false
   },
   {
@@ -46107,7 +46107,7 @@
      "id": 4373678,
      "name": "Khalil Shakir",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
@@ -46135,7 +46135,7 @@
      "id": 4887558,
      "name": "Emanuel Wilson",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SEA",
      "injury": null,
      "pts": 104.8,
