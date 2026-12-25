@@ -122,9 +122,13 @@ function easternNow(now = new Date()): { day: number; hour: number } {
   return { day: e.getUTCDay(), hour: e.getUTCHours() };
 }
 
-// NFL game windows, Eastern time: Thursday, Saturday (late season), Sunday and Monday nights,
-// generously. The ESPN update runs every 10 minutes then, so the app checks for new scores often.
-export function gameTime(now = new Date()): boolean {
+const GAME_LENGTH = 4 * 3600 * 1000;
+export const kickoffs = (season: Season | null | undefined) => season?.weeks.find((w) => w.week === season.currentWeek)?.gameTimes;
+
+// Whether NFL games are on: from any kickoff this week until 4 hours after it, so odd days like
+// Christmas count. Without the kickoff times it goes by the usual game days, Eastern time.
+export function gameTime(times: string[] | undefined, now = new Date()): boolean {
+  if (times?.length) return times.some((t) => now.getTime() >= Date.parse(t) && now.getTime() < Date.parse(t) + GAME_LENGTH);
   const { day, hour } = easternNow(now); // 0 = Sunday
   if (day === 0) return hour >= 9;
   if (day === 6) return hour >= 12;
@@ -215,9 +219,18 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') refresh();
     });
+    return () => {
+      sub.remove();
+      clearTimeout(limit);
+    };
+  }, [refresh, take]);
+
+  const times = kickoffs(snap.season)?.join();
+  useEffect(() => {
+    const playing = () => AppState.currentState === 'active' && gameTime(times?.split(','));
     // Live scoring: while the app is open during games, pull the current season again.
     const live = setInterval(() => {
-      if (AppState.currentState !== 'active' || !gameTime()) return;
+      if (!playing()) return;
       const year = yearsOf(files.current)[0];
       if (!year) return;
       const path = `data/${year}.json`;
@@ -227,7 +240,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     }, LIVE_POLL);
     // Near-live scores: during games, read the once-a-minute ESPN scores from Supabase.
     const pullScores = () => {
-      if (AppState.currentState !== 'active' || !gameTime()) return;
+      if (!playing()) return;
       loadLive()
         .then((row) => row && setLiveRow(row))
         .catch(() => {});
@@ -238,13 +251,11 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
       if (s === 'active') pullScores();
     });
     return () => {
-      sub.remove();
       sub2.remove();
-      clearTimeout(limit);
       clearInterval(live);
       clearInterval(scores);
     };
-  }, [refresh, take]);
+  }, [times, take]);
 
   const value = useMemo<League>(() => {
     const season = withLive(snap.season, liveRow);

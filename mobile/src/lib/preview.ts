@@ -3,7 +3,7 @@ import * as Updates from 'expo-updates';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
-import { gameTime } from '@/lib/league';
+import { gameTime, kickoffs, useLeague } from '@/lib/league';
 
 // True in test builds only (the "redesign" update channel), never in the league's app.
 export const TEST_BUILD = __DEV__ || Platform.OS === 'web' || Updates.channel === 'redesign';
@@ -33,10 +33,11 @@ export const useTickerPreview = () => useSyncExternalStore(subscribe, () => TEST
 
 // Whether NFL games are on, checked twice a minute so the ticker comes and goes by itself.
 export function useGameTime(): boolean {
-  const [now, setNow] = useState(() => gameTime());
+  const { season } = useLeague();
+  const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const t = setInterval(() => setNow(gameTime()), 30 * 1000);
+    const t = setInterval(() => setNow(new Date()), 30 * 1000);
     return () => clearInterval(t);
   }, []);
-  return now;
+  return gameTime(kickoffs(season), now);
 }
