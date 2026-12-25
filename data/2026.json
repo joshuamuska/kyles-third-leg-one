@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-25T22:10+00:00",
+ "updated": "2026-12-25T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26502,7 +26502,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 11.89,
-        "projLive": 9.42
+        "projLive": 9.0
        },
        {
         "id": 4430871,
@@ -26621,7 +26621,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 144.99
+      "projLive": 144.76
      },
      "away": {
       "espnId": 2,
@@ -26751,7 +26751,7 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 9.81,
-        "projLive": 11.07
+        "projLive": 10.72
        },
        {
         "id": 4426348,
@@ -26983,7 +26983,7 @@
         "slot": "BE",
         "pts": 6.0,
         "proj": 12.4,
-        "projLive": 15.83
+        "projLive": 15.38
        },
        {
         "id": 4832800,
@@ -27176,7 +27176,7 @@
         "slot": "BE",
         "pts": 2.4,
         "proj": 12.71,
-        "projLive": 12.47
+        "projLive": 12.02
        },
        {
         "id": 3116389,
@@ -27232,7 +27232,7 @@
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 41.8,
+      "score": 42.8,
       "starters": [
        {
         "id": 4241389,
@@ -27250,9 +27250,9 @@
         "pos": "RB",
         "nfl": "BUF",
         "slot": "RB",
-        "pts": 2.7,
+        "pts": 3.7,
         "proj": 15.97,
-        "projLive": 15.35
+        "projLive": 15.78
        },
        {
         "id": 4241478,
@@ -27322,7 +27322,7 @@
         "slot": "D/ST",
         "pts": 10.0,
         "proj": 4.04,
-        "projLive": 13.2
+        "projLive": 13.06
        },
        {
         "id": 17372,
@@ -27386,7 +27386,7 @@
         "slot": "BE",
         "pts": 2.3,
         "proj": 7.72,
-        "projLive": 8.42
+        "projLive": 8.14
        },
        {
         "id": 4682745,
@@ -27399,7 +27399,7 @@
         "projLive": 3.5
        }
       ],
-      "projLive": 119.27
+      "projLive": 120.08
      },
      "away": {
       "espnId": 5,
@@ -27635,7 +27635,7 @@
         "slot": "RB/WR/TE",
         "pts": 4.2,
         "proj": 14.78,
-        "projLive": 15.91
+        "projLive": 15.38
        },
        {
         "id": 4685247,
@@ -27782,7 +27782,7 @@
         "projLive": 10.06
        }
       ],
-      "projLive": 112.75
+      "projLive": 112.47
      },
      "away": {
       "espnId": 7,
@@ -27828,7 +27828,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 12.71,
-        "projLive": 10.07
+        "projLive": 9.62
        },
        {
         "id": 2577417,
@@ -27878,7 +27878,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 9.0,
-        "projLive": 11.13
+        "projLive": 10.81
        },
        {
         "id": 4427366,
@@ -27978,7 +27978,7 @@
         "projLive": 4.81
        }
       ],
-      "projLive": 114.04
+      "projLive": 113.63
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28214,7 +28214,7 @@
         "slot": "QB",
         "pts": 2.78,
         "proj": 20.82,
-        "projLive": 19.28
+        "projLive": 18.53
        },
        {
         "id": 4695883,
@@ -28298,7 +28298,7 @@
         "slot": "BE",
         "pts": 1.8,
         "proj": 6.33,
-        "projLive": 6.82
+        "projLive": 6.59
        },
        {
         "id": 3121023,
@@ -28363,7 +28363,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 85.42
+      "projLive": 85.02
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28475,8 +28475,8 @@
      "slot": "RB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 262.0,
-     "avg": 17.47,
+     "pts": 263.0,
+     "avg": 17.53,
      "projAvg": 17.16,
      "gp": 15,
      "projWeek": 15.97
@@ -29801,9 +29801,9 @@
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
-     "avg": 12.26,
+     "avg": 11.44,
      "projAvg": 12.33,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 11.89
     },
     {
@@ -40188,7 +40188,7 @@
     "playerId": 4379399,
     "pos": "RB",
     "nfl": "BUF",
-    "pts": 262.0,
+    "pts": 263.0,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -42933,7 +42933,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2318.12,
+    "total": 2319.12,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -44549,8 +44549,8 @@
      "slot": "RB",
      "nfl": "BUF",
      "injury": null,
-     "pts": 262.0,
-     "avg": 17.47,
+     "pts": 263.0,
+     "avg": 17.53,
      "projAvg": 17.16,
      "gp": 15,
      "projWeek": 15.97,
@@ -46105,9 +46105,9 @@
      "nfl": "BUF",
      "injury": null,
      "pts": 171.6,
-     "avg": 12.26,
+     "avg": 11.44,
      "projAvg": 12.33,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 11.89,
      "how": "fa"
     },
