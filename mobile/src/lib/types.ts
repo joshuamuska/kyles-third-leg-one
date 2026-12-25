@@ -66,6 +66,7 @@ export type Week = {
   playoff: boolean;
   matchups: Matchup[];
   kickoff?: string; // UTC ISO time of the week's first NFL game among league lineups (pick'em locks then)
+  gameTimes?: string[]; // every NFL kickoff that week (UTC), until the week is final
   awards?: Partial<Record<AwardKey, number[]>>;
 };
 
