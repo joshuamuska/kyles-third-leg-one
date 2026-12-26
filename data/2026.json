@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T05:17+00:00",
+ "updated": "2026-12-26T06:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25254,7 +25254,8 @@
         "nfl": "BUF",
         "slot": "TE",
         "pts": 1.6,
-        "proj": 7.78
+        "proj": 7.78,
+        "status": "questionable"
        },
        {
         "id": 3139477,
@@ -27386,6 +27387,7 @@
         "slot": "BE",
         "pts": 18.1,
         "proj": 7.72,
+        "status": "questionable",
         "projLive": 18.1
        },
        {
@@ -28604,7 +28606,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "BUF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 137.6,
      "avg": 9.83,
      "projAvg": 7.97,
@@ -30861,7 +30863,7 @@
    "projAvg": 7.46,
    "gp": 11,
    "projWeek": 15.69,
-   "owned": 35.0,
+   "owned": 34.9,
    "bye": false
   },
   {
@@ -31113,7 +31115,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 17.2,
+   "owned": 17.1,
    "bye": true
   },
   {
@@ -31491,7 +31493,7 @@
    "projAvg": 6.59,
    "gp": 14,
    "projWeek": 6.62,
-   "owned": 28.2,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -31547,7 +31549,7 @@
    "projAvg": 11.16,
    "gp": 14,
    "projWeek": 8.12,
-   "owned": 18.2,
+   "owned": 18.1,
    "bye": false
   },
   {
@@ -31659,7 +31661,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.77,
-   "owned": 50.1,
+   "owned": 50.2,
    "bye": false
   },
   {
@@ -31757,7 +31759,7 @@
    "projAvg": 0.77,
    "gp": 14,
    "projWeek": 6.92,
-   "owned": 26.8,
+   "owned": 26.9,
    "bye": false
   },
   {
@@ -31799,7 +31801,7 @@
    "projAvg": 0.97,
    "gp": 14,
    "projWeek": 6.16,
-   "owned": 16.6,
+   "owned": 16.7,
    "bye": false
   },
   {
@@ -44708,7 +44710,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "BUF",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 137.6,
      "avg": 9.83,
      "projAvg": 7.97,
