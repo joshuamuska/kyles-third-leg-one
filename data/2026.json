@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T03:17+00:00",
+ "updated": "2026-12-26T03:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26431,7 +26431,7 @@
         "slot": "WR",
         "pts": 11.8,
         "proj": 19.95,
-        "projLive": 19.23
+        "projLive": 18.91
        },
        {
         "id": 4259545,
@@ -26605,9 +26605,9 @@
         "pos": "RB",
         "nfl": "SEA",
         "slot": "BE",
-        "pts": 12.2,
+        "pts": 13.1,
         "proj": 13.31,
-        "projLive": 17.15
+        "projLive": 17.85
        },
        {
         "id": 4688380,
@@ -26620,7 +26620,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 157.63
+      "projLive": 157.33
      },
      "away": {
       "espnId": 2,
@@ -26698,7 +26698,7 @@
         "slot": "RB",
         "pts": 12.7,
         "proj": 16.36,
-        "projLive": 18.79
+        "projLive": 18.53
        },
        {
         "id": 4685720,
@@ -26718,7 +26718,7 @@
         "slot": "D/ST",
         "pts": 8.0,
         "proj": 7.06,
-        "projLive": 10.63
+        "projLive": 10.52
        },
        {
         "id": 3124679,
@@ -26812,10 +26812,10 @@
         "slot": "BE",
         "pts": 10.3,
         "proj": 7.15,
-        "projLive": 12.96
+        "projLive": 12.85
        }
       ],
-      "projLive": 137.03
+      "projLive": 136.8
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27424,7 +27424,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.8,
         "proj": 9.39,
-        "projLive": 6.3
+        "projLive": 6.15
        },
        {
         "id": 4685382,
@@ -27568,7 +27568,7 @@
         "slot": "BE",
         "pts": 2.4,
         "proj": 10.52,
-        "projLive": 6.32
+        "projLive": 6.15
        },
        {
         "id": 15818,
@@ -27581,7 +27581,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 104.56
+      "projLive": 104.41
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -28152,7 +28152,7 @@
         "slot": "BE",
         "pts": 1.8,
         "proj": 8.77,
-        "projLive": 5.06
+        "projLive": 4.93
        },
        {
         "id": 4360569,
@@ -28263,7 +28263,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 6.83,
-        "projLive": 8.54
+        "projLive": 8.44
        },
        {
         "id": 5082424,
@@ -28361,7 +28361,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 92.6
+      "projLive": 92.58
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29824,8 +29824,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 117.0,
-     "avg": 9.75,
+     "pts": 117.9,
+     "avg": 9.83,
      "projAvg": 9.55,
      "gp": 12,
      "projWeek": 13.31
@@ -30840,7 +30840,7 @@
    "pos": "QB",
    "nfl": "SEA",
    "injury": null,
-   "pts": 164.06,
+   "pts": 164.02,
    "avg": 13.67,
    "projAvg": 6.75,
    "gp": 12,
@@ -32389,7 +32389,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 23.8
+     "since": 24.7
     }
    ]
   },
@@ -32595,7 +32595,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 23.8
+     "since": 24.7
     },
     {
      "player": 4430871,
@@ -32649,7 +32649,7 @@
      "name": "Joe Mixon",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 2.2
+     "since": 2.1
     },
     {
      "player": 4601080,
@@ -35588,7 +35588,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 42.2
+     "since": 43.1
     }
    ]
   },
@@ -37564,7 +37564,7 @@
      "name": "Joe Mixon",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 2.2
+     "since": 2.1
     },
     {
      "player": 4361432,
@@ -38361,7 +38361,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 106.1
+     "since": 107.0
     },
     {
      "player": 4711533,
@@ -46130,8 +46130,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 117.0,
-     "avg": 9.75,
+     "pts": 117.9,
+     "avg": 9.83,
      "projAvg": 9.55,
      "gp": 12,
      "projWeek": 13.31,
