@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T02:40+00:00",
+ "updated": "2026-12-26T02:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26431,7 +26431,7 @@
         "slot": "WR",
         "pts": 4.7,
         "proj": 19.95,
-        "projLive": 15.91
+        "projLive": 14.88
        },
        {
         "id": 4259545,
@@ -26607,7 +26607,7 @@
         "slot": "BE",
         "pts": 8.0,
         "proj": 13.31,
-        "projLive": 15.48
+        "projLive": 14.79
        },
        {
         "id": 4688380,
@@ -26620,7 +26620,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 154.14
+      "projLive": 154.1
      },
      "away": {
       "espnId": 2,
@@ -26698,7 +26698,7 @@
         "slot": "RB",
         "pts": 12.2,
         "proj": 16.36,
-        "projLive": 21.39
+        "projLive": 20.55
        },
        {
         "id": 4685720,
@@ -26718,7 +26718,7 @@
         "slot": "D/ST",
         "pts": 8.0,
         "proj": 7.06,
-        "projLive": 11.97
+        "projLive": 11.6
        },
        {
         "id": 3124679,
@@ -26812,10 +26812,10 @@
         "slot": "BE",
         "pts": 10.3,
         "proj": 7.15,
-        "projLive": 14.32
+        "projLive": 13.95
        }
       ],
-      "projLive": 139.32
+      "projLive": 139.29
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27424,7 +27424,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.8,
         "proj": 9.39,
-        "projLive": 8.07
+        "projLive": 7.59
        },
        {
         "id": 4685382,
@@ -27568,7 +27568,7 @@
         "slot": "BE",
         "pts": 2.4,
         "proj": 10.52,
-        "projLive": 8.31
+        "projLive": 7.77
        },
        {
         "id": 15818,
@@ -27581,7 +27581,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 106.25
+      "projLive": 106.23
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -28152,7 +28152,7 @@
         "slot": "BE",
         "pts": 1.8,
         "proj": 8.77,
-        "projLive": 6.73
+        "projLive": 6.27
        },
        {
         "id": 4360569,
@@ -28263,7 +28263,7 @@
         "slot": "D/ST",
         "pts": 6.0,
         "proj": 6.83,
-        "projLive": 9.84
+        "projLive": 9.48
        },
        {
         "id": 5082424,
@@ -28361,7 +28361,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 92.75
+      "projLive": 92.74
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -34621,7 +34621,7 @@
      "name": "Brandon McManus",
      "pos": "K",
      "nfl": "LAR",
-     "since": 40.0
+     "since": 43.0
     }
    ]
   },
