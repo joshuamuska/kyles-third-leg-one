@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T23:10+00:00",
+ "updated": "2026-12-26T23:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26523,7 +26523,7 @@
         "slot": "K",
         "pts": 10.0,
         "proj": 8.22,
-        "projLive": 13.98
+        "projLive": 13.69
        }
       ],
       "bench": [
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 172.53
+      "projLive": 171.98
      },
      "away": {
       "espnId": 2,
@@ -26638,7 +26638,7 @@
         "slot": "WR",
         "pts": 4.9,
         "proj": 20.25,
-        "projLive": 14.71
+        "projLive": 14.0
        },
        {
         "id": 4361307,
@@ -26817,7 +26817,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 130.3
+      "projLive": 128.96
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26870,7 +26870,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 13.74,
-        "projLive": 6.66
+        "projLive": 6.17
        },
        {
         "id": 4248528,
@@ -27038,13 +27038,13 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 135.18
+      "projLive": 134.26
      },
      "away": {
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 16.72,
+      "score": 21.2,
       "starters": [
        {
         "id": 4374302,
@@ -27103,9 +27103,9 @@
         "pos": "QB",
         "nfl": "CIN",
         "slot": "QB",
-        "pts": 7.12,
+        "pts": 11.6,
         "proj": 19.25,
-        "projLive": 16.45
+        "projLive": 20.25
        },
        {
         "id": 4567104,
@@ -27185,9 +27185,9 @@
         "pos": "RB",
         "nfl": "CIN",
         "slot": "BE",
-        "pts": 20.3,
+        "pts": 21.4,
         "proj": 15.97,
-        "projLive": 28.04
+        "projLive": 28.57
        },
        {
         "id": 4241474,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 139.7
+      "projLive": 142.9
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27655,7 +27655,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 9.92,
-        "projLive": 8.81
+        "projLive": 8.46
        },
        {
         "id": 4890973,
@@ -27782,7 +27782,7 @@
         "projLive": 10.06
        }
       ],
-      "projLive": 104.7
+      "projLive": 104.04
      },
      "away": {
       "espnId": 7,
@@ -28062,7 +28062,7 @@
         "slot": "TE",
         "pts": 7.5,
         "proj": 10.18,
-        "projLive": 12.43
+        "projLive": 12.07
        },
        {
         "id": 4686361,
@@ -28178,13 +28178,13 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 128.35
+      "projLive": 127.68
      },
      "away": {
       "espnId": 10,
       "manager": "reis",
       "name": "Snooki",
-      "score": 38.24,
+      "score": 38.14,
       "starters": [
        {
         "id": 4430807,
@@ -28254,9 +28254,9 @@
         "pos": "RB",
         "nfl": "IND",
         "slot": "RB",
-        "pts": 11.1,
+        "pts": 11.0,
         "proj": 17.56,
-        "projLive": 19.61
+        "projLive": 18.89
        },
        {
         "id": -16014,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 89.65
+      "projLive": 88.38
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30401,8 +30401,8 @@
      "slot": "QB",
      "nfl": "CIN",
      "injury": null,
-     "pts": 319.56,
-     "avg": 21.3,
+     "pts": 319.8,
+     "avg": 21.32,
      "projAvg": 9.75,
      "gp": 15,
      "projWeek": 19.25
@@ -30492,8 +30492,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 111.6,
-     "avg": 7.44,
+     "pts": 112.7,
+     "avg": 7.51,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 15.97
@@ -30692,8 +30692,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 249.7,
-     "avg": 16.65,
+     "pts": 249.6,
+     "avg": 16.64,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56
@@ -30815,8 +30815,8 @@
    "pos": "QB",
    "nfl": "IND",
    "injury": null,
-   "pts": 73.38,
-   "avg": 10.48,
+   "pts": 71.38,
+   "avg": 10.2,
    "projAvg": 7.49,
    "gp": 7,
    "projWeek": 17.61,
@@ -31725,8 +31725,8 @@
    "pos": "D/ST",
    "nfl": "CIN",
    "injury": null,
-   "pts": 81.0,
-   "avg": 5.4,
+   "pts": 83.0,
+   "avg": 5.53,
    "projAvg": 0.96,
    "gp": 15,
    "projWeek": 4.82,
@@ -32525,7 +32525,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 23.9
+     "since": 25.0
     }
    ]
   },
@@ -35768,7 +35768,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 33.0
+     "since": 35.0
     }
    ]
   },
@@ -35984,7 +35984,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 33.0
+     "since": 35.0
     }
    ]
   },
@@ -36922,7 +36922,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 81.5
+     "since": 82.6
     }
    ]
   },
@@ -37389,7 +37389,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 41.0
+     "since": 43.0
     }
    ]
   },
@@ -38264,7 +38264,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 54.0
+     "since": 56.0
     }
    ]
   },
@@ -40135,7 +40135,7 @@
     "playerId": 4242335,
     "pos": "RB",
     "nfl": "IND",
-    "pts": 249.7,
+    "pts": 249.6,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -41359,7 +41359,7 @@
     "playerId": 3915511,
     "pos": "QB",
     "nfl": "CIN",
-    "pts": 319.56,
+    "pts": 324.04,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42897,7 +42897,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2510.94,
+    "total": 2510.84,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -42922,7 +42922,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2439.06,
+    "total": 2443.54,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -46788,8 +46788,8 @@
      "slot": "QB",
      "nfl": "CIN",
      "injury": null,
-     "pts": 319.56,
-     "avg": 21.3,
+     "pts": 319.8,
+     "avg": 21.32,
      "projAvg": 9.75,
      "gp": 15,
      "projWeek": 19.25,
@@ -46890,8 +46890,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 111.6,
-     "avg": 7.44,
+     "pts": 112.7,
+     "avg": 7.51,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 15.97,
@@ -47115,8 +47115,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 249.7,
-     "avg": 16.65,
+     "pts": 249.6,
+     "avg": 16.64,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56,
