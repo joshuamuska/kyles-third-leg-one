@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T01:50+00:00",
+ "updated": "2026-12-26T02:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26431,7 +26431,7 @@
         "slot": "WR",
         "pts": 2.8,
         "proj": 19.95,
-        "projLive": 19.12
+        "projLive": 18.08
        },
        {
         "id": 4259545,
@@ -26605,9 +26605,9 @@
         "pos": "RB",
         "nfl": "SEA",
         "slot": "BE",
-        "pts": 0.4,
+        "pts": 4.2,
         "proj": 13.31,
-        "projLive": 11.29
+        "projLive": 14.39
        },
        {
         "id": 4688380,
@@ -26620,13 +26620,13 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 157.36
+      "projLive": 155.82
      },
      "away": {
       "espnId": 2,
       "manager": "josh",
       "name": "OMM",
-      "score": 25.8,
+      "score": 26.7,
       "starters": [
        {
         "id": 4362628,
@@ -26696,9 +26696,9 @@
         "pos": "RB",
         "nfl": "LAR",
         "slot": "RB",
-        "pts": 9.5,
+        "pts": 10.4,
         "proj": 16.36,
-        "projLive": 22.88
+        "projLive": 22.93
        },
        {
         "id": 4685720,
@@ -26718,7 +26718,7 @@
         "slot": "D/ST",
         "pts": 8.0,
         "proj": 7.06,
-        "projLive": 13.77
+        "projLive": 13.41
        },
        {
         "id": 3124679,
@@ -26812,10 +26812,10 @@
         "slot": "BE",
         "pts": 4.2,
         "proj": 7.15,
-        "projLive": 10.05
+        "projLive": 9.68
        }
       ],
-      "projLive": 140.58
+      "projLive": 140.29
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27424,7 +27424,7 @@
         "slot": "RB/WR/TE",
         "pts": 0.7,
         "proj": 9.39,
-        "projLive": 8.38
+        "projLive": 7.89
        },
        {
         "id": 4685382,
@@ -27568,7 +27568,7 @@
         "slot": "BE",
         "pts": 1.2,
         "proj": 10.52,
-        "projLive": 9.8
+        "projLive": 9.26
        },
        {
         "id": 15818,
@@ -27581,7 +27581,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 106.56
+      "projLive": 105.84
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -28152,7 +28152,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 8.77,
-        "projLive": 7.17
+        "projLive": 6.72
        },
        {
         "id": 4360569,
@@ -28263,7 +28263,7 @@
         "slot": "D/ST",
         "pts": 9.0,
         "proj": 6.83,
-        "projLive": 14.59
+        "projLive": 14.23
        },
        {
         "id": 5082424,
@@ -28361,7 +28361,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 93.68
+      "projLive": 93.85
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28803,8 +28803,8 @@
      "slot": "RB",
      "nfl": "LAR",
      "injury": null,
-     "pts": 202.0,
-     "avg": 13.47,
+     "pts": 202.9,
+     "avg": 13.53,
      "projAvg": 17.49,
      "gp": 15,
      "projWeek": 16.36
@@ -29824,8 +29824,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 105.2,
-     "avg": 8.77,
+     "pts": 109.0,
+     "avg": 9.08,
      "projAvg": 9.55,
      "gp": 12,
      "projWeek": 13.31
@@ -30840,8 +30840,8 @@
    "pos": "QB",
    "nfl": "SEA",
    "injury": null,
-   "pts": 161.06,
-   "avg": 13.42,
+   "pts": 161.34,
+   "avg": 13.45,
    "projAvg": 6.75,
    "gp": 12,
    "projWeek": 12.86,
@@ -32389,7 +32389,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 12.0
+     "since": 15.8
     }
    ]
   },
@@ -32595,7 +32595,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 12.0
+     "since": 15.8
     },
     {
      "player": 4430871,
@@ -32649,7 +32649,7 @@
      "name": "Joe Mixon",
      "pos": "RB",
      "nfl": "SEA",
-     "since": -0.2
+     "since": 0.7
     },
     {
      "player": 4601080,
@@ -35588,7 +35588,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 30.4
+     "since": 34.2
     }
    ]
   },
@@ -37564,7 +37564,7 @@
      "name": "Joe Mixon",
      "pos": "RB",
      "nfl": "SEA",
-     "since": -0.2
+     "since": 0.7
     },
     {
      "player": 4361432,
@@ -38361,7 +38361,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "nfl": "SEA",
-     "since": 94.3
+     "since": 98.1
     },
     {
      "player": 4711533,
@@ -42184,7 +42184,7 @@
     "playerId": 4429096,
     "pos": "RB",
     "nfl": "LAR",
-    "pts": 202.0,
+    "pts": 202.9,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42944,7 +42944,7 @@
     "espnId": 2,
     "manager": "josh",
     "rank": 6,
-    "total": 2303.66,
+    "total": 2304.56,
     "grade": "B+",
     "best": 122,
     "worst": 19,
@@ -44942,8 +44942,8 @@
      "slot": "RB",
      "nfl": "LAR",
      "injury": null,
-     "pts": 202.0,
-     "avg": 13.47,
+     "pts": 202.9,
+     "avg": 13.53,
      "projAvg": 17.49,
      "gp": 15,
      "projWeek": 16.36,
@@ -46130,8 +46130,8 @@
      "slot": "BE",
      "nfl": "SEA",
      "injury": null,
-     "pts": 105.2,
-     "avg": 8.77,
+     "pts": 109.0,
+     "avg": 9.08,
      "projAvg": 9.55,
      "gp": 12,
      "projWeek": 13.31,
