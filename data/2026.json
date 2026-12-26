@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T17:17+00:00",
+ "updated": "2026-12-26T17:52+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27333,7 +27333,6 @@
         "slot": "K",
         "pts": 0,
         "proj": 9.88,
-        "status": "questionable",
         "projLive": 9.88
        }
       ],
@@ -28658,7 +28657,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 123.0,
      "avg": 9.46,
      "projAvg": 9.61,
@@ -31045,7 +31044,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 26.4,
+   "owned": 26.3,
    "bye": false
   },
   {
@@ -31199,7 +31198,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 58.3,
+   "owned": 58.2,
    "bye": false
   },
   {
@@ -31423,7 +31422,7 @@
    "projAvg": 7.41,
    "gp": 12,
    "projWeek": 6.8,
-   "owned": 47.6,
+   "owned": 47.5,
    "bye": false
   },
   {
@@ -31451,7 +31450,7 @@
    "projAvg": 8.05,
    "gp": 14,
    "projWeek": 8.28,
-   "owned": 41.2,
+   "owned": 41.1,
    "bye": false
   },
   {
@@ -31459,13 +31458,13 @@
    "name": "Pat Freiermuth",
    "pos": "TE",
    "nfl": "PIT",
-   "injury": "QUESTIONABLE",
+   "injury": "OUT",
    "pts": 132.0,
    "avg": 9.43,
    "projAvg": 10.89,
    "gp": 14,
    "projWeek": 7.36,
-   "owned": 38.2,
+   "owned": 38.1,
    "bye": false
   },
   {
@@ -31507,7 +31506,7 @@
    "projAvg": 8.09,
    "gp": 14,
    "projWeek": 9.75,
-   "owned": 26.2,
+   "owned": 26.3,
    "bye": false
   },
   {
@@ -31661,7 +31660,7 @@
    "projAvg": 1.0,
    "gp": 14,
    "projWeek": 7.74,
-   "owned": 50.2,
+   "owned": 50.3,
    "bye": false
   },
   {
@@ -31829,7 +31828,7 @@
    "projAvg": 9.3,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 73.9,
+   "owned": 74.0,
    "bye": false
   },
   {
@@ -44766,7 +44765,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 123.0,
      "avg": 9.46,
      "projAvg": 9.61,
