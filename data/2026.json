@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T22:10+00:00",
+ "updated": "2026-12-26T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26523,7 +26523,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 8.22,
-        "projLive": 10.52
+        "projLive": 10.22
        }
       ],
       "bench": [
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 168.02
+      "projLive": 167.79
      },
      "away": {
       "espnId": 2,
@@ -26638,7 +26638,7 @@
         "slot": "WR",
         "pts": 1.5,
         "proj": 20.21,
-        "projLive": 17.52
+        "projLive": 16.79
        },
        {
         "id": 4361307,
@@ -26817,7 +26817,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 130.54
+      "projLive": 129.99
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26870,7 +26870,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 13.72,
-        "projLive": 10.88
+        "projLive": 10.38
        },
        {
         "id": 4248528,
@@ -27038,7 +27038,7 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 137.7
+      "projLive": 137.33
      },
      "away": {
       "espnId": 9,
@@ -27105,7 +27105,7 @@
         "slot": "QB",
         "pts": 6.08,
         "proj": 19.24,
-        "projLive": 21.33
+        "projLive": 20.63
        },
        {
         "id": 4567104,
@@ -27187,7 +27187,7 @@
         "slot": "BE",
         "pts": 11.9,
         "proj": 15.96,
-        "projLive": 24.55
+        "projLive": 23.97
        },
        {
         "id": 4241474,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 142.14
+      "projLive": 141.61
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27655,7 +27655,7 @@
         "slot": "K",
         "pts": 0,
         "proj": 9.92,
-        "projLive": 7.86
+        "projLive": 7.5
        },
        {
         "id": 4890973,
@@ -27782,7 +27782,7 @@
         "projLive": 10.06
        }
       ],
-      "projLive": 102.49
+      "projLive": 102.22
      },
      "away": {
       "espnId": 7,
@@ -28062,7 +28062,7 @@
         "slot": "TE",
         "pts": 3.7,
         "proj": 10.18,
-        "projLive": 11.77
+        "projLive": 11.4
        },
        {
         "id": 4686361,
@@ -28178,13 +28178,13 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 126.4
+      "projLive": 126.12
      },
      "away": {
       "espnId": 10,
       "manager": "reis",
       "name": "Snooki",
-      "score": 35.24,
+      "score": 36.64,
       "starters": [
        {
         "id": 4430807,
@@ -28254,9 +28254,9 @@
         "pos": "RB",
         "nfl": "IND",
         "slot": "RB",
-        "pts": 8.1,
+        "pts": 9.5,
         "proj": 17.56,
-        "projLive": 22.02
+        "projLive": 22.78
        },
        {
         "id": -16014,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 89.83
+      "projLive": 90.75
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30692,8 +30692,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 246.7,
-     "avg": 16.45,
+     "pts": 248.1,
+     "avg": 16.54,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56
@@ -30815,8 +30815,8 @@
    "pos": "QB",
    "nfl": "IND",
    "injury": null,
-   "pts": 64.9,
-   "avg": 9.27,
+   "pts": 65.5,
+   "avg": 9.36,
    "projAvg": 7.49,
    "gp": 7,
    "projWeek": 17.61,
@@ -31725,8 +31725,8 @@
    "pos": "D/ST",
    "nfl": "CIN",
    "injury": null,
-   "pts": 84.0,
-   "avg": 5.6,
+   "pts": 82.0,
+   "avg": 5.47,
    "projAvg": 0.96,
    "gp": 15,
    "projWeek": 4.82,
@@ -35768,7 +35768,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 36.0
+     "since": 34.0
     }
    ]
   },
@@ -35984,7 +35984,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 36.0
+     "since": 34.0
     }
    ]
   },
@@ -37389,7 +37389,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 44.0
+     "since": 42.0
     }
    ]
   },
@@ -38264,7 +38264,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 57.0
+     "since": 55.0
     }
    ]
   },
@@ -40135,7 +40135,7 @@
     "playerId": 4242335,
     "pos": "RB",
     "nfl": "IND",
-    "pts": 246.7,
+    "pts": 248.1,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -42897,7 +42897,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2507.94,
+    "total": 2509.34,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -47115,8 +47115,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 246.7,
-     "avg": 16.45,
+     "pts": 248.1,
+     "avg": 16.54,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56,
