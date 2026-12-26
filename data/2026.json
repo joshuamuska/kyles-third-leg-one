@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-26T01:49+00:00",
+ "updated": "2026-12-26T01:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26431,7 +26431,7 @@
         "slot": "WR",
         "pts": 2.8,
         "proj": 19.95,
-        "projLive": 19.2
+        "projLive": 19.12
        },
        {
         "id": 4259545,
@@ -26607,7 +26607,7 @@
         "slot": "BE",
         "pts": 0.4,
         "proj": 13.31,
-        "projLive": 11.34
+        "projLive": 11.29
        },
        {
         "id": 4688380,
@@ -26620,7 +26620,7 @@
         "projLive": 20.84
        }
       ],
-      "projLive": 157.39
+      "projLive": 157.36
      },
      "away": {
       "espnId": 2,
@@ -26698,7 +26698,7 @@
         "slot": "RB",
         "pts": 9.5,
         "proj": 16.36,
-        "projLive": 22.95
+        "projLive": 22.88
        },
        {
         "id": 4685720,
@@ -26718,7 +26718,7 @@
         "slot": "D/ST",
         "pts": 8.0,
         "proj": 7.06,
-        "projLive": 13.8
+        "projLive": 13.77
        },
        {
         "id": 3124679,
@@ -26812,10 +26812,10 @@
         "slot": "BE",
         "pts": 4.2,
         "proj": 7.15,
-        "projLive": 10.08
+        "projLive": 10.05
        }
       ],
-      "projLive": 140.6
+      "projLive": 140.58
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27404,7 +27404,7 @@
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 20.0,
+      "score": 20.3,
       "starters": [
        {
         "id": 3043078,
@@ -27422,9 +27422,9 @@
         "pos": "RB",
         "nfl": "LAR",
         "slot": "RB/WR/TE",
-        "pts": 0.4,
+        "pts": 0.7,
         "proj": 9.39,
-        "projLive": 8.12
+        "projLive": 8.38
        },
        {
         "id": 4685382,
@@ -27568,7 +27568,7 @@
         "slot": "BE",
         "pts": 1.2,
         "proj": 10.52,
-        "projLive": 9.85
+        "projLive": 9.8
        },
        {
         "id": 15818,
@@ -27581,7 +27581,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 106.27
+      "projLive": 106.56
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -28152,7 +28152,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 8.77,
-        "projLive": 7.21
+        "projLive": 7.17
        },
        {
         "id": 4360569,
@@ -28263,7 +28263,7 @@
         "slot": "D/ST",
         "pts": 9.0,
         "proj": 6.83,
-        "projLive": 14.62
+        "projLive": 14.59
        },
        {
         "id": 5082424,
@@ -29403,8 +29403,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LAR",
      "injury": null,
-     "pts": 201.1,
-     "avg": 13.41,
+     "pts": 201.4,
+     "avg": 13.43,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 9.39
@@ -40510,7 +40510,7 @@
     "playerId": 4430737,
     "pos": "RB",
     "nfl": "LAR",
-    "pts": 201.1,
+    "pts": 201.4,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42894,7 +42894,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 2,
-    "total": 2488.14,
+    "total": 2488.44,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -45637,8 +45637,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LAR",
      "injury": null,
-     "pts": 201.1,
-     "avg": 13.41,
+     "pts": 201.4,
+     "avg": 13.43,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 9.39,
