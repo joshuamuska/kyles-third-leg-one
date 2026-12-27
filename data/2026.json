@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T16:30+00:00",
+ "updated": "2026-12-27T16:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25049,8 +25049,7 @@
         "nfl": "NE",
         "slot": "RB/WR/TE",
         "pts": 16.4,
-        "proj": 13.57,
-        "status": "questionable"
+        "proj": 13.57
        },
        {
         "id": 4429096,
@@ -26064,8 +26063,7 @@
         "nfl": "CAR",
         "slot": "RB/WR/TE",
         "pts": 4.8,
-        "proj": 12.8,
-        "status": "questionable"
+        "proj": 12.8
        },
        {
         "id": 4036133,
@@ -26170,7 +26168,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful"
+        "status": "out"
        },
        {
         "id": 3068267,
@@ -26678,7 +26676,6 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 17.04,
-        "status": "questionable",
         "projLive": 17.04
        },
        {
@@ -28225,7 +28222,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "projLive": 0
        },
        {
@@ -28340,7 +28337,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful",
+        "status": "out",
         "projLive": 0
        },
        {
@@ -28766,7 +28763,7 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 196.7,
      "avg": 14.05,
      "projAvg": 24.55,
@@ -30613,7 +30610,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "CAR",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 147.0,
      "avg": 11.31,
      "projAvg": 12.25,
@@ -30665,7 +30662,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 6.59,
@@ -44923,7 +44920,7 @@
      "pos": "RB",
      "slot": "RB/WR/TE",
      "nfl": "NE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 196.7,
      "avg": 14.05,
      "projAvg": 24.55,
@@ -47057,7 +47054,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "CAR",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 147.0,
      "avg": 11.31,
      "projAvg": 12.25,
@@ -47113,7 +47110,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "CAR",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 103.0,
      "avg": 8.58,
      "projAvg": 6.59,
