@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T21:21+00:00",
+ "updated": "2026-12-27T21:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26421,7 +26421,7 @@
       "espnId": 6,
       "manager": "keith",
       "name": " Taylor Swift",
-      "score": 125.3,
+      "score": 126.8,
       "starters": [
        {
         "id": 4430878,
@@ -26469,9 +26469,9 @@
         "pos": "TE",
         "nfl": "SF",
         "slot": "TE",
-        "pts": 0,
+        "pts": 1.5,
         "proj": 13.1,
-        "projLive": 13.1
+        "projLive": 14.23
        },
        {
         "id": -16016,
@@ -26554,7 +26554,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 5.09,
-        "projLive": 5.09
+        "projLive": 4.95
        },
        {
         "id": 16800,
@@ -26576,7 +26576,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 4371733,
@@ -26587,7 +26587,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 4696044,
@@ -26597,7 +26597,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 5.73,
-        "projLive": 5.73
+        "projLive": 5.57
        },
        {
         "id": 4887558,
@@ -26615,12 +26615,12 @@
         "pos": "QB",
         "nfl": "TEN",
         "slot": "BE",
-        "pts": 0.16,
+        "pts": 0.2,
         "proj": 20.79,
-        "projLive": 19.25
+        "projLive": 18.27
        }
       ],
-      "projLive": 174.56
+      "projLive": 175.34
      },
      "away": {
       "espnId": 2,
@@ -26780,7 +26780,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0
+        "projLive": 0.0
        },
        {
         "id": 4360078,
@@ -26837,7 +26837,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 58.04,
+      "score": 59.4,
       "starters": [
        {
         "id": 4429795,
@@ -26925,9 +26925,9 @@
         "pos": "QB",
         "nfl": "LV",
         "slot": "QB",
-        "pts": 1.68,
+        "pts": 3.04,
         "proj": 21.21,
-        "projLive": 21.15
+        "projLive": 21.48
        },
        {
         "id": 4249087,
@@ -26937,7 +26937,7 @@
         "slot": "K",
         "pts": -1.0,
         "proj": 10.78,
-        "projLive": 8.9
+        "projLive": 8.37
        }
       ],
       "bench": [
@@ -26971,7 +26971,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 8.45,
-        "projLive": 8.45
+        "projLive": 8.21
        },
        {
         "id": 4568490,
@@ -27000,9 +27000,9 @@
         "pos": "QB",
         "nfl": "SF",
         "slot": "BE",
-        "pts": 0,
+        "pts": 1.96,
         "proj": 19.2,
-        "projLive": 19.2
+        "projLive": 20.62
        },
        {
         "id": 4426515,
@@ -27036,13 +27036,13 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 127.02
+      "projLive": 124.92
      },
      "away": {
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 77.78,
+      "score": 76.08,
       "starters": [
        {
         "id": 4374302,
@@ -27063,7 +27063,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 19.52,
-        "projLive": 19.52
+        "projLive": 18.97
        },
        {
         "id": 4595348,
@@ -27121,9 +27121,9 @@
         "pos": "RB",
         "nfl": "SF",
         "slot": "RB",
-        "pts": 0,
+        "pts": 0.3,
         "proj": 19.59,
-        "projLive": 19.59
+        "projLive": 19.34
        },
        {
         "id": -16005,
@@ -27131,9 +27131,9 @@
         "pos": "D/ST",
         "nfl": "CLE",
         "slot": "D/ST",
-        "pts": 19.0,
+        "pts": 17.0,
         "proj": 6.85,
-        "projLive": 19.0
+        "projLive": 17.0
        },
        {
         "id": 4686728,
@@ -27143,7 +27143,7 @@
         "slot": "TE",
         "pts": 0,
         "proj": 9.95,
-        "projLive": 9.13
+        "projLive": 8.65
        }
       ],
       "bench": [
@@ -27208,7 +27208,7 @@
         "projLive": 6.75
        }
       ],
-      "projLive": 156.1
+      "projLive": 151.17
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27311,7 +27311,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 14.95,
-        "projLive": 14.95
+        "projLive": 14.53
        },
        {
         "id": -16007,
@@ -27398,7 +27398,7 @@
         "projLive": 1.3
        }
       ],
-      "projLive": 98.47
+      "projLive": 97.65
      },
      "away": {
       "espnId": 5,
@@ -27578,7 +27578,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 11.72,
-        "projLive": 11.72
+        "projLive": 11.39
        }
       ],
       "projLive": 77.1
@@ -27602,7 +27602,7 @@
       "espnId": 8,
       "manager": "noah",
       "name": "Gno'msayin Mah-fkah",
-      "score": 70.0,
+      "score": 70.9,
       "starters": [
        {
         "id": 4426502,
@@ -27613,7 +27613,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 4882093,
@@ -27661,9 +27661,9 @@
         "pos": "RB",
         "nfl": "LV",
         "slot": "RB/WR/TE",
-        "pts": 5.3,
+        "pts": 6.2,
         "proj": 18.98,
-        "projLive": 22.72
+        "projLive": 22.7
        },
        {
         "id": 4036378,
@@ -27683,7 +27683,7 @@
         "slot": "TE",
         "pts": 0,
         "proj": 12.0,
-        "projLive": 12.0
+        "projLive": 11.66
        },
        {
         "id": 4258173,
@@ -27716,7 +27716,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 4696981,
@@ -27775,18 +27775,18 @@
         "pos": "RB",
         "nfl": "BAL",
         "slot": "BE",
-        "pts": 15.4,
+        "pts": 17.3,
         "proj": 10.06,
-        "projLive": 15.4
+        "projLive": 17.3
        }
       ],
-      "projLive": 117.2
+      "projLive": 115.39
      },
      "away": {
       "espnId": 7,
       "manager": "brad",
       "name": "Free Josh Jacobs",
-      "score": 52.2,
+      "score": 65.2,
       "starters": [
        {
         "id": 4432665,
@@ -27794,9 +27794,9 @@
         "pos": "TE",
         "nfl": "LV",
         "slot": "TE",
-        "pts": 2.4,
+        "pts": 3.5,
         "proj": 17.37,
-        "projLive": 18.35
+        "projLive": 18.6
        },
        {
         "id": 4047365,
@@ -27814,9 +27814,9 @@
         "pos": "WR",
         "nfl": "BAL",
         "slot": "WR",
-        "pts": 9.0,
+        "pts": 10.9,
         "proj": 13.98,
-        "projLive": 9.0
+        "projLive": 10.9
        },
        {
         "id": 3915416,
@@ -27865,9 +27865,9 @@
         "pos": "D/ST",
         "nfl": "KC",
         "slot": "D/ST",
-        "pts": 0,
+        "pts": 10.0,
         "proj": 3.57,
-        "projLive": 3.57
+        "projLive": 13.47
        },
        {
         "id": 3917232,
@@ -27942,7 +27942,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0
+        "projLive": 0.0
        },
        {
         "id": 4035538,
@@ -27977,7 +27977,7 @@
         "projLive": 0.7
        }
       ],
-      "projLive": 100.81
+      "projLive": 102.29
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28000,7 +28000,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 42.06,
+      "score": 52.06,
       "starters": [
        {
         "id": 4428331,
@@ -28010,7 +28010,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 8.83,
-        "projLive": 8.83
+        "projLive": 8.58
        },
        {
         "id": 4239996,
@@ -28040,7 +28040,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 22.08,
-        "projLive": 20.27
+        "projLive": 19.2
        },
        {
         "id": 4361579,
@@ -28080,7 +28080,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 8.45,
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": -16025,
@@ -28088,9 +28088,9 @@
         "pos": "D/ST",
         "nfl": "SF",
         "slot": "D/ST",
-        "pts": 0,
+        "pts": 10.0,
         "proj": 5.17,
-        "projLive": 5.17
+        "projLive": 15.03
        },
        {
         "id": 4432577,
@@ -28113,7 +28113,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
-        "projLive": 0
+        "projLive": 0.0
        },
        {
         "id": 4428718,
@@ -28123,7 +28123,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.2,
-        "projLive": 9.36
+        "projLive": 8.87
        },
        {
         "id": 3054850,
@@ -28141,9 +28141,9 @@
         "pos": "WR",
         "nfl": "BAL",
         "slot": "BE",
-        "pts": 10.7,
+        "pts": 12.8,
         "proj": 8.06,
-        "projLive": 10.7
+        "projLive": 12.8
        },
        {
         "id": 4242557,
@@ -28171,12 +28171,12 @@
         "pos": "WR",
         "nfl": "TEN",
         "slot": "BE",
-        "pts": 1.4,
+        "pts": 1.5,
         "proj": 11.96,
-        "projLive": 12.38
+        "projLive": 11.9
        }
       ],
-      "projLive": 118.03
+      "projLive": 115.43
      },
      "away": {
       "espnId": 10,
@@ -28193,7 +28193,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 4569618,
@@ -28317,7 +28317,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 5083754,
@@ -28338,7 +28338,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
-        "projLive": 0.0
+        "projLive": 0
        },
        {
         "id": 3068267,
@@ -29068,10 +29068,10 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 296.54,
-     "avg": 22.81,
+     "pts": 297.94,
+     "avg": 21.28,
      "projAvg": 11.26,
-     "gp": 13,
+     "gp": 14,
      "projWeek": 19.2
     },
     {
@@ -29120,8 +29120,8 @@
      "slot": "QB",
      "nfl": "LV",
      "injury": null,
-     "pts": 90.96,
-     "avg": 10.11,
+     "pts": 92.32,
+     "avg": 10.26,
      "projAvg": 9.09,
      "gp": 9,
      "projWeek": 21.21
@@ -29294,10 +29294,10 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 123.0,
-     "avg": 8.79,
+     "pts": 133.0,
+     "avg": 8.87,
      "projAvg": 1.41,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 5.17
     },
     {
@@ -29333,8 +29333,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 59.0,
-     "avg": 5.36,
+     "pts": 61.1,
+     "avg": 5.55,
      "projAvg": 8.12,
      "gp": 11,
      "projWeek": 8.06
@@ -29372,8 +29372,8 @@
      "slot": "BE",
      "nfl": "TEN",
      "injury": null,
-     "pts": 108.2,
-     "avg": 7.21,
+     "pts": 108.3,
+     "avg": 7.22,
      "projAvg": 9.04,
      "gp": 15,
      "projWeek": 11.96
@@ -29681,10 +29681,10 @@
      "slot": "TE",
      "nfl": "SF",
      "injury": null,
-     "pts": 199.2,
-     "avg": 14.23,
+     "pts": 200.7,
+     "avg": 13.38,
      "projAvg": 13.33,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 13.1
     },
     {
@@ -29837,8 +29837,8 @@
      "slot": "BE",
      "nfl": "TEN",
      "injury": null,
-     "pts": 232.86,
-     "avg": 15.52,
+     "pts": 232.9,
+     "avg": 15.53,
      "projAvg": 8.47,
      "gp": 15,
      "projWeek": 20.79
@@ -29868,8 +29868,8 @@
      "slot": "TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 180.7,
-     "avg": 16.43,
+     "pts": 181.8,
+     "avg": 16.53,
      "projAvg": 15.62,
      "gp": 11,
      "projWeek": 17.37
@@ -29894,8 +29894,8 @@
      "slot": "WR",
      "nfl": "BAL",
      "injury": null,
-     "pts": 215.5,
-     "avg": 15.39,
+     "pts": 217.4,
+     "avg": 15.53,
      "projAvg": 14.15,
      "gp": 14,
      "projWeek": 13.98
@@ -30011,10 +30011,10 @@
      "slot": "D/ST",
      "nfl": "KC",
      "injury": null,
-     "pts": 96.0,
-     "avg": 6.86,
+     "pts": 106.0,
+     "avg": 7.07,
      "projAvg": 1.25,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 3.57
     },
     {
@@ -30198,8 +30198,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 231.7,
-     "avg": 15.45,
+     "pts": 232.6,
+     "avg": 15.51,
      "projAvg": 17.26,
      "gp": 15,
      "projWeek": 18.98
@@ -30302,8 +30302,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 143.3,
-     "avg": 9.55,
+     "pts": 145.2,
+     "avg": 9.68,
      "projAvg": 9.96,
      "gp": 15,
      "projWeek": 10.06
@@ -30450,10 +30450,10 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 312.9,
-     "avg": 22.35,
+     "pts": 313.2,
+     "avg": 20.88,
      "projAvg": 21.88,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 19.59
     },
     {
@@ -30463,8 +30463,8 @@
      "slot": "D/ST",
      "nfl": "CLE",
      "injury": null,
-     "pts": 109.0,
-     "avg": 7.27,
+     "pts": 107.0,
+     "avg": 7.13,
      "projAvg": 1.08,
      "gp": 15,
      "projWeek": 6.85
@@ -30952,8 +30952,8 @@
    "pos": "QB",
    "nfl": "BAL",
    "injury": null,
-   "pts": 188.94,
-   "avg": 13.5,
+   "pts": 189.98,
+   "avg": 13.57,
    "projAvg": 5.95,
    "gp": 14,
    "projWeek": 12.11,
@@ -31176,10 +31176,10 @@
    "pos": "RB",
    "nfl": "LV",
    "injury": null,
-   "pts": 59.6,
-   "avg": 4.26,
+   "pts": 62.6,
+   "avg": 4.17,
    "projAvg": 6.33,
-   "gp": 14,
+   "gp": 15,
    "projWeek": 7.24,
    "owned": 12.4,
    "bye": false
@@ -31428,8 +31428,8 @@
    "pos": "TE",
    "nfl": "BAL",
    "injury": null,
-   "pts": 96.8,
-   "avg": 6.45,
+   "pts": 98.4,
+   "avg": 6.56,
    "projAvg": 4.69,
    "gp": 15,
    "projWeek": 4.6,
@@ -31975,9 +31975,9 @@
    "nfl": "KC",
    "injury": null,
    "pts": 26.0,
-   "avg": 8.67,
+   "avg": 6.5,
    "projAvg": 9.29,
-   "gp": 3,
+   "gp": 4,
    "projWeek": 8.75,
    "owned": 11.7,
    "bye": false
@@ -32470,7 +32470,7 @@
      "name": "Cam Ward",
      "pos": "QB",
      "nfl": "TEN",
-     "since": 18.92
+     "since": 18.96
     },
     {
      "player": 4568024,
@@ -32890,7 +32890,7 @@
      "name": "Justice Hill",
      "pos": "RB",
      "nfl": "BAL",
-     "since": 41.3
+     "since": 43.2
     }
    ]
   },
@@ -33453,7 +33453,7 @@
      "name": "Browns D/ST",
      "pos": "D/ST",
      "nfl": "CLE",
-     "since": 43.0
+     "since": 41.0
     }
    ]
   },
@@ -33543,7 +33543,7 @@
      "name": "Mike Washington Jr.",
      "pos": "RB",
      "nfl": "LV",
-     "since": 12.2
+     "since": 15.2
     },
     {
      "player": 4360569,
@@ -35203,7 +35203,7 @@
      "name": "Browns D/ST",
      "pos": "D/ST",
      "nfl": "CLE",
-     "since": 65.0
+     "since": 63.0
     }
    ]
   },
@@ -35633,7 +35633,7 @@
      "name": "Ja'Kobi Lane",
      "pos": "WR",
      "nfl": "BAL",
-     "since": 41.1
+     "since": 43.2
     }
    ]
   },
@@ -35846,7 +35846,7 @@
      "name": "49ers D/ST",
      "pos": "D/ST",
      "nfl": "SF",
-     "since": 74.0
+     "since": 84.0
     }
    ]
   },
@@ -36678,7 +36678,7 @@
      "name": "Chiefs D/ST",
      "pos": "D/ST",
      "nfl": "KC",
-     "since": 59.0
+     "since": 69.0
     },
     {
      "player": -16007,
@@ -37251,7 +37251,7 @@
      "name": "Mark Andrews",
      "pos": "TE",
      "nfl": "BAL",
-     "since": 53.1
+     "since": 54.7
     }
    ]
   },
@@ -37297,7 +37297,7 @@
      "name": "Browns D/ST",
      "pos": "D/ST",
      "nfl": "CLE",
-     "since": 82.0
+     "since": 80.0
     },
     {
      "player": -16017,
@@ -37432,7 +37432,7 @@
      "name": "Jacoby Brissett",
      "pos": "QB",
      "nfl": "BAL",
-     "since": 104.64
+     "since": 105.68
     },
     {
      "player": 4430968,
@@ -37806,7 +37806,7 @@
      "name": "Chiefs D/ST",
      "pos": "D/ST",
      "nfl": "KC",
-     "since": 73.0
+     "since": 83.0
     }
    ]
   },
@@ -39115,7 +39115,7 @@
      "name": "Mike Washington Jr.",
      "pos": "RB",
      "nfl": "LV",
-     "since": 55.5
+     "since": 58.5
     }
    ]
   },
@@ -40087,7 +40087,7 @@
     "playerId": 3117251,
     "pos": "RB",
     "nfl": "SF",
-    "pts": 312.9,
+    "pts": 313.2,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40177,7 +40177,7 @@
     "playerId": 4890973,
     "pos": "RB",
     "nfl": "LV",
-    "pts": 231.7,
+    "pts": 232.6,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40321,13 +40321,13 @@
     "playerId": 4432665,
     "pos": "TE",
     "nfl": "LV",
-    "pts": 180.7,
+    "pts": 181.8,
     "kept": true,
     "keeper": false,
     "bid": null,
     "posDraft": 1,
-    "posFinish": 6,
-    "value": -5
+    "posFinish": 5,
+    "value": -4
    },
    {
     "overall": 18,
@@ -40681,7 +40681,7 @@
     "playerId": 4429615,
     "pos": "WR",
     "nfl": "BAL",
-    "pts": 215.5,
+    "pts": 217.4,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -41838,8 +41838,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 10,
-    "posFinish": 5,
-    "value": 5
+    "posFinish": 6,
+    "value": 4
    },
    {
     "overall": 102,
@@ -41941,7 +41941,7 @@
     "playerId": 4870847,
     "pos": "WR",
     "nfl": "BAL",
-    "pts": 59.0,
+    "pts": 61.1,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42049,7 +42049,7 @@
     "playerId": 3040151,
     "pos": "TE",
     "nfl": "SF",
-    "pts": 199.2,
+    "pts": 200.7,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42265,7 +42265,7 @@
     "playerId": 3116365,
     "pos": "TE",
     "nfl": "BAL",
-    "pts": 96.8,
+    "pts": 98.4,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -42921,7 +42921,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2592.34,
+    "total": 2593.84,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -42933,7 +42933,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2557.34,
+    "total": 2558.24,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -42946,7 +42946,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2536.82,
+    "total": 2538.42,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -42996,7 +42996,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 2105.66,
+    "total": 2108.96,
     "grade": "C+",
     "best": 104,
     "worst": 64,
@@ -43016,7 +43016,7 @@
     "espnId": 4,
     "manager": "brandon",
     "rank": 10,
-    "total": 1733.9,
+    "total": 1736.0,
     "grade": "F",
     "best": 127,
     "worst": 14,
@@ -45284,10 +45284,10 @@
      "slot": "BE",
      "nfl": "SF",
      "injury": null,
-     "pts": 296.54,
-     "avg": 22.81,
+     "pts": 297.94,
+     "avg": 21.28,
      "projAvg": 11.26,
-     "gp": 13,
+     "gp": 14,
      "projWeek": 19.2,
      "how": "fa"
     },
@@ -45340,8 +45340,8 @@
      "slot": "QB",
      "nfl": "LV",
      "injury": null,
-     "pts": 90.96,
-     "avg": 10.11,
+     "pts": 92.32,
+     "avg": 10.26,
      "projAvg": 9.09,
      "gp": 9,
      "projWeek": 21.21,
@@ -45543,10 +45543,10 @@
      "slot": "D/ST",
      "nfl": "SF",
      "injury": null,
-     "pts": 123.0,
-     "avg": 8.79,
+     "pts": 133.0,
+     "avg": 8.87,
      "projAvg": 1.41,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 5.17,
      "how": "fa"
     },
@@ -45585,8 +45585,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 59.0,
-     "avg": 5.36,
+     "pts": 61.1,
+     "avg": 5.55,
      "projAvg": 8.12,
      "gp": 11,
      "projWeek": 8.06,
@@ -45629,8 +45629,8 @@
      "slot": "BE",
      "nfl": "TEN",
      "injury": null,
-     "pts": 108.2,
-     "avg": 7.21,
+     "pts": 108.3,
+     "avg": 7.22,
      "projAvg": 9.04,
      "gp": 15,
      "projWeek": 11.96,
@@ -45997,10 +45997,10 @@
      "slot": "TE",
      "nfl": "SF",
      "injury": null,
-     "pts": 199.2,
-     "avg": 14.23,
+     "pts": 200.7,
+     "avg": 13.38,
      "projAvg": 13.33,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 13.1,
      "how": "draft",
      "round": 12,
@@ -46171,8 +46171,8 @@
      "slot": "BE",
      "nfl": "TEN",
      "injury": null,
-     "pts": 232.86,
-     "avg": 15.52,
+     "pts": 232.9,
+     "avg": 15.53,
      "projAvg": 8.47,
      "gp": 15,
      "projWeek": 20.79,
@@ -46204,8 +46204,8 @@
      "slot": "TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 180.7,
-     "avg": 16.43,
+     "pts": 181.8,
+     "avg": 16.53,
      "projAvg": 15.62,
      "gp": 11,
      "projWeek": 17.37,
@@ -46236,8 +46236,8 @@
      "slot": "WR",
      "nfl": "BAL",
      "injury": null,
-     "pts": 215.5,
-     "avg": 15.39,
+     "pts": 217.4,
+     "avg": 15.53,
      "projAvg": 14.15,
      "gp": 14,
      "projWeek": 13.98,
@@ -46378,10 +46378,10 @@
      "slot": "D/ST",
      "nfl": "KC",
      "injury": null,
-     "pts": 96.0,
-     "avg": 6.86,
+     "pts": 106.0,
+     "avg": 7.07,
      "projAvg": 1.25,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 3.57,
      "how": "fa"
     },
@@ -46587,8 +46587,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 231.7,
-     "avg": 15.45,
+     "pts": 232.6,
+     "avg": 15.51,
      "projAvg": 17.26,
      "gp": 15,
      "projWeek": 18.98,
@@ -46699,8 +46699,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 143.3,
-     "avg": 9.55,
+     "pts": 145.2,
+     "avg": 9.68,
      "projAvg": 9.96,
      "gp": 15,
      "projWeek": 10.06,
@@ -46872,10 +46872,10 @@
      "slot": "RB",
      "nfl": "SF",
      "injury": null,
-     "pts": 312.9,
-     "avg": 22.35,
+     "pts": 313.2,
+     "avg": 20.88,
      "projAvg": 21.88,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 19.59,
      "how": "trade"
     },
@@ -46886,8 +46886,8 @@
      "slot": "D/ST",
      "nfl": "CLE",
      "injury": null,
-     "pts": 109.0,
-     "avg": 7.27,
+     "pts": 107.0,
+     "avg": 7.13,
      "projAvg": 1.08,
      "gp": 15,
      "projWeek": 6.85,
