@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T02:40+00:00",
+ "updated": "2026-12-27T02:50+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26423,7 +26423,7 @@
       "espnId": 6,
       "manager": "keith",
       "name": " Taylor Swift",
-      "score": 96.5,
+      "score": 95.5,
       "starters": [
        {
         "id": 4430878,
@@ -26481,9 +26481,9 @@
         "pos": "D/ST",
         "nfl": "MIN",
         "slot": "D/ST",
-        "pts": 11.0,
+        "pts": 10.0,
         "proj": 7.07,
-        "projLive": 14.43
+        "projLive": 13.06
        },
        {
         "id": 5083076,
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 173.38
+      "projLive": 173.05
      },
      "away": {
       "espnId": 2,
@@ -26760,9 +26760,9 @@
         "pos": "QB",
         "nfl": "WSH",
         "slot": "BE",
-        "pts": 6.08,
+        "pts": 7.08,
         "proj": 13.68,
-        "projLive": 12.71
+        "projLive": 13.0
        },
        {
         "id": 3953687,
@@ -26802,9 +26802,9 @@
         "pos": "RB",
         "nfl": "WSH",
         "slot": "BE",
-        "pts": 4.6,
+        "pts": 10.1,
         "proj": 9.83,
-        "projLive": 9.37
+        "projLive": 14.36
        },
        {
         "id": 4576297,
@@ -27115,7 +27115,7 @@
         "slot": "K",
         "pts": 6.0,
         "proj": 9.31,
-        "projLive": 10.51
+        "projLive": 10.03
        },
        {
         "id": 3117251,
@@ -27157,7 +27157,7 @@
         "slot": "BE",
         "pts": 1.7,
         "proj": 10.42,
-        "projLive": 6.75
+        "projLive": 6.21
        },
        {
         "id": 4711533,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 145.78
+      "projLive": 145.23
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27365,7 +27365,7 @@
         "slot": "BE",
         "pts": 8.0,
         "proj": 10.53,
-        "projLive": 13.11
+        "projLive": 12.56
        },
        {
         "id": 4426385,
@@ -27496,7 +27496,7 @@
         "slot": "WR",
         "pts": 4.4,
         "proj": 19.66,
-        "projLive": 13.93
+        "projLive": 12.91
        },
        {
         "id": -16021,
@@ -27583,7 +27583,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 103.93
+      "projLive": 102.78
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27849,7 +27849,7 @@
         "slot": "RB/WR/TE",
         "pts": 2.5,
         "proj": 11.33,
-        "projLive": 7.99
+        "projLive": 7.41
        },
        {
         "id": 3916433,
@@ -27979,7 +27979,7 @@
         "projLive": 4.81
        }
       ],
-      "projLive": 111.28
+      "projLive": 110.61
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28165,7 +28165,7 @@
         "slot": "BE",
         "pts": 6.6,
         "proj": 7.93,
-        "projLive": 10.45
+        "projLive": 10.03
        },
        {
         "id": 4883647,
@@ -28236,7 +28236,7 @@
         "slot": "TE",
         "pts": 1.6,
         "proj": 11.57,
-        "projLive": 7.21
+        "projLive": 6.61
        },
        {
         "id": 4870653,
@@ -28351,7 +28351,7 @@
         "slot": "BE",
         "pts": 3.5,
         "proj": 6.24,
-        "projLive": 6.53
+        "projLive": 6.2
        },
        {
         "id": 5081397,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 79.08
+      "projLive": 78.4
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28754,8 +28754,8 @@
      "slot": "BE",
      "nfl": "WSH",
      "injury": null,
-     "pts": 195.04,
-     "avg": 15.0,
+     "pts": 196.04,
+     "avg": 15.08,
      "projAvg": 8.0,
      "gp": 13,
      "projWeek": 13.68
@@ -28858,8 +28858,8 @@
      "slot": "BE",
      "nfl": "WSH",
      "injury": null,
-     "pts": 108.6,
-     "avg": 9.87,
+     "pts": 114.1,
+     "avg": 10.37,
      "projAvg": 11.19,
      "gp": 11,
      "projWeek": 9.83
@@ -29710,8 +29710,8 @@
      "slot": "D/ST",
      "nfl": "MIN",
      "injury": null,
-     "pts": 156.0,
-     "avg": 10.4,
+     "pts": 155.0,
+     "avg": 10.33,
      "projAvg": 1.14,
      "gp": 15,
      "projWeek": 7.07
@@ -34087,7 +34087,7 @@
      "name": "Jacory Croskey-Merritt",
      "pos": "RB",
      "nfl": "WSH",
-     "since": 63.7
+     "since": 69.2
     }
    ]
   },
@@ -36038,7 +36038,7 @@
      "name": "Vikings D/ST",
      "pos": "D/ST",
      "nfl": "MIN",
-     "since": 82.0
+     "since": 81.0
     }
    ]
   },
@@ -40266,8 +40266,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 10,
-    "posFinish": 28,
-    "value": -18
+    "posFinish": 29,
+    "value": -19
    },
    {
     "overall": 16,
@@ -41107,7 +41107,7 @@
     "playerId": 4426348,
     "pos": "QB",
     "nfl": "WSH",
-    "pts": 195.04,
+    "pts": 196.04,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -41881,13 +41881,13 @@
     "playerId": 4575131,
     "pos": "RB",
     "nfl": "WSH",
-    "pts": 108.6,
+    "pts": 114.1,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 36,
-    "posFinish": 29,
-    "value": 7
+    "posFinish": 28,
+    "value": 8
    },
    {
     "overall": 106,
@@ -42922,7 +42922,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2459.72,
+    "total": 2465.22,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -42947,7 +42947,7 @@
     "espnId": 2,
     "manager": "josh",
     "rank": 6,
-    "total": 2330.74,
+    "total": 2331.74,
     "grade": "B+",
     "best": 122,
     "worst": 19,
@@ -44881,8 +44881,8 @@
      "slot": "BE",
      "nfl": "WSH",
      "injury": null,
-     "pts": 195.04,
-     "avg": 15.0,
+     "pts": 196.04,
+     "avg": 15.08,
      "projAvg": 8.0,
      "gp": 13,
      "projWeek": 13.68,
@@ -45005,8 +45005,8 @@
      "slot": "BE",
      "nfl": "WSH",
      "injury": null,
-     "pts": 108.6,
-     "avg": 9.87,
+     "pts": 114.1,
+     "avg": 10.37,
      "projAvg": 11.19,
      "gp": 11,
      "projWeek": 9.83,
@@ -46005,8 +46005,8 @@
      "slot": "D/ST",
      "nfl": "MIN",
      "injury": null,
-     "pts": 156.0,
-     "avg": 10.4,
+     "pts": 155.0,
+     "avg": 10.33,
      "projAvg": 1.14,
      "gp": 15,
      "projWeek": 7.07,
