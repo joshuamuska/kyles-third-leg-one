@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T16:20+00:00",
+ "updated": "2026-12-27T16:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -27190,16 +27190,6 @@
         "projLive": 31.6
        },
        {
-        "id": 4241474,
-        "name": "Brian Robinson Jr.",
-        "pos": "RB",
-        "nfl": "ATL",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 13.91,
-        "projLive": 13.91
-       },
-       {
         "id": 4429013,
         "name": "Tank Bigsby",
         "pos": "RB",
@@ -27208,6 +27198,16 @@
         "pts": 13.7,
         "proj": 11.62,
         "projLive": 13.7
+       },
+       {
+        "id": 5123663,
+        "name": "Isaac TeSlaa",
+        "pos": "WR",
+        "nfl": "DET",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 4.89,
+        "projLive": 4.89
        }
       ],
       "projLive": 141.12
@@ -30499,19 +30499,6 @@
      "projWeek": 15.97
     },
     {
-     "id": 4241474,
-     "name": "Brian Robinson Jr.",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "ATL",
-     "injury": null,
-     "pts": 59.9,
-     "avg": 8.56,
-     "projAvg": 8.36,
-     "gp": 7,
-     "projWeek": 13.91
-    },
-    {
      "id": 4429013,
      "name": "Tank Bigsby",
      "pos": "RB",
@@ -30536,6 +30523,19 @@
      "projAvg": 8.1,
      "gp": 14,
      "projWeek": 9.95
+    },
+    {
+     "id": 5123663,
+     "name": "Isaac TeSlaa",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": null,
+     "pts": 55.3,
+     "avg": 3.95,
+     "projAvg": 4.82,
+     "gp": 14,
+     "projWeek": 4.89
     }
    ]
   },
@@ -31006,6 +31006,20 @@
    "bye": false
   },
   {
+   "id": 4241474,
+   "name": "Brian Robinson Jr.",
+   "pos": "RB",
+   "nfl": "ATL",
+   "injury": null,
+   "pts": 59.9,
+   "avg": 8.56,
+   "projAvg": 8.36,
+   "gp": 7,
+   "projWeek": 13.91,
+   "owned": 41.2,
+   "bye": false
+  },
+  {
    "id": 4432710,
    "name": "TreVeyon Henderson",
    "pos": "RB",
@@ -31016,7 +31030,7 @@
    "projAvg": 3.03,
    "gp": 6,
    "projWeek": 0,
-   "owned": 38.2,
+   "owned": 38.1,
    "bye": false
   },
   {
@@ -31044,7 +31058,7 @@
    "projAvg": 1.6,
    "gp": 13,
    "projWeek": 1.79,
-   "owned": 26.1,
+   "owned": 26.0,
    "bye": false
   },
   {
@@ -31174,20 +31188,6 @@
    "bye": false
   },
   {
-   "id": 4431431,
-   "name": "Corey Kiner",
-   "pos": "RB",
-   "nfl": "NE",
-   "injury": null,
-   "pts": 42.2,
-   "avg": 3.01,
-   "projAvg": 2.82,
-   "gp": 14,
-   "projWeek": 2.98,
-   "owned": 7.6,
-   "bye": false
-  },
-  {
    "id": 4047646,
    "name": "A.J. Brown",
    "pos": "WR",
@@ -31254,7 +31254,7 @@
    "projAvg": 4.76,
    "gp": 14,
    "projWeek": 5.21,
-   "owned": 29.8,
+   "owned": 29.7,
    "bye": false
   },
   {
@@ -31338,7 +31338,7 @@
    "projAvg": 7.81,
    "gp": 13,
    "projWeek": 8.97,
-   "owned": 24.4,
+   "owned": 24.5,
    "bye": false
   },
   {
@@ -31450,7 +31450,7 @@
    "projAvg": 8.05,
    "gp": 14,
    "projWeek": 8.28,
-   "owned": 40.7,
+   "owned": 40.6,
    "bye": false
   },
   {
@@ -31478,7 +31478,7 @@
    "projAvg": 7.22,
    "gp": 14,
    "projWeek": 0,
-   "owned": 36.8,
+   "owned": 36.7,
    "bye": false
   },
   {
@@ -31632,7 +31632,7 @@
    "projAvg": 1.31,
    "gp": 14,
    "projWeek": 5.02,
-   "owned": 59.5,
+   "owned": 59.4,
    "bye": false
   },
   {
@@ -32029,6 +32029,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "dfcc391d-39e8-4dc1-b848-2975c20cfc18",
+   "date": 1798388955184,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4241474,
+     "action": "drop",
+     "team": 9,
+     "name": "Brian Robinson Jr.",
+     "pos": "RB",
+     "nfl": "ATL",
+     "since": 0.0
+    },
+    {
+     "player": 5123663,
+     "action": "add",
+     "team": 9,
+     "name": "Isaac TeSlaa",
+     "pos": "WR",
+     "nfl": "DET"
+    }
+   ]
+  },
   {
    "id": "760469c7-dad6-4aab-8bbf-caa6619c54b7",
    "date": 1798133683155,
@@ -46898,20 +46925,6 @@
      "how": "waiver"
     },
     {
-     "id": 4241474,
-     "name": "Brian Robinson Jr.",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "ATL",
-     "injury": null,
-     "pts": 59.9,
-     "avg": 8.56,
-     "projAvg": 8.36,
-     "gp": 7,
-     "projWeek": 13.91,
-     "how": "fa"
-    },
-    {
      "id": 4429013,
      "name": "Tank Bigsby",
      "pos": "RB",
@@ -46937,6 +46950,20 @@
      "projAvg": 8.1,
      "gp": 14,
      "projWeek": 9.95,
+     "how": "fa"
+    },
+    {
+     "id": 5123663,
+     "name": "Isaac TeSlaa",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": null,
+     "pts": 55.3,
+     "avg": 3.95,
+     "projAvg": 4.82,
+     "gp": 14,
+     "projWeek": 4.89,
      "how": "fa"
     }
    ]
