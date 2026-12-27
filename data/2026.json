@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T21:17+00:00",
+ "updated": "2026-12-27T21:21+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26617,7 +26617,7 @@
         "slot": "BE",
         "pts": 0.16,
         "proj": 20.79,
-        "projLive": 19.62
+        "projLive": 19.25
        }
       ],
       "projLive": 174.56
@@ -26837,7 +26837,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 57.6,
+      "score": 58.04,
       "starters": [
        {
         "id": 4429795,
@@ -26925,9 +26925,9 @@
         "pos": "QB",
         "nfl": "LV",
         "slot": "QB",
-        "pts": 1.24,
+        "pts": 1.68,
         "proj": 21.21,
-        "projLive": 21.1
+        "projLive": 21.15
        },
        {
         "id": 4249087,
@@ -26937,7 +26937,7 @@
         "slot": "K",
         "pts": -1.0,
         "proj": 10.78,
-        "projLive": 9.09
+        "projLive": 8.9
        }
       ],
       "bench": [
@@ -27036,7 +27036,7 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 126.89
+      "projLive": 127.02
      },
      "away": {
       "espnId": 9,
@@ -27143,7 +27143,7 @@
         "slot": "TE",
         "pts": 0,
         "proj": 9.95,
-        "projLive": 9.31
+        "projLive": 9.13
        }
       ],
       "bench": [
@@ -27208,7 +27208,7 @@
         "projLive": 6.75
        }
       ],
-      "projLive": 156.2
+      "projLive": 156.1
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27231,7 +27231,7 @@
       "espnId": 1,
       "manager": "brett",
       "name": "Spencer James Squad",
-      "score": 63.8,
+      "score": 63.9,
       "starters": [
        {
         "id": 4241389,
@@ -27279,9 +27279,9 @@
         "pos": "RB",
         "nfl": "CLE",
         "slot": "RB",
-        "pts": 4.9,
+        "pts": 5.0,
         "proj": 12.23,
-        "projLive": 4.9
+        "projLive": 5.0
        },
        {
         "id": 4701936,
@@ -27398,7 +27398,7 @@
         "projLive": 1.3
        }
       ],
-      "projLive": 98.37
+      "projLive": 98.47
      },
      "away": {
       "espnId": 5,
@@ -27602,7 +27602,7 @@
       "espnId": 8,
       "manager": "noah",
       "name": "Gno'msayin Mah-fkah",
-      "score": 67.5,
+      "score": 70.0,
       "starters": [
        {
         "id": 4426502,
@@ -27661,9 +27661,9 @@
         "pos": "RB",
         "nfl": "LV",
         "slot": "RB/WR/TE",
-        "pts": 2.8,
+        "pts": 5.3,
         "proj": 18.98,
-        "projLive": 20.57
+        "projLive": 22.72
        },
        {
         "id": 4036378,
@@ -27775,12 +27775,12 @@
         "pos": "RB",
         "nfl": "BAL",
         "slot": "BE",
-        "pts": 14.5,
+        "pts": 15.4,
         "proj": 10.06,
-        "projLive": 14.5
+        "projLive": 15.4
        }
       ],
-      "projLive": 114.88
+      "projLive": 117.2
      },
      "away": {
       "espnId": 7,
@@ -27796,7 +27796,7 @@
         "slot": "TE",
         "pts": 2.4,
         "proj": 17.37,
-        "projLive": 18.66
+        "projLive": 18.35
        },
        {
         "id": 4047365,
@@ -27977,7 +27977,7 @@
         "projLive": 0.7
        }
       ],
-      "projLive": 100.98
+      "projLive": 100.81
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28040,7 +28040,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 22.08,
-        "projLive": 20.67
+        "projLive": 20.27
        },
        {
         "id": 4361579,
@@ -28123,7 +28123,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.2,
-        "projLive": 9.55
+        "projLive": 9.36
        },
        {
         "id": 3054850,
@@ -28173,10 +28173,10 @@
         "slot": "BE",
         "pts": 1.4,
         "proj": 11.96,
-        "projLive": 12.6
+        "projLive": 12.38
        }
       ],
-      "projLive": 118.25
+      "projLive": 118.03
      },
      "away": {
       "espnId": 10,
@@ -28512,8 +28512,8 @@
      "slot": "RB",
      "nfl": "CLE",
      "injury": null,
-     "pts": 132.0,
-     "avg": 11.0,
+     "pts": 132.2,
+     "avg": 11.02,
      "projAvg": 13.42,
      "gp": 12,
      "projWeek": 12.23
@@ -29120,8 +29120,8 @@
      "slot": "QB",
      "nfl": "LV",
      "injury": null,
-     "pts": 90.52,
-     "avg": 10.06,
+     "pts": 90.96,
+     "avg": 10.11,
      "projAvg": 9.09,
      "gp": 9,
      "projWeek": 21.21
@@ -30198,8 +30198,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 229.2,
-     "avg": 15.28,
+     "pts": 231.7,
+     "avg": 15.45,
      "projAvg": 17.26,
      "gp": 15,
      "projWeek": 18.98
@@ -30302,8 +30302,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 142.4,
-     "avg": 9.49,
+     "pts": 143.3,
+     "avg": 9.55,
      "projAvg": 9.96,
      "gp": 15,
      "projWeek": 10.06
@@ -30882,8 +30882,8 @@
    "pos": "QB",
    "nfl": "CLE",
    "injury": null,
-   "pts": 79.38,
-   "avg": 8.82,
+   "pts": 79.52,
+   "avg": 8.84,
    "projAvg": 7.79,
    "gp": 9,
    "projWeek": 14.91,
@@ -31092,8 +31092,8 @@
    "pos": "RB",
    "nfl": "CLE",
    "injury": null,
-   "pts": 59.2,
-   "avg": 5.92,
+   "pts": 60.3,
+   "avg": 6.03,
    "projAvg": 0.51,
    "gp": 10,
    "projWeek": 0.45,
@@ -32184,7 +32184,7 @@
      "name": "Raheim Sanders",
      "pos": "RB",
      "nfl": "CLE",
-     "since": 0.3
+     "since": 1.4
     }
    ]
   },
@@ -32890,7 +32890,7 @@
      "name": "Justice Hill",
      "pos": "RB",
      "nfl": "BAL",
-     "since": 40.4
+     "since": 41.3
     }
    ]
   },
@@ -40177,7 +40177,7 @@
     "playerId": 4890973,
     "pos": "RB",
     "nfl": "LV",
-    "pts": 229.2,
+    "pts": 231.7,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -40915,7 +40915,7 @@
     "playerId": 4685702,
     "pos": "RB",
     "nfl": "CLE",
-    "pts": 132.1,
+    "pts": 132.2,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42933,7 +42933,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2554.84,
+    "total": 2557.34,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -42958,7 +42958,7 @@
     "espnId": 1,
     "manager": "brett",
     "rank": 5,
-    "total": 2387.64,
+    "total": 2387.74,
     "grade": "B+",
     "best": 71,
     "worst": 31,
@@ -44622,8 +44622,8 @@
      "slot": "RB",
      "nfl": "CLE",
      "injury": null,
-     "pts": 132.0,
-     "avg": 11.0,
+     "pts": 132.2,
+     "avg": 11.02,
      "projAvg": 13.42,
      "gp": 12,
      "projWeek": 12.23,
@@ -45340,8 +45340,8 @@
      "slot": "QB",
      "nfl": "LV",
      "injury": null,
-     "pts": 90.52,
-     "avg": 10.06,
+     "pts": 90.96,
+     "avg": 10.11,
      "projAvg": 9.09,
      "gp": 9,
      "projWeek": 21.21,
@@ -46587,8 +46587,8 @@
      "slot": "RB/WR/TE",
      "nfl": "LV",
      "injury": null,
-     "pts": 229.2,
-     "avg": 15.28,
+     "pts": 231.7,
+     "avg": 15.45,
      "projAvg": 17.26,
      "gp": 15,
      "projWeek": 18.98,
@@ -46699,8 +46699,8 @@
      "slot": "BE",
      "nfl": "BAL",
      "injury": null,
-     "pts": 142.4,
-     "avg": 9.49,
+     "pts": 143.3,
+     "avg": 9.55,
      "projAvg": 9.96,
      "gp": 15,
      "projWeek": 10.06,
