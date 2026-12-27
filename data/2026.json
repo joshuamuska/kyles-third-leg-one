@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T03:17+00:00",
+ "updated": "2026-12-27T03:21+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26483,7 +26483,7 @@
         "slot": "D/ST",
         "pts": 11.0,
         "proj": 7.07,
-        "projLive": 13.09
+        "projLive": 12.96
        },
        {
         "id": 5083076,
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 174.33
+      "projLive": 174.36
      },
      "away": {
       "espnId": 2,
@@ -26762,7 +26762,7 @@
         "slot": "BE",
         "pts": 7.56,
         "proj": 13.68,
-        "projLive": 11.6
+        "projLive": 11.36
        },
        {
         "id": 3953687,
@@ -26804,7 +26804,7 @@
         "slot": "BE",
         "pts": 16.2,
         "proj": 9.83,
-        "projLive": 19.1
+        "projLive": 18.93
        },
        {
         "id": 4576297,
@@ -27115,7 +27115,7 @@
         "slot": "K",
         "pts": 6.0,
         "proj": 9.31,
-        "projLive": 8.75
+        "projLive": 8.59
        },
        {
         "id": 3117251,
@@ -27157,7 +27157,7 @@
         "slot": "BE",
         "pts": 1.7,
         "proj": 10.42,
-        "projLive": 4.77
+        "projLive": 4.59
        },
        {
         "id": 4711533,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 143.53
+      "projLive": 143.45
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27365,7 +27365,7 @@
         "slot": "BE",
         "pts": 10.1,
         "proj": 10.53,
-        "projLive": 13.21
+        "projLive": 13.02
        },
        {
         "id": 4426385,
@@ -27496,7 +27496,7 @@
         "slot": "WR",
         "pts": 5.9,
         "proj": 19.66,
-        "projLive": 11.7
+        "projLive": 11.36
        },
        {
         "id": -16021,
@@ -27583,7 +27583,7 @@
         "projLive": 11.72
        }
       ],
-      "projLive": 100.68
+      "projLive": 100.52
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -27849,7 +27849,7 @@
         "slot": "RB/WR/TE",
         "pts": 4.1,
         "proj": 11.33,
-        "projLive": 7.44
+        "projLive": 7.25
        },
        {
         "id": 3916433,
@@ -27979,7 +27979,7 @@
         "projLive": 4.81
        }
       ],
-      "projLive": 110.13
+      "projLive": 110.04
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -28163,9 +28163,9 @@
         "pos": "RB",
         "nfl": "MIN",
         "slot": "BE",
-        "pts": 7.9,
+        "pts": 8.5,
         "proj": 7.93,
-        "projLive": 10.24
+        "projLive": 10.7
        },
        {
         "id": 4883647,
@@ -28236,7 +28236,7 @@
         "slot": "TE",
         "pts": 4.4,
         "proj": 11.57,
-        "projLive": 7.81
+        "projLive": 7.61
        },
        {
         "id": 4870653,
@@ -28351,7 +28351,7 @@
         "slot": "BE",
         "pts": 3.6,
         "proj": 6.24,
-        "projLive": 5.44
+        "projLive": 5.33
        },
        {
         "id": 5081397,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 79.08
+      "projLive": 78.99
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29362,8 +29362,8 @@
      "slot": "BE",
      "nfl": "MIN",
      "injury": null,
-     "pts": 85.2,
-     "avg": 7.75,
+     "pts": 85.8,
+     "avg": 7.8,
      "projAvg": 8.32,
      "gp": 11,
      "projWeek": 7.93
@@ -34435,7 +34435,7 @@
      "name": "Jordan Mason",
      "pos": "RB",
      "nfl": "MIN",
-     "since": 52.4
+     "since": 53.0
     }
    ]
   },
@@ -41935,7 +41935,7 @@
     "playerId": 4360569,
     "pos": "RB",
     "nfl": "MIN",
-    "pts": 85.2,
+    "pts": 85.8,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -42897,7 +42897,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2527.24,
+    "total": 2527.84,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -45591,8 +45591,8 @@
      "slot": "BE",
      "nfl": "MIN",
      "injury": null,
-     "pts": 85.2,
-     "avg": 7.75,
+     "pts": 85.8,
+     "avg": 7.8,
      "projAvg": 8.32,
      "gp": 11,
      "projWeek": 7.93,
