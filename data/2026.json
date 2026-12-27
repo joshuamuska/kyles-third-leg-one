@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T00:20+00:00",
+ "updated": "2026-12-27T00:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26523,7 +26523,7 @@
         "slot": "K",
         "pts": 13.0,
         "proj": 8.22,
-        "projLive": 14.04
+        "projLive": 13.61
        }
       ],
       "bench": [
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 172.49
+      "projLive": 171.8
      },
      "away": {
       "espnId": 2,
@@ -26638,7 +26638,7 @@
         "slot": "WR",
         "pts": 14.0,
         "proj": 20.25,
-        "projLive": 16.55
+        "projLive": 15.51
        },
        {
         "id": 4361307,
@@ -26817,7 +26817,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 131.92
+      "projLive": 130.23
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26870,7 +26870,7 @@
         "slot": "RB/WR/TE",
         "pts": 7.3,
         "proj": 13.74,
-        "projLive": 9.03
+        "projLive": 8.32
        },
        {
         "id": 4248528,
@@ -27038,7 +27038,7 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 137.4
+      "projLive": 136.25
      },
      "away": {
       "espnId": 9,
@@ -27105,7 +27105,7 @@
         "slot": "QB",
         "pts": 21.48,
         "proj": 19.25,
-        "projLive": 23.9
+        "projLive": 22.91
        },
        {
         "id": 4567104,
@@ -27187,7 +27187,7 @@
         "slot": "BE",
         "pts": 31.6,
         "proj": 15.97,
-        "projLive": 33.61
+        "projLive": 32.79
        },
        {
         "id": 4241474,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 146.95
+      "projLive": 145.34
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27604,7 +27604,7 @@
       "espnId": 8,
       "manager": "noah",
       "name": "Gno'msayin Mah-fkah",
-      "score": 31.7,
+      "score": 32.7,
       "starters": [
        {
         "id": 4426502,
@@ -27653,9 +27653,9 @@
         "pos": "K",
         "nfl": "IND",
         "slot": "K",
-        "pts": 4.0,
+        "pts": 5.0,
         "proj": 9.92,
-        "projLive": 5.25
+        "projLive": 5.74
        },
        {
         "id": 4890973,
@@ -27782,7 +27782,7 @@
         "projLive": 10.06
        }
       ],
-      "projLive": 101.04
+      "projLive": 101.21
      },
      "away": {
       "espnId": 7,
@@ -28002,7 +28002,7 @@
       "espnId": 4,
       "manager": "brandon",
       "name": "Bobby Light",
-      "score": 23.76,
+      "score": 35.36,
       "starters": [
        {
         "id": 4428331,
@@ -28060,9 +28060,9 @@
         "pos": "TE",
         "nfl": "IND",
         "slot": "TE",
-        "pts": 9.7,
+        "pts": 21.3,
         "proj": 10.18,
-        "projLive": 10.98
+        "projLive": 22.06
        },
        {
         "id": 4686361,
@@ -28178,13 +28178,13 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 126.79
+      "projLive": 137.54
      },
      "away": {
       "espnId": 10,
       "manager": "reis",
       "name": "Snooki",
-      "score": 39.94,
+      "score": 40.64,
       "starters": [
        {
         "id": 4430807,
@@ -28254,9 +28254,9 @@
         "pos": "RB",
         "nfl": "IND",
         "slot": "RB",
-        "pts": 12.8,
+        "pts": 13.5,
         "proj": 17.56,
-        "projLive": 15.01
+        "projLive": 14.81
        },
        {
         "id": -16014,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 84.87
+      "projLive": 84.1
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29245,8 +29245,8 @@
      "slot": "TE",
      "nfl": "IND",
      "injury": null,
-     "pts": 130.6,
-     "avg": 10.05,
+     "pts": 142.2,
+     "avg": 10.94,
      "projAvg": 9.52,
      "gp": 13,
      "projWeek": 10.18
@@ -30188,8 +30188,8 @@
      "slot": "K",
      "nfl": "IND",
      "injury": null,
-     "pts": 140.0,
-     "avg": 9.33,
+     "pts": 141.0,
+     "avg": 9.4,
      "projAvg": 9.29,
      "gp": 15,
      "projWeek": 9.92
@@ -30692,8 +30692,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 251.4,
-     "avg": 16.76,
+     "pts": 252.1,
+     "avg": 16.81,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56
@@ -30815,8 +30815,8 @@
    "pos": "QB",
    "nfl": "IND",
    "injury": null,
-   "pts": 70.64,
-   "avg": 10.09,
+   "pts": 77.66,
+   "avg": 11.09,
    "projAvg": 7.49,
    "gp": 7,
    "projWeek": 17.61,
@@ -30834,7 +30834,7 @@
    "projAvg": 7.52,
    "gp": 13,
    "projWeek": 17.32,
-   "owned": 41.6,
+   "owned": 41.7,
    "bye": false
   },
   {
@@ -30904,7 +30904,7 @@
    "projAvg": 8.4,
    "gp": 10,
    "projWeek": 14.69,
-   "owned": 24.5,
+   "owned": 24.4,
    "bye": false
   },
   {
@@ -31086,7 +31086,7 @@
    "projAvg": 0.51,
    "gp": 9,
    "projWeek": 0.45,
-   "owned": 22.3,
+   "owned": 22.2,
    "bye": false
   },
   {
@@ -31184,7 +31184,7 @@
    "projAvg": 2.82,
    "gp": 14,
    "projWeek": 2.98,
-   "owned": 7.5,
+   "owned": 7.6,
    "bye": false
   },
   {
@@ -31478,7 +31478,7 @@
    "projAvg": 7.22,
    "gp": 14,
    "projWeek": 0,
-   "owned": 37.3,
+   "owned": 37.2,
    "bye": false
   },
   {
@@ -31660,7 +31660,7 @@
    "projAvg": 0.99,
    "gp": 14,
    "projWeek": 7.74,
-   "owned": 50.7,
+   "owned": 50.8,
    "bye": false
   },
   {
@@ -31725,8 +31725,8 @@
    "pos": "D/ST",
    "nfl": "CIN",
    "injury": null,
-   "pts": 86.0,
-   "avg": 5.73,
+   "pts": 84.0,
+   "avg": 5.6,
    "projAvg": 0.96,
    "gp": 15,
    "projWeek": 4.82,
@@ -31926,7 +31926,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 21.7,
+   "owned": 21.6,
    "bye": false
   },
   {
@@ -33811,7 +33811,7 @@
      "name": "Seth McGowan",
      "pos": "RB",
      "nfl": "IND",
-     "since": 14.1
+     "since": 15.6
     }
    ]
   },
@@ -34991,7 +34991,7 @@
      "name": "Seth McGowan",
      "pos": "RB",
      "nfl": "IND",
-     "since": 29.6
+     "since": 31.1
     },
     {
      "player": 2573401,
@@ -35768,7 +35768,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 38.0
+     "since": 36.0
     }
    ]
   },
@@ -35984,7 +35984,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 38.0
+     "since": 36.0
     }
    ]
   },
@@ -37389,7 +37389,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 46.0
+     "since": 44.0
     }
    ]
   },
@@ -38264,7 +38264,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 59.0
+     "since": 57.0
     }
    ]
   },
@@ -40135,7 +40135,7 @@
     "playerId": 4242335,
     "pos": "RB",
     "nfl": "IND",
-    "pts": 251.4,
+    "pts": 252.1,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -41683,13 +41683,13 @@
     "playerId": 4431459,
     "pos": "TE",
     "nfl": "IND",
-    "pts": 130.6,
+    "pts": 142.2,
     "kept": true,
     "keeper": true,
     "bid": null,
     "posDraft": 7,
-    "posFinish": 8,
-    "value": -1
+    "posFinish": 7,
+    "value": 0
    },
    {
     "overall": 95,
@@ -41742,8 +41742,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 9,
-    "posFinish": 7,
-    "value": 2
+    "posFinish": 8,
+    "value": 1
    },
    {
     "overall": 98,
@@ -42897,7 +42897,7 @@
     "espnId": 6,
     "manager": "keith",
     "rank": 2,
-    "total": 2512.64,
+    "total": 2513.34,
     "grade": "A",
     "best": 133,
     "worst": 28,
@@ -42992,7 +42992,7 @@
     "espnId": 4,
     "manager": "brandon",
     "rank": 10,
-    "total": 1671.0,
+    "total": 1682.6,
     "grade": "F",
     "best": 127,
     "worst": 14,
@@ -45459,8 +45459,8 @@
      "slot": "TE",
      "nfl": "IND",
      "injury": null,
-     "pts": 130.6,
-     "avg": 10.05,
+     "pts": 142.2,
+     "avg": 10.94,
      "projAvg": 9.52,
      "gp": 13,
      "projWeek": 10.18,
@@ -46549,8 +46549,8 @@
      "slot": "K",
      "nfl": "IND",
      "injury": null,
-     "pts": 140.0,
-     "avg": 9.33,
+     "pts": 141.0,
+     "avg": 9.4,
      "projAvg": 9.29,
      "gp": 15,
      "projWeek": 9.92,
@@ -47115,8 +47115,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 251.4,
-     "avg": 16.76,
+     "pts": 252.1,
+     "avg": 16.81,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56,
