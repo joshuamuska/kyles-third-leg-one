@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-27T00:00+00:00",
+ "updated": "2026-12-27T00:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26523,7 +26523,7 @@
         "slot": "K",
         "pts": 12.0,
         "proj": 8.22,
-        "projLive": 13.88
+        "projLive": 13.46
        }
       ],
       "bench": [
@@ -26622,7 +26622,7 @@
         "projLive": 20.79
        }
       ],
-      "projLive": 172.28
+      "projLive": 171.94
      },
      "away": {
       "espnId": 2,
@@ -26638,7 +26638,7 @@
         "slot": "WR",
         "pts": 14.0,
         "proj": 20.25,
-        "projLive": 18.62
+        "projLive": 17.59
        },
        {
         "id": 4361307,
@@ -26817,7 +26817,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 133.86
+      "projLive": 133.03
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26870,7 +26870,7 @@
         "slot": "RB/WR/TE",
         "pts": 7.3,
         "proj": 13.74,
-        "projLive": 10.44
+        "projLive": 9.74
        },
        {
         "id": 4248528,
@@ -27038,7 +27038,7 @@
         "projLive": 9.5
        }
       ],
-      "projLive": 138.71
+      "projLive": 138.15
      },
      "away": {
       "espnId": 9,
@@ -27105,7 +27105,7 @@
         "slot": "QB",
         "pts": 16.2,
         "proj": 19.25,
-        "projLive": 20.6
+        "projLive": 19.61
        },
        {
         "id": 4567104,
@@ -27185,9 +27185,9 @@
         "pos": "RB",
         "nfl": "CIN",
         "slot": "BE",
-        "pts": 23.7,
+        "pts": 24.0,
         "proj": 15.97,
-        "projLive": 27.35
+        "projLive": 26.83
        },
        {
         "id": 4241474,
@@ -27210,7 +27210,7 @@
         "projLive": 13.7
        }
       ],
-      "projLive": 143.51
+      "projLive": 142.72
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27655,7 +27655,7 @@
         "slot": "K",
         "pts": 4.0,
         "proj": 9.92,
-        "projLive": 6.27
+        "projLive": 5.76
        },
        {
         "id": 4890973,
@@ -27782,7 +27782,7 @@
         "projLive": 10.06
        }
       ],
-      "projLive": 101.98
+      "projLive": 101.58
      },
      "away": {
       "espnId": 7,
@@ -28062,7 +28062,7 @@
         "slot": "TE",
         "pts": 9.7,
         "proj": 10.18,
-        "projLive": 12.02
+        "projLive": 11.5
        },
        {
         "id": 4686361,
@@ -28178,7 +28178,7 @@
         "projLive": 11.96
        }
       ],
-      "projLive": 127.77
+      "projLive": 127.35
      },
      "away": {
       "espnId": 10,
@@ -28256,7 +28256,7 @@
         "slot": "RB",
         "pts": 12.8,
         "proj": 17.56,
-        "projLive": 16.81
+        "projLive": 15.91
        },
        {
         "id": -16014,
@@ -28364,7 +28364,7 @@
         "projLive": 8.67
        }
       ],
-      "projLive": 86.54
+      "projLive": 85.82
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30492,8 +30492,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 115.0,
-     "avg": 7.67,
+     "pts": 115.3,
+     "avg": 7.69,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 15.97
@@ -30692,8 +30692,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 251.6,
-     "avg": 16.77,
+     "pts": 251.4,
+     "avg": 16.76,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56
@@ -30814,7 +30814,7 @@
    "name": "Anthony Richardson Sr.",
    "pos": "QB",
    "nfl": "IND",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 72.0,
    "avg": 10.29,
    "projAvg": 7.49,
@@ -32525,7 +32525,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 27.3
+     "since": 27.6
     }
    ]
   },
@@ -36922,7 +36922,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 84.9
+     "since": 85.2
     }
    ]
   },
@@ -46890,8 +46890,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 115.0,
-     "avg": 7.67,
+     "pts": 115.3,
+     "avg": 7.69,
      "projAvg": 9.77,
      "gp": 15,
      "projWeek": 15.97,
@@ -47115,8 +47115,8 @@
      "slot": "RB",
      "nfl": "IND",
      "injury": null,
-     "pts": 251.6,
-     "avg": 16.77,
+     "pts": 251.4,
+     "avg": 16.76,
      "projAvg": 15.59,
      "gp": 15,
      "projWeek": 17.56,
