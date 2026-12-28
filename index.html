@@ -2418,7 +2418,7 @@ const articles=()=>LIVES.flatMap(d=>(d.articles||[]).filter(a=>a.headline).map(a
 const rankedWeeks=d=>(d&&d.articles||[]).filter(a=>a.rankings&&a.rankings.length);
 const artHref=a=>`#/articles/${a.season}/${a.week}`;
 const lastFinal=d=>d&&[...d.weeks].reverse().find(w=>w.final);
-const firstSentence=s=>(s||"").split(/(?<=[.!?])\s/)[0];
+const firstSentence=s=>(s||"").split(/(?<=[.!?])(?<!\b(?:No|Jr|Sr|St|vs|Mr|Dr)\.)(?<!\b[A-Z]\.)\s/)[0];
 const nameOf=r=>r.manager&&M[r.manager]?M[r.manager].name:(r.owner||r.name||"Unknown");
 // Manager photo, or initials (from the team name for an unmatched team).
 const face=r=>r.manager&&M[r.manager]?avatar(r.manager)
