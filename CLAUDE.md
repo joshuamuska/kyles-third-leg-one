@@ -4,6 +4,7 @@ The website for Josh's 10-team fantasy league (ESPN league 1870538635, private).
 
 ## How it fits together
 - `index.html` is the whole site: markup, styles, script, and the hand-entered 2021–2025 history.
+- `next/index.html` is a preview of the redesigned site, at `/next/`. It reads the same data, and it replaces `index.html` when Josh launches it with the app redesign. Until then, make site design changes there. Adding `?offseason` to its address shows the offseason Home early.
 - `scripts/update.py` runs every hour, and every 10 minutes around any NFL kickoff (`scripts/game_time.py` decides), through `.github/workflows/update.yml`. It pulls the season from ESPN and writes `data/<season>.json` and `data/articles/<season>.json`, and Claude writes the recaps through the API.
 - During games, `scripts/live.py` (`.github/workflows/live.yml`) also saves scores from ESPN to Supabase once a minute for the app.
 - `setup/update.yml` is a copy of the workflow. Keep the two identical.
