@@ -1,26 +1,27 @@
 import { View } from 'react-native';
 
 import { Avatar, T } from '@/components/ui';
-import { ago, managerName } from '@/lib/format';
+import { ago, managerColor, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Space } from '@/lib/theme';
+import { Space, useColors, useScheme } from '@/lib/theme';
 import type { ForumPost } from '@/lib/types';
 
+// A post or reply, on a tint of the manager's own color.
 export function PostView({ p, small }: { p: ForumPost; small?: boolean }) {
   const { managers } = useLeague();
+  const c = useColors();
+  const tint = managerColor(managers, p.author, c) + (useScheme() === 'dark' ? '38' : '1A');
   return (
-    <View style={{ flexDirection: 'row', gap: Space.md }}>
-      <Avatar id={p.author} size={small ? 26 : 34} />
-      <View style={{ flex: 1, gap: 2 }}>
+    <View style={{ flexDirection: 'row', gap: 10 }}>
+      <Avatar id={p.author} size={small ? 30 : 40} />
+      <View style={{ flexShrink: 1, gap: 2, backgroundColor: tint, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10 }}>
         <View style={{ flexDirection: 'row', gap: Space.sm, alignItems: 'baseline' }}>
-          <T kind="h3" style={small ? { fontSize: 15 } : undefined}>
-            {managerName(managers, p.author, p.author)}
-          </T>
-          <T kind="small" muted>
+          <T style={{ fontWeight: '700' }}>{managerName(managers, p.author, p.author)}</T>
+          <T kind="small" style={{ opacity: 0.8 }}>
             {ago(p.created_at)}
           </T>
         </View>
-        <T style={small ? { fontSize: 15, lineHeight: 21 } : undefined}>{p.body}</T>
+        <T>{p.body}</T>
       </View>
     </View>
   );

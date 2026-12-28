@@ -128,6 +128,7 @@ export type Season = {
     vetoVotes?: number;
     playoffRoundWeeks?: number;
     playoffSeeding?: string;
+    draftDate?: number | null; // ms since epoch, from ESPN
   };
 };
 

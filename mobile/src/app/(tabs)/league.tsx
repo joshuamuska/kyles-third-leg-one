@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { SymbolView, type SFSymbol } from 'expo-symbols';
 import { Pressable, View } from 'react-native';
 
+import { AllTimeStandings } from '@/components/all-time';
 import { SiteHeader } from '@/components/site-header';
 import { Avatar, Card, Page, T } from '@/components/ui';
 import { managerName } from '@/lib/format';
@@ -149,6 +150,8 @@ export default function League() {
             </Pressable>
         ))}
       </Card>
+
+      <AllTimeStandings />
     </Page>
   );
 }

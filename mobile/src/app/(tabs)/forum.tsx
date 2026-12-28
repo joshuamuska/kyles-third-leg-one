@@ -42,13 +42,13 @@ export default function Forum() {
             <Card key={t.id} onPress={() => router.push({ pathname: '/thread/[id]', params: { id: String(t.id) } })}>
               <PostView p={t} />
               {t.replies.length ? (
-                <View style={{ paddingLeft: 46, gap: Space.sm }}>
+                <View style={{ paddingLeft: 50, gap: Space.sm }}>
                   {t.replies.slice(-2).map((r) => (
                     <PostView key={r.id} p={r} small />
                   ))}
                 </View>
               ) : null}
-              <T kind="small" style={{ paddingLeft: 46, fontWeight: '700' }}>
+              <T kind="small" style={{ paddingLeft: 50, fontWeight: '700' }}>
                 {t.replies.length > 2
                   ? `View all ${t.replies.length} replies ›`
                   : 'Reply ›'}

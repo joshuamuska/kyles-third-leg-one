@@ -1,18 +1,17 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
-import { useMemo, type ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useMemo, useState, type ReactNode } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { GameHero } from '@/components/game-hero';
-import { openPlayer, PlayerName, PlayerPress } from '@/components/player-link';
+import { PlayerName, PlayerPress } from '@/components/player-link';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Button, Card, EspnButton, Heading, Kicker, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
+import { Avatar, Button, Card, EspnButton, Heading, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
 import { f1, managerColor, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { analyzeLeague, AVAIL_LABEL, playsNow, teamNeeds, type Rated } from '@/lib/needs';
-import { Space, useColors, useStripes } from '@/lib/theme';
+import { Radius, Space, useColors, useStripes } from '@/lib/theme';
 
 // The signed-in manager's own page: this week, the lineup they actually set on ESPN (with start/sit
 // suggestions), the whole roster, needs, and recent moves.
@@ -78,7 +77,8 @@ export default function MyTeam() {
   const me = useMe();
   const c = useColors();
   const stripe = useStripes();
- const league = useMemo(() => analyzeLeague(season), [season]);
+  const [allMoves, setAllMoves] = useState(false);
+  const league = useMemo(() => analyzeLeague(season), [season]);
 
   if (!season) {
     return (
@@ -91,13 +91,13 @@ export default function MyTeam() {
   if (!me.id || !mine) {
     return (
       <Page header={<SiteHeader active="team" title="My team" />}>
-        <Heading big title="My team" />
         <Button label="Sign in" onPress={() => router.push('/settings')} />
       </Page>
     );
   }
 
   const team = mine.team;
+  const lineupUrl = espnLinks.team(team.espnId, season.season);
   const roster = season.rosters?.find((r) => r.espnId === team.espnId)?.players ?? [];
   const rated = new Map(mine.players.map((p) => [p.id, p]));
   const withSlot = roster
@@ -131,6 +131,9 @@ export default function MyTeam() {
       }
     }
   }
+  // Best score this week first (season average before anyone has played), injured reserve last.
+  const scored = (p: Rated) => thisWeek.get(p.id)?.pts ?? 0;
+  const benchRows = [...[...bench].sort((a, b) => scored(b.p) - scored(a.p)), ...ir];
   // Starters in the ESPN lineup who can't play and that no bench swap covers.
   const swapped = new Set(swaps.map((x) => x.out.id));
   const stuck = game && !game.final ? starters.filter((x) => !playsNow(x.p) && !locked(x.p) && !swapped.has(x.p.id)) : [];
@@ -139,7 +142,7 @@ export default function MyTeam() {
   const need = teamNeeds(league, team.espnId, 1)[0];
   const moves = (season.transactions ?? [])
     .filter((x) => x.moves.some((m) => m.team === team.espnId || m.to === team.espnId))
-    .slice(0, 6);
+    .slice(0, allMoves ? 25 : 3);
   const name = managerName(managers, me.id, team.owner);
   // This week's points once he has any, otherwise his projection. No game this week: season average.
   const points = (p: Rated) => {
@@ -181,93 +184,27 @@ export default function MyTeam() {
         </View>
       ) : null}
 
-      <View style={{ gap: Space.md }}>
-        <Heading title="Lineup" />
-        <EspnButton kind="primary" label="Set lineup in ESPN" url={espnLinks.team(team.espnId, season.season)} />
-        {swaps.length || stuck.length ? (
-          <Card style={{ gap: Space.sm, borderColor: c.accent }}>
-            <Kicker label="Lineup check" />
-            {swaps.map((s) => (
-              <T key={s.out.id} style={{ fontSize: 15, lineHeight: 21 }}>
-                Start <PlayerName id={s.in.id}>{s.in.name}</PlayerName> over{' '}
-                <PlayerName id={s.out.id} bold={false}>{s.out.name}</PlayerName> at {slotName(s.slot)}
-                {playsNow(s.out) ? '' : ` (${s.out.byeThisWeek ? 'bye' : AVAIL_LABEL[s.out.avail].toLowerCase()})`}: +{f1(s.gain)} projected
-              </T>
-            ))}
-            {stuck.map((s) => (
-              <T key={s.p.id} style={{ fontSize: 15, lineHeight: 21 }}>
-                <PlayerName id={s.p.id}>{s.p.name}</PlayerName> ({slotName(s.slot)}) is{' '}
-                {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()}. Nobody on your bench fits.
-              </T>
-            ))}
-          </Card>
-        ) : null}
-        <Card style={{ gap: 0, paddingVertical: 0 }}>
-          {starters.map((s, i) => (
-            <PlayerRow key={s.p.id} p={s.p} slot={s.slot} i={i} {...points(s.p)} />
-          ))}
-        </Card>
-      </View>
-
-      <View style={{ gap: Space.md }}>
-        <Heading title="Bench" />
-        {bench.length ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: 10 }}>
-            {bench.map(({ p }) => {
-              const w = thisWeek.get(p.id);
-              const tag = p.byeThisWeek ? 'BYE' : p.avail !== 'ok' ? AVAIL_LABEL[p.avail].toUpperCase() : '';
-              return (
-                <Card key={p.id} onPress={() => openPlayer(p.id)} style={{ width: 152, padding: Space.md, gap: 2, borderRadius: 14 }}>
-                  <T kind="small" muted style={{ fontSize: 12, fontWeight: '700' }} numberOfLines={1}>
-                    {p.pos}
-                    {tag ? <T style={{ fontSize: 11, fontWeight: '700' }} color={c.live}> {tag}</T> : null}
-                  </T>
-                  <T numberOfLines={1} style={{ fontWeight: '600', fontSize: 14 }}>
-                    {p.name}
-                  </T>
-                  <T kind="num" style={{ fontSize: 17 }}>
-                    {w && (w.pts !== 0 || game?.final) ? f1(w.pts) : '–'}
-                  </T>
-                </Card>
-              );
-            })}
-          </ScrollView>
-        ) : (
-          <T muted>Empty</T>
-        )}
-        {ir.length ? (
-          <>
-            <Kicker label="Injured reserve" />
-            <Card style={{ gap: 0, paddingVertical: 0 }}>
-              {ir.map((s, i) => (
-                <PlayerRow key={s.p.id} p={s.p} i={i} />
-              ))}
-            </Card>
-          </>
-        ) : null}
-      </View>
-
-      <Card style={{ flexDirection: 'row', gap: 14, padding: Space.lg }}>
-        <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: c.ink, alignItems: 'center', justifyContent: 'center' }}>
-          <SymbolView name="arrow.up" size={18} weight="bold" tintColor={c.onInk} fallback={<T color={c.onInk}>↑</T>} />
-        </View>
-        <View style={{ flex: 1, gap: 6 }}>
-          <T kind="kicker">Upgrade finder</T>
-          {need ? (
-            <T>
-              Weakest spot: <T style={{ fontWeight: '700' }}>{need.spot.slot}</T>
-              {need.spot.player ? <> <PlayerName id={need.spot.player.id}>{need.spot.player.name}</PlayerName></> : ''}, {f1(Math.abs(need.spot.gap))} a game below average
+      {swaps.length || stuck.length ? (
+        <Card style={{ gap: Space.sm, borderColor: c.live }}>
+          <T color={c.live} style={{ fontWeight: '700' }} accessibilityRole="header">
+            Fix your lineup
+          </T>
+          {swaps.map((s) => (
+            <T key={s.out.id} style={{ fontSize: 15, lineHeight: 21 }}>
+              Start <PlayerName id={s.in.id}>{s.in.name}</PlayerName> over{' '}
+              <PlayerName id={s.out.id} bold={false}>{s.out.name}</PlayerName> at {slotName(s.slot)}
+              {playsNow(s.out) ? '' : ` (${s.out.byeThisWeek ? 'bye' : AVAIL_LABEL[s.out.avail].toLowerCase()})`}: +{f1(s.gain)} projected
             </T>
-          ) : (
-            <T>No weak spots</T>
-          )}
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 18, rowGap: 8, marginTop: 2 }}>
-            <More label="Upgrades" onPress={() => router.push({ pathname: '/needs', params: { team: me.id! } })} />
-            <More label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: me.id! } })} />
-            <More label="Add players in ESPN" onPress={() => openEspn(espnLinks.addPlayers())} />
-          </View>
-        </View>
-      </Card>
+          ))}
+          {stuck.map((s) => (
+            <T key={s.p.id} style={{ fontSize: 15, lineHeight: 21 }}>
+              <PlayerName id={s.p.id}>{s.p.name}</PlayerName> ({slotName(s.slot)}) is{' '}
+              {s.p.byeThisWeek ? 'on bye' : AVAIL_LABEL[s.p.avail].toLowerCase()}. Nobody on your bench fits.
+            </T>
+          ))}
+          <EspnButton kind="primary" label="Set lineup in ESPN" url={lineupUrl} />
+        </Card>
+      ) : null}
 
       <Card style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <Stat value={rec(team)} label="Record" align="center" />
@@ -277,9 +214,64 @@ export default function MyTeam() {
         <Stat value={`#${mine.totalRank}`} label="Roster" align="center" />
       </Card>
 
+      <View style={{ gap: Space.md }}>
+        <Heading title="Lineup" action={season.seasonOver ? null : <More label="Set in ESPN" color={c.muted} onPress={() => openEspn(lineupUrl)} />} />
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
+          {starters.map((s, i) => (
+            <PlayerRow key={s.p.id} p={s.p} slot={s.slot} i={i} {...points(s.p)} />
+          ))}
+        </Card>
+      </View>
+
+      <View style={{ gap: Space.md }}>
+        <Heading title="Bench" />
+        {benchRows.length ? (
+          <Card style={{ gap: 0, paddingVertical: 0 }}>
+            {benchRows.map(({ slot, p }, i) => (
+              <PlayerRow key={p.id} p={p} slot={slot === 'IR' ? 'IR' : p.pos} i={i} {...points(p)} />
+            ))}
+          </Card>
+        ) : (
+          <T muted>Empty</T>
+        )}
+      </View>
+
+      <View style={{ gap: Space.md }}>
+        <Heading title="Upgrade finder" />
+        <Card style={{ gap: Space.md }}>
+          {need ? (
+            <T>
+              Weakest spot: <T style={{ fontWeight: '700' }}>{need.spot.slot}</T>
+              {need.spot.player ? <> <PlayerName id={need.spot.player.id}>{need.spot.player.name}</PlayerName></> : ''}, {f1(Math.abs(need.spot.gap))} a game below average
+            </T>
+          ) : (
+            <T>No weak spots</T>
+          )}
+          <View style={{ flexDirection: 'row', gap: Space.sm }}>
+            {(
+              [
+                ['Upgrades', () => router.push({ pathname: '/needs', params: { team: me.id! } })],
+                ['Trades', () => router.push({ pathname: '/trade', params: { a: me.id! } })],
+                ['Add players', () => openEspn(espnLinks.addPlayers())],
+              ] as const
+            ).map(([label, go]) => (
+              <Pressable
+                key={label}
+                accessibilityRole="button"
+                onPress={go}
+                style={({ pressed }) => ({ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.md, backgroundColor: c.row, opacity: pressed ? 0.6 : 1 })}>
+                <T numberOfLines={1} style={{ fontWeight: '700' }}>
+                  {label}
+                </T>
+              </Pressable>
+            ))}
+          </View>
+        </Card>
+      </View>
+
       {moves.length ? (
         <View style={{ gap: Space.md }}>
-          <Heading title="Recent moves" />
+          <Heading title="Recent moves" action={<More label={allMoves ? 'Less' : 'All'} color={c.muted} onPress={() => setAllMoves(!allMoves)} />} />
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {moves.map((x, i) => (
               <View key={x.id} style={{ paddingVertical: 10, ...stripe(i), gap: 2 }}>

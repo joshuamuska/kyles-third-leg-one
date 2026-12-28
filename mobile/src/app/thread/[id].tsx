@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, View } from 'react-native';
 
 import { Composer } from '@/components/composer';
 import { PostView } from '@/components/post';
-import { Card, Divider, Empty, Loading, Page } from '@/components/ui';
+import { Card, Empty, Loading, Page } from '@/components/ui';
 import { loadThread, type Thread } from '@/lib/supabase';
 import { Space } from '@/lib/theme';
 
@@ -42,9 +42,8 @@ export default function ThreadScreen() {
             <Card style={{ gap: Space.md }}>
               <PostView p={thread} />
               {thread.replies.map((r) => (
-                <View key={r.id} style={{ gap: Space.md }}>
-                  <Divider />
-                  <PostView p={r} />
+                <View key={r.id} style={{ paddingLeft: 50 }}>
+                  <PostView p={r} small />
                 </View>
               ))}
             </Card>

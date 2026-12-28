@@ -8,28 +8,42 @@ import { gameTime, kickoffs, useLeague } from '@/lib/league';
 // True in test builds only (the "redesign" update channel), never in the league's app.
 export const TEST_BUILD = __DEV__ || Platform.OS === 'web' || Updates.channel === 'redesign';
 
-// Test builds can show the live ticker outside game time, from Settings.
-const KEY = 'preview-ticker';
-let on = false;
-const listeners = new Set<() => void>();
-const subscribe = (fn: () => void) => {
-  listeners.add(fn);
-  return () => void listeners.delete(fn);
-};
-const set = (v: boolean) => {
-  on = v;
-  listeners.forEach((fn) => fn());
-};
-if (TEST_BUILD)
-  AsyncStorage.getItem(KEY)
-    .then((v) => v === '1' && set(true))
-    .catch(() => {});
-
-export function setTickerPreview(v: boolean) {
-  set(v);
-  AsyncStorage.setItem(KEY, v ? '1' : '0').catch(() => {});
+// Switches for test builds, in Settings, kept on the phone.
+function testSwitch(key: string) {
+  let on = false;
+  const listeners = new Set<() => void>();
+  const subscribe = (fn: () => void) => {
+    listeners.add(fn);
+    return () => void listeners.delete(fn);
+  };
+  const set = (v: boolean) => {
+    on = v;
+    listeners.forEach((fn) => fn());
+  };
+  if (TEST_BUILD)
+    AsyncStorage.getItem(key)
+      .then((v) => v === '1' && set(true))
+      .catch(() => {});
+  return {
+    subscribe,
+    get: () => TEST_BUILD && on,
+    save: (v: boolean) => {
+      set(v);
+      AsyncStorage.setItem(key, v ? '1' : '0').catch(() => {});
+    },
+  };
 }
-export const useTickerPreview = () => useSyncExternalStore(subscribe, () => TEST_BUILD && on, () => false);
+const off = () => false;
+
+// Shows the live ticker outside game time.
+const ticker = testSwitch('preview-ticker');
+export const setTickerPreview = ticker.save;
+export const useTickerPreview = () => useSyncExternalStore(ticker.subscribe, ticker.get, off);
+
+// Shows the offseason Home during the season.
+const offseason = testSwitch('preview-offseason');
+export const setOffseasonPreview = offseason.save;
+export const useOffseasonPreview = () => useSyncExternalStore(offseason.subscribe, offseason.get, off);
 
 // Whether NFL games are on, checked twice a minute so the ticker comes and goes by itself.
 export function useGameTime(): boolean {

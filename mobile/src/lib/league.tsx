@@ -12,7 +12,8 @@ import type { Articles, HistoryRow, Managers, Rules, Season } from '@/lib/types'
 // phone, so the app opens instantly and still works with no signal; fresh copies load in the background.
 type League = {
   managers: Managers;
-  season: Season | null;
+  season: Season | null; // the one on screen: the newest that has drafted or finished
+  nextSeason: Season | null; // a newer season set up in ESPN that hasn't drafted yet
   seasons: Season[]; // every ESPN season, newest first (2026 on)
   articles: Articles | null;
   rules: Rules | null;
@@ -34,7 +35,7 @@ const FILE_KEY = 'league-file:';
 const COLORS_KEY = 'manager-colors';
 const OLD_CACHE_KEY = 'league-cache-v1';
 const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
-const EMPTY: Snapshot = { managers: {}, season: null, seasons: [], articles: null, rules: null };
+const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null };
 const Ctx = createContext<League | null>(null);
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -71,11 +72,14 @@ function toSnapshot(files: Files): Snapshot {
   const get = <T,>(path: string) => (files[path]?.data as T | undefined) ?? null;
   const years = yearsOf(files);
   const seasons = years.map((y) => get<Season>(`data/${y}.json`)).filter((x): x is Season => !!x);
+  // Between seasons the finished one stays up until the new one drafts.
+  const season = seasons.find((s) => s.seasonOver || s.draft?.picks?.length) ?? seasons[0] ?? null;
   return {
     managers: get<Managers>('managers.json') ?? {},
-    season: seasons[0] ?? null,
+    season,
+    nextSeason: season && seasons[0] !== season ? seasons[0] : null,
     seasons,
-    articles: years.length ? get<Articles>(`data/articles/${years[0]}.json`) : null,
+    articles: season ? get<Articles>(`data/articles/${season.season}.json`) : null,
     rules: get<Rules>('rules.json'),
   };
 }
@@ -101,7 +105,7 @@ async function download(have: Files): Promise<Files> {
   const years = yearsOf(files);
   await Promise.all([
     ...years.map((y) => load(`data/${y}.json`)),
-    ...(years.length ? [extra(`data/articles/${years[0]}.json`)] : []),
+    ...years.slice(0, 2).map((y) => extra(`data/articles/${y}.json`)),
   ]);
   return files;
 }
@@ -259,7 +263,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<League>(() => {
     const season = withLive(snap.season, liveRow);
-    const seasons = season && season !== snap.season ? [season, ...snap.seasons.slice(1)] : snap.seasons;
+    const seasons = season && season !== snap.season ? snap.seasons.map((s) => (s === snap.season ? season : s)) : snap.seasons;
     // Each manager's ESPN picture and picked color ride along with him, so every screen gets them.
     const managers: Managers = {};
     for (const [id, m] of Object.entries(snap.managers)) {

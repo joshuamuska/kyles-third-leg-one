@@ -1,12 +1,11 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Lineups } from '@/components/lineups';
 import { Avatar, Card, Divider, Stat, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
-import { Radius, Space, useColors, useScheme } from '@/lib/theme';
+import { useGameTime } from '@/lib/preview';
+import { Radius, Space, useColors, useScheme, useStripes } from '@/lib/theme';
 import type { HistoryRow, Matchup, Ranking, Side } from '@/lib/types';
 
 const openManager = (id: string | null | undefined) => id && router.push({ pathname: '/manager/[id]', params: { id } });
@@ -22,44 +21,53 @@ export function Move({ r }: { r: Ranking }) {
   );
 }
 
-// Home page's top-five card: big rank number, ring avatar, name, team, record, blurb.
-export function RankTopCard({ r, blurb }: { r: Ranking; blurb?: string }) {
+// Home's power rankings: one line each.
+export function RankLine({ r, i }: { r: Ranking; i: number }) {
   const { managers } = useLeague();
   const c = useColors();
-  const first = r.rank === 1;
-  const on = first ? { text: c.onTurf, muted: c.onTurfMuted } : { text: c.text, muted: c.muted };
-  const mc = managerColor(managers, r.manager, c);
+  const stripe = useStripes();
   return (
-    <Card featured={first} onPress={() => openManager(r.manager)} style={{ gap: 6, borderTopWidth: 4, borderTopColor: mc }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <T kind="display" color={on.text} style={{ fontSize: 38 }}>
-          {r.rank}
-        </T>
-        <Avatar id={r.manager} size={52} />
-      </View>
-      <View>
-        <T kind="name" color={on.text}>
-          {managerName(managers, r.manager, r.name)}
-        </T>
-        <T kind="small" color={on.muted}>
+    <Pressable accessibilityRole="button" onPress={() => openManager(r.manager)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 10, ...stripe(i), opacity: pressed ? 0.6 : 1 })}>
+      <T kind="display" style={{ fontSize: 24, width: 22 }}>
+        {r.rank}
+      </T>
+      <Avatar id={r.manager} size={36} />
+      <View style={{ flex: 1 }}>
+        <T style={{ fontWeight: '700' }}>{managerName(managers, r.manager, r.name)}</T>
+        <T kind="small" muted numberOfLines={1}>
           {r.name.trim()}
         </T>
       </View>
-      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-        <T kind="num" color={on.text} style={{ fontSize: 15 }}>
-          {rec(r)}
-        </T>
+      <T style={{ fontWeight: '600', fontVariant: ['tabular-nums'] }} color={c.text}>
+        {rec(r)}
+      </T>
+      <View style={{ width: 28, alignItems: 'flex-end' }}>
         <Move r={r} />
       </View>
-      {blurb ? (
-        <>
-          <Divider style={{ marginVertical: 6, backgroundColor: first ? 'rgba(255,255,255,0.18)' : c.line }} />
-          <T kind="small" color={on.text} style={{ lineHeight: 20 }}>
-            {blurb}
-          </T>
-        </>
-      ) : null}
-    </Card>
+    </Pressable>
+  );
+}
+
+// Both teams of a game on two lines, winner or leader first.
+export function ScoreLines({ m }: { m: Matchup }) {
+  const { managers } = useLeague();
+  const [a, b] = !m.away || m.home.score >= m.away.score ? [m.home, m.away] : [m.away, m.home];
+  const started = a.score > 0;
+  return (
+    <View style={{ gap: 2 }}>
+      {[a, b].map((s, j) =>
+        s ? (
+          <View key={s.espnId} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <T style={{ fontWeight: j && started ? '500' : '700' }} muted={!!j && started}>
+              {managerName(managers, s.manager, s.name)}
+            </T>
+            <T style={{ fontWeight: j && started ? '500' : '700', fontVariant: ['tabular-nums'] }} muted={!!j || !started}>
+              {started ? f2(s.score) : '–'}
+            </T>
+          </View>
+        ) : null,
+      )}
+    </View>
   );
 }
 
@@ -101,55 +109,46 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
   );
 }
 
-// This season's game card: both teams with scores, the recap (or the preview until it's final), and lineups you can open in place.
-export function GameCard({ m }: { m: Matchup }) {
+// The Season tab's game card: both teams with scores and the first lines of the recap (or the preview
+// until it's final). Tapping it opens the matchup, with all of the writing and the lineups.
+export function GameCard({ m, round }: { m: Matchup; round?: string }) {
   const { managers } = useLeague();
   const c = useColors();
-  const [open, setOpen] = useState(false);
-  const sides = [m.home, m.away].filter(Boolean) as Side[];
-  const top = Math.max(...sides.map((s) => s.score));
+  const playing = useGameTime();
+  const sides = ([m.home, m.away].filter(Boolean) as Side[]).sort((a, b) => b.score - a.score);
+  const started = sides[0].score > 0;
+  const text = m.recap || (m.final ? '' : m.preview);
+  const state = m.final ? 'Final' : !started ? '' : playing ? 'LIVE' : 'In progress';
   return (
-    <Card style={{ gap: Space.md }}>
-      {sides.map((s) => {
-        const win = m.final && sides.length > 1 && s.score === top;
+    <Card onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })} style={{ gap: 10 }}>
+      {round || state ? (
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <T kind="small" style={{ fontWeight: '700' }} color={round && round !== 'Consolation' ? c.champ : c.muted}>
+            {round ?? ''}
+          </T>
+          <T kind="small" style={{ fontWeight: '700' }} color={state === 'LIVE' ? c.live : c.muted}>
+            {state}
+          </T>
+        </View>
+      ) : null}
+      {sides.map((s, j) => {
+        const dim = started && j > 0;
         return (
-          <View key={s.espnId} style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-            <Pressable style={{ flex: 1 }} onPress={() => openManager(s.manager)}>
-              <T style={{ fontWeight: '600', fontSize: 16.5 }}>
-                {managerName(managers, s.manager, s.name)}
-              </T>
-              <T kind="small" muted>
-                {s.name.trim()}
-              </T>
-            </Pressable>
-            <T kind="display" style={{ fontSize: 22.5, fontVariant: ['tabular-nums'], fontWeight: win ? '700' : '600' }} color={win ? c.text : c.muted}>
-              {f2(s.score)}
+          <View key={s.espnId} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Avatar id={s.manager} size={32} />
+            <T style={{ flex: 1, fontWeight: dim ? '500' : '700', fontSize: 17 }} muted={dim} numberOfLines={1}>
+              {managerName(managers, s.manager, s.name)}
+            </T>
+            <T kind="display" style={{ fontSize: 20, fontVariant: ['tabular-nums'] }} muted={dim}>
+              {m.away ? f2(s.score) : 'Bye'}
             </T>
           </View>
         );
       })}
-      {m.recap ? (
-        <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.recap}</T>
-      ) : m.preview && !m.final ? (
-        <T style={{ fontSize: 15.5, lineHeight: 23 }}>{m.preview}</T>
-      ) : null}
-      {m.away ? (
-        <Pressable onPress={() => setOpen((v) => !v)} hitSlop={8}>
-          <T kind="small" muted style={{ fontWeight: '700' }}>
-            {open ? '▾' : '▸'} Lineups
-          </T>
-        </Pressable>
-      ) : null}
-      {open ? (
-        <View style={{ gap: Space.sm }}>
-          <Lineups m={m} bare />
-          <T
-            kind="small"
-            style={{ fontWeight: '700' }}
-            onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: m.key } })}>
-            Full matchup ›
-          </T>
-        </View>
+      {text ? (
+        <T kind="small" muted numberOfLines={2} style={{ lineHeight: 20 }}>
+          {text.split('\n')[0]}
+        </T>
       ) : null}
     </Card>
   );

@@ -3,8 +3,9 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { GameCard } from '@/components/cards';
+import { roundName } from '@/components/game-hero';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, Page, Segments, Stat, T } from '@/components/ui';
+import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, More, Page, Segments, Stat, T } from '@/components/ui';
 import { f2, managerColor, managerName, ord, rec, standingsSort } from '@/lib/format';
 import { meetings, nextWeek } from '@/lib/next';
 import { playoffOdds } from '@/lib/odds';
@@ -122,8 +123,12 @@ function OddsCard({ season }: { season: Season }) {
   const { managers } = useLeague();
   const me = useMe();
   const c = useColors();
-  const odds = useMemo(() => playoffOdds(season), [season]);
-  if (!odds) return null;
+  const all = useMemo(() => playoffOdds(season), [season]);
+  const [open, setOpen] = useState(false);
+  if (!all) return null;
+  // In the playoffs only the teams still alive matter. The full table is a tap away.
+  const short = season.currentWeek > season.regularSeasonWeeks && !open;
+  const odds = short ? all.filter((o) => o.title > 0.0005).sort((a, b) => b.title - a.title) : all;
   const pct = (x: number) => (x >= 0.9995 ? '✓' : x <= 0.0005 ? '–' : x < 0.01 ? '<1%' : x > 0.99 ? '>99%' : `${Math.round(x * 100)}%`);
   const head = (label: string) => (
     <T kind="small" color={c.onHead} style={{ width: 62, textAlign: 'right', fontWeight: '700' }}>
@@ -132,12 +137,15 @@ function OddsCard({ season }: { season: Season }) {
   );
   return (
     <View style={{ gap: Space.md }}>
-      <Heading title="Playoff odds" />
+      <Heading
+        title={short ? 'Title odds' : 'Playoff odds'}
+        action={season.currentWeek > season.regularSeasonWeeks ? <More label={open ? 'Less' : 'All odds'} color={c.muted} onPress={() => setOpen(!open)} /> : null}
+      />
       <Card style={{ gap: 0, paddingVertical: 0 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, marginHorizontal: -Space.lg, paddingHorizontal: Space.lg, backgroundColor: c.head }}>
           <View style={{ flex: 1 }} />
-          {head('Playoffs')}
-          {head('Bye')}
+          {short ? null : head('Playoffs')}
+          {short ? null : head('Bye')}
           {head('Title')}
         </View>
         {odds.map((o, i) => {
@@ -161,12 +169,12 @@ function OddsCard({ season }: { season: Season }) {
                   <T style={{ fontWeight: '600' }}>{managerName(managers, o.team.manager, o.team.owner)}</T>
                   <T kind="small" muted>
                     {rec(o.team)}
-                    {knockedOut(season, o.team.espnId) ? ' · knocked out' : o.clinch === 'TOP_SEED_BYE' ? ' · clinched a bye' : o.clinch === 'ELIMINATED' ? ' · eliminated' : o.clinch && o.clinch !== 'UNKNOWN' ? ' · clinched' : ''}
+                    {short ? '' : knockedOut(season, o.team.espnId) ? ' · knocked out' : o.clinch === 'TOP_SEED_BYE' ? ' · clinched a bye' : o.clinch === 'ELIMINATED' ? ' · eliminated' : o.clinch && o.clinch !== 'UNKNOWN' ? ' · clinched' : ''}
                   </T>
                 </View>
               </View>
-              {[o.playoffs, o.bye, o.title].map((x, k) => (
-                <T key={k} kind="num" style={{ width: 62, textAlign: 'right', fontSize: 15 }} color={k === 2 && x >= 0.2 ? c.champ : undefined}>
+              {(short ? [o.title] : [o.playoffs, o.bye, o.title]).map((x, k, xs) => (
+                <T key={k} kind="num" style={{ width: 62, textAlign: 'right', fontSize: short ? 17 : 15 }} color={k === xs.length - 1 && (short || x >= 0.2) ? c.champ : undefined}>
                   {pct(x)}
                 </T>
               ))}
@@ -284,7 +292,7 @@ function Standings({ season }: { season: Season }) {
   );
 }
 
-// Standings, the rest of the playoffs, then every game of the chosen week with its recap and lineups.
+// Standings, every game of the chosen week, next week, the odds, then links to everything else.
 export default function Live() {
   const { season } = useLeague();
   const params = useLocalSearchParams<{ week?: string }>();
@@ -299,7 +307,9 @@ export default function Live() {
   }
 
   const done = lastFinal(season);
-  const week = picked ?? (params.week ? Number(params.week) : (done?.week ?? season.currentWeek));
+  // Opens on the current week once its games are up.
+  const current = season.weeks.find((x) => x.week === season.currentWeek && x.matchups.length)?.week;
+  const week = picked ?? (params.week ? Number(params.week) : (current ?? done?.week ?? season.currentWeek));
   const w = season.weeks.find((x) => x.week === week);
   const updated = new Date(season.updated.replace(/\+00:00$/, 'Z'));
 
@@ -313,7 +323,27 @@ export default function Live() {
         </T>
       </View>
 
+      <View style={{ gap: Space.md }}>
+        <T kind="h2" accessibilityRole="header">
+          {w?.playoff ? 'Playoffs, week' : 'Week'} {week}
+        </T>
+        <Chips
+          round
+          scroll
+          options={season.weeks.map((x) => ({ key: x.week, label: String(x.week) }))}
+          value={week}
+          onChange={setPicked}
+        />
+        {w && w.matchups.length ? (
+          w.matchups.map((m) => <GameCard key={m.key} m={m} round={w.playoff ? roundName(season, w.week, m) : undefined} />)
+        ) : (
+          <Empty title="No games this week" />
+        )}
+      </View>
+
       <NextWeekCard season={season} />
+
+      <OddsCard season={season} />
 
       <Card style={{ gap: 0, paddingVertical: 0 }}>
         <LinkRow i={0} label="Playoff bracket" onPress={() => router.push('/bracket')} />
@@ -323,25 +353,6 @@ export default function Live() {
         <LinkRow i={4} label="Rosters and moves" onPress={() => router.push('/rosters')} />
         <LinkRow i={5} label="Analytics" onPress={() => router.push('/analytics')} />
       </Card>
-
-      <OddsCard season={season} />
-
-      <View style={{ gap: Space.lg }}>
-        <T kind="h2" accessibilityRole="header">
-          {w?.playoff ? 'Playoffs, week' : 'Week'} {week}
-        </T>
-        <Chips
-          round
-          options={season.weeks.map((x) => ({ key: x.week, label: String(x.week) }))}
-          value={week}
-          onChange={setPicked}
-        />
-        {w && w.matchups.length ? (
-          w.matchups.map((m) => <GameCard key={m.key} m={m} />)
-        ) : (
-          <Empty title="No games this week" />
-        )}
-      </View>
     </Page>
   );
 }

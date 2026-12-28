@@ -51,7 +51,7 @@ export function Composer({
 
   const near = n > FORUM_MAX * 0.8;
   return (
-    <Card style={{ gap: Space.sm, padding: Space.md }}>
+    <View style={{ gap: Space.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
         <View style={{ marginBottom: 4 }}>
           <Avatar id={me.id} size={36} />
@@ -62,9 +62,10 @@ export function Composer({
           placeholder={placeholder}
           placeholderTextColor={c.muted}
           multiline
-          style={{ flex: 1, minHeight: 44, maxHeight: 180, color: c.text, fontFamily: fontFor('body', 400), fontSize: 16, paddingTop: 12, paddingBottom: 10 }}
+          style={{ flex: 1, minHeight: 44, maxHeight: 180, color: c.text, backgroundColor: c.surface, borderWidth: 1, borderColor: c.edge, borderRadius: 22, paddingHorizontal: Space.lg, fontFamily: fontFor('body', 400), fontSize: 16, paddingTop: 12, paddingBottom: 10 }}
         />
-        <Button label={parentId ? 'Reply' : 'Post'} onPress={send} disabled={busy || !n} />
+        {/* The button only takes room once there's something to post. */}
+        {n ? <Button label={parentId ? 'Reply' : 'Post'} onPress={send} disabled={busy} /> : null}
       </View>
       {near || msg ? (
         <View style={{ flexDirection: 'row', gap: Space.md }}>
@@ -78,6 +79,6 @@ export function Composer({
           ) : null}
         </View>
       ) : null}
-    </Card>
+    </View>
   );
 }

@@ -30,7 +30,6 @@ export function usePlayoffs() {
 // The signed-in manager's path through the bracket: one box per round. Gone once they're out.
 export function RoadToTitle({ myId }: { myId: string }) {
   const { managers } = useLeague();
-  const c = useColors();
   const po = usePlayoffs();
   if (!po || po.b.champion) return null;
   const { season, b, now } = po;
@@ -38,7 +37,7 @@ export function RoadToTitle({ myId }: { myId: string }) {
   if (start < 0) return null;
   const rw = season.settings?.playoffRoundWeeks || 1;
 
-  const steps: { name: string; when: string; vs: string; on: boolean; go: () => void }[] = [];
+  const steps: Step[] = [];
   for (let r = 0, i = start; r < b.rounds.length; r++, i = Math.floor(i / 2)) {
     const g: BracketGame = b.rounds[r][i];
     if (g.final && g.winner && g.winner.team.manager !== myId) return null; // knocked out
@@ -61,33 +60,43 @@ export function RoadToTitle({ myId }: { myId: string }) {
       else if (isTeam(foe) && r < b.rounds.length - 1) router.push({ pathname: '/preview', params: { week: String(w), foe: String(foe.team.espnId) } });
       else router.push('/bracket');
     };
-    steps.push({ name: SHORT[b.names[r]] ?? b.names[r], when: r === now ? 'NOW' : won ? 'DONE' : `WEEK ${w}`, vs, on: r === now, go });
+    steps.push({ name: SHORT[b.names[r]] ?? b.names[r], when: r === now ? 'Now' : won ? 'Done' : `Week ${w}`, vs, on: r === now, go });
   }
 
+  return <Strip title="Road to the title" steps={steps} gold />;
+}
+
+type Step = { name: string; when: string; vs: string; on: boolean; go?: () => void };
+
+// Three small boxes, one per playoff week: gold on the way to the title, gray once you're out.
+function Strip({ title, steps, gold }: { title: string; steps: Step[]; gold?: boolean }) {
+  const c = useColors();
+  const [fill, onFill, line, soft, text] = gold ? [c.gold, '#1A1300', c.goldLine, c.goldSoft, c.champ] : [c.muted, c.bg, c.line, c.alt, c.text];
   return (
     <View style={{ gap: Space.md }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <T kind="h2" color={c.champ} accessibilityRole="header">
-          Road to the title
+        <T kind="h2" color={gold ? c.champ : c.text} accessibilityRole="header">
+          {title}
         </T>
-        <More label="Bracket" color={c.champ} onPress={() => router.push('/bracket')} />
+        <More label="Bracket" color={gold ? c.champ : c.muted} onPress={() => router.push('/bracket')} />
       </View>
       <View style={{ flexDirection: 'row', gap: Space.sm }}>
-        {steps.map((s) => {
-          const col = s.on ? '#1A1300' : c.champ;
+        {steps.map((s, i) => {
+          const col = s.on ? onFill : text;
           return (
             <Pressable
-              key={s.name}
-              accessibilityRole="button"
+              key={i}
+              accessibilityRole={s.go ? 'button' : undefined}
+              disabled={!s.go}
               onPress={s.go}
-              style={({ pressed }) => ({ flex: 1, padding: 11, borderRadius: Radius.md, borderWidth: 1, borderColor: s.on ? c.gold : c.goldLine, backgroundColor: s.on ? c.gold : c.goldSoft, opacity: pressed ? 0.6 : 1 })}>
-              <T kind="kicker" color={col}>
+              style={({ pressed }) => ({ flex: 1, padding: 11, borderRadius: Radius.md, borderWidth: 1, borderColor: s.on ? fill : line, backgroundColor: s.on ? fill : soft, opacity: pressed ? 0.6 : 1 })}>
+              <T kind="small" color={col} style={{ fontWeight: '700' }}>
                 {s.when}
               </T>
-              <T color={col} style={{ fontWeight: '700', fontSize: 14.5 }} numberOfLines={1}>
+              <T color={col} style={{ fontWeight: '700' }} numberOfLines={1} adjustsFontSizeToFit>
                 {s.name}
               </T>
-              <T kind="small" color={col} numberOfLines={1} style={{ fontSize: 12.5 }}>
+              <T kind="small" color={col} numberOfLines={1}>
                 {s.vs}
               </T>
             </Pressable>
@@ -98,17 +107,52 @@ export function RoadToTitle({ myId }: { myId: string }) {
   );
 }
 
-// This round's bracket games in a gold-outlined box.
-export function PlayoffsBox() {
+// For a manager who missed the playoffs or got knocked out: his games through the last week.
+export function YourFinish({ myId }: { myId: string }) {
+  const { managers } = useLeague();
+  const po = usePlayoffs();
+  if (!po || po.b.champion) return null;
+  const { season, b } = po;
+  const rw = season.settings?.playoffRoundWeeks || 1;
+  const mine = (e: Entrant) => isTeam(e) && e.team.manager === myId;
+  const lost = b.rounds.some((r) => r.some((g) => g.final && g.a && g.b && (mine(g.a) || mine(g.b)) && !mine(g.winner ?? null)));
+  const inBracket = b.rounds[0].some((g) => mine(g.a) || mine(g.b));
+  if (inBracket && !lost) return null; // still on the road to the title
+
+  const steps: Step[] = [];
+  const last = season.regularSeasonWeeks + b.rounds.length * rw;
+  for (let n = season.regularSeasonWeeks + 1; n <= last; n++) {
+    const m = season.weeks.find((w) => w.week === n)?.matchups.find((x) => x.home.manager === myId || x.away?.manager === myId);
+    const when = n === season.currentWeek && !m?.final ? 'Now' : n < season.currentWeek || m?.final ? 'Done' : `Week ${n}`;
+    if (!m) {
+      const past = n < season.currentWeek;
+      steps.push({ name: past ? 'Bye' : n === last ? 'Final place' : 'Consolation', when, vs: past ? 'No game' : 'To be decided', on: false });
+      continue;
+    }
+    const [me, foe] = m.home.manager === myId ? [m.home, m.away] : [m.away!, m.home];
+    const r = Math.floor((n - season.regularSeasonWeeks - 1) / rw);
+    const name = m.type === 'WINNERS_BRACKET' ? (SHORT[b.names[r]] ?? b.names[r]) : 'Consolation';
+    const word = !m.final ? 'vs' : foe && me.score < foe.score ? 'Lost to' : foe && me.score > foe.score ? 'Beat' : 'Tied';
+    steps.push({ name, when, vs: foe ? `${word} ${managerName(managers, foe.manager, foe.name)}` : 'Bye', on: when === 'Now', go: () => router.push({ pathname: '/matchup/[key]', params: { key: m.key } }) });
+  }
+  return <Strip title="Your finish" steps={steps} />;
+}
+
+// This round's bracket games in a gold-outlined box, leaving out the one on the card above it.
+export function PlayoffsBox({ skip }: { skip?: string }) {
   const { managers } = useLeague();
   const c = useColors();
   const po = usePlayoffs();
   if (!po) return null;
   const { b, now } = po;
-  const games = b.rounds[now].filter((g) => g.a && g.b);
+  const round = b.rounds[now].filter((g) => g.a && g.b);
+  const games = round.filter((g) => !g.key || g.key !== skip);
   const byes = b.rounds[now].filter((g) => !g.a || !g.b).flatMap((g) => (g.winner ? [g.winner] : []));
   const nm = (e: Entrant) => (isTeam(e) ? managerName(managers, e.team.manager, e.team.name) : e ? e.from : 'Bye');
   const champ = b.champion;
+  if (!games.length && !champ) return null;
+  const others = games.length < round.length;
+  const title = !others ? b.names[now] : games.length === 1 ? `Other ${b.names[now].toLowerCase().replace(/finals$/, 'final')}` : `Other ${b.names[now].toLowerCase()}`;
   return (
     <View style={{ borderRadius: 20, borderWidth: 1.5, borderColor: c.goldLine, backgroundColor: c.goldSoft, padding: Space.lg, gap: 14 }}>
       <Pressable accessibilityRole="button" onPress={() => router.push('/bracket')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -116,7 +160,7 @@ export function PlayoffsBox() {
           <Trophy size={19} color="#3A2A00" />
         </View>
         <T kind="name" style={{ flex: 1 }} numberOfLines={1}>
-          {champ ? `${managerName(managers, champ.team.manager, champ.team.name)} wins it all` : b.names[now]}
+          {champ ? `${managerName(managers, champ.team.manager, champ.team.name)} wins it all` : title}
         </T>
         <T color={c.champ}>›</T>
       </Pressable>
