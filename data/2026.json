@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-28T23:40+00:00",
+ "updated": "2026-12-28T23:51+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25366,8 +25366,7 @@
         "nfl": "DET",
         "slot": "WR",
         "pts": 6.4,
-        "proj": 17.55,
-        "status": "questionable"
+        "proj": 17.55
        },
        {
         "id": 4567048,
@@ -27053,7 +27052,6 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 15.36,
-        "status": "questionable",
         "projLive": 15.36
        },
        {
@@ -30335,7 +30333,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 263.4,
      "avg": 18.81,
      "projAvg": 36.62,
@@ -43044,19 +43042,19 @@
    49
   ],
   "roasts": {
-   "3": "Cody's A+ and league-best 2,618.0 drafted points start with Christian Watson, a seventh-round pick (No. 66) who went as the WR34 and now ranks WR5 with 254.8 points, backed by Isaiah Likely (TE13 drafted, TE2 now) and a keeper call on Jahmyr Gibbs, who is the RB1 at 383.1 points, with only Jadarian Price (47.3 points, RB45) as a real miss.",
-   "5": "Tyler's A is built on Chuba Hubbard, an 11th-round pick (No. 109) taken as the RB38, with 37 backs gone before him, who now sits at RB2 with 329.5 points, and he also got good value from keeping Luther Burden III (WR16, 190.9 points), even though Terry McLaurin (WR24 drafted, WR55 now, 46.0 points) was a costly fifth-round miss.",
-   "6": "Keith's A rests on George Kittle, a 12th-round pick taken as the TE12 with 11 tight ends gone before him, who is now the TE3 with 199.2 points, along with Trevor Lawrence (QB9 drafted, QB4 now) and a well-judged keeper in Jaxon Smith-Njigba, the WR1 at 354.76 points, which offset A.J. Brown's 23.8 points as a third-round pick (WR11 drafted, WR58 now).",
-   "9": "Kyle's A- gets its biggest lift from Joe Burrow, an eighth-round pick (No. 76) who went as the QB6 and is now the QB2 with 312.44 points, and the rest of the haul includes Tetairoa McMillan (WR22 drafted, WR7 now) and keeper Amon-Ra St. Brown (WR4, 263.4 points), while Breece Hall (RB17 drafted, RB29 now, 104.8 points) has since been moved on.",
-   "2": "Josh's B+ gets a big boost from Blake Corum, a 13th-round pick (No. 122) taken as the RB44 who now ranks RB16 with 192.5 points, along with keeper Trey McBride, who is the TE1 at 231.5 points, though Jeremiyah Love (RB12 drafted, RB44 now, 53.4 points) was an expensive second-round miss.",
-   "1": "Brett's B+ features Matthew Golden, an eighth-round pick (No. 71) who went as the WR36 and is now the WR6 with 240.2 points, plus keepers James Cook III (RB5, 259.3 points) and Colston Loveland (TE11), while Ladd McConkey (WR13 drafted, WR37 now, 117.6 points) was the main fourth-round letdown.",
-   "8": "Noah's B- reflects a draft with plenty of solid mid-round hits, led by KC Concepcion (WR46 drafted, WR27 now, 151.3 points) and Khalil Shakir (WR39 drafted, WR22 now), but Lamar Jackson (QB2 drafted, QB11 now, 79.08 points) was a costly fourth-round miss, and keeper Puka Nacua (WR20, 173.6 points) is among those he has since moved on from.",
-   "7": "Brad's C+ gets its best value from Dak Prescott, an eighth-round pick (No. 77) taken as the QB7 who is now the QB3 with 299.16 points, with Jakobi Meyers (WR48 drafted, WR28 now) also paying off, but Josh Jacobs (RB13 drafted, RB33 now, 90.1 points) and Michael Pittman Jr. (25.1 points, since moved on) held the total to 2,040.86, eighth in the league.",
-   "10": "Reis's D comes despite Josh Allen delivering as the QB1 with 328.08 points and Bucky Irving (RB18 drafted, RB9 now) paying off, because Davante Adams (WR19 drafted, WR42 now, 102.0 points) missed and the final rounds produced almost nothing, with Jauan Jennings (18.4), Tyjae Spears (30.9) and Isiah Pacheco (8.7) all under 31 points, leaving the team ninth at 1,839.38 points.",
-   "4": "Brandon's F, at 1,661.3 drafted points and 10th in the league, still includes a top performer in Cam Little, a 16th-round kicker taken as the K7 who is now the K1 with 150.0 points, and the keeper Javonte Williams (RB7, 242.1 points) was a smart hold, but Rashee Rice (WR4 drafted, WR40 now), De'Von Achane (24.6 points, RB49) and De'Zhaun Stribling (0 points) were too costly early misses."
+   "3": "Christian Watson went 66th overall as the 34th receiver off the board and is now WR4 with 264.9 points, a seventh-round return that helped Cody's picks score more than anyone else's in the league.",
+   "6": "George Kittle was the 12th tight end drafted, in round 12, and sits at TE3 now, while Keith also gets credit for keeping Jaxon Smith-Njigba, who is the top receiver in the league.",
+   "5": "Chuba Hubbard lasted until pick 109 as the 38th running back taken and is RB2 with 347.2 points, which more than covers Terry McLaurin's 46 points from a fifth-round pick.",
+   "9": "Tetairoa McMillan was the 22nd receiver drafted, at pick 45, and is WR6 now, and Joe Burrow at QB2 from round 8 helped soften the loss of Breece Hall, who is already off the roster.",
+   "1": "Matthew Golden went 71st as the 36th receiver taken and is WR7 with 256.7 points, which makes up for Ladd McConkey sliding to WR39 after Brett took him at WR13.",
+   "2": "Blake Corum came off the board 122nd as the 44th running back and is RB15 with 208 points, and Josh also gets credit for keeping Trey McBride, who is TE1.",
+   "8": "Khalil Shakir went 78th as the 39th receiver and is WR18 with 194.9 points, though Noah has already moved on from him, and Lamar Jackson, the second quarterback drafted, sits at QB11.",
+   "7": "Dak Prescott was the seventh quarterback drafted, at pick 77, and ranks third at the position with 319 points, with Jakobi Meyers adding a WR26 finish from round 11.",
+   "10": "Josh Allen has been the top quarterback with 354.2 points, while Davante Adams, taken in round 5 as the 19th receiver, is already off the roster and sits at WR44.",
+   "4": "Cam Little went 154th as the seventh kicker and leads the position with 168 points, a bright spot in a class where second-rounder De'Von Achane has 24.6 points and is already gone."
   },
   "roastWeek": 16,
-  "roastStyle": "a87260557a"
+  "roastStyle": "298958714c"
  },
  "draftRosters": [
   {
@@ -46734,7 +46732,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 263.4,
      "avg": 18.81,
      "projAvg": 36.62,
