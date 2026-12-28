@@ -300,6 +300,19 @@ def ai_recap(m, week, fallback, records=None, stakes=None, used=()):
     return text
 
 
+# How previews, roundups, rankings and draft blurbs should sound, on top of each one's own rules
+# (RECAP_STYLE has its own version). Editing this changes the style ID of all of them.
+SOUND_HUMAN = (
+    "Sound like a person who watched the games, talking to friends who did too: plain words, normal verbs, sentences "
+    "of different lengths. State the point; don't announce it first or sum it up after. No long dashes, no "
+    "not-this-but-that contrasts, no lists of three made to sound complete, and no \"-ing\" phrase tacked on the end "
+    "to explain what a fact means (\"highlighting\", \"underscoring\", \"showing why\"). Skip inflated or stock words "
+    "(\"dominant\", \"statement win\", \"testament\", \"pivotal\", \"solidify\", \"cement\", \"narrative\", \"boasts\", "
+    "\"serves as\"). Don't start sentence after sentence the same way. Never mention the data, the facts you were "
+    "given or anything that's missing from them. "
+)
+
+
 PREVIEW_STYLE = (
     "You write matchup previews for this friends' fantasy football league's app. Preview the game below, which "
     "hasn't been played: four short paragraphs separated by blank lines, 150 words at most in total, plain text, "
@@ -338,6 +351,7 @@ PREVIEW_STYLE = (
     "No roasts, and treat both managers the same. Refer to people by manager name, never by team name. "
     "Use only facts in the data; don't invent injuries, trades, quotes or history. "
     "Lineups can still change, so talk about players as being on a manager's team, not as locked-in starters.\n"
+    + SOUND_HUMAN + "\n"
     "The data: status is a player's ESPN injury tag, or \"bye\" or \"out\" if he isn't playing; no status means he's "
     "healthy. recent_points are his last games, oldest first. season_average and last_3_average are fantasy points "
     "per game played; targets and carries are per game. nfl_opponent is this week's NFL opponent (@ means away). "
@@ -356,7 +370,8 @@ PREVIEW_CHECK = (
     "rank, week, \"last game\", \"week before\", streak, trend, home or away, injury tag, and which manager's team "
     "each player is on. Work out averages, gaps and orders yourself. If a claim is wrong, misleading or not in the "
     "data, fix it or cut it. Also fix any sentence a reader couldn't follow on the first read or that sounds unnatural out "
-    "loud. Keep the four paragraphs and change nothing else. In the data, "
+    "loud, and take out any long dash, not-this-but-that contrast or line that only sums up. Keep the four paragraphs "
+    "and change nothing else. In the data, "
     "matchup compares that NFL defense with the other 31 and its wording must be copied exactly; @ means the "
     "player's NFL team is away; targets and carries are per game; "
     "past_seasons_vs_this_opponent is real NFL stats from the last three seasons, and any mention of one must say the year or last season. "
@@ -587,6 +602,8 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
     for m in week["matchups"]:
         prev = old.get(m["key"]) or {}
         keep = prev.get("preview")
+        others = [g["preview"].split("\n\n") for g in week["matchups"] if g is not m and g.get("preview")]
+        used = [{"opening": first_sentence(o[0]), "closer": first_sentence(o[-1])} for o in others]
         if not locked and lock and (not keep or prev.get("previewStyle") != PREVIEW_STYLE_ID or preview_is_stale(prev, m)):
             if ranks is None:  # one extra ESPN request, only when something needs writing
                 try:
@@ -597,7 +614,9 @@ def write_previews(week, weeks, old, teams, reg, playoff_teams, round_weeks, now
             facts = preview_facts(m, week["week"], weeks, teams, game_stakes(m, week["week"], rounds, name_of),
                                   reg, playoff_teams, stats, ranks,
                                   past_meetings(m, week["week"], stats, season), season)
-            text = ask_claude(PREVIEW_STYLE + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
+            vary = ("\n\nThis week's other previews start and close like this. Word yours differently, with a "
+                    f"different kind of sentence in both places:\n{json.dumps(used)}") if used else ""
+            text = ask_claude(PREVIEW_STYLE + vary + "\n\n" + json.dumps(facts), f"preview for {m['key']}", max_tokens=8000)
             if text:  # a second look catches the odd wrong week or mixed-up stat; unchecked drafts aren't used
                 draft, wrong = text, preview_errors(text, facts)
                 for _ in range(2):
@@ -693,7 +712,21 @@ ARTICLE_STYLE = (
     "games, lineup decisions that cost someone a win, and how the standings, playoff picture and power "
     "rankings moved. Then write a one-sentence power-rankings blurb for every team: why it sits where it "
     "does and what to watch next. "
-    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
+    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim.\n"
+    "Pick the week's one or two biggest stories, open with the biggest, and give them most of the space. The other "
+    "games can take a sentence or two each, and they don't need the same details in the same order. Each game has its "
+    "own recap on the site, so tell readers what the week meant for the league instead of retelling every game. "
+    "Give a score once. Don't add the point margin beside it, and don't string players together in a list with "
+    "points after each name. Bring up a lineup call only if it changed a result or is a story by itself; skip the "
+    "ones that wouldn't have mattered. Don't put seeds, records or injury tags in parentheses after names; work in "
+    "the ones that matter. In the playoffs, mention consolation games briefly and don't point out that nothing was at "
+    "stake. End on something from the week or on a game that's coming, not on a summary.\n"
+    "The headline is about the biggest story and reads like one a person would write. The subtitle adds something "
+    "the headline doesn't say. recent_roundups has the headlines, subtitles and opening sentences of the last few weeks: "
+    "use a different kind of headline and a different kind of opening.\n"
+    "In the power-rankings blurbs, one thought each. The record, average and all-play record are printed beside the "
+    "blurb, so use one only when it's the point, and don't write all the blurbs to the same pattern.\n"
+    + SOUND_HUMAN +
     "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
     "every manager the same. Refer to people by manager name, and use team names only as names, never "
     "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
@@ -707,8 +740,10 @@ ARTICLE_STYLE = (
     '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {"<team id>": "one sentence"}}\n'
     "Include a blurb in \"roasts\" for every team id in power_rankings."
 )
-# Weekly articles written with an older style are rewritten once on the next run.
+# Weekly articles written with an older style are rewritten once on the next run...
 ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
+# ...except these older styles, which stay as they are. Empty this to redo them.
+KEEP_ARTICLE_STYLES = {"6dd0dae4fa"}  # weeks 1-15 of 2026, before the December 28 rewrite
 
 
 # Bumped when the facts given to the roundup change in a way the last regular-season week and the
@@ -883,7 +918,7 @@ def season_context(n, reg, playoff_teams, order_after, names, rounds=None, name_
     return ctx
 
 
-def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, round_weeks=1):
+def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, round_weeks=1, recent=()):
     """Claude's roundup and power-ranking roasts for a finished week, or None."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not rankings:
         return None
@@ -933,6 +968,7 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, ro
                             "rank": r["rank"], "last_week_rank": r["prev"], "record": rec_str(r),
                             "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
                             "all_play_record": "-".join(map(str, r["allPlay"]))} for r in rankings],
+        "recent_roundups": list(recent),
     }
     prompt = ARTICLE_STYLE + "\n\n" + json.dumps(facts)
     text = ask_claude(prompt, f"week {n} article", max_tokens=6000)
@@ -981,9 +1017,11 @@ def update_articles(season, weeks, reg=None, playoff_teams=None, seeds=None, rou
             entry = saved[wk["week"]] = {"week": wk["week"], "rankings": power_rankings(weeks, wk["week"], prev)}
             save()
         stale_facts = bool(reg) and wk["week"] >= reg and entry.get("facts") != ARTICLE_FACTS
-        if not entry.get("headline") or entry.get("style") != ARTICLE_STYLE_ID or stale_facts:
+        if not entry.get("headline") or entry.get("style") not in {ARTICLE_STYLE_ID, *KEEP_ARTICLE_STYLES} or stale_facts:
             # Old-style articles stay up until a rewrite succeeds.
-            got = ai_article(wk, weeks, entry["rankings"], reg, playoff_teams, seeds, round_weeks)
+            recent = [{"headline": e["headline"], "subtitle": e.get("subtitle"), "opening": first_sentence(e["paragraphs"][0])}
+                      for k, e in sorted(saved.items()) if k < wk["week"] and e.get("headline") and e.get("paragraphs")][-4:]
+            got = ai_article(wk, weeks, entry["rankings"], reg, playoff_teams, seeds, round_weeks, recent)
             if got:
                 entry.update(got)
                 wrote += 1
@@ -1400,6 +1438,9 @@ DRAFT_STYLE = (
     "a good decision worth crediting as a keeper, but never call a keeper a draft pick, a steal, a reach or "
     "a bust, and never suggest other teams passed on him. "
     "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
+    "The grade is printed beside the sentence, so don't restate it. One thought per team, two or three numbers at most, "
+    "and don't write them all to the same pattern. "
+    + SOUND_HUMAN +
     "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
     "every manager the same. Refer to people by manager name, and use team names only as names, never "
     "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
