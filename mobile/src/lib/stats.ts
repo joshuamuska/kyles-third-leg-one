@@ -54,8 +54,15 @@ export function allTimeRows(managers: Managers, history: HistoryRow[], live: Sea
     .filter((s) => s.seasons);
 }
 
-const firstSentenceRe = /^(.+?[.!?])(\s|$)/;
-export const firstSentence = (s: string) => (s.match(firstSentenceRe)?.[1] ?? s).trim();
+// A period after "No.", "Jr.", "vs." or an initial ("T. Lawrence") doesn't end the sentence.
+const notAnEnd = /(?:^|[^A-Za-z])(?:No|Jr|Sr|St|vs|Mr|Dr|[A-Z])\.$/;
+export const firstSentence = (s: string) => {
+  for (const m of s.matchAll(/[.!?](?=\s|$)/g)) {
+    const end = s.slice(0, m.index + 1);
+    if (!notAnEnd.test(end)) return end.trim();
+  }
+  return s.trim();
+};
 
 export type WireReport = {
   fresh: boolean;
