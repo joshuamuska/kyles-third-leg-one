@@ -1,16 +1,17 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Linking, Platform, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { openPlayer } from '@/components/player-link';
+import { Skeleton } from '@/components/skeleton';
 import { T } from '@/components/ui';
 import { SITE_URL } from '@/lib/config';
 import { initials, managerColor, managerPhoto } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { findPlayer } from '@/lib/players';
 import { siteSetup } from '@/lib/site-style';
-import { textOn, useColors, useScheme } from '@/lib/theme';
+import { Space, textOn, useColors, useScheme } from '@/lib/theme';
 
 const TITLES: Record<string, string> = {
   versus: 'Versus',
@@ -87,8 +88,8 @@ export function SiteWeb({ path }: { path: string }) {
         }}
       />
       {loading ? (
-        <View style={{ position: 'absolute', top: 40, left: 0, right: 0, alignItems: 'center' }}>
-          <ActivityIndicator color={c.muted} />
+        <View style={{ position: 'absolute', top: Space.lg, left: Space.lg, right: Space.lg }}>
+          <Skeleton />
         </View>
       ) : null}
     </View>

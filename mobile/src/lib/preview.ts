@@ -45,6 +45,19 @@ const offseason = testSwitch('preview-offseason');
 export const setOffseasonPreview = offseason.save;
 export const useOffseasonPreview = () => useSyncExternalStore(offseason.subscribe, offseason.get, off);
 
+// Adds made-up points to the game card, to see scores roll. Never kept: it's off again on the next open.
+let demoOn = false;
+const demoListeners = new Set<() => void>();
+export const setScoreDemo = (v: boolean) => {
+  demoOn = v;
+  demoListeners.forEach((fn) => fn());
+};
+const subscribeDemo = (fn: () => void) => {
+  demoListeners.add(fn);
+  return () => void demoListeners.delete(fn);
+};
+export const useScoreDemo = () => useSyncExternalStore(subscribeDemo, () => TEST_BUILD && demoOn, off);
+
 // Whether NFL games are on, checked twice a minute so the ticker comes and goes by itself.
 export function useGameTime(): boolean {
   const { season } = useLeague();

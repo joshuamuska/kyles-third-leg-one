@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Banner, RankLine, ScoreLines } from '@/components/cards';
+import { ChampMoment } from '@/components/champ-moment';
 import { GameHero } from '@/components/game-hero';
 import { OffseasonHome } from '@/components/offseason';
 import { PlayoffsBox, RoadToTitle, usePlayoffs, YourFinish } from '@/components/playoffs';
@@ -173,11 +174,14 @@ export default function Home() {
   const me = useMe();
   const c = useColors();
   const preview = useOffseasonPreview();
+  const champ = useAllHistory()
+    .filter((r) => r.place === 1)
+    .sort((a, b) => b.year - a.year)[0];
 
   if (!season) {
     return (
       <Page header={<SiteHeader active="home" />}>
-        <Loading label="Loading the league…" />
+        <Loading />
       </Page>
     );
   }
@@ -187,6 +191,7 @@ export default function Home() {
     return (
       <Page header={<SiteHeader active="home" />} footnote>
         <OffseasonHome />
+        {champ ? <ChampMoment row={champ} test={!season.seasonOver} /> : null}
         <Champions />
       </Page>
     );

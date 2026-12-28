@@ -2,7 +2,6 @@ import { Image } from 'expo-image';
 import { useScrollToTop } from 'expo-router';
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
-  ActivityIndicator,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -15,6 +14,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { Skeleton } from '@/components/skeleton';
 import { initials, managerColor, managerPhoto, playerImage } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { openEspn } from '@/lib/espn';
@@ -244,16 +244,8 @@ export function Note({ children, tone }: { children: ReactNode; tone?: 'warn' })
   );
 }
 
-export function Loading({ label = 'Loading…' }: { label?: string }) {
-  const c = useColors();
-  return (
-    <View style={{ padding: Space.xxl, alignItems: 'center', gap: Space.sm }}>
-      <ActivityIndicator color={c.muted} />
-      <T kind="small" muted>
-        {label}
-      </T>
-    </View>
-  );
+export function Loading() {
+  return <Skeleton />;
 }
 
 export function Empty({ title, body }: { title: string; body?: string }) {

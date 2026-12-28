@@ -8,7 +8,7 @@ import { Avatar, Button, Card, Heading, Page, Segments, T } from '@/components/u
 import { managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
-import { setOffseasonPreview, setTickerPreview, TEST_BUILD, useOffseasonPreview, useTickerPreview } from '@/lib/preview';
+import { setOffseasonPreview, setScoreDemo, setTickerPreview, TEST_BUILD, useOffseasonPreview, useScoreDemo, useTickerPreview } from '@/lib/preview';
 import { disablePush } from '@/lib/push';
 import { Space, useThemeMode, type AppearanceMode } from '@/lib/theme';
 
@@ -34,6 +34,7 @@ export default function Settings() {
   const { mode, setMode } = useThemeMode();
   const preview = useTickerPreview();
   const offseason = useOffseasonPreview();
+  const demo = useScoreDemo();
   const updated = Updates.createdAt ? Updates.createdAt.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : null;
   const team = season?.teams.find((t) => t.manager === me.id);
 
@@ -100,7 +101,8 @@ export default function Settings() {
           <Heading title="Test version" />
           <Card style={{ gap: Space.lg }}>
             <TestSwitch label="Show the live ticker now" note="Off = only during games" value={preview} onChange={setTickerPreview} />
-            <TestSwitch label="Show the offseason Home now" note="Off = once the season is over" value={offseason} onChange={setOffseasonPreview} />
+            <TestSwitch label="Fake live scores" note="Made-up points on your game card" value={demo} onChange={setScoreDemo} />
+            <TestSwitch label="Show the offseason Home now" note="Plays the champion screen first" value={offseason} onChange={setOffseasonPreview} />
           </Card>
         </View>
       ) : null}

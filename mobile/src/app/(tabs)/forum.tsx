@@ -35,7 +35,7 @@ export default function Forum() {
       {error ? (
         <Empty title="Couldn’t load posts" body={error} />
       ) : threads === null ? (
-        <Loading label="Loading posts…" />
+        <Loading />
       ) : threads.length ? (
         <View style={{ gap: Space.md }}>
           {threads.map((t) => (
