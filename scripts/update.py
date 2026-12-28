@@ -178,15 +178,32 @@ def auto_recap(m, week_hi, week_lo):
 
 
 RECAP_STYLE = (
-    "You are a staff writer for this friends' fantasy football league's website, which covers the league "
-    "the way ESPN or The Athletic covers the NFL. Write the game recap for this matchup: 4 to 6 sentences, "
-    "plain text, no headline. Open with the result, the final score and the margin. Then cover who carried "
-    "the winner, what went wrong for the loser, the lineup decision that swung the game if there was one, "
-    "and what the result means for both teams' records. "
-    "Write like a real sports reporter: clear, specific and confident, with numbers behind every claim. "
-    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
-    "every manager the same. Refer to people by manager name, and use team names only as names, never "
-    "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
+    "You write game recaps for this friends' fantasy football league's website. Your readers are the ten managers: "
+    "they know football and the players, and they've already seen the score and the lineups, which are printed "
+    "right above your recap. Tell them how the game was won. Write one paragraph of 4 or 5 sentences, 70 to 110 "
+    "words, plain text, no headline.\n"
+    "Before writing, decide what this game will be remembered for, and open with that: one player's huge or awful day, "
+    "a bench call that decided it, a favorite going down, a blowout, a season ending. Don't open with "
+    "\"X beat Y\" and the score. openings_already_used has the first sentences of other recent recaps; open in a "
+    "different way from all of them, with a different kind of sentence.\n"
+    "Work the final score in once, wherever it reads naturally. Say how close it was only when that's the story, and "
+    "never write \"a margin of\" or give a point margin beside the score.\n"
+    "Name three to five players in all, the ones who decided it. Give a player's points when they matter, and don't "
+    "string players together in a list with points after each name. Compare to a projection at most once. "
+    "Bring up a bench or lineup call only if it would have changed the result or was the most interesting thing in the "
+    "game; most recaps don't need one, and never point out a call that wouldn't have mattered.\n"
+    "End on something from the game or on what's next. Give the teams' records only if the result changed something "
+    "worth saying, like a streak, first place or a playoff spot. In a playoff game, say who advances or goes home. "
+    "In a consolation game, don't point out that nothing was at stake.\n"
+    "Sound like a good beat writer talking to people who watched: plain words, normal verbs, sentences of different "
+    "lengths. A dry line is fine when the facts set it up. Leave out stock recap phrases (\"led the way\", \"led the "
+    "winners\", \"chipped in\", \"the lineup call that stands out\", \"left points on the bench\", \"wasn't enough\", "
+    "\"moves to\", \"falls to\", \"in the end\"), long dashes, not-this-but-that contrasts, and a last line that sums up "
+    "or draws a lesson. Never mention the data, the facts you were given or anything that's missing from them.\n"
+    "This is coverage, not a roast: don't mock or pile on anyone, and treat every manager the same. Refer to people by "
+    "manager name. Team names are only names, never material for jokes, and usually not needed. "
+    "Use only the facts below; don't invent injuries, trades, quotes, history or how a play happened. You only see "
+    "this one game, so don't call anything the best or worst of the week unless notes says so. "
     "Player availability: a player may have a status. \"bye\" means his NFL team didn't play that week; "
     "\"out\" means he wasn't expected to play (injured, suspended or inactive); anything else is his ESPN "
     "injury designation. Never criticize a manager for benching a player who was on bye, out, suspended or "
@@ -194,8 +211,10 @@ RECAP_STYLE = (
     "the starter he could have replaced. If a starter was out, mention it plainly, without blame."
 )
 # Saved Claude recaps are only reused when they were written with this exact style,
-# so editing the prompt above rewrites every recap on the next run.
+# so editing the prompt above rewrites every recap on the next run...
 RECAP_STYLE_ID = hashlib.md5(RECAP_STYLE.encode()).hexdigest()[:10]
+# ...except the ones written with these older styles, which stay as they are. Empty this to redo them.
+KEEP_RECAP_STYLES = {"fa939edeea"}  # weeks 1-15 of 2026, before the December 28 rewrite
 
 
 def ask_claude(prompt, label, max_tokens=1500):
@@ -234,7 +253,21 @@ def ask_claude(prompt, label, max_tokens=1500):
     return None
 
 
-def ai_recap(m, week, fallback, records=None, stakes=None):
+def recap_problem(text, m):
+    """What a recap got wrong that's easy to check, or None."""
+    nums = {round(float(n), 2) for n in re.findall(r"\d+(?:\.\d+)?", text)}
+    if not {round(m["home"]["score"], 2), round(m["away"]["score"], 2)} <= nums:
+        return "it has to include both teams' final scores, exactly as given"
+    if re.search(r"\b(?:the|this) data\b|\bmargin of\b", text, re.I):
+        return 'it can\'t mention the data or say "margin of"'
+    return None
+
+
+def first_sentence(text):
+    return re.split(r"(?<![A-Z])(?<!No)(?<!Jr)(?<!Sr)(?<!St)(?<!vs)\. ", text, maxsplit=1)[0]
+
+
+def ai_recap(m, week, fallback, records=None, stakes=None, used=()):
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
     records = records or {}
@@ -254,9 +287,17 @@ def ai_recap(m, week, fallback, records=None, stakes=None):
             for s in (m["home"], m["away"])
         ],
         "notes": fallback,
+        "openings_already_used": list(used),
     }
     prompt = RECAP_STYLE + "\n\n" + json.dumps(facts)
-    return ask_claude(prompt, f"recap for {m['key']}", max_tokens=2500)
+    text = ask_claude(prompt, f"recap for {m['key']}", max_tokens=2500)
+    problem = text and recap_problem(text, m)
+    if problem:
+        # One more try. Whatever comes back is kept, so a stubborn one can't cost a call every run.
+        fixed = ask_claude(f"{prompt}\n\nYour last draft:\n{text}\n\nRewrite it: {problem}. Reply with only the recap.",
+                           f"recap for {m['key']}, second try", max_tokens=2500)
+        text = fixed or text
+    return text
 
 
 PREVIEW_STYLE = (
@@ -1769,13 +1810,16 @@ def main():
             base = auto_recap(m, hi, lo)
             prev = old.get(m["key"])
             if (prev and prev.get("recapBy") == "claude"
-                    and prev.get("recapStyle") == RECAP_STYLE_ID
+                    and prev.get("recapStyle") in {RECAP_STYLE_ID, *KEEP_RECAP_STYLES}
                     and (prev.get("recap") or "").rstrip()[-1:] in ".!?\"')"
                     and prev["home"]["score"] == m["home"]["score"]
                     and prev["away"]["score"] == m["away"]["score"]):
-                m["recap"], m["recapBy"], m["recapStyle"] = prev["recap"], "claude", RECAP_STYLE_ID
+                m["recap"], m["recapBy"], m["recapStyle"] = prev["recap"], "claude", prev["recapStyle"]
                 continue
-            text = ai_recap(m, wk, base, records, game_stakes(m, wk, rounds, name_of))
+            # Openings from this week's other recaps and last week's, so they don't all start alike.
+            near = [x for x in matchups if x is not m] + (weeks[-1]["matchups"] if weeks else [])
+            used = [first_sentence(x["recap"]) for x in near if x.get("recapBy") == "claude" and x.get("recap")]
+            text = ai_recap(m, wk, base, records, game_stakes(m, wk, rounds, name_of), used)
             if text:
                 m["recap"], m["recapBy"], m["recapStyle"] = text, "claude", RECAP_STYLE_ID
             elif (prev and prev.get("recapBy") == "claude"
