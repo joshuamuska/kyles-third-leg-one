@@ -37,16 +37,20 @@ const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
   h3: { family: 'body', style: { fontSize: 16, lineHeight: 22, fontWeight: '700' } },
   body: { family: 'body', style: { fontSize: 15, lineHeight: 22, fontWeight: '400' } },
   small: { family: 'body', style: { fontSize: 13, lineHeight: 18, fontWeight: '400' } },
-  kicker: { family: 'body', style: { fontSize: 12, lineHeight: 16, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' } },
+  kicker: { family: 'body', style: { fontSize: 12, lineHeight: 16, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' } },
   num: { family: 'body', style: { fontSize: 16, lineHeight: 21, fontWeight: '700', fontVariant: ['tabular-nums'] } },
 };
 
 type TProps = TextProps & { kind?: Kind; muted?: boolean; color?: string };
+// The app's only text sizes. Anything in between snaps to the nearest one.
+const SIZES = [11, 13, 15, 17, 20, 24, 28, 33, 40];
+const snap = (n: number) => SIZES.reduce((a, b) => (Math.abs(b - n) <= Math.abs(a - n) ? b : a));
 export function T({ kind = 'body', muted, color, style, ...rest }: TProps) {
   const c = useColors();
   const k = KINDS[kind];
   const flat = StyleSheet.flatten([k.style, style]) as TextStyle;
   const { fontWeight, ...without } = flat;
+  if (without.fontSize) without.fontSize = snap(without.fontSize);
   // iOS clips the tops of tall letters (B, numbers) when a line is shorter than the font, so every
   // size gets a minimum line height.
   // (A kind's line height is set for its usual size; a bigger fontSize override needs more.)
@@ -462,15 +466,18 @@ export function Chips<K extends string | number>({
   value,
   onChange,
   round,
+  scroll,
 }: {
   options: { key: K; label: string }[];
   value: K;
   onChange: (k: K) => void;
   round?: boolean;
+  scroll?: boolean; // one row that swipes sideways, starting at the newest
 }) {
   const c = useColors();
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+  const ref = useRef<ComponentRef<typeof ScrollView>>(null);
+  const row = (
+    <View style={{ flexDirection: 'row', flexWrap: scroll ? 'nowrap' : 'wrap', gap: 8 }}>
       {options.map((o) => {
         const on = o.key === value;
         return (
@@ -496,6 +503,12 @@ export function Chips<K extends string | number>({
         );
       })}
     </View>
+  );
+  if (!scroll) return row;
+  return (
+    <ScrollView ref={ref} horizontal showsHorizontalScrollIndicator={false} onContentSizeChange={() => ref.current?.scrollToEnd({ animated: false })} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg }}>
+      {row}
+    </ScrollView>
   );
 }
 

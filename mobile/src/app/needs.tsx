@@ -24,7 +24,7 @@ function Flags({ p }: { p: Rated }) {
   return (
     <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap', marginTop: 2 }}>
       {tags.map(([t, col]) => (
-        <Pill key={t} label={t} color={col} style={{ fontSize: 9.5 }} />
+        <Pill key={t} label={t} color={col} style={{ fontSize: 11 }} />
       ))}
     </View>
   );

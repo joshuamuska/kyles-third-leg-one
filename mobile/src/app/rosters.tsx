@@ -45,16 +45,17 @@ function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
         </T>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <T kind="small" muted>
-            {p.pos} · {p.nfl}
+            {slot === 'FLEX' ? `${p.pos} · ` : ''}
+            {p.nfl}
           </T>
-          {tag ? <Pill label={tag} color={tag === 'Q' ? c.champ : c.accent} style={{ fontSize: 9.5 }} /> : null}
+          {tag ? <Pill label={tag} color={tag === 'Q' ? c.champ : c.accent} style={{ fontSize: 11 }} /> : null}
         </View>
       </View>
       <View style={{ alignItems: 'flex-end' }}>
         <T kind="num" style={{ fontSize: 15 }}>
           {p.avg != null ? f1(p.avg) : '–'}
         </T>
-        <T muted style={{ fontSize: 10.5 }}>
+        <T muted style={{ fontSize: 11 }}>
           {f1(p.pts)} total
         </T>
       </View>

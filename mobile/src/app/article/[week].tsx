@@ -2,13 +2,13 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import { DropCap, RankRow } from '@/components/cards';
-import { Empty, Heading, Kicker, Page, T } from '@/components/ui';
+import { Empty, Heading, Page, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
 
 export default function ArticleScreen() {
   const { week } = useLocalSearchParams<{ week: string }>();
-  const { articles, season } = useLeague();
+  const { articles } = useLeague();
   const c = useColors();
   const a = articles?.weeks.find((x) => String(x.week) === week);
 
@@ -26,7 +26,6 @@ export default function ArticleScreen() {
     <Page>
       <Stack.Screen options={{ title: `Week ${a.week} roundup` }} />
       <View style={{ gap: Space.md }}>
-        <Kicker label={`Week ${a.week} roundup · ${season?.season ?? ''}`} />
         <T kind="title" style={{ fontSize: 31 }}>
           {a.headline ?? `Week ${a.week}`}
         </T>

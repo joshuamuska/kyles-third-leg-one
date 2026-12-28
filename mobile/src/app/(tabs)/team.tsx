@@ -49,11 +49,12 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
         </T>
         <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
           <T kind="small" muted>
-            {p.pos} · {p.nfl}
+            {!slot || slot === 'FLEX' || slot === 'RB/WR/TE' ? `${p.pos} · ` : ''}
+            {p.nfl}
             {sub ? ` · ${sub}` : ''}
           </T>
           {tags.map(([t, col]) => (
-            <Pill key={t} label={t} color={col} style={{ fontSize: 9.5 }} />
+            <Pill key={t} label={t} color={col} style={{ fontSize: 11 }} />
           ))}
         </View>
       </View>
@@ -62,7 +63,7 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
           <T kind="num" style={{ fontSize: 15 }}>
             {f1(p.q)}
           </T>
-          <T muted style={{ fontSize: 10.5 }}>
+          <T muted style={{ fontSize: 11 }}>
             per game
           </T>
         </View>
@@ -216,7 +217,7 @@ export default function MyTeam() {
               const w = thisWeek.get(p.id);
               const tag = p.byeThisWeek ? 'BYE' : p.avail !== 'ok' ? AVAIL_LABEL[p.avail].toUpperCase() : '';
               return (
-                <Card key={p.id} onPress={() => openPlayer(p.id)} style={{ width: 132, padding: Space.md, gap: 2, borderRadius: 14 }}>
+                <Card key={p.id} onPress={() => openPlayer(p.id)} style={{ width: 152, padding: Space.md, gap: 2, borderRadius: 14 }}>
                   <T kind="small" muted style={{ fontSize: 12, fontWeight: '700' }} numberOfLines={1}>
                     {p.pos}
                     {tag ? <T style={{ fontSize: 11, fontWeight: '700' }} color={c.live}> {tag}</T> : null}

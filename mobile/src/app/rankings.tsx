@@ -21,6 +21,7 @@ export default function Rankings() {
             <More label={`Week ${a.week} roundup`} onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })} />
           ) : null}
           <Chips
+            scroll
             options={weeks.map((w) => ({ key: w.week, label: `Week ${w.week}` }))}
             value={a.week}
             onChange={setPicked}

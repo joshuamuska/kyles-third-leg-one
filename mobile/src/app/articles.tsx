@@ -19,7 +19,7 @@ export default function Articles() {
               featured={i === 0}
               style={{ padding: Space.xl, gap: Space.md }}
               onPress={() => router.push({ pathname: '/article/[week]', params: { week: String(a.week) } })}>
-              <Kicker label={`Week ${a.week} roundup`} color={i === 0 ? c.onTurf : undefined} />
+              <Kicker label={`Week ${a.week}`} color={i === 0 ? c.onTurf : undefined} />
               <T kind="display" color={i === 0 ? c.onTurf : undefined} style={{ fontSize: i === 0 ? 30 : 24 }}>
                 {a.headline}
               </T>

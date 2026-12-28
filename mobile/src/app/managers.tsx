@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Trophy } from '@/components/trophy';
 import { Heading, Page, T } from '@/components/ui';
 import { initials, managerColor, managerPhoto, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -57,9 +58,14 @@ function ManagerCard({ id }: { id: string }) {
           </T>
         ) : null}
         {stats ? (
-          <T kind="small" style={{ fontWeight: '700', marginTop: 6 }}>
-            {stats.w}-{stats.l} career {'🏆'.repeat(stats.titles)}
-          </T>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 }}>
+            <T kind="small" style={{ fontWeight: '700' }}>
+              {stats.w}-{stats.l} career
+            </T>
+            {Array.from({ length: stats.titles }, (_, i) => (
+              <Trophy key={i} size={15} color={c.goldLine} />
+            ))}
+          </View>
         ) : null}
         {live ? (
           <T kind="small" muted>

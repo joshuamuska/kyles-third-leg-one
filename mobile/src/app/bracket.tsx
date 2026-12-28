@@ -1,6 +1,7 @@
 import { ScrollView, View } from 'react-native';
 
 import { BracketGameCard } from '@/components/bracket';
+import { Trophy } from '@/components/trophy';
 import { Avatar, Card, Empty, Loading, Page, T } from '@/components/ui';
 import { buildBracket } from '@/lib/bracket';
 import { managerName } from '@/lib/format';
@@ -39,7 +40,7 @@ export default function BracketScreen() {
       {b.projected ? <T muted>If the standings hold</T> : null}
       {b.champion ? (
         <Card featured style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-          <T style={{ fontSize: 34 }}>🏆</T>
+          <Trophy size={34} color={c.gold} />
           <Avatar id={b.champion.team.manager} size={44} />
           <View style={{ flex: 1 }}>
             <T kind="small" color={c.onTurfMuted}>

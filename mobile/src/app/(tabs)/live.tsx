@@ -161,7 +161,7 @@ function OddsCard({ season }: { season: Season }) {
                   <T style={{ fontWeight: '600' }}>{managerName(managers, o.team.manager, o.team.owner)}</T>
                   <T kind="small" muted>
                     {rec(o.team)}
-                    {o.clinch === 'TOP_SEED_BYE' ? ' · clinched a bye' : o.clinch === 'ELIMINATED' ? ' · eliminated' : o.clinch && o.clinch !== 'UNKNOWN' ? ' · clinched' : ''}
+                    {knockedOut(season, o.team.espnId) ? ' · knocked out' : o.clinch === 'TOP_SEED_BYE' ? ' · clinched a bye' : o.clinch === 'ELIMINATED' ? ' · eliminated' : o.clinch && o.clinch !== 'UNKNOWN' ? ' · clinched' : ''}
                   </T>
                 </View>
               </View>
@@ -181,6 +181,10 @@ function OddsCard({ season }: { season: Season }) {
     </View>
   );
 }
+
+// Lost a finished game in the title bracket.
+const knockedOut = (s: Season, id: number) =>
+  s.weeks.some((w) => w.week > s.regularSeasonWeeks && w.matchups.some((m) => m.final && m.away && m.type === 'WINNERS_BRACKET' && (m.home.score < m.away.score ? m.home : m.away).espnId === id));
 
 type SortKey = 'rec' | 'pf' | 'pa';
 

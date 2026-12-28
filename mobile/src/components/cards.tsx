@@ -184,7 +184,7 @@ export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void
         <T kind="name" color="#1A1300" style={{ fontSize: 17, marginTop: 4 }}>
           {managerName(managers, row.id, row.id)}
         </T>
-        <T kind="small" color="#4A3500" numberOfLines={1} style={{ paddingHorizontal: 8, fontSize: 12 }}>
+        <T kind="small" color="#4A3500" numberOfLines={1} style={{ paddingHorizontal: 4, fontSize: 11 }}>
           {row.team}
         </T>
         <T kind="small" color="#4A3500" style={{ marginTop: 8, fontWeight: '600', fontSize: 12 }}>

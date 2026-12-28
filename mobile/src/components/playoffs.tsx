@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { Trophy } from '@/components/trophy';
 import { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -113,7 +113,7 @@ export function PlayoffsBox() {
     <View style={{ borderRadius: 20, borderWidth: 1.5, borderColor: c.goldLine, backgroundColor: c.goldSoft, padding: Space.lg, gap: 14 }}>
       <Pressable accessibilityRole="button" onPress={() => router.push('/bracket')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c.gold, alignItems: 'center', justifyContent: 'center' }}>
-          <SymbolView name="trophy.fill" size={19} tintColor="#3A2A00" fallback={<T style={{ fontSize: 17 }}>🏆</T>} />
+          <Trophy size={19} color="#3A2A00" />
         </View>
         <T kind="name" style={{ flex: 1 }} numberOfLines={1}>
           {champ ? `${managerName(managers, champ.team.manager, champ.team.name)} wins it all` : b.names[now]}

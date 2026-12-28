@@ -13,7 +13,8 @@ import type { Matchup, Player, Side } from '@/lib/types';
 const short = (p: Player) => {
   if (p.pos === 'D/ST') return p.nfl && p.nfl !== 'FA' ? `${p.nfl} D/ST` : p.name;
   const parts = p.name.split(' ');
-  return parts.length > 1 ? `${parts[0][0]}. ${parts.slice(1).join(' ')}` : p.name;
+  const last = parts.slice(1).join(' ');
+  return parts.length > 1 ? (last.length > 11 ? last : `${parts[0][0]}. ${last}`) : p.name;
 };
 
 const byslot = (ps: Player[]) => [...ps].sort((a, b) => slotRank(a.slot) - slotRank(b.slot));
@@ -24,21 +25,21 @@ function PlayerCell({ p, align, best }: { p?: Player; align: 'left' | 'right'; b
   const tag = statusLabel(p.status);
   return (
     <PlayerPress id={p.id} name={p.name} style={{ flex: 1, flexDirection: right ? 'row-reverse' : 'row', alignItems: 'center', gap: 6 }}>
-      <PlayerImage p={p} size={24} />
       <View style={{ flex: 1, alignItems: right ? 'flex-end' : 'flex-start' }}>
-        <T kind="small" numberOfLines={1} style={{ fontWeight: '600', fontSize: 12 }}>
+        <T kind="small" numberOfLines={1} style={{ fontWeight: '600', fontSize: 13 }}>
           {short(p)}
         </T>
         <T kind="small" muted numberOfLines={1} style={{ fontSize: 11 }}>
-          {p.pos} · {p.nfl}
+          {/^FLEX/.test(slotName(p.slot)) ? `${p.pos} · ` : ''}
+          {p.nfl}
           {tag ? ` · ${tag}` : ''}
         </T>
       </View>
       <View style={{ alignItems: right ? 'flex-start' : 'flex-end', minWidth: 38 }}>
-        <T kind="num" style={{ fontSize: 14, fontWeight: best ? '800' : '500' }}>
+        <T kind="num" style={{ fontSize: 15, fontWeight: best ? '800' : '500' }}>
           {f2(p.pts)}
         </T>
-        <T muted style={{ fontSize: 10 }}>
+        <T muted style={{ fontSize: 11 }}>
           {f2(p.proj)}
         </T>
       </View>
@@ -81,7 +82,7 @@ export function Lineups({ m, bare, myId }: { m: Matchup; bare?: boolean; myId?: 
             ...stripe(i),
           }}>
           <PlayerCell p={h} align="left" best={!!h && !!a && h.pts > a.pts} />
-          <T kind="small" style={{ width: 36, textAlign: 'center', fontSize: 9.5, fontWeight: '700', backgroundColor: c.row, borderRadius: 5, paddingVertical: 4, overflow: 'hidden' }}>
+          <T kind="small" style={{ width: 36, textAlign: 'center', fontSize: 11, fontWeight: '700', backgroundColor: c.row, borderRadius: 5, paddingVertical: 4, overflow: 'hidden' }}>
             {slotName((h ?? a)!.slot).replace('D/ST', 'DEF')}
           </T>
           <PlayerCell p={a} align="right" best={!!h && !!a && a.pts > h.pts} />
