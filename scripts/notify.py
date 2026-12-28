@@ -7,6 +7,8 @@ It compares the files update.py just wrote with the last committed copies and se
   - a lineup alert, to that manager only: a starter in this week's lineup who is newly out,
     doubtful, on IR, suspended or on bye, with the best healthy bench player for the spot
                                                         -> opens My team
+Everything except lineup alerts waits for morning: recaps are usually written around 3 AM Eastern, so
+league-wide alerts from 10 PM on are kept in data/held_alerts.json and sent by the first run after 9 AM.
 Phones are listed in Supabase's push_devices table (see supabase/push.sql), read with the
 SUPABASE_SERVICE_KEY repository secret. Without that secret this script does nothing.
 It never fails the workflow: any problem is printed and skipped.
@@ -20,10 +22,13 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://uppbazlahrfbjjxpfuzl.supabase.co")
 EXPO_PUSH = "https://exp.host/--/api/v2/push/send"
+HELD = "data/held_alerts.json"
+QUIET_FROM, QUIET_UNTIL = 22, 9  # hours, Eastern
 
 
 def committed(path):
@@ -51,6 +56,11 @@ def week_done(w):
     return bool(w.get("final")) and bool(w.get("matchups")) and all(m.get("recap") for m in w["matchups"])
 
 
+def quiet_hours(now=None):
+    h = (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(zoneinfo.ZoneInfo("America/New_York")).hour
+    return h >= QUIET_FROM or h < QUIET_UNTIL
+
+
 def build_alerts(old_season, new_season, old_articles, new_articles, managers):
     alerts = []
 
@@ -58,6 +68,7 @@ def build_alerts(old_season, new_season, old_articles, new_articles, managers):
     for a in (new_articles or {}).get("weeks", []):
         if a.get("headline") and a["week"] not in old_heads:
             alerts.append({
+                "claim": f"{new_season['season'] if new_season else ''}-{a['week']}-roundup",
                 "title": f"Week {a['week']} roundup",
                 "body": a["headline"],
                 "url": f"/article/{a['week']}",
@@ -71,6 +82,7 @@ def build_alerts(old_season, new_season, old_articles, new_articles, managers):
         top = max(sides, key=lambda s: s.get("score", 0))
         label = "Playoff" if w.get("playoff") else f"Week {w['week']}"
         alerts.append({
+            "claim": f"{new_season['season']}-{w['week']}-recaps",
             "title": f"{label} recaps are in",
             "body": f"High score: {name_of(managers, top)} with {top['score']:.2f}. Tap for every game.",
             "url": f"/week/{w['week']}",
@@ -80,6 +92,7 @@ def build_alerts(old_season, new_season, old_articles, new_articles, managers):
         champ = next((t for t in new_season.get("teams", []) if t.get("final") == 1), None)
         if champ:
             alerts.append({
+                "claim": f"{new_season['season']}-champion",
                 "title": f"{new_season['season']} champion",
                 "body": f"{name_of(managers, champ)} wins Kyle's 3rd Leg with {champ['name'].strip()}.",
                 "url": "/",
@@ -159,8 +172,8 @@ def supabase_headers(key):
 
 
 def claim(alerts, key):
-    """Keep only alerts nobody has sent yet. Lineup alerts carry a "claim" key; the first script to
-    record it in lineup_alerts_sent (supabase/live.sql) sends it. Others pass straight through.
+    """Keep only alerts nobody has sent yet. Each carries a "claim" key; the first script to record
+    it in lineup_alerts_sent (supabase/live.sql) sends it.
     If the table isn't there yet, everything goes out as before."""
     keyed = [a for a in alerts if a.get("claim")]
     if not keyed:
@@ -208,6 +221,32 @@ def send(alerts, key):
         print("notify: removed a phone that no longer has the app")
 
 
+def send_league(alerts, key):
+    """Send the league-wide alerts, or hold them until morning. The held file is saved with the
+    run's other data, so the next run picks it up."""
+    held = current(HELD) or []
+    known = {a["claim"] for a in held}
+    waiting = held + [a for a in alerts if a["claim"] not in known]
+    if not waiting:
+        return
+    if quiet_hours():
+        print(f"notify: holding {len(waiting)} alert(s) until {QUIET_UNTIL} AM Eastern")
+    else:
+        try:
+            send(waiting, key)
+            waiting = []
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            # Undo the claims so the next run can try again.
+            print(f"notify: couldn't send ({e}); trying again next run")
+            keys = ",".join(f'"{a["claim"]}"' for a in waiting)
+            try:
+                http(f"{SUPABASE_URL}/rest/v1/lineup_alerts_sent?key=in.({urllib.request.quote(keys)})", "DELETE", headers=supabase_headers(key))
+            except (urllib.error.URLError, OSError):
+                pass
+    if waiting != held:
+        (ROOT / HELD).write_text(json.dumps(waiting, indent=1) + "\n")
+
+
 def save_pickem_lock(season, key):
     """Pick'em closes at the week's first kickoff (update.py saves it as the week's "kickoff")."""
     w = current_week(season)
@@ -243,15 +282,15 @@ def main():
     if key and new_season:
         save_pickem_lock(new_season, key)
     alerts = build_alerts(old_season, new_season, old_articles, new_articles, current("managers.json") or {})
-    alerts += lineup_alerts(old_season, new_season)
-    for a in alerts:
+    lineups = lineup_alerts(old_season, new_season)
+    for a in alerts + lineups:
         print(f"notify: {('to ' + a['manager'] + ': ') if a.get('manager') else ''}{a['title']}: {a['body']}")
-    if not alerts:
-        return
     if not key:
-        print("notify: SUPABASE_SERVICE_KEY isn't set, so nothing was sent")
+        if alerts or lineups:
+            print("notify: SUPABASE_SERVICE_KEY isn't set, so nothing was sent")
         return
-    send(alerts, key)
+    send_league(alerts, key)
+    send(lineups, key)
 
 
 if __name__ == "__main__":

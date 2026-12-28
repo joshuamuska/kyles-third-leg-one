@@ -41,7 +41,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `supabase/pickem.sql`: the app's pick'em (picks, and when each week locks), run once after `push.sql`. `scripts/notify.py` writes each week's lock time from the week's `kickoff` in the season file.
 - `scripts/live.py` and `.github/workflows/live.yml`: near-live scores for the app. During NFL games one run stays going and saves the league's scores from ESPN to Supabase's `live_scores` table once a minute (needs `supabase/live.sql`, run once, and the `SUPABASE_SERVICE_KEY` secret). The app reads it every 30 seconds during games.
 - `scripts/game_time.py`: run by the workflow every 10 minutes to decide whether to update: yes on the hourly schedule, and from 2.5 hours before to 4 hours after any NFL kickoff in the current week (the week's `gameTimes`, saved by `update.py`).
-- `scripts/notify.py`: sends the app's recap and roundup notifications, run by the daily workflow after the update.
+- `scripts/notify.py`: sends the app's recap and roundup notifications, run by the daily workflow after the update. Recap, roundup and champion alerts that come up between 10 PM and 9 AM Eastern wait in `data/held_alerts.json` and go out on the first run after 9 AM. Lineup alerts go out right away.
 - `mobile/`: the iPhone app. See `mobile/README.md` for setup, builds and TestFlight.
 
 ## Forum
