@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-28T21:17+00:00",
+ "updated": "2026-12-28T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -25826,7 +25826,8 @@
         "nfl": "LAR",
         "slot": "BE",
         "pts": 15.1,
-        "proj": 8.19
+        "proj": 8.19,
+        "status": "questionable"
        },
        {
         "id": 4360569,
@@ -28154,6 +28155,7 @@
         "slot": "BE",
         "pts": 7.0,
         "proj": 8.77,
+        "status": "questionable",
         "projLive": 7.0
        },
        {
@@ -29346,7 +29348,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "LAR",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 77.9,
      "avg": 5.99,
      "projAvg": 8.51,
@@ -31826,7 +31828,7 @@
    "projAvg": 9.07,
    "gp": 14,
    "projWeek": 9.71,
-   "owned": 74.0,
+   "owned": 73.9,
    "bye": false
   },
   {
@@ -45601,7 +45603,7 @@
      "pos": "TE",
      "slot": "BE",
      "nfl": "LAR",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 77.9,
      "avg": 5.99,
      "projAvg": 8.51,
