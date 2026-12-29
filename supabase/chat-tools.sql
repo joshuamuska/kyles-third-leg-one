@@ -2,8 +2,9 @@
 -- chat-private.sql. Safe to run again: reports, blocks and your own word changes are kept.
 -- If you ever run push.sql again, run this one after it (both set up the new-post notification).
 --
--- Who gets reports: everyone in private.chat_moderators. Josh to start. To add Brett:
---     insert into private.chat_moderators values ('brett');
+-- Who gets reports: everyone in private.chat_moderators. Josh to start; chat-private-launch.sql adds
+-- Brett, because the Reports page isn't in the league's app until then. To add someone else:
+--     insert into private.chat_moderators values ('keith');
 -- The word filter: only fingerprints of the words are kept, so the list isn't readable here.
 --     select private.chat_word_add('word');      select private.chat_word_remove('word');
 
