@@ -75,6 +75,8 @@ export const chatDelete = (id: number, cred: string) => sb<null>('rpc/chat_delet
 export const chatDeleteRequest = (cred: string) => sb<null>('rpc/chat_delete_request', { p_cred: cred });
 export const chatReports = (cred: string) => sb<ChatReport[]>('rpc/chat_reports', { p_cred: cred });
 export const chatHandle = (id: number, remove: boolean, cred: string) => sb<null>('rpc/chat_handle', { p_id: id, p_remove: remove, p_cred: cred });
+export const chatWords = (cred: string) => sb<string[]>('rpc/chat_words', { p_cred: cred });
+export const chatWordSet = (word: string, on: boolean, cred: string) => sb<null>('rpc/chat_word_set', { p_word: word, p_on: on, p_cred: cred });
 
 // Signing in (supabase/pins.sql): the league passcode and your 6-digit PIN travel together as one
 // credential, "passcode#PIN", in the p_passcode field every function takes. The PIN says who you are.

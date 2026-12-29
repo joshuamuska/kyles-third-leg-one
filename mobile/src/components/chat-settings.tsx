@@ -48,7 +48,8 @@ export function ChatSettings() {
         <Section title="Chat">
           <Card style={{ paddingVertical: 0, gap: 0 }}>
             {mod ? <LinkRow label="Reports" detail={chat.waiting ? `${chat.waiting} waiting` : undefined} onPress={() => router.push('/reports')} /> : null}
-            <LinkRow i={mod ? 1 : 0} label="Chat rules" onPress={() => router.push('/chat-rules')} />
+            {mod ? <LinkRow i={1} label="Blocked words" onPress={() => router.push('/blocked-words')} /> : null}
+            <LinkRow i={mod ? 2 : 0} label="Chat rules" onPress={() => router.push('/chat-rules')} />
           </Card>
         </Section>
       ) : null}

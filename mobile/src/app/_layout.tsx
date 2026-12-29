@@ -48,6 +48,7 @@ const PAGES: [string, string][] = [
   ['analytics', 'Analytics'],
   ['trophies', 'Trophies'],
   ['reports', 'Reports'],
+  ['blocked-words', 'Blocked words'],
   ['chat-rules', 'Chat rules'],
 ];
 
