@@ -171,3 +171,29 @@ test('live scores only go over the games still being played', () => {
   const late = row({ week: 17, updated: '2027-01-06T00:00:00Z', games: [{ key: last.key, home: { espnId: last.home.espnId, score: 0, pts: {} }, away: { espnId: last.away.espnId, score: 0, pts: {} } }] });
   assert.equal(score(withLive(over, late)), 120.5, "a finished game's score changed");
 });
+
+// ---- Chat is for members ----
+
+test('Chat asks you to sign in, and reading it sends your passcode and PIN', async () => {
+  const { loadThreads } = require('@/lib/supabase');
+  at('during the playoffs', (data) => {
+    for (const name of ['(tabs)/forum', 'thread/[id]']) assert.match(screen(data, name, { id: null, params: { id: '1' } }), /Sign in to see Chat/, name);
+  });
+  const post = (id, parent_id, last) => ({ id, parent_id, author: 'josh', body: 'Hi', created_at: '2026-12-20T00:00:00Z', last_activity: last });
+  const calls = [];
+  const fetchBefore = globalThis.fetch;
+  globalThis.fetch = async (url, init) => (calls.push([url, init]), { ok: true, json: async () => [post(1, null, '2026-12-20T00:00:00Z'), post(2, null, '2026-12-21T00:00:00Z'), post(3, 1, '2026-12-20T00:00:00Z')] });
+  try {
+    const threads = await loadThreads('pass#123456');
+    assert.deepEqual(threads.map((x) => [x.id, x.replies.length]), [[2, 0], [1, 1]]);
+    assert.equal(calls.length, 1);
+    assert.match(calls[0][0], /rpc\/forum_read$/);
+    assert.equal(JSON.parse(calls[0][1].body).p_cred, 'pass#123456');
+    // A wrong PIN must never fall back to the open way of reading.
+    globalThis.fetch = async (url) => (calls.push([url]), { ok: false, status: 400, json: async () => ({ message: 'Wrong passcode or PIN.' }) });
+    await assert.rejects(loadThreads('pass#000000'), /Wrong passcode/);
+    assert.equal(calls.length, 2);
+  } finally {
+    globalThis.fetch = fetchBefore;
+  }
+});

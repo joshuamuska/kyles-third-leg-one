@@ -8,6 +8,13 @@ import { useMe } from '@/lib/me';
 import { post } from '@/lib/supabase';
 import { fontFor, Space, useColors } from '@/lib/theme';
 
+// What Chat shows when nobody's signed in on this phone.
+export const ChatSignIn = () => (
+  <Card onPress={() => router.push('/settings')}>
+    <T kind="h3">Sign in to see Chat</T>
+  </Card>
+);
+
 // New thread or reply box. Posting needs the manager name and league passcode saved in Settings.
 export function Composer({
   parentId = null,
@@ -25,13 +32,7 @@ export function Composer({
   const [msg, setMsg] = useState('');
   const n = [...body.trim()].length;
 
-  if (!me.id || !me.passcode) {
-    return (
-      <Card onPress={() => router.push('/settings')}>
-        <T kind="h3">Sign in to post</T>
-      </Card>
-    );
-  }
+  if (!me.id || !me.passcode) return null; // Chat's screens show ChatSignIn instead
 
   const send = async () => {
     if (!n) return setMsg('Write something first.');

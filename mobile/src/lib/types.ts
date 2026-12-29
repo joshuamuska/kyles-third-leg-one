@@ -212,6 +212,7 @@ export type ForumPost = {
   author: string;
   body: string;
   created_at: string;
+  last_activity: string;
 };
 
 // One trophy from ledger/trophies.json. historicPlace is used instead of place for the 2021-2025 seasons.

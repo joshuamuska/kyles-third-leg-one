@@ -1,8 +1,8 @@
 import { SUPABASE } from '@/lib/config';
 import type { ForumPost } from '@/lib/types';
 
-// Plain REST calls, the same way the website talks to Supabase. Reads are public; every write goes
-// through a database function that checks the league passcode (see supabase/forum.sql and push.sql).
+// Plain REST calls, the same way the website talks to Supabase. Most reads are public, but Chat
+// and the bank take your passcode and PIN. Every write goes through a database function that checks the league passcode (see supabase/forum.sql and push.sql).
 async function sb<T>(path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { apikey: SUPABASE.key };
   if (SUPABASE.key.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE.key}`;
@@ -24,25 +24,29 @@ async function sb<T>(path: string, body?: unknown): Promise<T> {
 
 export type Thread = ForumPost & { replies: ForumPost[] };
 
-export async function loadThreads(limit = 50): Promise<Thread[]> {
-  const threads = await sb<ForumPost[]>(
-    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=is.null&order=last_activity.desc&limit=${limit}`,
-  );
-  if (!threads.length) return [];
-  const replies = await sb<ForumPost[]>(
-    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=in.(${threads.map((t) => t.id).join(',')})&order=created_at.asc`,
-  );
-  return threads.map((t) => ({ ...t, replies: replies.filter((r) => r.parent_id === t.id) }));
+// Chat is for members: reading takes your credential (supabase/chat-private.sql). Until Josh has run
+// that file the function doesn't exist, so this reads the old public way. After launch that way is closed.
+async function readPosts(cred: string, thread: number | null): Promise<ForumPost[]> {
+  try {
+    return await sb<ForumPost[]>('rpc/forum_read', { p_cred: cred, p_thread: thread });
+  } catch (e) {
+    if (!(e instanceof Error && /could not find the function/i.test(e.message))) throw e;
+  }
+  if (thread !== null) return sb<ForumPost[]>(`forum_posts?select=*&or=(id.eq.${thread},parent_id.eq.${thread})&order=created_at.asc`);
+  const top = await sb<ForumPost[]>('forum_posts?select=*&parent_id=is.null&order=last_activity.desc&limit=50');
+  if (!top.length) return [];
+  return [...top, ...(await sb<ForumPost[]>(`forum_posts?select=*&parent_id=in.(${top.map((t) => t.id).join(',')})&order=created_at.asc`))];
 }
 
-export async function loadThread(id: number): Promise<Thread | null> {
-  const [t] = await sb<ForumPost[]>(`forum_posts?select=id,parent_id,author,body,created_at&id=eq.${id}`);
-  if (!t) return null;
-  const replies = await sb<ForumPost[]>(
-    `forum_posts?select=id,parent_id,author,body,created_at&parent_id=eq.${id}&order=created_at.asc`,
-  );
-  return { ...t, replies };
-}
+// Posts come oldest first. Threads go by latest activity.
+export const toThreads = (posts: ForumPost[]): Thread[] =>
+  posts
+    .filter((p) => p.parent_id === null)
+    .sort((a, b) => Date.parse(b.last_activity) - Date.parse(a.last_activity))
+    .map((t) => ({ ...t, replies: posts.filter((r) => r.parent_id === t.id) }));
+
+export const loadThreads = async (cred: string) => toThreads(await readPosts(cred, null));
+export const loadThread = async (id: number, cred: string) => toThreads(await readPosts(cred, id)).find((t) => t.id === id) ?? null;
 
 export const post = (author: string, body: string, passcode: string, parentId: number | null = null) =>
   sb<ForumPost>('rpc/forum_post', { p_author: author, p_body: body, p_passcode: passcode, p_parent_id: parentId });
