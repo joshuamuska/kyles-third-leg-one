@@ -5,6 +5,7 @@ const { renderToStaticMarkup } = require('react-dom/server');
 const { files } = require('./league.cjs');
 const league = require('@/lib/league');
 const me = require('@/lib/me');
+const { ChatCtx } = require('@/lib/chat');
 const { ThemeModeProvider } = require('@/lib/theme');
 const history = require('../src/data/history.json');
 
@@ -16,11 +17,11 @@ function open(...seasons) {
   return { ...snap, allArticles: byYear, viewYear: null, setViewYear: nothing, pastYear: null, history, ready: true, loading: false, error: null, refresh: nothing, colorsOn: false, refreshColors: nothing };
 }
 
-function draw(data, element, { id = 'josh', params = {} } = {}) {
+function draw(data, element, { id = 'josh', params = {}, chat } = {}) {
   globalThis.pageParams = params;
   const user = { ready: true, id, passcode: '', save: nothing, signOut: nothing };
   const tree = React.createElement(ThemeModeProvider, null, React.createElement(league.Ctx.Provider, { value: data }, React.createElement(me.Ctx.Provider, { value: user }, element)));
-  const html = renderToStaticMarkup(tree);
+  const html = renderToStaticMarkup(chat ? React.createElement(ChatCtx.Provider, { value: chat }, tree) : tree);
   return html.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 }
 

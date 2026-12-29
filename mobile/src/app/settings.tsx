@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
 import { Switch, View } from 'react-native';
 
+import { ChatSettings } from '@/components/chat-settings';
 import { ColorPicker } from '@/components/color-picker';
 import { ChangePin, IdentityForm } from '@/components/identity-form';
 import { Avatar, Button, Card, Heading, Page, Segments, T } from '@/components/ui';
@@ -77,6 +78,7 @@ export default function Settings() {
           </View>
           <ChangePin />
           {appearance}
+          <ChatSettings />
           <Button
             kind="plain"
             label="Sign out"
@@ -93,6 +95,7 @@ export default function Settings() {
             <IdentityForm />
           </View>
           {appearance}
+          <ChatSettings />
         </>
       )}
 

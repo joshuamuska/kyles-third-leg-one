@@ -1,13 +1,14 @@
 import { View } from 'react-native';
 
 import { Avatar, T } from '@/components/ui';
+import { isGone } from '@/lib/chat';
 import { ago, managerColor, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { Space, useColors, useScheme } from '@/lib/theme';
 import type { ForumPost } from '@/lib/types';
 
 // A post or reply, on a tint of the manager's own color.
-export function PostView({ p, small }: { p: ForumPost; small?: boolean }) {
+export function PostView({ p, small, lines }: { p: Pick<ForumPost, 'author' | 'body' | 'created_at'>; small?: boolean; lines?: number }) {
   const { managers } = useLeague();
   const c = useColors();
   const tint = managerColor(managers, p.author, c) + (useScheme() === 'dark' ? '38' : '1A');
@@ -21,7 +22,9 @@ export function PostView({ p, small }: { p: ForumPost; small?: boolean }) {
             {ago(p.created_at)}
           </T>
         </View>
-        <T>{p.body}</T>
+        <T muted={isGone(p.body)} numberOfLines={lines}>
+          {p.body}
+        </T>
       </View>
     </View>
   );

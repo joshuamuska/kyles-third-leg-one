@@ -24,13 +24,16 @@ async function sb<T>(path: string, body?: unknown): Promise<T> {
 
 export type Thread = ForumPost & { replies: ForumPost[] };
 
+// A function whose SQL file hasn't been run in Supabase yet.
+export const isMissing = (e: unknown) => e instanceof Error && /could not find the function/i.test(e.message);
+
 // Chat is for members: reading takes your credential (supabase/chat-private.sql). Until Josh has run
 // that file the function doesn't exist, so this reads the old public way. After launch that way is closed.
 async function readPosts(cred: string, thread: number | null): Promise<ForumPost[]> {
   try {
     return await sb<ForumPost[]>('rpc/forum_read', { p_cred: cred, p_thread: thread });
   } catch (e) {
-    if (!(e instanceof Error && /could not find the function/i.test(e.message))) throw e;
+    if (!isMissing(e)) throw e;
   }
   if (thread !== null) return sb<ForumPost[]>(`forum_posts?select=*&or=(id.eq.${thread},parent_id.eq.${thread})&order=created_at.asc`);
   const top = await sb<ForumPost[]>('forum_posts?select=*&parent_id=is.null&order=last_activity.desc&limit=50');
@@ -50,6 +53,28 @@ export const loadThread = async (id: number, cred: string) => toThreads(await re
 
 export const post = (author: string, body: string, passcode: string, parentId: number | null = null) =>
   sb<ForumPost>('rpc/forum_post', { p_author: author, p_body: body, p_passcode: passcode, p_parent_id: parentId });
+
+// Reports, blocks and deleting your own posts (supabase/chat-tools.sql).
+export type ChatMine = { blocked: string[]; reported: number[]; moderators: string[]; waiting: number };
+export type ChatReport = {
+  id: number;
+  post_id: number | null;
+  author: string | null;
+  body: string | null;
+  posted_at: string | null;
+  reporter: string;
+  reason: string;
+  created_at: string;
+  outcome: 'kept' | 'removed' | 'done' | null;
+};
+export const REASONS = ['Harassment or threats', 'Hate speech', 'Sexual content', 'Spam', 'Something else'];
+export const chatMine = (cred: string) => sb<ChatMine>('rpc/chat_mine', { p_cred: cred });
+export const chatBlock = (manager: string, on: boolean, cred: string) => sb<null>('rpc/chat_block', { p_manager: manager, p_on: on, p_cred: cred });
+export const chatReport = (id: number, reason: string, cred: string) => sb<null>('rpc/chat_report', { p_post: id, p_reason: reason, p_cred: cred });
+export const chatDelete = (id: number, cred: string) => sb<null>('rpc/chat_delete', { p_post: id, p_cred: cred });
+export const chatDeleteRequest = (cred: string) => sb<null>('rpc/chat_delete_request', { p_cred: cred });
+export const chatReports = (cred: string) => sb<ChatReport[]>('rpc/chat_reports', { p_cred: cred });
+export const chatHandle = (id: number, remove: boolean, cred: string) => sb<null>('rpc/chat_handle', { p_id: id, p_remove: remove, p_cred: cred });
 
 // Signing in (supabase/pins.sql): the league passcode and your 6-digit PIN travel together as one
 // credential, "passcode#PIN", in the p_passcode field every function takes. The PIN says who you are.

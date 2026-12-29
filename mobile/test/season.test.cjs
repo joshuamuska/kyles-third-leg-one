@@ -1,10 +1,11 @@
 // Plays the league through the moments that only come once a year, and checks the app's screens.
 // Run with: npm test
+const React = require('react');
 const assert = require('node:assert/strict');
 const { readdirSync } = require('node:fs');
 const path = require('node:path');
 const { mock, test } = require('node:test');
-const { hook, open, screen } = require('./app.cjs');
+const { draw, hook, open, screen } = require('./app.cjs');
 const { drafted, files, finished, midseason, renewed } = require('./league.cjs');
 const { gameTime, kickoffs, toSnapshot } = require('@/lib/league');
 const { useAllHistory } = require('@/lib/history');
@@ -196,4 +197,34 @@ test('Chat asks you to sign in, and reading it sends your passcode and PIN', asy
   } finally {
     globalThis.fetch = fetchBefore;
   }
+});
+
+const chatFor = (more) => ({ on: true, ready: true, blocked: [], reported: [], moderators: ['josh'], waiting: 0, shown: [], show() {}, async refresh() {}, async block() {}, async report() {}, async remove() {}, ...more });
+
+test('holding a post offers Delete on your own and Report and Block on anyone else\'s', () => {
+  const { actionsFor, ReportSheet } = require('@/components/chat-post');
+  const p = (author) => ({ id: 5, parent_id: null, author, body: 'Hi', created_at: '2026-12-20T00:00:00Z' });
+  assert.deepEqual(actionsFor(p('josh'), 'josh', chatFor(), true), ['reply', 'copy', 'delete']);
+  assert.deepEqual(actionsFor(p('keith'), 'josh', chatFor(), true), ['reply', 'copy', 'report', 'block']);
+  assert.deepEqual(actionsFor(p('keith'), 'josh', chatFor({ on: false }), false), ['copy'], 'before chat-tools.sql has been run');
+  at('during the playoffs', (data) => {
+    const sheet = (author, name) => draw(data, React.createElement(ReportSheet, { p: p(author), name, close() {} }), { chat: chatFor() });
+    assert.match(sheet('keith', 'Keith'), /Goes to Josh\. Keith isn’t told/);
+    assert.doesNotMatch(sheet('josh', 'Josh'), /told/);
+  });
+});
+
+test('blocked and reported posts are hidden until you tap Show, and only the right people see Reports', () => {
+  const { hiddenAs } = require('@/lib/chat');
+  const p = { id: 5, parent_id: 1, author: 'keith' };
+  assert.equal(hiddenAs(chatFor(), p), null);
+  assert.equal(hiddenAs(chatFor({ blocked: ['keith'] }), p), 'Blocked reply');
+  assert.equal(hiddenAs(chatFor({ reported: [5] }), { ...p, parent_id: null }), 'You reported this post');
+  assert.equal(hiddenAs(chatFor({ blocked: ['keith'], shown: [5] }), p), null);
+  at('during the playoffs', (data) => {
+    const chat = chatFor({ blocked: ['keith'], waiting: 2 });
+    assert.match(screen(data, 'settings', { chat }), /Reports 2 waiting.*Chat rules.*Keith.*Unblock.*Delete my info/);
+    assert.doesNotMatch(screen(data, 'settings', { chat, id: 'kyle' }), /Reports/);
+    assert.match(screen(data, 'reports', { chat, id: 'kyle' }), /can’t see reports/);
+  });
 });

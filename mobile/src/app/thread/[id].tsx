@@ -1,10 +1,11 @@
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { KeyboardAvoidingView, Platform, View } from 'react-native';
 
+import { ChatPost } from '@/components/chat-post';
 import { ChatSignIn, Composer } from '@/components/composer';
-import { PostView } from '@/components/post';
 import { Card, Empty, Loading, Page } from '@/components/ui';
+import { useChat } from '@/lib/chat';
 import { useMe } from '@/lib/me';
 import { loadThread, type Thread } from '@/lib/supabase';
 import { Space } from '@/lib/theme';
@@ -12,6 +13,8 @@ import { Space } from '@/lib/theme';
 export default function ThreadScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const me = useMe();
+  const chat = useChat();
+  const { refresh } = chat;
   const cred = me.id ? me.passcode : '';
   const [thread, setThread] = useState<Thread | null | undefined>(undefined);
   const [error, setError] = useState('');
@@ -29,7 +32,8 @@ export default function ThreadScreen() {
   useFocusEffect(
     useCallback(() => {
       load();
-    }, [load]),
+      refresh();
+    }, [load, refresh]),
   );
 
   if (me.ready && !cred) {
@@ -45,17 +49,17 @@ export default function ThreadScreen() {
       <Page onRefresh={load}>
         {error ? (
           <Empty title="Couldn’t load this thread" body={error} />
-        ) : thread === undefined ? (
+        ) : thread === undefined || !chat.ready ? (
           <Loading />
         ) : thread === null ? (
           <Empty title="This thread was deleted" />
         ) : (
           <>
             <Card style={{ gap: Space.md }}>
-              <PostView p={thread} />
+              <ChatPost p={thread} onChanged={thread.replies.length ? load : () => router.back()} />
               {thread.replies.map((r) => (
                 <View key={r.id} style={{ paddingLeft: 50 }}>
-                  <PostView p={r} small />
+                  <ChatPost p={r} small onChanged={load} />
                 </View>
               ))}
             </Card>

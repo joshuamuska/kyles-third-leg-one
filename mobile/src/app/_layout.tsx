@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Intro } from '@/components/intro';
 import { SettingsLogo } from '@/components/site-header';
 import { UpdateBar } from '@/components/update-bar';
+import { ChatProvider } from '@/lib/chat';
 import { LeagueProvider, useLeague } from '@/lib/league';
 import { MeProvider, WELCOMED_KEY, useMe } from '@/lib/me';
 import { useNotificationRouting } from '@/lib/push';
@@ -46,6 +47,8 @@ const PAGES: [string, string][] = [
   ['bracket', 'Playoffs'],
   ['analytics', 'Analytics'],
   ['trophies', 'Trophies'],
+  ['reports', 'Reports'],
+  ['chat-rules', 'Chat rules'],
 ];
 
 function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void }) {
@@ -125,7 +128,9 @@ export default function RootLayout() {
     <ThemeModeProvider>
       <MeProvider>
         <LeagueProvider>
-          <Shell introDone={introDone} onReady={onReady} />
+          <ChatProvider>
+            <Shell introDone={introDone} onReady={onReady} />
+          </ChatProvider>
           <Intro ready={ready} onDone={onDone} />
         </LeagueProvider>
       </MeProvider>
