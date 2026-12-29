@@ -210,7 +210,8 @@ function Standings({ season }: { season: Season }) {
   const teams = sort === 'rec' ? seeded : [...seeded].sort((a, b) => (sort === 'final' ? a.final - b.final : b[sort] - a[sort]));
   const seedOf = (t: Team) => t.seed || seeded.indexOf(t) + 1;
   const cut = season.playoffTeams || 6;
-  const byes = 2 ** Math.ceil(Math.log2(cut)) - cut;
+  // Nobody has earned a bye until a week is final.
+  const byes = season.teams.some((t) => t.w + t.l + t.t) ? 2 ** Math.ceil(Math.log2(cut)) - cut : 0;
   const num = { textAlign: 'right', fontVariant: ['tabular-nums'] } as const;
   return (
     <View style={{ gap: Space.md }}>
