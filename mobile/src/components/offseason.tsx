@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { goSection } from '@/components/site-header';
-import { Trophy } from '@/components/trophy';
+import { ThirdLeg } from '@/components/trophy';
 import { Avatar, Card, Heading, More, T } from '@/components/ui';
 import { f2, managerName, ord, rec } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
@@ -71,9 +71,11 @@ function Champ({ row }: { row: HistoryRow }) {
       style={({ pressed }) => ({ borderRadius: 22, borderWidth: 1.5, borderColor: c.goldLine, backgroundColor: '#EDB521', backgroundImage: 'linear-gradient(180deg, #F9D65C, #EDB521)', padding: Space.xl, opacity: pressed ? 0.85 : 1 })}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <Avatar id={row.id} size={76} />
-        <Trophy size={40} color="#1A1300" />
+        <View style={{ marginTop: -8, marginRight: -8 }}>
+          <ThirdLeg width={118} />
+        </View>
       </View>
-      <T kind="display" color="#1A1300" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 40, marginTop: Space.md }} accessibilityRole="header">
+      <T kind="display" color="#1A1300" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 40, marginTop: Space.sm }} accessibilityRole="header">
         {managerName(managers, row.id, row.id)} wins it all
       </T>
       <T color="#1A1300" style={{ fontWeight: '600' }}>

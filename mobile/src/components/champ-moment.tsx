@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Modal, Pressable, View } from 'react-native';
+import { Modal, Pressable, useWindowDimensions, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ThirdLeg } from '@/components/trophy';
 import { T } from '@/components/ui';
 import { managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -13,13 +14,14 @@ import { useColors, useScheme } from '@/lib/theme';
 import type { HistoryRow } from '@/lib/types';
 
 const KEY = 'champ-shown'; // the last season whose champ has played on this phone
-const STAY = 3800;
-const W = 250;
+const STAY = 5000;
+const W = 220;
 const unroll = { from: { transform: [{ translateY: '-100%' as const }] }, to: { transform: [{ translateY: '0%' as const }] } };
+const rise = { from: { opacity: 0, transform: [{ translateY: 90 }] }, to: { opacity: 1, transform: [{ translateY: 0 }] } };
 const appear = { from: { opacity: 0 }, to: { opacity: 1 } };
 
 // Once per season, the first time Home opens after the title is settled: the new banner unrolls from
-// its rod on a full screen, then Home. A tap skips it. `test` plays it without marking it as shown.
+// its rod on a full screen and the trophy rises under it, then Home. A tap skips it. `test` plays it without marking it as shown.
 export function ChampMoment({ row, test }: { row: HistoryRow; test?: boolean }) {
   const focused = useIsFocused();
   const intro = useIntroDone();
@@ -50,6 +52,7 @@ function Scene({ row, onDone }: { row: HistoryRow; onDone: () => void }) {
   const dark = useScheme() === 'dark';
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
+  const { height } = useWindowDimensions();
   const [top, cloth] = dark ? ['#F2C84B', '#DFA526'] : ['#F9D65C', '#EDB521'];
   const name = managerName(managers, row.id, row.id);
 
@@ -63,7 +66,7 @@ function Scene({ row, onDone }: { row: HistoryRow; onDone: () => void }) {
       style={{
         width: 0,
         height: 0,
-        borderTopWidth: 38,
+        borderTopWidth: 32,
         borderTopColor: cloth,
         ...(left ? { borderRightWidth: W / 2, borderRightColor: 'transparent' } : { borderLeftWidth: W / 2, borderLeftColor: 'transparent' }),
       }}
@@ -82,7 +85,7 @@ function Scene({ row, onDone }: { row: HistoryRow; onDone: () => void }) {
         <View style={{ overflow: 'hidden' }}>
           <Animated.View
             style={reduce ? { animationName: appear, animationDuration: 300 } : { animationName: unroll, animationDuration: 1000, animationDelay: 250, animationTimingFunction: EASE_OUT, animationFillMode: 'both' }}>
-            <View style={{ width: W, alignItems: 'center', backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, paddingTop: 44, paddingBottom: 30, gap: 8 }}>
+            <View style={{ width: W, alignItems: 'center', backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, paddingTop: 26, paddingBottom: 16, gap: 4 }}>
               <T kind="display" color="#1A1300" maxFontSizeMultiplier={1.2} style={{ fontSize: 40 }}>
                 {row.year}
               </T>
@@ -102,7 +105,10 @@ function Scene({ row, onDone }: { row: HistoryRow; onDone: () => void }) {
             </View>
           </Animated.View>
         </View>
-        <Animated.View style={{ marginTop: 36, animationName: appear, animationDuration: 400, animationDelay: reduce ? 0 : 1100, animationFillMode: 'both' }}>
+        {/* Then the trophy rises into place, with his name already on it. */}
+        <Animated.View
+          style={{ marginTop: 20, alignItems: 'center', gap: 18, animationName: reduce ? appear : rise, animationDuration: reduce ? 300 : 900, animationDelay: reduce ? 0 : 1050, animationTimingFunction: EASE_OUT, animationFillMode: 'both' }}>
+          <ThirdLeg width={Math.min(270, height * 0.32)} name={name} year={row.year} />
           <T kind="title">Wins it all</T>
         </Animated.View>
       </View>
