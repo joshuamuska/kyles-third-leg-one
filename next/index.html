@@ -1111,12 +1111,14 @@ button.row:focus-visible{outline-offset:-3px}
 </header>
 <main class="wrap" id="app"></main>
 <footer>
-  <div class="wrap" id="foot">2021–2025: final standings only. Points and matchups start in 2026.</div>
+  <div class="wrap" id="foot">2021–2025: final standings only. Points and matchups start in 2026.<br><a href="privacy.html" id="privacy" hidden>Privacy policy</a></div>
 </footer>
 
 <script>
 // While this page sits in next/ as a preview, the data files are one folder up.
 const BASE=/\/next\/(index\.html)?$/.test(location.pathname)?"../":"";
+// The policy goes live with the launch, so the preview doesn't link to it.
+document.getElementById("privacy").hidden=!!BASE;
 
 // Manager names, photos and bios live in managers.json. Loaded before the first render.
 let M = {};
