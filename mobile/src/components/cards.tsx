@@ -185,7 +185,7 @@ export function Banner({ row, big, onPress }: { row: HistoryRow; big?: boolean; 
         <T kind="name" color="#1A1300" {...cap} style={{ fontSize: 17 * k, lineHeight: 22 * k, marginTop: 2 * k }}>
           {managerName(managers, row.id, row.id)}
         </T>
-        <T kind="small" color="#4A3500" {...cap} style={{ fontSize: 11 * k, lineHeight: 15 * k }}>
+        <T kind="small" color="#4A3500" {...cap} adjustsFontSizeToFit minimumFontScale={0.8} style={{ fontSize: 11 * k, lineHeight: 15 * k }}>
           {row.team}
         </T>
         <T kind="small" color="#4A3500" {...cap} style={{ marginTop: 5 * k, fontWeight: '600', fontSize: 12 * k, lineHeight: 16 * k }}>

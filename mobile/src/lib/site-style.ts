@@ -76,6 +76,9 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
     .rcard, .rv, .pair, .lg, .meet, .vs-bars, .adv-card, .strip, .vs-strip div, .cs, .rv-stats { border-color: ${edge}; }
     .rc-list.rc-list { padding: 0; }
     .rc-list.rc-list li { padding: 9px 16px; }
+    /* Nothing gets cut off with "...": long names wrap, and a record's details sit under the team name. */
+    .rc-list .nm small.nm-2, .bk-n.bk-n small, .pl-n.pl-n small, .plyr.plyr > .nm { white-space: normal; overflow: visible; line-height: 1.3; overflow-wrap: anywhere; }
+    .rc-list .nm-2 span { display: block; }
     .rc-list li:nth-child(even), .meets .meet:nth-child(even), .pairs .pair:nth-child(even), .lg-cards .lg:nth-child(even) { background: ${c.alt}; }
   `;
 
@@ -146,6 +149,18 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
           var head = el.closest('.bh'), page = el.closest('.mp');
           if (head) { head.style.setProperty('--c', m[0]); head.style.color = m[1]; }
           if (page) page.style.setProperty('--mc', m[0]);
+        });
+        // "Team · 48-38 · 6 seasons" becomes two lines.
+        document.querySelectorAll('.rc-list .nm small:not(.nm-2)').forEach(function (s) {
+          var t = s.textContent, cut = t.indexOf(' \u00b7 ');
+          s.className = 'nm-2';
+          if (cut < 0) return;
+          s.textContent = '';
+          [t.slice(0, cut), t.slice(cut + 3)].forEach(function (line) {
+            var x = document.createElement('span');
+            x.textContent = line;
+            s.appendChild(x);
+          });
         });
         document.querySelectorAll('.lineups:not([data-duo])').forEach(faceOff);
         document.querySelectorAll('.rc-top, .dg-top, .rv-top, .vs-head').forEach(function (el) {
