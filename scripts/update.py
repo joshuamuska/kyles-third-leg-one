@@ -1717,6 +1717,25 @@ def update_player_stats(league, data, last_week):
     print(f"Saved weekly stats for {len(players)} players.")
 
 
+def keep_week_details(weeks, old):
+    """ESPN only gives today's injury tags, and previews are only written for the current week, so both
+    are carried over from the last saved copy once a game is final. Nothing saved is dropped."""
+    for wk in weeks:
+        for m in wk["matchups"]:
+            prev = old.get(m["key"]) or {}
+            if not m["final"]:
+                continue  # write_previews and side() handle the week being played
+            for k in ("preview", "previewStyle", "previewNames"):
+                if prev.get(k) and not m.get(k):
+                    m[k] = prev[k]
+            for s in ("home", "away"):
+                before = prev.get(s) or {}
+                tags = {p["id"]: p["tag"] for p in (before.get("starters") or []) + (before.get("bench") or []) if p.get("tag")}
+                for p in m[s]["starters"] + m[s]["bench"]:
+                    if p["id"] in tags:
+                        p["tag"] = tags[p["id"]]
+
+
 def main():
     s2, swid = os.environ.get("ESPN_S2"), os.environ.get("ESPN_SWID")
     if not s2 or not swid:
@@ -1801,6 +1820,9 @@ def main():
             st = status(p, latest)
             if st:
                 row["status"] = st
+            injury = getattr(p, "injuryStatus", None)
+            if not done and injury not in INJURY_OK:
+                row["tag"] = str(injury).replace("_", " ").lower()  # kept for good by keep_week_details()
             if not done:
                 row["projLive"] = round(live_proj(p, row["pts"], row["proj"], False), 2)
             (bench if p.slot_position in BENCH_SLOTS else starters).append(row)
@@ -1881,6 +1903,12 @@ def main():
         if done:
             week["awards"] = week_awards(week)
         weeks.append(week)
+    keep_week_details(weeks, old)
+
+    finals = lambda ws: sum(1 for w in ws if w.get("final"))
+    if finals(weeks) < finals(saved.get("weeks", [])):
+        # ESPN has thrown out old seasons' details before. Never let that empty ours.
+        sys.exit(f"ESPN sent {finals(weeks)} finished weeks and {finals(saved['weeks'])} are already saved. Nothing was changed.")
 
     # Rosters and transactions are extras: if ESPN balks, keep the last saved copy.
     rosters, transactions = saved.get("rosters", []), saved.get("transactions", [])
@@ -1908,6 +1936,10 @@ def main():
         faab, transactions = transaction_rows(league, set(by_id), last)
     except Exception as e:
         print(f"::warning::Couldn't read transactions ({e}); keeping the last saved ones.")
+    have = {x["id"] for x in transactions}
+    gone = [x for x in saved.get("transactions", []) if x["id"] not in have]  # moves ESPN no longer lists
+    if gone:
+        transactions = sorted(transactions + gone, key=lambda x: x["date"] or 0, reverse=True)
     settings = saved.get("settings")
     try:
         settings = league_settings(league)
@@ -1939,6 +1971,8 @@ def main():
         start_rosters = start_rosters or draft_rosters(draft, settings, len(teams))
     except Exception as e:
         print(f"::warning::Couldn't build the post-draft rosters ({e}); trying again next run.")
+    if saved.get("seasonOver") and saved.get("rosters"):
+        rosters = saved["rosters"]  # the season's last rosters, whatever ESPN does with them afterwards
     try:
         end_rosters = final_rosters(rosters, transactions, draft)
     except Exception as e:
