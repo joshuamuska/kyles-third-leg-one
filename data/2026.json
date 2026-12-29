@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T02:50+00:00",
+ "updated": "2026-12-29T02:57+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26566,6 +26566,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -26577,6 +26578,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -26588,6 +26590,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -26667,7 +26670,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.9,
         "proj": 14.44,
-        "projLive": 18.26
+        "projLive": 17.77
        },
        {
         "id": 4569173,
@@ -26688,6 +26691,7 @@
         "pts": 8.3,
         "proj": 11.19,
         "status": "doubtful",
+        "tag": "doubtful",
         "projLive": 8.3
        },
        {
@@ -26781,6 +26785,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -26792,6 +26797,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -26848,7 +26854,7 @@
         "slot": "RB",
         "pts": 20.7,
         "proj": 26.51,
-        "projLive": 34.21
+        "projLive": 33.32
        },
        {
         "id": 4361370,
@@ -26898,7 +26904,7 @@
         "slot": "TE",
         "pts": 5.2,
         "proj": 13.89,
-        "projLive": 12.28
+        "projLive": 11.81
        },
        {
         "id": -16023,
@@ -26951,6 +26957,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -26962,6 +26969,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -27013,6 +27021,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -27052,7 +27061,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.0,
         "proj": 15.36,
-        "projLive": 17.83
+        "projLive": 17.31
        },
        {
         "id": 4567048,
@@ -27072,7 +27081,7 @@
         "slot": "WR",
         "pts": 5.5,
         "proj": 14.97,
-        "projLive": 13.13
+        "projLive": 12.62
        },
        {
         "id": 4685472,
@@ -27185,6 +27194,7 @@
         "pts": 31.6,
         "proj": 15.97,
         "status": "questionable",
+        "tag": "questionable",
         "projLive": 31.6
        },
        {
@@ -27206,7 +27216,8 @@
         "pts": 0,
         "proj": 6.75,
         "status": "out",
-        "projLive": 3.44
+        "tag": "out",
+        "projLive": 3.21
        }
       ],
       "projLive": 134.94
@@ -27243,6 +27254,7 @@
         "pts": 11.2,
         "proj": 19.61,
         "status": "questionable",
+        "tag": "questionable",
         "projLive": 11.2
        },
        {
@@ -27376,6 +27388,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -27387,6 +27400,7 @@
         "pts": 18.1,
         "proj": 7.72,
         "status": "questionable",
+        "tag": "questionable",
         "projLive": 18.1
        },
        {
@@ -27519,6 +27533,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -27530,6 +27545,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -27615,6 +27631,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -27718,6 +27735,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -27728,7 +27746,7 @@
         "slot": "BE",
         "pts": 2.5,
         "proj": 10.04,
-        "projLive": 7.62
+        "projLive": 7.28
        },
        {
         "id": 3046779,
@@ -27738,7 +27756,7 @@
         "slot": "BE",
         "pts": 10.36,
         "proj": 17.55,
-        "projLive": 19.3
+        "projLive": 18.71
        },
        {
         "id": 4427095,
@@ -27769,7 +27787,8 @@
         "pts": 0,
         "proj": 1.98,
         "status": "out",
-        "projLive": 1.01
+        "tag": "out",
+        "projLive": 0.94
        },
        {
         "id": 4038441,
@@ -27829,6 +27848,7 @@
         "pts": 14.0,
         "proj": 12.71,
         "status": "questionable",
+        "tag": "questionable",
         "projLive": 14.0
        },
        {
@@ -27901,7 +27921,7 @@
         "slot": "BE",
         "pts": 3.5,
         "proj": 9.83,
-        "projLive": 8.51
+        "projLive": 8.18
        },
        {
         "id": 4366031,
@@ -27912,6 +27932,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -27923,6 +27944,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0.0
        },
        {
@@ -27944,6 +27966,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -27955,6 +27978,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -27966,6 +27990,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -28115,6 +28140,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -28156,6 +28182,7 @@
         "pts": 7.0,
         "proj": 8.77,
         "status": "questionable",
+        "tag": "questionable",
         "projLive": 7.0
        },
        {
@@ -28196,6 +28223,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -28277,6 +28305,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0.0
        },
        {
@@ -28320,6 +28349,7 @@
         "pts": 0,
         "proj": 0,
         "status": "injury reserve",
+        "tag": "injury reserve",
         "projLive": 0
        },
        {
@@ -28341,6 +28371,7 @@
         "pts": 0,
         "proj": 0,
         "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
