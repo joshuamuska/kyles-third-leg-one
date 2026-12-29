@@ -1018,10 +1018,18 @@ button.row:focus-visible{outline-offset:-3px}
 .shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%) no-repeat 105% 0/260% 100%;animation:shine 2s .5s cubic-bezier(.45,0,.55,1) both}
 @keyframes shine{from{background-position:105% 0}to{background-position:-5% 0}}
 @media (prefers-reduced-motion:reduce){.shine{display:none}.plate.fresh{animation:none}}
-.shelf{display:flex;flex-wrap:wrap;gap:24px}
-.shelf a{width:160px;text-align:center;text-decoration:none;font-size:15px}
-.shelf b:last-child{display:block;margin-top:10px}
-.shelf a:hover>b{text-decoration:underline;text-underline-offset:3px}
+/* A manager's cabinet: every row is the same height, so the glass shelves are one repeating background. */
+.cabinet{--w:128px;--pic:calc(var(--w)*11/9);--row:calc(var(--pic) + 84px);display:flex;flex-wrap:wrap;justify-content:center;border:1px solid var(--edge);border-radius:18px;padding:0 10px;min-height:var(--row);
+  background:linear-gradient(180deg,transparent calc(var(--pic) + 14px),var(--glass-a) 0,var(--glass-b) calc(var(--pic) + 23px),transparent 0) 0 0/100% var(--row),linear-gradient(180deg,color-mix(in srgb,var(--a,#888) var(--s1),transparent),color-mix(in srgb,var(--a,#888) var(--s2),transparent)),var(--surface)}
+.cabinet a{box-sizing:border-box;width:170px;height:var(--row);padding-top:14px;text-align:center;text-decoration:none;line-height:1.25}
+.cabinet .cast{width:var(--w);margin:0 auto;transform:translateY(2.2%)}
+.cabinet b{display:block;margin-top:16px;font-size:15px}
+.cabinet small{display:block;font-size:13px;color:var(--muted)}
+.cabinet a:hover b{text-decoration:underline;text-underline-offset:3px}
+.cabinet p{margin:auto 0;padding-bottom:70px;color:var(--muted)}
+:root{--glass-a:#F4F4F4;--glass-b:#BDBDBD}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass-a:#7A7A7A;--glass-b:#3A3A3A}}
+:root[data-theme="dark"]{--glass-a:#7A7A7A;--glass-b:#3A3A3A}
 .punish{grid-template-columns:130px minmax(0,1fr)}
 @media (max-width:980px){.tros{grid-template-columns:repeat(2,minmax(0,1fr))}.tro.top{gap:32px}}
 @media (max-width:600px){
@@ -1032,7 +1040,7 @@ button.row:focus-visible{outline-offset:-3px}
   .tro .tro-b,.tro.top .tro-b{display:block;margin-top:16px}
   .tro p,.tro.top p{margin:8px 0 14px}.tro .row{text-align:left}
   .punish{grid-template-columns:96px minmax(0,1fr)}
-  .shelf{justify-content:center;gap:20px 12px}.shelf a{width:calc(50% - 6px);max-width:170px}
+  .cabinet{--w:104px;padding:0 4px}.cabinet a{width:33.33%}.cabinet small{font-size:11px}
 }
 </style>
 </head>
@@ -1502,13 +1510,11 @@ function profileStats(id){
     <div class="small-stats">${small.map(([l,v,s])=>`<div><span>${l}</span><b>${v}</b>${s?`<small>${esc(s)}</small>`:""}</div>`).join("")}</div></section>`;
 }
 
+// His trophies on glass shelves, the best ones first. Each opens the Trophies page with his name on that one.
 function trophyShelf(id){
-  const list=LEDGER.trophies.filter(t=>t&&t.name);
-  const won=YEARS.flatMap(y=>list.map(t=>({t,y,r:trophyWinner(t,y)})).filter(x=>x.r&&x.r.id===id));
-  return `<section><h2>Trophy shelf</h2>
-    ${won.length?`
-<div class="shelf">${[...won].reverse().map(({t,y})=>`<a href="#/ledger/trophies">${trophyArt(t.art,id,y)}<b>${esc(t.name)}</b></a>`).join("")}</div>`
-    :`<div class="empty"><h3>Nothing on the shelf yet</h3><p>Trophies come from final places. ${M[id].former?"None came home before leaving.":"There's always next season."}</p></div>`}</section>`;
+  const won=LEDGER.trophies.filter(t=>t&&t.name).flatMap(t=>[...YEARS].reverse().filter(y=>{const r=trophyWinner(t,y); return r&&r.id===id;}).map(y=>({t,y})));
+  return `<section><h2>Trophy cabinet</h2>
+    <div class="cabinet" data-tint="${id}">${won.map(({t,y})=>`<a href="#/ledger/trophies/${encodeURIComponent(t.id)}/${y}">${trophyArt(t.art)}<b>${y}</b><small>${esc(t.name)}</small></a>`).join("")||`<p>Nothing in here yet</p>`}</div></section>`;
 }
 
 // Weekly awards, worked out by scripts/update.py for each finished week (data/<season>.json, weeks[].awards).
@@ -2000,6 +2006,12 @@ function trophyArt(kind,id,year,shine){
   return `<div class="cast ${k}"><img src="${BASE}images/trophies/${k}.webp" width="900" height="1100" alt="" loading="lazy">${shine?`<i class="shine" style="--m:url('${BASE}images/trophies/${k}.webp')"></i>`:""}${id?`<div class="plate"><b>${esc(M[id].name)}</b><span>${year}</span></div>`:""}</div>`;
 }
 
+// Opens the page on one trophy with one year's winner on it (from a manager's cabinet).
+function openTrophy(id,year){
+  const box=[...document.querySelectorAll("[data-trophy]")].find(x=>x.dataset.trophy===decodeURIComponent(id)); if(!box) return;
+  const b=box.querySelector(`[data-year="${+year}"]`); if(b) b.click();
+  box.scrollIntoView({block:"center"});
+}
 // Tapping a winner puts his name and year on the trophy.
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-engrave]"); if(!b) return;
@@ -2013,7 +2025,7 @@ function trophiesPage(){
   const list=LEDGER.trophies.filter(t=>t&&t.name);
   const one=(t,i)=>{
     const wins=[...YEARS].reverse().map(y=>({y,r:trophyWinner(t,y)})).filter(x=>x.r&&M[x.r.id]), now=wins[0];
-    return `<section class="tro${i?"":" top"}">${now?`<a class="tro-a" href="#/managers/${now.r.id}">${trophyArt(t.art,now.r.id,now.y,!i)}<span class="sr-only">${esc(M[now.r.id].name)}’s page</span></a>`:trophyArt(t.art)}
+    return `<section class="tro${i?"":" top"}" data-trophy="${esc(t.id)}">${now?`<a class="tro-a" href="#/managers/${now.r.id}">${trophyArt(t.art,now.r.id,now.y,!i)}<span class="sr-only">${esc(M[now.r.id].name)}’s page</span></a>`:trophyArt(t.art)}
       <div class="tro-b"><h2>${esc(t.name)}</h2>${t.line?`<p>${esc(t.line)}</p>`:""}
       ${wins.length?`<div class="card">${wins.map(({y,r},n)=>`<button type="button" class="row" data-engrave="${r.id}" data-year="${y}" aria-pressed="${!n}"><b class="yr">${y}</b>${avatar(r.id)}<span class="nm"><b>${esc(M[r.id].name)}</b></span></button>`).join("")}</div>`
         :`<p>Nobody has earned this one yet.</p>`}</div></section>`;};
@@ -2853,7 +2865,6 @@ function route(){
     case "records": location.replace("#/ledger/records"); return;   // old link, now under the Ledger
     case "ledger":
       app.innerHTML=ledger(parts.slice(1)); tab="#/ledger";
-      if(parts[1]==="trophies") 
       if(!parts[1]||parts[1]==="versus") setupVersus(parts[2],parts[3],parts[4]);
       break;
     case "live": app.innerHTML=live(parts[1]); tab="#/live"; break;
@@ -2866,6 +2877,7 @@ function route(){
   tint();
 
 window.scrollTo(0,0);
+  if(tab==="#/ledger"&&parts[1]==="trophies"&&parts[3]) openTrophy(parts[2],parts[3]);
 }
 window.addEventListener("hashchange",route);
 const seasonsLoad=fetch(BASE+"data/index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null)
