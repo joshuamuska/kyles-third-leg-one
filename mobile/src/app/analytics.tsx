@@ -40,20 +40,20 @@ function Chart({ title, note, children }: { title: string; note?: string; childr
   );
 }
 
-// Every score of the season, darker for higher.
+// Every score of the season.
 function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[]; focus: number; onFocus: (id: number) => void }) {
   const c = useColors();
-  const dark = useScheme() === 'dark';
-  const { name } = useNames();
+  const { name, color } = useNames();
   const [cell, setCell] = useState<[number, number] | null>(null);
   const all = teams.flatMap((t) => t.scores.filter((x): x is number => x != null));
   const [lo, hi] = [Math.min(...all), Math.max(...all)];
-  // One hue, light to dark (dark to light in dark mode), so higher always stands out from the page.
-  const [from, to] = dark ? [[38, 38, 38], [235, 235, 235]] : [[238, 238, 238], [24, 24, 24]];
-  const shade = (v: number) => {
-    const k = (v - lo) / (hi - lo || 1);
+  // Each row in its manager's color, stronger for a higher score.
+  const rgb = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const blend = (h: string, k: number) => {
+    const [from, to] = [rgb(c.surface), rgb(h)];
     return `#${from.map((x, i) => Math.round(x + (to[i] - x) * k).toString(16).padStart(2, '0')).join('')}`;
   };
+  const shade = (v: number, col: string) => blend(col, 0.12 + 0.88 * ((v - lo) / (hi - lo || 1)));
   const t = cell ? teams.find((x) => x.team.espnId === cell[0]) : undefined;
   const score = t && cell ? t.scores[cell[1]] : null;
   const key = t && cell ? t.keys[cell[1]] : null;
@@ -85,7 +85,7 @@ function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[
                   key={i}
                   accessibilityLabel={`${name(x)}, week ${a.weeks[i]}: ${v != null ? f2(v) : 'bye'}`}
                   onPress={() => setCell([x.team.espnId, i])}
-                  style={{ flex: 1, height: 28, borderRadius: 3, backgroundColor: v != null ? shade(v) : 'transparent', borderWidth: on ? 2 : v == null ? 1 : 0, borderColor: on ? c.text : c.line }}
+                  style={{ flex: 1, height: 28, borderRadius: 3, backgroundColor: v != null ? shade(v, color(x)) : 'transparent', borderWidth: on ? 2 : v == null ? 1 : 0, borderColor: on ? c.text : c.line }}
                 />
               );
             })}
@@ -104,7 +104,7 @@ function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[
         <T kind="small" muted>
           {Math.round(lo)}
         </T>
-        <View style={{ flex: 1, height: 8, borderRadius: 4, backgroundImage: `linear-gradient(90deg, ${shade(lo)}, ${shade(hi)})` }} />
+        <View style={{ flex: 1, height: 8, borderRadius: 4, backgroundImage: `linear-gradient(90deg, ${blend(c.muted, 0.12)}, ${c.muted})` }} />
         <T kind="small" muted>
           {Math.round(hi)} points
         </T>
@@ -155,6 +155,7 @@ function Standouts({ a, t, title }: { a: Analytics; t: TeamStats; title: string 
 }
 
 function Teams({ a }: { a: Analytics }) {
+  const c = useColors();
   const dark = useScheme() === 'dark';
   const me = useMe();
   const { name, color } = useNames();
@@ -176,9 +177,9 @@ function Teams({ a }: { a: Analytics }) {
   const maxProj = Math.max(...a.teams.map((t) => Math.abs(t.proj)));
   const maxLeft = Math.max(...a.teams.map((t) => t.left));
   const maxPos = Math.max(...a.teams.flatMap((t) => POSITIONS.map((p) => t.byPos[p] ?? 0)));
-  const src: [string, string][] = dark
-    ? [['Drafted', '#F2F2F2'], ['Picked up', '#9A9A9A'], ['Traded for', '#4D4D4D']]
-    : [['Drafted', '#111111'], ['Picked up', '#8A8A8A'], ['Traded for', '#CFCFCF']];
+  // Each row in its manager's color: solid for drafted, lighter for the rest.
+  const src = ['Drafted', 'Picked up', 'Traded for'];
+  const FADE = ['', '80', '38'];
 
   return (
     <>
@@ -269,11 +270,11 @@ function Teams({ a }: { a: Analytics }) {
       </Chart>
 
       <Chart title="Where points come from">
-        <Key items={src.map(([label, col]) => ({ label, color: col }))} />
+        <Key items={src.map((label, i) => ({ label, color: `${c.text}${FADE[i]}` }))} />
         <View>
           {by((t) => t.source.draft / (t.actual || 1)).map((t) => (
             <ChartRow key={t.team.espnId} {...row(t)} value={pct(t.source.draft, t.source.draft + t.source.pickup + t.source.trade)} sub="drafted" valueWidth={52}>
-              <StackBar parts={[t.source.draft, t.source.pickup, t.source.trade].map((value, i) => ({ value, color: src[i][1] }))} />
+              <StackBar parts={[t.source.draft, t.source.pickup, t.source.trade].map((value, i) => ({ value, color: `${color(t)}${FADE[i]}` }))} />
             </ChartRow>
           ))}
         </View>
