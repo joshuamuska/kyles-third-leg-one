@@ -1,0 +1,38 @@
+name: Weekly backup
+
+# Wednesdays, or any time from Actions > Weekly backup > Run workflow. Needs the SUPABASE_SERVICE_KEY secret.
+on:
+  schedule:
+    - cron: "17 11 * * 3"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Save even if there's far less data than last week"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy Supabase
+        env:
+          SUPABASE_URL: https://uppbazlahrfbjjxpfuzl.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          FORCE: ${{ inputs.force }}
+        run: python3 backup.py
+      # One commit, replaced each week: with history kept, posts people deleted would stay in it forever.
+      - name: Save
+        run: |
+          git config user.name "league-backup"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan fresh
+          git add -A
+          git commit -qm "Backup $(date -u +%F)"
+          git push -f origin "HEAD:${GITHUB_REF_NAME}"
