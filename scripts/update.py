@@ -709,8 +709,13 @@ def power_rankings(weeks, upto, prev):
 BLURB_RULES = (
     "Each blurb is printed on that manager's own card, under his name, so it's about him: his result this week "
     "(this_week says who he played and whether he won), his move, his players. Don't use his own name in it, and "
-    "don't open with another manager's name."
+    "don't open with another manager's name. Records are regular season only: a playoff or consolation game never "
+    "changes one, so don't tie a record to this week's result once the regular season is over. best_starters "
+    "leaves out bench players, so never call a player the week's top scorer. Only call a team's score the highest or "
+    "lowest of the week if score_rank says so."
 )
+# Weeks whose blurbs get written again once, and the mark that says it's done. Their articles stay as they are.
+REDO_BLURBS = {16: "records-1"}
 
 
 ARTICLE_STYLE = (
@@ -975,14 +980,22 @@ def wrong_blurbs(rankings, roasts):
     return bad
 
 
-def fix_blurbs(wk, rankings, roasts):
+def score_rank(wk, tid):
+    """Where a team's score ranks among this week's, such as "2 of 10"."""
+    scores = {s["espnId"]: s["score"] for m in wk["matchups"] for s in (m["home"], m["away"])}
+    if tid not in scores:
+        return None
+    return f"{1 + sum(x > scores[tid] for x in scores.values())} of {len(scores)}"
+
+
+def fix_blurbs(wk, rankings, roasts, reg=None, redo=False):
     """Blurbs with any that landed on the wrong card put right. If every blurb names its manager, they
     only need moving. Otherwise Claude writes that week's blurbs again, once, and one that's still
-    about someone else is left out."""
-    if not wrong_blurbs(rankings, roasts):
+    about someone else is left out. `redo` has Claude write them again even if they're on the right cards."""
+    if not redo and not wrong_blurbs(rankings, roasts):
         return roasts
     openers = {blurb_opener(t, rankings): t for t in roasts.values()}
-    if None not in openers and len(openers) == len(rankings):
+    if not redo and None not in openers and len(openers) == len(rankings):
         return {str(r["espnId"]): openers[str(r["espnId"])] for r in rankings}
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return roasts
@@ -992,14 +1005,14 @@ def fix_blurbs(wk, rankings, roasts):
         side = sides.get(r["espnId"]) or {"starters": []}
         top = sorted(side["starters"], key=lambda p: -p["pts"])[:2]
         teams.append({"manager": who(r), "rank": r["rank"], "move": rank_move(r),
-                      "this_week": week_result(wk, r["espnId"]),
+                      "this_week": week_result(wk, r["espnId"]), "score_rank": score_rank(wk, r["espnId"]),
                       "best_starters": [f"{p['name']} {p['pts']}" for p in top],
-                      "record": f"{r['w']}-{r['l']}" + (f"-{r['t']}" if r["t"] else ""),
+                      "regular_season_record": f"{r['w']}-{r['l']}" + (f"-{r['t']}" if r["t"] else ""),
                       "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
                       "all_play_record": "-".join(map(str, r["allPlay"]))})
     text = ask_claude(
         f"Write a one-sentence power-rankings blurb for every team in this friends' fantasy football league after "
-        f"week {wk['week']}: why it sits where it does. One thought each, not all to the same pattern. The record, "
+        f"week {wk['week']}{' (the playoffs)' if reg and wk['week'] > reg else ''}: why it sits where it does. One thought each, not all to the same pattern. The record, "
         "average and all-play record are printed beside the blurb, so use one only when it's the point. "
         + BLURB_RULES + " " + SOUND_HUMAN +
         "This is coverage, not a roast. Use only facts in the data.\n\nReply with only a JSON object, no other text: "
@@ -1064,7 +1077,8 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, ro
                        "record_now": rec_str(after[t]), "points_for": after[t]["pf"]}
                       for i, t in enumerate(order_after)],
         "power_rankings": [{"manager": names[r["espnId"]], "team_name": r["name"],
-                            "rank": r["rank"], "last_week_rank": r["prev"], "record": rec_str(r),
+                            "rank": r["rank"], "last_week_rank": r["prev"],
+                            "regular_season_record": rec_str(r), "score_rank": score_rank(wk, r["espnId"]),
                             "this_week": week_result(wk, r["espnId"]), "move": rank_move(r),
                             "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
                             "all_play_record": "-".join(map(str, r["allPlay"]))} for r in rankings],
@@ -1127,8 +1141,12 @@ def update_articles(season, weeks, reg=None, playoff_teams=None, seeds=None, rou
                 wrote += 1
                 save()
         if entry.get("roasts"):
-            fixed = fix_blurbs(wk, entry["rankings"], entry["roasts"])
+            mark = REDO_BLURBS.get(wk["week"]) if season == 2026 else None
+            redo = bool(mark) and entry.get("blurbs") != mark
+            fixed = fix_blurbs(wk, entry["rankings"], entry["roasts"], reg, redo)
             if fixed != entry["roasts"]:
+                if redo:
+                    entry["blurbs"] = mark
                 entry["roasts"] = fixed
                 print(f"Put week {wk['week']}'s power-rankings blurbs right.")
                 save()
