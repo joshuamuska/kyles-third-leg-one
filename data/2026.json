@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T03:30+00:00",
+ "updated": "2026-12-29T03:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26670,7 +26670,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.9,
         "proj": 14.44,
-        "projLive": 15.29
+        "projLive": 14.56
        },
        {
         "id": 4569173,
@@ -26821,7 +26821,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 120.23
+      "projLive": 120.04
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26844,7 +26844,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 105.4,
+      "score": 117.5,
       "starters": [
        {
         "id": 4429795,
@@ -26852,9 +26852,9 @@
         "pos": "RB",
         "nfl": "DET",
         "slot": "RB",
-        "pts": 21.6,
+        "pts": 22.7,
         "proj": 26.51,
-        "projLive": 29.66
+        "projLive": 29.42
        },
        {
         "id": 4361370,
@@ -26902,9 +26902,9 @@
         "pos": "TE",
         "nfl": "NYG",
         "slot": "TE",
-        "pts": 5.2,
+        "pts": 16.2,
         "proj": 13.89,
-        "projLive": 9.42
+        "projLive": 19.72
        },
        {
         "id": -16023,
@@ -27045,7 +27045,7 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 115.88
+      "projLive": 127.47
      },
      "away": {
       "espnId": 9,
@@ -27061,7 +27061,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.0,
         "proj": 15.36,
-        "projLive": 14.67
+        "projLive": 13.9
        },
        {
         "id": 4567048,
@@ -27081,7 +27081,7 @@
         "slot": "WR",
         "pts": 6.6,
         "proj": 14.97,
-        "projLive": 11.15
+        "projLive": 10.4
        },
        {
         "id": 4685472,
@@ -27217,10 +27217,10 @@
         "proj": 6.75,
         "status": "out",
         "tag": "out",
-        "projLive": 2.05
+        "projLive": 1.71
        }
       ],
-      "projLive": 128.75
+      "projLive": 128.36
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27746,7 +27746,7 @@
         "slot": "BE",
         "pts": 4.3,
         "proj": 10.04,
-        "projLive": 7.35
+        "projLive": 6.85
        },
        {
         "id": 3046779,
@@ -27756,7 +27756,7 @@
         "slot": "BE",
         "pts": 12.12,
         "proj": 17.55,
-        "projLive": 17.46
+        "projLive": 16.57
        },
        {
         "id": 4427095,
@@ -27788,7 +27788,7 @@
         "proj": 1.98,
         "status": "out",
         "tag": "out",
-        "projLive": 0.6
+        "projLive": 0.5
        },
        {
         "id": 4038441,
@@ -27921,7 +27921,7 @@
         "slot": "BE",
         "pts": 3.5,
         "proj": 9.83,
-        "projLive": 6.49
+        "projLive": 5.99
        },
        {
         "id": 4366031,
@@ -29050,8 +29050,8 @@
      "slot": "TE",
      "nfl": "NYG",
      "injury": null,
-     "pts": 212.5,
-     "avg": 14.17,
+     "pts": 223.5,
+     "avg": 14.9,
      "projAvg": 14.5,
      "gp": 15,
      "projWeek": 13.89
@@ -30930,8 +30930,8 @@
    "pos": "QB",
    "nfl": "NYG",
    "injury": null,
-   "pts": 118.24,
-   "avg": 10.75,
+   "pts": 123.84,
+   "avg": 11.26,
    "projAvg": 8.35,
    "gp": 11,
    "projWeek": 14.69,
@@ -31154,8 +31154,8 @@
    "pos": "RB",
    "nfl": "NYG",
    "injury": null,
-   "pts": 57.1,
-   "avg": 4.76,
+   "pts": 57.9,
+   "avg": 4.83,
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
@@ -31658,8 +31658,8 @@
    "pos": "D/ST",
    "nfl": "DET",
    "injury": null,
-   "pts": 98.0,
-   "avg": 6.53,
+   "pts": 95.0,
+   "avg": 6.33,
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 7.05,
@@ -32816,7 +32816,7 @@
      "name": "Devin Singletary",
      "pos": "RB",
      "nfl": "NYG",
-     "since": 1.3
+     "since": 2.1
     }
    ]
   },
@@ -33807,7 +33807,7 @@
      "name": "Lions D/ST",
      "pos": "D/ST",
      "nfl": "DET",
-     "since": 41.0
+     "since": 38.0
     },
     {
      "player": -16026,
@@ -35030,7 +35030,7 @@
      "name": "Devin Singletary",
      "pos": "RB",
      "nfl": "NYG",
-     "since": 17.7
+     "since": 18.5
     }
    ]
   },
@@ -38072,7 +38072,7 @@
      "name": "Devin Singletary",
      "pos": "RB",
      "nfl": "NYG",
-     "since": 42.4
+     "since": 43.2
     }
    ]
   },
@@ -38570,7 +38570,7 @@
      "name": "Lions D/ST",
      "pos": "D/ST",
      "nfl": "DET",
-     "since": 97.0
+     "since": 94.0
     }
    ]
   },
@@ -40157,7 +40157,7 @@
     "playerId": 4429795,
     "pos": "RB",
     "nfl": "DET",
-    "pts": 404.7,
+    "pts": 405.8,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -42119,7 +42119,7 @@
     "playerId": 4361050,
     "pos": "TE",
     "nfl": "NYG",
-    "pts": 212.5,
+    "pts": 223.5,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42749,7 +42749,7 @@
     "playerId": -16008,
     "pos": "D/ST",
     "nfl": "DET",
-    "pts": 98.0,
+    "pts": 95.0,
     "kept": false,
     "keeper": false,
     "bid": null,
@@ -42943,7 +42943,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2739.4,
+    "total": 2751.5,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -42989,28 +42989,28 @@
     ]
    },
    {
-    "espnId": 1,
-    "manager": "brett",
-    "rank": 5,
-    "total": 2408.24,
-    "grade": "B+",
-    "best": 71,
-    "worst": 31,
-    "keepers": [
-     11,
-     91
-    ]
-   },
-   {
     "espnId": 2,
     "manager": "josh",
-    "rank": 6,
+    "rank": 5,
     "total": 2406.48,
     "grade": "B+",
     "best": 122,
     "worst": 19,
     "keepers": [
      22
+    ]
+   },
+   {
+    "espnId": 1,
+    "manager": "brett",
+    "rank": 6,
+    "total": 2405.24,
+    "grade": "B+",
+    "best": 71,
+    "worst": 31,
+    "keepers": [
+     11,
+     91
     ]
    },
    {
@@ -45254,8 +45254,8 @@
      "slot": "TE",
      "nfl": "NYG",
      "injury": null,
-     "pts": 212.5,
-     "avg": 14.17,
+     "pts": 223.5,
+     "avg": 14.9,
      "projAvg": 14.5,
      "gp": 15,
      "projWeek": 13.89,
