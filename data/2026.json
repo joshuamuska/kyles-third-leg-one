@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T04:17+00:00",
+ "updated": "2026-12-29T04:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26670,7 +26670,7 @@
         "slot": "RB/WR/TE",
         "pts": 16.0,
         "proj": 14.44,
-        "projLive": 16.93
+        "projLive": 16.7
        },
        {
         "id": 4569173,
@@ -26821,7 +26821,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 121.69
+      "projLive": 121.64
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26844,7 +26844,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 121.0,
+      "score": 125.6,
       "starters": [
        {
         "id": 4429795,
@@ -26854,7 +26854,7 @@
         "slot": "RB",
         "pts": 24.4,
         "proj": 26.51,
-        "projLive": 26.1
+        "projLive": 25.69
        },
        {
         "id": 4361370,
@@ -26902,9 +26902,9 @@
         "pos": "TE",
         "nfl": "NYG",
         "slot": "TE",
-        "pts": 18.0,
+        "pts": 22.6,
         "proj": 13.89,
-        "projLive": 18.89
+        "projLive": 23.28
        },
        {
         "id": -16023,
@@ -27045,7 +27045,7 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 121.32
+      "projLive": 125.77
      },
      "away": {
       "espnId": 9,
@@ -27061,7 +27061,7 @@
         "slot": "RB/WR/TE",
         "pts": 15.4,
         "proj": 15.36,
-        "projLive": 16.38
+        "projLive": 16.15
        },
        {
         "id": 4567048,
@@ -27081,7 +27081,7 @@
         "slot": "WR",
         "pts": 6.6,
         "proj": 14.97,
-        "projLive": 7.56
+        "projLive": 7.33
        },
        {
         "id": 4685472,
@@ -27217,10 +27217,10 @@
         "proj": 6.75,
         "status": "out",
         "tag": "out",
-        "projLive": 0.43
+        "projLive": 0.33
        }
       ],
-      "projLive": 126.52
+      "projLive": 126.41
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27746,7 +27746,7 @@
         "slot": "BE",
         "pts": 4.3,
         "proj": 10.04,
-        "projLive": 4.94
+        "projLive": 4.79
        },
        {
         "id": 3046779,
@@ -27756,7 +27756,7 @@
         "slot": "BE",
         "pts": 13.0,
         "proj": 17.55,
-        "projLive": 14.12
+        "projLive": 13.86
        },
        {
         "id": 4427095,
@@ -27788,7 +27788,7 @@
         "proj": 1.98,
         "status": "out",
         "tag": "out",
-        "projLive": 0.13
+        "projLive": 0.1
        },
        {
         "id": 4038441,
@@ -27921,7 +27921,7 @@
         "slot": "BE",
         "pts": 5.5,
         "proj": 9.83,
-        "projLive": 6.13
+        "projLive": 5.98
        },
        {
         "id": 4366031,
@@ -29050,8 +29050,8 @@
      "slot": "TE",
      "nfl": "NYG",
      "injury": null,
-     "pts": 225.3,
-     "avg": 15.02,
+     "pts": 229.9,
+     "avg": 15.33,
      "projAvg": 14.5,
      "gp": 15,
      "projWeek": 13.89
@@ -35899,7 +35899,7 @@
      "name": "Jameis Winston",
      "pos": "QB",
      "nfl": "NYG",
-     "since": 25.34
+     "since": 26.38
     },
     {
      "player": 3917232,
@@ -42119,7 +42119,7 @@
     "playerId": 4361050,
     "pos": "TE",
     "nfl": "NYG",
-    "pts": 225.3,
+    "pts": 229.9,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42943,7 +42943,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2755.0,
+    "total": 2759.6,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -45254,8 +45254,8 @@
      "slot": "TE",
      "nfl": "NYG",
      "injury": null,
-     "pts": 225.3,
-     "avg": 15.02,
+     "pts": 229.9,
+     "avg": 15.33,
      "projAvg": 14.5,
      "gp": 15,
      "projWeek": 13.89,
