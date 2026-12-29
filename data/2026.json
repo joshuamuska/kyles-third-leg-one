@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T12:17+00:00",
+ "updated": "2026-12-29T13:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28925,22 +28925,10 @@
         "name": "Rhamondre Stevenson",
         "pos": "RB",
         "nfl": "NE",
-        "slot": "RB/WR/TE",
+        "slot": "RB",
         "pts": 0,
         "proj": 15.65,
         "projLive": 15.65
-       },
-       {
-        "id": 4608686,
-        "name": "Kyle Monangai",
-        "pos": "RB",
-        "nfl": "CHI",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 0,
-        "status": "doubtful",
-        "tag": "doubtful",
-        "projLive": 0
        },
        {
         "id": 4429096,
@@ -28951,6 +28939,18 @@
         "pts": 0,
         "proj": 18.09,
         "projLive": 18.09
+       },
+       {
+        "id": 3126486,
+        "name": "Deebo Samuel Sr.",
+        "pos": "WR",
+        "nfl": "SF",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 13.53,
+        "status": "questionable",
+        "tag": "questionable",
+        "projLive": 13.53
        },
        {
         "id": 4685720,
@@ -29015,6 +29015,18 @@
         "projLive": 13.13
        },
        {
+        "id": 4608686,
+        "name": "Kyle Monangai",
+        "pos": "RB",
+        "nfl": "CHI",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 0,
+        "status": "doubtful",
+        "tag": "doubtful",
+        "projLive": 0
+       },
+       {
         "id": 3953687,
         "name": "Brandon Aubrey",
         "pos": "K",
@@ -29023,18 +29035,6 @@
         "pts": 0,
         "proj": 9.14,
         "projLive": 9.14
-       },
-       {
-        "id": 3126486,
-        "name": "Deebo Samuel Sr.",
-        "pos": "WR",
-        "nfl": "SF",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 13.53,
-        "status": "questionable",
-        "tag": "questionable",
-        "projLive": 13.53
        },
        {
         "id": 4360078,
@@ -29069,7 +29069,7 @@
         "projLive": 7.74
        }
       ],
-      "projLive": 125.73
+      "projLive": 139.26
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -30640,7 +30640,7 @@
      "id": 4569173,
      "name": "Rhamondre Stevenson",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "RB",
      "nfl": "NE",
      "injury": null,
      "pts": 205.1,
@@ -30653,7 +30653,7 @@
      "id": 4608686,
      "name": "Kyle Monangai",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "CHI",
      "injury": "DOUBTFUL",
      "pts": 122.2,
@@ -30692,7 +30692,7 @@
      "id": 3126486,
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 134.6,
@@ -32864,7 +32864,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 83.7,
+   "owned": 83.6,
    "bye": false
   },
   {
@@ -32892,7 +32892,7 @@
    "projAvg": 5.1,
    "gp": 8,
    "projWeek": 5.24,
-   "owned": 42.1,
+   "owned": 42.0,
    "bye": false
   },
   {
@@ -33298,7 +33298,7 @@
    "projAvg": 5.72,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 47.2,
+   "owned": 47.1,
    "bye": false
   },
   {
@@ -33382,7 +33382,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 27.4,
+   "owned": 27.3,
    "bye": false
   },
   {
@@ -33494,7 +33494,7 @@
    "projAvg": 0.67,
    "gp": 15,
    "projWeek": 4.86,
-   "owned": 83.7,
+   "owned": 83.6,
    "bye": false
   },
   {
@@ -33508,7 +33508,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.44,
-   "owned": 59.5,
+   "owned": 59.4,
    "bye": false
   },
   {
@@ -33634,7 +33634,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.73,
-   "owned": 27.1,
+   "owned": 27.0,
    "bye": false
   },
   {
@@ -46797,7 +46797,7 @@
      "id": 4569173,
      "name": "Rhamondre Stevenson",
      "pos": "RB",
-     "slot": "RB/WR/TE",
+     "slot": "RB",
      "nfl": "NE",
      "injury": null,
      "pts": 205.1,
@@ -46813,7 +46813,7 @@
      "id": 4608686,
      "name": "Kyle Monangai",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "CHI",
      "injury": "DOUBTFUL",
      "pts": 122.2,
@@ -46861,7 +46861,7 @@
      "id": 3126486,
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 134.6,
