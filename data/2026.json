@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T01:17+00:00",
+ "updated": "2026-12-29T01:20+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26667,7 +26667,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 14.44,
-        "projLive": 14.26
+        "projLive": 14.04
        },
        {
         "id": 4569173,
@@ -26815,7 +26815,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 120.0
+      "projLive": 119.48
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26848,7 +26848,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 26.51,
-        "projLive": 26.17
+        "projLive": 25.77
        },
        {
         "id": 4361370,
@@ -26898,7 +26898,7 @@
         "slot": "TE",
         "pts": 0,
         "proj": 13.89,
-        "projLive": 13.71
+        "projLive": 13.5
        },
        {
         "id": -16023,
@@ -27036,7 +27036,7 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 118.93
+      "projLive": 117.48
      },
      "away": {
       "espnId": 9,
@@ -27052,7 +27052,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 15.36,
-        "projLive": 15.17
+        "projLive": 14.93
        },
        {
         "id": 4567048,
@@ -27072,7 +27072,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 14.97,
-        "projLive": 14.78
+        "projLive": 14.55
        },
        {
         "id": 4685472,
@@ -27206,10 +27206,10 @@
         "pts": 0,
         "proj": 6.75,
         "status": "out",
-        "projLive": 6.66
+        "projLive": 6.56
        }
       ],
-      "projLive": 134.56
+      "projLive": 133.46
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27728,7 +27728,7 @@
         "slot": "BE",
         "pts": 0.1,
         "proj": 10.04,
-        "projLive": 10.01
+        "projLive": 9.86
        },
        {
         "id": 3046779,
@@ -27738,7 +27738,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 17.55,
-        "projLive": 17.33
+        "projLive": 17.06
        },
        {
         "id": 4427095,
@@ -27769,7 +27769,7 @@
         "pts": 0,
         "proj": 1.98,
         "status": "out",
-        "projLive": 1.95
+        "projLive": 1.92
        },
        {
         "id": 4038441,
@@ -27901,7 +27901,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.83,
-        "projLive": 9.71
+        "projLive": 9.55
        },
        {
         "id": 4366031,
@@ -30899,10 +30899,10 @@
    "pos": "QB",
    "nfl": "NYG",
    "injury": null,
-   "pts": 112.62,
-   "avg": 11.26,
+   "pts": 112.74,
+   "avg": 10.25,
    "projAvg": 8.35,
-   "gp": 10,
+   "gp": 11,
    "projWeek": 14.69,
    "owned": 24.4,
    "bye": false
