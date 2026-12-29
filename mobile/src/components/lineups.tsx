@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { PlayerPress } from '@/components/player-link';
 import { Avatar, Card, PlayerImage, T } from '@/components/ui';
+import { bestLineup } from '@/lib/analytics';
 import { f2, managerName, slotName, slotRank, statusLabel } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { Space, useColors, useStripes } from '@/lib/theme';
@@ -89,6 +90,75 @@ export function Lineups({ m, bare, myId }: { m: Matchup; bare?: boolean; myId?: 
         </View>
       ))}
     </Wrap>
+  );
+}
+
+function NumberCell({ x, bold, right }: { x: { v: string; sub?: string }; bold: boolean; right?: boolean }) {
+  return (
+    <View style={{ flex: 1, alignItems: right ? 'flex-end' : 'flex-start' }}>
+      <T kind="num" style={{ fontSize: 15, fontWeight: bold ? '800' : '500' }}>
+        {x.v}
+      </T>
+      {x.sub ? (
+        <T kind="small" muted numberOfLines={1} style={{ fontSize: 11 }}>
+          {x.sub}
+        </T>
+      ) : null}
+    </View>
+  );
+}
+
+// What the lineups could have done, under a finished game's recap. Yours on the left, like the card at the top.
+export function GameNumbers({ m, myId }: { m: Matchup; myId?: string | null }) {
+  const { managers } = useLeague();
+  const c = useColors();
+  const stripe = useStripes(Space.md);
+  if (!m.away || !m.home.starters?.length || !m.away.starters?.length) return null;
+  const pair = m.away.manager === myId ? [m.away, m.home] : [m.home, m.away];
+  const top = (ps: Player[]) => ps.reduce<Player | null>((a, p) => (!a || p.pts > a.pts ? p : a), null);
+  const nums = pair.map((s) => {
+    const best = Math.max(bestLineup(s), s.score);
+    return {
+      proj: s.starters.reduce((a, p) => a + (p.proj || 0), 0),
+      best,
+      left: best - s.score,
+      pct: best > 0 ? Math.round((100 * s.score) / best) : 0,
+      starter: top(s.starters),
+      bench: top((s.bench ?? []).filter((p) => p.slot !== 'IR')),
+    };
+  });
+  const [a, b] = nums;
+  // win: which side is better, shown in bold.
+  const rows: { label: string; cells: { v: string; sub?: string }[]; win: number }[] = [
+    { label: 'Projected', cells: nums.map((n) => ({ v: f2(n.proj) })), win: a.proj - b.proj },
+    { label: 'Optimal lineup', cells: nums.map((n) => ({ v: f2(n.best) })), win: a.best - b.best },
+    { label: 'Left on bench', cells: nums.map((n) => ({ v: f2(n.left) })), win: b.left - a.left },
+    { label: '% of optimal', cells: nums.map((n) => ({ v: `${n.pct}%` })), win: a.pct - b.pct },
+    ...(['starter', 'bench'] as const).map((k) => ({
+      label: k === 'starter' ? 'Top starter' : 'Top bench',
+      cells: nums.map((n) => (n[k] ? { v: f2(n[k].pts), sub: short(n[k]) } : { v: '–' })),
+      win: (a[k]?.pts ?? 0) - (b[k]?.pts ?? 0),
+    })),
+  ];
+  return (
+    <Card style={{ paddingHorizontal: Space.md, paddingVertical: 0, gap: 0 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 9, marginHorizontal: -Space.md, paddingHorizontal: Space.md, backgroundColor: c.head }}>
+        {pair.map((s) => (
+          <T key={s.espnId} color={c.onHead} style={{ fontWeight: '700' }}>
+            {managerName(managers, s.manager, s.name)}
+          </T>
+        ))}
+      </View>
+      {rows.map((r, i) => (
+        <View key={r.label} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, ...stripe(i) }}>
+          <NumberCell x={r.cells[0]} bold={r.win > 0} />
+          <T kind="small" muted style={{ width: 104, textAlign: 'center', fontSize: 13 }}>
+            {r.label}
+          </T>
+          <NumberCell x={r.cells[1]} bold={r.win < 0} right />
+        </View>
+      ))}
+    </Card>
   );
 }
 

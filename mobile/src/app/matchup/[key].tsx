@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 
-import { Bench, Lineups } from '@/components/lineups';
+import { Bench, GameNumbers, Lineups } from '@/components/lineups';
 import { GameHero } from '@/components/game-hero';
 import { Empty, HowItWorks, Page, Section, T } from '@/components/ui';
 import { InSeason, useLeague } from '@/lib/league';
@@ -41,6 +41,7 @@ export default function MatchupScreen() {
       {m.recap ? (
         <Section title="Recap">
           <T style={{ fontSize: 16, lineHeight: 25 }}>{m.recap}</T>
+          {m.final ? <GameNumbers m={m} myId={me.id} /> : null}
         </Section>
       ) : m.preview && !m.final ? (
         <Section title="Preview">
