@@ -1,4 +1,4 @@
-import { router, Stack, useIsFocused } from 'expo-router';
+import { router, Stack, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
@@ -11,35 +11,12 @@ import { ROOM, Trophy3D } from '@/components/trophy-3d';
 import { Avatar, Empty, Loading, Page, T } from '@/components/ui';
 import { managerColor, managerName } from '@/lib/format';
 import { tapLight } from '@/lib/haptics';
-import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { Space, useColors, useScheme } from '@/lib/theme';
-import type { HistoryRow, TrophyDef } from '@/lib/types';
+import { useCases, type Case } from '@/lib/trophies';
 
 // The trophy room: one trophy at a time on the holder's color. Drag the trophy to turn it, swipe anywhere
 // else (or tap one along the bottom) for the next, and tap a past winner to put his name on the base.
-
-const FIRST_ESPN_YEAR = 2026; // earlier seasons are the hand-entered final standings
-
-// The same rule as the website's trophyWinner().
-function winnerOf(t: TrophyDef, rows: HistoryRow[]): HistoryRow | undefined {
-  if (!rows.length) return undefined;
-  const p = rows[0].year < FIRST_ESPN_YEAR && t.historicPlace != null ? t.historicPlace : t.place;
-  if (p === 'consolation') return rows.filter((r) => !r.po).sort((a, b) => a.place - b.place)[0];
-  const place = p === 'last' ? Math.max(...rows.map((r) => r.place)) : p;
-  return rows.find((r) => r.place === place);
-}
-
-type Case = { t: TrophyDef; wins: HistoryRow[] };
-
-function useCases(): Case[] {
-  const { trophies } = useLeague();
-  const all = useAllHistory();
-  const years = [...new Set(all.map((r) => r.year))].sort((a, b) => b - a);
-  return trophies
-    .map((t) => ({ t, wins: years.map((y) => winnerOf(t, all.filter((r) => r.year === y))).filter((r): r is HistoryRow => !!r) }))
-    .filter((x) => x.wins.length);
-}
 
 type Size = { width: number; minHeight: number; top: number; trophy: number };
 
@@ -104,19 +81,21 @@ function TrophyCase({ item, year, onYear, live, turning, size }: { item: Case; y
 
 const SLIDE = { dampingRatio: 1, duration: 450 };
 
-function Room({ cases }: { cases: Case[] }) {
+// `start` opens on one trophy with one winner's name on it (from a manager's cabinet).
+function Room({ cases, start }: { cases: Case[]; start: { trophy?: string; year?: string } }) {
   const { managers } = useLeague();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const c = useColors();
   const reduce = useReducedMotion();
   const focused = useIsFocused();
-  const [at, setAt] = useState(0);
-  const [years, setYears] = useState<Record<string, number>>({}); // the winner picked for each trophy
+  const first = Math.max(0, cases.findIndex((k) => k.t.id === start.trophy));
+  const [at, setAt] = useState(first);
+  const [years, setYears] = useState<Record<string, number>>(start.trophy && start.year ? { [start.trophy]: Number(start.year) } : {}); // the winner picked for each trophy
   const [shown, setShown] = useState<string | null>(null); // the trophy the 3D view is showing
   const [greeted, setGreeted] = useState(false); // the first trophy has done its hello spin
-  const x = useSharedValue(0); // how far the row of trophies has slid, in pages
-  const page = useSharedValue(0); // the page the 3D view belongs to
+  const x = useSharedValue(first); // how far the row of trophies has slid, in pages
+  const page = useSharedValue(first); // the page the 3D view belongs to
   const from = useSharedValue(0);
   const scrolled = useSharedValue(0);
   const last = cases.length - 1;
@@ -235,11 +214,12 @@ function Room({ cases }: { cases: Case[] }) {
 export default function Trophies() {
   const league = useLeague();
   const cases = useCases();
+  const start = useLocalSearchParams<{ trophy?: string; year?: string }>();
   return (
     <>
       {/* iOS 26 swipes back from anywhere on a page, which would fight with turning and swiping the trophies. Only the left edge goes back here. */}
       <Stack.Screen options={{ headerTransparent: true, headerStyle: { backgroundColor: 'transparent' }, title: '', fullScreenGestureEnabled: false }} />
-      {cases.length ? <Room cases={cases} /> : <Page>{league.loading ? <Loading /> : <Empty title="Trophies didn’t load" body="Pull down to try again." />}</Page>}
+      {cases.length ? <Room cases={cases} start={start} /> : <Page>{league.loading ? <Loading /> : <Empty title="Trophies didn’t load" body="Pull down to try again." />}</Page>}
     </>
   );
 }

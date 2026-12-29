@@ -1,6 +1,7 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Cabinet } from '@/components/cabinet';
 import { Avatar, Card, Empty, Page, Pill, Section, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, ord, rec } from '@/lib/format';
 import { buildBracket } from '@/lib/bracket';
@@ -132,6 +133,10 @@ export default function ManagerScreen() {
           ) : null}
         </View>
       </View>
+
+      <Section title="Trophy cabinet">
+        <Cabinet id={id} />
+      </Section>
 
       {live ? (
         <Section title={`${season!.season} season`}>
