@@ -109,8 +109,8 @@ function frame(now){
   raf=0;const dt=Math.min(.034,(now-last)/1000||.016);last=now;let more=false;
   if(!held&&(turn!==goal||speed)){
     for(let i=0;i<4;i++){const h=dt/4;speed+=(-PULL*PULL*(turn-goal)-2*PULL*speed)*h;turn+=speed*h;}
-    // The app's small vibration, when it looks stopped (the last fraction of a degree takes another second).
-    if(spun&&Math.abs(turn-goal)<.8&&Math.abs(speed)<4){spun=false;say({t:'settled'});}
+    // The app's small vibration, when it looks stopped (the last few degrees take another half second or more).
+    if(spun&&Math.abs(turn-goal)<3.5&&Math.abs(speed)<18){spun=false;say({t:'settled'});}
     if(Math.abs(turn-goal)<.03&&Math.abs(speed)<.3){turn=goal=0;speed=0;}else more=true;
   }
   if(Math.abs(tx-ex)+Math.abs(ty-ey)>.0015){const k=1-Math.exp(-dt*9);ex+=(tx-ex)*k;ey+=(ty-ey)*k;more=true;}
