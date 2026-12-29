@@ -6,7 +6,7 @@ import historyRows from '@/data/history.json';
 import { SITE_URL } from '@/lib/config';
 import { withLive } from '@/lib/live';
 import { loadColors, loadLive, type LiveRow } from '@/lib/supabase';
-import type { Articles, HistoryRow, Managers, Rules, Season } from '@/lib/types';
+import type { Articles, HistoryRow, Managers, Rules, Season, TrophyDef } from '@/lib/types';
 
 // Everything the app shows comes from these files on the website. The last good copy is kept on the
 // phone, so the app opens instantly and still works with no signal; fresh copies load in the background.
@@ -17,6 +17,7 @@ type League = {
   seasons: Season[]; // every ESPN season, newest first (2026 on)
   articles: Articles | null;
   rules: Rules | null;
+  trophies: TrophyDef[]; // ledger/trophies.json, the same list the website uses
   history: HistoryRow[]; // hand-entered 2021-2025 final standings (final, bundled with the app)
   ready: boolean; // the copy saved on the phone has been read (or there isn't one), so there's something to show
   loading: boolean;
@@ -35,7 +36,7 @@ const FILE_KEY = 'league-file:';
 const COLORS_KEY = 'manager-colors';
 const OLD_CACHE_KEY = 'league-cache-v1';
 const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
-const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null };
+const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null, trophies: [] };
 const Ctx = createContext<League | null>(null);
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -81,6 +82,7 @@ function toSnapshot(files: Files): Snapshot {
     seasons,
     articles: season ? get<Articles>(`data/articles/${season.season}.json`) : null,
     rules: get<Rules>('rules.json'),
+    trophies: get<{ trophies: TrophyDef[] }>('ledger/trophies.json')?.trophies ?? [],
   };
 }
 
@@ -101,7 +103,7 @@ async function download(have: Files): Promise<Files> {
   };
   // Optional files: the app works without them.
   const extra = (path: string) => load(path).catch(() => {});
-  await Promise.all([load('managers.json'), load('data/index.json'), extra('rules.json')]);
+  await Promise.all([load('managers.json'), load('data/index.json'), extra('rules.json'), extra('ledger/trophies.json')]);
   const years = yearsOf(files);
   await Promise.all([
     ...years.map((y) => load(`data/${y}.json`)),

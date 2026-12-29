@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { goSection } from '@/components/site-header';
-import { ThirdLeg } from '@/components/trophy';
+import { TrophyPicture } from '@/components/trophy';
 import { Avatar, Card, Heading, More, T } from '@/components/ui';
 import { f2, managerName, ord, rec } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
@@ -72,7 +72,7 @@ function Champ({ row }: { row: HistoryRow }) {
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <Avatar id={row.id} size={76} />
         <View style={{ marginTop: -8, marginRight: -8 }}>
-          <ThirdLeg width={118} />
+          <TrophyPicture art="gold" width={118} />
         </View>
       </View>
       <T kind="display" color="#1A1300" numberOfLines={1} adjustsFontSizeToFit style={{ fontSize: 40, marginTop: Space.sm }} accessibilityRole="header">

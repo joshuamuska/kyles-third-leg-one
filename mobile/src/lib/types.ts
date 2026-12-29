@@ -208,3 +208,13 @@ export type ForumPost = {
   body: string;
   created_at: string;
 };
+
+// One trophy from ledger/trophies.json. historicPlace is used instead of place for the 2021-2025 seasons.
+export type TrophyDef = {
+  id: string;
+  name: string;
+  place: number | 'last' | 'consolation';
+  historicPlace?: number;
+  art: string;
+  line?: string;
+};

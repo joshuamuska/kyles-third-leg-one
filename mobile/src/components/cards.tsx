@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Stat, T } from '@/components/ui';
+import { Avatar, Card, Divider, Logo, Stat, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useGameTime } from '@/lib/preview';
@@ -154,49 +154,58 @@ export function GameCard({ m, round }: { m: Matchup; round?: string }) {
   );
 }
 
-// A championship banner for the Hall of Champions: gold cloth hanging from a rod, notched at the bottom.
-export function Banner({ row, onPress }: { row: HistoryRow; onPress?: () => void }) {
+// A championship banner for the Hall of Champions: gold cloth hanging from a rod, with the league's logo
+// at the top and a notch at the bottom. `big` is the champion screen's, which hangs its own rod.
+export function Banner({ row, big, onPress }: { row: HistoryRow; big?: boolean; onPress?: () => void }) {
   const { managers } = useLeague();
-  const c = useColors();
   const dark = useScheme() === 'dark';
-  const W = 122;
+  const k = big ? 1.55 : 1;
+  const W = 126 * k;
   const [top, cloth] = dark ? ['#F2C84B', '#DFA526'] : ['#F9D65C', '#EDB521'];
-  const rod = dark ? '#8A5F12' : '#111111';
-  const cut = (side: 'left' | 'right') => (
+  const cap = { maxFontSizeMultiplier: 1.2, numberOfLines: 1 } as const;
+  const cut = (left: boolean) => (
     <View
       style={{
         width: 0,
         height: 0,
-        backgroundColor: c.bg,
-        borderTopWidth: 18,
+        borderTopWidth: 20 * k,
         borderTopColor: cloth,
-        ...(side === 'left' ? { borderRightWidth: W / 2, borderRightColor: 'transparent' } : { borderLeftWidth: W / 2, borderLeftColor: 'transparent' }),
+        ...(left ? { borderRightWidth: W / 2, borderRightColor: 'transparent' } : { borderLeftWidth: W / 2, borderLeftColor: 'transparent' }),
       }}
     />
   );
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ width: W, opacity: pressed ? 0.8 : 1 })}>
-      <View style={{ backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, borderTopWidth: 6, borderTopColor: rod, paddingTop: 12, paddingBottom: 14, alignItems: 'center' }}>
-        <T kind="display" color="#1A1300" style={{ fontSize: 27.5 }}>
+    <Pressable accessibilityRole="button" disabled={!onPress} onPress={onPress} style={({ pressed }) => ({ alignItems: 'center', opacity: pressed ? 0.8 : 1 })}>
+      {big ? null : <BannerRod />}
+      <View style={{ width: W, backgroundColor: cloth, backgroundImage: `linear-gradient(180deg, ${top}, ${cloth})`, paddingTop: 12 * k, paddingBottom: 8 * k, paddingHorizontal: 5, alignItems: 'center' }}>
+        <Logo size={26 * k} color="#1A1300" />
+        <T kind="display" color="#1A1300" {...cap} style={{ fontSize: 28 * k, lineHeight: 34 * k, marginTop: 5 * k }}>
           {row.year}
         </T>
-        <T kind="name" color="#1A1300" style={{ fontSize: 17, marginTop: 4 }}>
+        <T kind="name" color="#1A1300" {...cap} style={{ fontSize: 17 * k, lineHeight: 22 * k, marginTop: 2 * k }}>
           {managerName(managers, row.id, row.id)}
         </T>
-        <T kind="small" color="#4A3500" numberOfLines={1} style={{ paddingHorizontal: 4, fontSize: 11 }}>
+        <T kind="small" color="#4A3500" {...cap} style={{ fontSize: 11 * k, lineHeight: 15 * k }}>
           {row.team}
         </T>
-        <T kind="small" color="#4A3500" style={{ marginTop: 8, fontWeight: '600', fontSize: 12 }}>
+        <T kind="small" color="#4A3500" {...cap} style={{ marginTop: 5 * k, fontWeight: '600', fontSize: 12 * k, lineHeight: 16 * k }}>
           {row.w}-{row.l}
         </T>
       </View>
       {/* The swallowtail: a triangle in the banner's color on each side leaves a V cut out of the middle. */}
-      <View style={{ flexDirection: 'row', height: 18 }}>
-        {cut('left')}
-        {cut('right')}
+      <View style={{ flexDirection: 'row', height: 20 * k }}>
+        {cut(true)}
+        {cut(false)}
       </View>
     </Pressable>
   );
+}
+
+// The rod a banner hangs from. It's separate so the champion screen can unroll the cloth from behind it.
+export function BannerRod({ big }: { big?: boolean }) {
+  const dark = useScheme() === 'dark';
+  const k = big ? 1.55 : 1;
+  return <View style={{ width: 138 * k, height: 7 * k, borderRadius: 4 * k, backgroundColor: dark ? '#8A5F12' : '#111111' }} />;
 }
 
 // A plain table: a header row and rows of cells, sized by `widths` (a number is a fixed width).

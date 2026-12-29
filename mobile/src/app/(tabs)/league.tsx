@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { AllTimeStandings } from '@/components/all-time';
 import { SiteHeader } from '@/components/site-header';
+import { TrophyPicture } from '@/components/trophy';
 import { Avatar, Card, Page, T } from '@/components/ui';
 import { managerName } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
@@ -59,11 +60,13 @@ function ReigningChamp() {
           Reigning champ
         </T>
         <T kind="name">{managerName(managers, champ.id, champ.id)}</T>
-        <T kind="small" color={c.champ} numberOfLines={1}>
+        <T kind="small" color={c.champ} numberOfLines={2}>
           {line}
         </T>
       </View>
-      <SymbolView name="trophy" size={28} tintColor={c.champ} fallback={<T style={{ fontSize: 24 }}>🏆</T>} />
+      <View style={{ marginVertical: -8 }}>
+        <TrophyPicture art="gold" width={62} />
+      </View>
     </Pressable>
   );
 }
@@ -96,7 +99,7 @@ export default function League() {
             <Pressable
               key={path}
               accessibilityRole="button"
-              onPress={() => router.push({ pathname: '/site', params: { path, title } })}
+              onPress={() => (title === 'Trophies' ? router.push('/trophies') : router.push({ pathname: '/site', params: { path, title } }))}
               style={({ pressed }) => ({
                 flexGrow: 1,
                 flexBasis: '45%',

@@ -45,6 +45,7 @@ const PAGES: [string, string][] = [
   ['bank', 'League bank'],
   ['bracket', 'Playoffs'],
   ['analytics', 'Analytics'],
+  ['trophies', 'Trophies'],
 ];
 
 function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void }) {
