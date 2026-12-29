@@ -1073,8 +1073,10 @@ button.row:focus-visible{outline-offset:-3px}
 .an-heat{min-width:0;width:100%;border-spacing:3px;border-collapse:separate;table-layout:fixed}
 .an-heat th,.an-heat td{padding:0;border:0;text-align:center;background:none!important;color:var(--muted);font-size:13px}
 .an-heat tr{background:none!important}.an-heat .n{width:78px;text-align:left;color:var(--text);font-size:15px}
-.an-heat .n a{font-weight:500}.an-heat .on .n a{font-weight:700}
-.an-heat td a{display:block;padding:7px 0;border-radius:4px;font-weight:600;font-size:13px;background:color-mix(in srgb,var(--text) var(--k),var(--surface));color:var(--tc)}
+.an-heat .n a{font-weight:500;color:var(--text)!important}.an-heat .on .n a{font-weight:700}
+.an-heat td a{display:block;padding:7px 0;border-radius:4px;font-weight:600;font-size:13px;background:color-mix(in srgb,var(--c) var(--k),var(--surface));color:var(--tl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .an-heat td a{color:var(--td)}}
+:root[data-theme="dark"] .an-heat td a{color:var(--td)}
 .an-p{display:grid;grid-template-columns:22px 38px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:7px 0}
 .an-p .pimg,.an-p img{width:38px;height:38px}
 .an-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -2922,6 +2924,9 @@ function anTeams(d){
 }
 const anTabs=v=>`<h2>Analytics</h2><nav class="chips" style="margin-top:14px">${[["teams","Teams"],["players","Players"],["usage","Usage"],["espn","ESPN"]].map(([k,l])=>`<a href="#/analytics/${k}" ${k===v?'aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
 const anSec=(title,note,body,cls="")=>`<section class="${cls}"><h2>${title}</h2><p class="lede">${note}</p><div class="card an-c">${body}</div></section>`;
+// Black or white, whichever reads better on a color mixed k% into the card.
+const anInk=(hex,k,bg)=>{const L=[1,3,5].map(i=>{const v=(parseInt(hex.slice(i,i+2),16)*k+parseInt(bg.slice(i,i+2),16)*(1-k))/255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;}), y=.2126*L[0]+.7152*L[1]+.0722*L[2];
+  return (y+.05)/.0565>1.05/(y+.05)?"#111":"#fff";};
 function anTeamsPage(who){
   const a=anTeams(LIVE), T=a.teams, f=T.find(t=>t.id===who)||T[0], n=T.length;
   const by=v=>[...T].sort((x,y)=>v(y)-v(x)), GR="color-mix(in srgb,var(--muted) 55%,var(--surface))";
@@ -2943,18 +2948,18 @@ function anTeamsPage(who){
     ${a.reg.map((w,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">${w}</text>`).join("")}
     <g class="an-hits">${a.reg.map((w,i)=>{const o=by(t=>t.total[i]), g=(W-L-R)/Math.max(1,a.reg.length-1); return `<rect x="${X(i)-g/2}" y="0" width="${g}" height="${H-22}"><title>Week ${w}\n${o.map((t,k)=>`${k+1}. ${esc(t.name)} ${sg(t.total[i])}`).join("\n")}</title></rect>`;}).join("")}</g></svg>`;
   const mx=k=>Math.max(...T.map(t=>Math.abs(t[k]))), rl=Math.min(...T.map(t=>t.low)), rh=Math.max(...T.map(t=>t.high)), at=v=>(v-rl)/(rh-rl)*100;
-  const maxPos=Math.max(...T.flatMap(t=>APOS.map(p=>t.byPos[p]||0))), INK=[100,50,20].map(k=>`color-mix(in srgb,var(--text) ${k}%,var(--surface))`);
+  const maxPos=Math.max(...T.flatMap(t=>APOS.map(p=>t.byPos[p]||0))), FADE=[100,50,22].map(k=>c=>`color-mix(in srgb,var(--${c}) ${k}%,var(--surface))`);
   return `${anTabs("teams")}<nav class="an-who" aria-label="Manager">${[f,...T.filter(t=>t!==f)].map(t=>`<a href="#/analytics/teams/${t.id}" ${t===f?'aria-current="true"':""}>${avatar(t.id)}${esc(t.name)}</a>`).join("")}</nav>
   <section><h2>${esc(f.name)}’s season</h2><div class="card an-top" style="margin-top:12px">${pk.map(i=>`<div><b>${i.s}</b><i class="${i.r<=n/2?"an-up":"an-dn"}">${i.r===n?"last":ord(i.r)}</i><span>${i.l}</span></div>`).join("")}</div></section>
   <div class="an-grid">
   ${anSec("Points race","Points above or below league average",race,"an-wide")}
   ${anSec("Luck","Actual wins vs. earned wins",by(t=>t.luck).map(t=>row(t,div(t.luck,mx("luck")),sg(t.luck),`${t.t.w} vs ${t.exp.toFixed(1)}`)).join(""))}
   ${anSec("Against projections","Points a week over or under, and weeks over",by(t=>t.proj).map(t=>row(t,div(t.proj,mx("proj")),sg(t.proj),`${t.beat} of ${t.games}`)).join(""))}
-  ${anSec("Every score","Tap one for the game",`<table class="an-heat"><thead><tr><th class="n"></th>${a.weeks.map(w=>`<th>${w}</th>`).join("")}</tr></thead><tbody>${by(t=>t.avg).map(t=>`<tr class="${t===f?"on":""}"><td class="n"><a href="#/analytics/teams/${t.id}" style="all:unset;cursor:pointer;font-weight:${t===f?700:500};font-size:inherit">${esc(t.name)}</a></td>${t.rows.map(r=>{if(!r) return "<td>–</td>"; const k=(r.s.score-rl)/(rh-rl); return `<td><a href="${gameHref(r.m)}" style="--k:${(6+k*88).toFixed(0)}%;--tc:var(--${k<.5?"text":"surface"})">${Math.round(r.s.score)}</a></td>`;}).join("")}</tr>`).join("")}</tbody></table>`,"an-wide")}
+  ${anSec("Every score","Tap one for the game",`<table class="an-heat"><thead><tr><th class="n"></th>${a.weeks.map(w=>`<th>${w}</th>`).join("")}</tr></thead><tbody>${by(t=>t.avg).map(t=>`<tr class="m-${t.id} ${t===f?"on":""}"><td class="n"><a href="#/analytics/teams/${t.id}" style="all:unset;cursor:pointer;font-weight:${t===f?700:500};font-size:inherit">${esc(t.name)}</a></td>${t.rows.map(r=>{if(!r) return "<td>–</td>"; const k=(r.s.score-rl)/(rh-rl); return `<td><a href="${gameHref(r.m)}" style="--k:${(12+k*88).toFixed(0)}%;--tl:${anInk(colorsOf(t.id)[0],.12+k*.88,"#FFFFFF")};--td:${anInk(colorsOf(t.id)[1],.12+k*.88,"#171717")}">${Math.round(r.s.score)}</a></td>`;}).join("")}</tr>`).join("")}</tbody></table>`,"an-wide")}
   ${anSec("Highs and lows","Worst week, average, best week",by(t=>t.avg).map(t=>row(t,`<i class="rg" style="left:${at(t.low)}%;width:${at(t.high)-at(t.low)}%;background:${fill(t)}"></i><i class="dt" style="left:${at(t.avg)}%;background:${fill(t)}"></i>`,t.avg.toFixed(1),`${Math.round(t.low)}–${Math.round(t.high)}`)).join(""))}
   ${anSec("Lineup calls","Points left on the bench a week, and share of the best score",by(t=>-t.left).map(t=>row(t,`<i style="left:0;width:${t.left/mx("left")*100}%;background:${fill(t)}"></i>`,t.left.toFixed(1),Math.round(t.share*100)+"%")).join(""))}
   ${anSec("Points by position",`${esc(f.name)}, points a week. The line is league average.`,APOS.map(p=>{const v=f.byPos[p]||0; return `<div class="an-r m-${f.id}"><span>${aPos(p)}</span><div class="an-b"><i style="left:0;width:${v/maxPos*100}%;background:var(--c)"></i><i class="mk" style="left:${a.posAvg[p]/maxPos*100}%"></i></div><span class="v">${v.toFixed(1)}<small>${sg(v-a.posAvg[p])}</small></span></div>`;}).join(""))}
-  ${anSec("Where points come from","Share of starter points",`<div class="an-key">${["Drafted","Picked up","Traded for"].map((l,i)=>`<span><i style="background:${INK[i]}"></i>${l}</span>`).join("")}</div>`+by(t=>t.src[0]/t.src.reduce((x,y)=>x+y)).map(t=>row(t,"",Math.round(t.src[0]/t.src.reduce((x,y)=>x+y)*100)+"%","drafted").replace('<div class="an-b">',`<div class="an-b st2">${t.src.map((v,i)=>v?`<i style="flex:${v};background:${INK[i]}"></i>`:"").join("")}`)).join(""))}
+  ${anSec("Where points come from","Share of starter points",`<div class="an-key">${["Drafted","Picked up","Traded for"].map((l,i)=>`<span><i style="background:${FADE[i]("text")}"></i>${l}</span>`).join("")}</div>`+by(t=>t.src[0]/t.src.reduce((x,y)=>x+y)).map(t=>row(t,"",Math.round(t.src[0]/t.src.reduce((x,y)=>x+y)*100)+"%","drafted").replace('<div class="an-b">',`<div class="an-b st2">${t.src.map((v,i)=>v?`<i style="flex:${v};background:${FADE[i]("c")}"></i>`:"").join("")}`)).join(""))}
   </div>${anHow("Earned wins: the share of the other nine teams you’d have beaten each week, added up. Best score uses starters and bench, not IR. FLEX points count at the player’s position. Keepers count as drafted.")}`;
 }
 let PSTATS={};   // season -> data/players/<season>.json, or false if it has none
