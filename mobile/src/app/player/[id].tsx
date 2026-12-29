@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { Key, StackBar, WeekBars } from '@/components/charts';
 import { Avatar, Card, Empty, HowItWorks, Loading, Page, Pill, PlayerImage, Section, Stat, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, ord, slotName, statusLabel } from '@/lib/format';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { AVAIL_LABEL, availability } from '@/lib/needs';
 import { fullLog, seasonStats, statLine, usePlayerStats } from '@/lib/player-stats';
 import { mean, playerProfile, summarize, type LogRow } from '@/lib/players';
@@ -39,7 +39,7 @@ function AgainstCard({ kind, n, of, by }: { kind: 'over' | 'under'; n: number; o
 }
 
 // A player: where he is now, his season, how he does against ESPN's projections, and every week.
-export default function PlayerScreen() {
+function PlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { season, managers } = useLeague();
   const c = useColors();
@@ -408,3 +408,5 @@ export default function PlayerScreen() {
     </Page>
   );
 }
+
+export default viewed(PlayerScreen);

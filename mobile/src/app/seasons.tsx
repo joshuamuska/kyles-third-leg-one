@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Table } from '@/components/cards';
 import { goSection } from '@/components/site-header';
-import { Avatar, Card, Chips, Kicker, More, Page, T } from '@/components/ui';
+import { Avatar, Card, Chips, Kicker, LinkRow, More, Page, T } from '@/components/ui';
 import { managerName, ord } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
@@ -12,7 +12,7 @@ import { Space, useColors } from '@/lib/theme';
 
 // One season at a time: its champion and final standings. 2021–2025 are final standings only.
 export default function Seasons() {
-  const { managers, season } = useLeague();
+  const { managers, season, seasons, setViewYear } = useLeague();
   const all = useAllHistory();
   const c = useColors();
   const params = useLocalSearchParams<{ year?: string }>();
@@ -59,6 +59,18 @@ export default function Seasons() {
           <T kind="small" muted>
             PO = playoffs
           </T>
+          {seasons.some((s) => s.season === year) ? (
+            <Card style={{ gap: 0, paddingVertical: 0 }}>
+              <LinkRow
+                label={`All of ${year}`}
+                sub="Every game, roster, move, roundup and the draft"
+                onPress={() => {
+                  setViewYear(year);
+                  goSection('/live');
+                }}
+              />
+            </Card>
+          ) : null}
         </>
       )}
     </Page>

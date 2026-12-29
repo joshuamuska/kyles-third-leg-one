@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { PlayerName, PlayerPress } from '@/components/player-link';
-import { Avatar, Card, Empty, Kicker, Loading, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Empty, Kicker, Loading, More, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName, rec, slotName, slotRank, standingsSort } from '@/lib/format';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { Space, useColors, useStripes } from '@/lib/theme';
 import type { RosterPlayer, Transaction } from '@/lib/types';
@@ -126,12 +126,14 @@ function MoveRow({ x, i }: { x: Transaction; i: number }) {
 }
 
 // Every roster (starters, bench, IR, with points per game) and the league's moves.
-export default function Rosters() {
+function Rosters() {
   const { season, managers } = useLeague();
   const me = useMe();
+  const c = useColors();
   const params = useLocalSearchParams<{ team?: string }>();
   const [view, setView] = useState<'rosters' | 'moves'>('rosters');
   const [picked, setPicked] = useState<number | null>(null);
+  const [shown, setShown] = useState(60);
 
   if (!season) {
     return (
@@ -147,7 +149,7 @@ export default function Rosters() {
   const starters = roster.filter((p) => STARTING.has(p.slot)).sort((a, b) => slotRank(a.slot) - slotRank(b.slot));
   const bench = roster.filter((p) => p.slot === 'BE').sort((a, b) => (b.avg ?? 0) - (a.avg ?? 0));
   const ir = roster.filter((p) => p.slot === 'IR');
-  const moves = [...(season.transactions ?? [])].sort((a, b) => b.date - a.date).slice(0, 60);
+  const moves = [...(season.transactions ?? [])].sort((a, b) => b.date - a.date);
 
   return (
     <Page footnote={false}>
@@ -202,9 +204,14 @@ export default function Rosters() {
         </>
       ) : moves.length ? (
         <Card style={{ gap: 0, paddingVertical: 0 }}>
-          {moves.map((x, i) => (
+          {moves.slice(0, shown).map((x, i) => (
             <MoveRow key={x.id} x={x} i={i} />
           ))}
+          {moves.length > shown ? (
+            <View style={{ paddingVertical: Space.md }}>
+              <More label={`All ${moves.length} moves`} color={c.muted} onPress={() => setShown(moves.length)} />
+            </View>
+          ) : null}
         </Card>
       ) : (
         <Empty title="No moves yet" />
@@ -212,3 +219,5 @@ export default function Rosters() {
     </Page>
   );
 }
+
+export default viewed(Rosters);

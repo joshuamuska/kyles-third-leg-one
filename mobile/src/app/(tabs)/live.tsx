@@ -1,16 +1,20 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
+import { BracketRounds } from '@/components/bracket';
 import { GameCard } from '@/components/cards';
 import { roundName } from '@/components/game-hero';
 import { SiteHeader } from '@/components/site-header';
+import { Trophy } from '@/components/trophy';
 import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, LinkRow, Loading, More, Page, Segments, Stat, T } from '@/components/ui';
+import { buildBracket } from '@/lib/bracket';
+import { SITE_URL } from '@/lib/config';
 import { f2, managerColor, managerName, ord, rec, standingsSort } from '@/lib/format';
 import { meetings, nextWeek } from '@/lib/next';
 import { playoffOdds } from '@/lib/odds';
 import type { Season, Team } from '@/lib/types';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { lastFinal } from '@/lib/stats';
 import { Space, useColors, useStripes } from '@/lib/theme';
@@ -194,16 +198,16 @@ function OddsCard({ season }: { season: Season }) {
 const knockedOut = (s: Season, id: number) =>
   s.weeks.some((w) => w.week > s.regularSeasonWeeks && w.matchups.some((m) => m.final && m.away && m.type === 'WINNERS_BRACKET' && (m.home.score < m.away.score ? m.home : m.away).espnId === id));
 
-type SortKey = 'rec' | 'pf' | 'pa';
+type SortKey = 'final' | 'rec' | 'pf' | 'pa';
 
 // Seeds, records and points, with the playoff line. Sorts by record (seed), points for or against.
 function Standings({ season }: { season: Season }) {
   const { managers } = useLeague();
   const me = useMe();
   const c = useColors();
-  const [sort, setSort] = useState<SortKey>('rec');
+  const [sort, setSort] = useState<SortKey>(season.seasonOver ? 'final' : 'rec');
   const seeded = [...season.teams].sort(standingsSort);
-  const teams = sort === 'rec' ? seeded : [...seeded].sort((a, b) => b[sort] - a[sort]);
+  const teams = sort === 'rec' ? seeded : [...seeded].sort((a, b) => (sort === 'final' ? a.final - b.final : b[sort] - a[sort]));
   const seedOf = (t: Team) => t.seed || seeded.indexOf(t) + 1;
   const cut = season.playoffTeams || 6;
   const byes = 2 ** Math.ceil(Math.log2(cut)) - cut;
@@ -212,9 +216,10 @@ function Standings({ season }: { season: Season }) {
     <View style={{ gap: Space.md }}>
       <Segments<SortKey>
         options={[
-          { key: 'rec', label: 'Record' },
-          { key: 'pf', label: 'Points for' },
-          { key: 'pa', label: 'Pts against' },
+          ...(season.seasonOver ? [{ key: 'final' as const, label: 'Final' }] : []),
+          { key: 'rec', label: season.seasonOver ? 'Seed' : 'Record' },
+          { key: 'pf', label: season.seasonOver ? 'For' : 'Points for' },
+          { key: 'pa', label: season.seasonOver ? 'Against' : 'Pts against' },
         ]}
         value={sort}
         onChange={setSort}
@@ -236,7 +241,8 @@ function Standings({ season }: { season: Season }) {
         </View>
         {teams.map((t, i) => {
           const seed = seedOf(t);
-          const inPlayoffs = seed <= cut;
+          const inPlayoffs = sort === 'final' ? t.final <= 3 : seed <= cut;
+          const dim = sort !== 'final' && !inPlayoffs;
           return (
             <View key={t.espnId}>
               {sort === 'rec' && i === cut ? (
@@ -264,20 +270,20 @@ function Standings({ season }: { season: Season }) {
                   opacity: pressed ? 0.6 : 1,
                 })}>
                 <T style={{ width: 22, fontWeight: '700' }} color={inPlayoffs ? c.champ : c.muted}>
-                  {seed}
+                  {sort === 'final' ? t.final : seed}
                 </T>
                 <Avatar id={t.manager} size={32} />
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <T muted={!inPlayoffs} numberOfLines={1} style={{ fontWeight: '600', flexShrink: 1 }}>
+                  <T muted={dim} numberOfLines={1} style={{ fontWeight: '600', flexShrink: 1 }}>
                     {managerName(managers, t.manager, t.owner)}
                   </T>
-                  {seed <= byes ? (
+                  {sort === 'final' && t.final === 1 ? <Trophy size={17} color={c.champ} /> : sort !== 'final' && seed <= byes ? (
                     <T color={c.champ} style={{ fontSize: 11, fontWeight: '700', backgroundColor: c.goldSoft, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, overflow: 'hidden' }}>
                       BYE
                     </T>
                   ) : null}
                 </View>
-                <T muted={!inPlayoffs} style={[num, { width: 48, fontWeight: '600' }]}>
+                <T muted={dim} style={[num, { width: 48, fontWeight: '600' }]}>
                   {rec(t)}
                 </T>
                 <T muted style={[num, { width: 68, fontSize: 14 }]}>
@@ -293,8 +299,9 @@ function Standings({ season }: { season: Season }) {
 }
 
 // Standings, every game of the chosen week, next week, the odds, then links to everything else.
-export default function Live() {
-  const { season } = useLeague();
+function Live() {
+  const { season, seasons, setViewYear } = useLeague();
+  const c = useColors();
   const params = useLocalSearchParams<{ week?: string }>();
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -311,17 +318,39 @@ export default function Live() {
   const current = season.weeks.find((x) => x.week === season.currentWeek && x.matchups.length)?.week;
   const week = picked ?? (params.week ? Number(params.week) : (current ?? done?.week ?? season.currentWeek));
   const w = season.weeks.find((x) => x.week === week);
+  const b = season.seasonOver ? buildBracket(season) : null;
+  const years = seasons.filter((s) => s.seasonOver || s.draft?.picks?.length).map((s) => s.season).sort((x, y) => x - y);
   const updated = new Date(season.updated.replace(/\+00:00$/, 'Z'));
 
   return (
-    <Page header={<SiteHeader active="live" title="Season" kicker={`${season.season}${season.currentWeek > season.regularSeasonWeeks ? ' · Playoffs' : ` · Week ${season.currentWeek}`}`} />}>
+    <Page header={<SiteHeader active="live" title="Season" kicker={`${season.season}${season.seasonOver ? ' · Final' : season.currentWeek > season.regularSeasonWeeks ? ' · Playoffs' : ` · Week ${season.currentWeek}`}`} />}>
+      {years.length > 1 ? (
+        <Chips
+          options={years.map((y) => ({ key: y, label: String(y) }))}
+          value={season.season}
+          onChange={(y) => {
+            setPicked(null);
+            setViewYear(y);
+          }}
+        />
+      ) : null}
+
       <View style={{ gap: Space.sm }}>
-        <Standings season={season} />
-        <T kind="small" muted>
-          Updated{' '}
-          {updated.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
-        </T>
+        <Standings key={season.season} season={season} />
+        {season.seasonOver ? null : (
+          <T kind="small" muted>
+            Updated{' '}
+            {updated.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+          </T>
+        )}
       </View>
+
+      {season.seasonOver && b && !b.projected ? (
+        <View style={{ gap: Space.md }}>
+          <Heading title="Title bracket" action={<More label="Bracket" color={c.muted} onPress={() => router.push('/bracket')} />} />
+          <BracketRounds season={season} b={b} />
+        </View>
+      ) : null}
 
       <View style={{ gap: Space.md }}>
         <T kind="h2" accessibilityRole="header">
@@ -352,7 +381,11 @@ export default function Live() {
         <LinkRow i={3} label="Power rankings" onPress={() => router.push('/rankings')} />
         <LinkRow i={4} label="Rosters and moves" onPress={() => router.push('/rosters')} />
         <LinkRow i={5} label="Analytics" onPress={() => router.push('/analytics')} />
+        <LinkRow i={6} label="Draft recap" onPress={() => router.push('/draft')} />
+        <LinkRow i={7} label="Data archive" onPress={() => Linking.openURL(`${SITE_URL}archive/`)} />
       </Card>
     </Page>
   );
 }
+
+export default viewed(Live);

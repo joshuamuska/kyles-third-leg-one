@@ -187,6 +187,12 @@ export function Page({
       <View style={[{ paddingHorizontal: Space.lg, paddingTop: header ? Space.xs : Space.lg, paddingBottom: Space.lg, gap: 26 }, contentStyle]}>
         {kicker || title ? <Heading kicker={kicker} title={title ?? ''} lede={lede} big /> : null}
         {error ? <Note tone="warn">{error}</Note> : null}
+        {league.pastYear ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: c.row, borderRadius: Radius.md, paddingHorizontal: Space.lg, minHeight: 44 }}>
+            <T style={{ fontWeight: '700' }}>{league.pastYear} season</T>
+            <More label="Current season" color={c.muted} onPress={() => league.setViewYear(null)} />
+          </View>
+        ) : null}
         {children}
       </View>
       {footnote ? (

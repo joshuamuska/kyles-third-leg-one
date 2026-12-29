@@ -1,11 +1,12 @@
-import { router } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { GameHero } from '@/components/game-hero';
 import { PlayerName, PlayerPress } from '@/components/player-link';
+import { SeasonReview } from '@/components/season-review';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Button, Card, EspnButton, Heading, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
+import { Avatar, Button, Card, EspnButton, Heading, LinkRow, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
 import { f1, managerColor, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { useLeague } from '@/lib/league';
@@ -73,11 +74,12 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
 
 
 export default function MyTeam() {
-  const { season, managers, articles } = useLeague();
+  const { season, managers, articles, setViewYear } = useLeague();
   const me = useMe();
   const c = useColors();
   const stripe = useStripes();
   const [allMoves, setAllMoves] = useState(false);
+  useFocusEffect(useCallback(() => setViewYear(null), [setViewYear])); // back from an old season
   const league = useMemo(() => analyzeLeague(season), [season]);
 
   if (!season) {
@@ -92,6 +94,28 @@ export default function MyTeam() {
     return (
       <Page header={<SiteHeader active="team" title="My team" />}>
         <Button label="Sign in" onPress={() => router.push('/settings')} />
+      </Page>
+    );
+  }
+
+  if (season.seasonOver) {
+    const t = mine.team;
+    return (
+      <Page
+        header={
+          <SiteHeader
+            active="team"
+            title={t.name.trim()}
+            left={<Avatar id={me.id} size={58} ring={managerColor(managers, me.id, c)} />}
+            sub={managerName(managers, me.id, t.owner)}
+          />
+        }>
+        <SeasonReview season={season} id={me.id} />
+        <Card style={{ gap: 0, paddingVertical: 0 }}>
+          <LinkRow i={0} label="Full history" onPress={() => router.push({ pathname: '/manager/[id]', params: { id: me.id! } })} />
+          <LinkRow i={1} label="Upgrade finder" onPress={() => router.push({ pathname: '/needs', params: { team: me.id! } })} />
+          <LinkRow i={2} label="Trade calculator" onPress={() => router.push({ pathname: '/trade', params: { a: me.id! } })} />
+        </Card>
       </Page>
     );
   }
@@ -142,7 +166,7 @@ export default function MyTeam() {
   const need = teamNeeds(league, team.espnId, 1)[0];
   const moves = (season.transactions ?? [])
     .filter((x) => x.moves.some((m) => m.team === team.espnId || m.to === team.espnId))
-    .slice(0, allMoves ? 25 : 3);
+    .slice(0, allMoves ? undefined : 3);
   const name = managerName(managers, me.id, team.owner);
   // This week's points once he has any, otherwise his projection. No game this week: season average.
   const points = (p: Rated) => {

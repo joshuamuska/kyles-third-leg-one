@@ -3,10 +3,10 @@ import { View } from 'react-native';
 
 import { DropCap, RankRow } from '@/components/cards';
 import { Empty, Heading, Page, T } from '@/components/ui';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
 
-export default function ArticleScreen() {
+function ArticleScreen() {
   const { week } = useLocalSearchParams<{ week: string }>();
   const { articles } = useLeague();
   const c = useColors();
@@ -54,3 +54,5 @@ export default function ArticleScreen() {
     </Page>
   );
 }
+
+export default viewed(ArticleScreen);

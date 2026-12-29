@@ -39,6 +39,7 @@ export type Player = {
   pts: number;
   proj: number;
   status?: string;
+  tag?: string; // his injury tag that week (kept from December 2026 on)
 };
 
 export type Side = {
@@ -116,6 +117,8 @@ export type Season = {
   transactions?: Transaction[];
   rosters?: Roster[];
   freeAgents?: FreeAgent[];
+  draftRosters?: { espnId: number; players: DraftedPlayer[] }[]; // right after the draft
+  finalRosters?: { espnId: number; players: FinalPlayer[] }[]; // how the season ended
   draft?: Draft | null;
   // ESPN's own playoff simulation by ESPN team id: chance to make it, and clinched / eliminated.
   espnOdds?: Record<string, { playoffPct: number; clinch: string; projRank?: number }>;
@@ -146,6 +149,8 @@ export type RosterPlayer = {
   gp?: number; // games played
   projWeek?: number | null; // this week's projection (0 for a healthy player usually means a bye)
 };
+export type FinalPlayer = RosterPlayer & { how?: 'draft' | 'waiver' | 'fa' | 'trade' | null; round?: number; pick?: number };
+export type DraftedPlayer = { id: number; name: string; pos: string; nfl: string; slot?: string; round?: number; pick?: number };
 export type Roster = { espnId: number; players: RosterPlayer[] };
 export type FreeAgent = Omit<RosterPlayer, 'slot'> & { owned?: number | null; bye?: boolean };
 

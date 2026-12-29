@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { PlayerName, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Chips, Empty, Heading, HowItWorks, Kicker, Loading, Page, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName } from '@/lib/format';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { Space, useColors, useStripes } from '@/lib/theme';
 import type { DraftPick } from '@/lib/types';
@@ -40,7 +40,7 @@ function PickRow({ p, i, showTeam = true }: { p: DraftPick; i: number; showTeam?
   );
 }
 
-export default function DraftScreen() {
+function DraftScreen() {
   const { season, managers } = useLeague();
   const me = useMe();
   const c = useColors();
@@ -178,3 +178,5 @@ export default function DraftScreen() {
     </Page>
   );
 }
+
+export default viewed(DraftScreen);

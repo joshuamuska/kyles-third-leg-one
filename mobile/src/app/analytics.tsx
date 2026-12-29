@@ -7,7 +7,7 @@ import { openPlayer, PlayerPress } from '@/components/player-link';
 import { Avatar, Card, Chips, Empty, HowItWorks, Loading, Page, PlayerImage, Section, Segments, Stat, T } from '@/components/ui';
 import { analytics, MIN_GAMES, POSITIONS, type Analytics, type Ranked, type TeamStats } from '@/lib/analytics';
 import { f1, f2, managerColor, managerName, ord } from '@/lib/format';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { usePlayerStats } from '@/lib/player-stats';
 import { Space, useColors, useScheme, useStripes } from '@/lib/theme';
@@ -511,7 +511,7 @@ function UsageCharts() {
 }
 
 // The season in charts: teams, players, how players are used, and ESPN's projections.
-export default function AnalyticsScreen() {
+function AnalyticsScreen() {
   const { season } = useLeague();
   const [view, setView] = useState<'teams' | 'players' | 'usage' | 'proj'>('teams');
   const a = useMemo(() => (season ? analytics(season) : null), [season]);
@@ -543,3 +543,5 @@ export default function AnalyticsScreen() {
     </Page>
   );
 }
+
+export default viewed(AnalyticsScreen);

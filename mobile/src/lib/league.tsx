@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import historyRows from '@/data/history.json';
@@ -25,9 +25,13 @@ type League = {
   refresh: (force?: boolean) => Promise<void>;
   colorsOn: boolean; // the color picks have loaded at least once, so Settings can offer the picker
   refreshColors: () => Promise<void>;
+  allArticles: Record<number, Articles>; // every season's roundups and rankings
+  viewYear: number | null; // an older season someone chose to look at (null: the current one)
+  setViewYear: (year: number | null) => void;
+  pastYear: number | null; // set inside viewed() screens while they show an older season
 };
 
-type Snapshot = Omit<League, 'ready' | 'loading' | 'error' | 'refresh' | 'history' | 'colorsOn' | 'refreshColors'>;
+type Snapshot = Omit<League, 'ready' | 'loading' | 'error' | 'refresh' | 'history' | 'colorsOn' | 'refreshColors' | 'allArticles' | 'pastYear' | 'viewYear' | 'setViewYear'> & { byYear: Record<number, Articles> };
 
 // The saved copy is each file's text, exactly as downloaded, under its own key. Comparing text with the
 // copy already on the phone skips the slow part (reading about 1 MB of JSON, redrawing, saving) when
@@ -36,7 +40,7 @@ const FILE_KEY = 'league-file:';
 const COLORS_KEY = 'manager-colors';
 const OLD_CACHE_KEY = 'league-cache-v1';
 const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
-const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null, trophies: [] };
+const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null, trophies: [], byYear: {} };
 const Ctx = createContext<League | null>(null);
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -81,6 +85,7 @@ function toSnapshot(files: Files): Snapshot {
     nextSeason: season && seasons[0] !== season ? seasons[0] : null,
     seasons,
     articles: season ? get<Articles>(`data/articles/${season.season}.json`) : null,
+    byYear: Object.fromEntries(years.flatMap((y) => (get<Articles>(`data/articles/${y}.json`) ? [[y, get<Articles>(`data/articles/${y}.json`)!]] : []))),
     rules: get<Rules>('rules.json'),
     trophies: get<{ trophies: TrophyDef[] }>('ledger/trophies.json')?.trophies ?? [],
   };
@@ -96,6 +101,8 @@ async function readSaved(): Promise<Files> {
   return files;
 }
 
+const checked = new Set<string>();
+
 async function download(have: Files): Promise<Files> {
   const files: Files = {};
   const load = async (path: string) => {
@@ -103,11 +110,17 @@ async function download(have: Files): Promise<Files> {
   };
   // Optional files: the app works without them.
   const extra = (path: string) => load(path).catch(() => {});
+  // A finished season hardly changes, so once there's a newer one it's downloaded once per launch.
+  const once = async (path: string, year: number, get: (path: string) => Promise<void>) => {
+    if (year !== years[0] && checked.has(path) && have[path]) files[path] = have[path];
+    else await get(path);
+    if (files[path]) checked.add(path);
+  };
   await Promise.all([load('managers.json'), load('data/index.json'), extra('rules.json'), extra('ledger/trophies.json')]);
   const years = yearsOf(files);
   await Promise.all([
-    ...years.map((y) => load(`data/${y}.json`)),
-    ...years.slice(0, 2).map((y) => extra(`data/articles/${y}.json`)),
+    ...years.map((y) => once(`data/${y}.json`, y, y === years[0] ? load : extra)),
+    ...years.map((y) => once(`data/articles/${y}.json`, y, extra)),
   ]);
   return files;
 }
@@ -151,6 +164,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [viewYear, setViewYear] = useState<number | null>(null);
   const [liveRow, setLiveRow] = useState<LiveRow | null>(null);
 
   // The colors managers picked. Kept on the phone too, so the app opens in the right ones.
@@ -271,9 +285,36 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
     for (const [id, m] of Object.entries(snap.managers)) {
       managers[id] = { ...m, logo: snap.season?.teams.find((t) => t.manager === id)?.logo, pick: picks?.[id] };
     }
-    return { ...snap, managers, colorsOn: !!picks, refreshColors, season, seasons, history: historyRows as HistoryRow[], ready, loading, error, refresh };
-  }, [snap, picks, liveRow, ready, loading, error, refresh, refreshColors]);
+    const { byYear: allArticles, ...rest } = snap;
+    return { ...rest, allArticles: allArticles ?? {}, viewYear: viewYear === season?.season ? null : viewYear, setViewYear, pastYear: null, managers, colorsOn: !!picks, refreshColors, season, seasons, history: historyRows as HistoryRow[], ready, loading, error, refresh };
+  }, [snap, picks, liveRow, viewYear, ready, loading, error, refresh, refreshColors]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+// Shows whatever is inside with another season's data.
+export function InSeason({ year, children }: { year: number; children: ReactNode }) {
+  const league = useLeague();
+  const past = league.season?.season === year ? undefined : league.seasons.find((s) => s.season === year);
+  const value = useMemo(() => (past ? { ...league, season: past, articles: league.allArticles[year] ?? null } : league), [league, past, year]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+// Wraps a season's screens (scores, roundups, rosters, draft...) so they show the season someone picked.
+// Everything else always shows the current one.
+export function viewed<P extends object>(Screen: ComponentType<P>) {
+  return function Viewed(props: P) {
+    const league = useLeague();
+    const past = league.viewYear ? league.seasons.find((s) => s.season === league.viewYear) : undefined;
+    const value = useMemo(
+      () => (past ? { ...league, season: past, articles: league.allArticles[past.season] ?? null, pastYear: past.season } : league),
+      [league, past],
+    );
+    return (
+      <Ctx.Provider value={value}>
+        <Screen {...props} />
+      </Ctx.Provider>
+    );
+  };
 }
 
 export function useLeague() {

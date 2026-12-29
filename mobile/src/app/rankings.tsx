@@ -4,10 +4,10 @@ import { View } from 'react-native';
 
 import { RankRow } from '@/components/cards';
 import { Chips, Empty, HowItWorks, More, Page } from '@/components/ui';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { Space } from '@/lib/theme';
 
-export default function Rankings() {
+function Rankings() {
   const { articles } = useLeague();
   const weeks = articles?.weeks ?? [];
   const [picked, setPicked] = useState<number | null>(null);
@@ -41,3 +41,5 @@ export default function Rankings() {
     </Page>
   );
 }
+
+export default viewed(Rankings);

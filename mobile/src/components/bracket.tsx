@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Avatar, Card, T } from '@/components/ui';
-import type { BracketGame, Entrant } from '@/lib/bracket';
+import type { Bracket, BracketGame, Entrant } from '@/lib/bracket';
 import { f1, f2, managerColor, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useGameTime } from '@/lib/preview';
 import { Space, useColors, useScheme } from '@/lib/theme';
+import type { Season } from '@/lib/types';
 
 // One bracket game: two rows (seed, manager, score), the winner in bold. Tap to open the matchup.
 export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?: number; compact?: boolean }) {
@@ -61,4 +62,35 @@ export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?:
     </Card>
   );
   return g.key ? <Pressable onPress={() => router.push({ pathname: '/matchup/[key]', params: { key: g.key! } })}>{body}</Pressable> : body;
+}
+
+const COL = 196;
+
+// Every round side by side, scrolling sideways.
+export function BracketRounds({ season, b }: { season: Season; b: Bracket }) {
+  const c = useColors();
+  const reg = season.regularSeasonWeeks;
+  const rw = season.settings?.playoffRoundWeeks || 1;
+  const gameHeight = season.seasonOver ? 92 : 128; // room for a live game's projections and label
+  const height = b.rounds[0].length * (gameHeight + Space.md);
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg, gap: Space.md }}>
+      {b.rounds.map((games, r) => (
+        <View key={r} style={{ width: COL }}>
+          <T kind="kicker" color={c.champ} style={{ marginBottom: 2 }}>
+            {b.names[r]}
+          </T>
+          <T kind="small" muted style={{ marginBottom: Space.sm }}>
+            Week {reg + r * rw + 1}
+            {rw > 1 ? `–${reg + (r + 1) * rw}` : ''}
+          </T>
+          <View style={{ height, justifyContent: 'space-around' }}>
+            {games.map((g, i) => (
+              <BracketGameCard key={i} g={g} width={COL} />
+            ))}
+          </View>
+        </View>
+      ))}
+    </ScrollView>
+  );
 }

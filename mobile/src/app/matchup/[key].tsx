@@ -2,8 +2,8 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 
 import { Bench, Lineups } from '@/components/lineups';
 import { GameHero } from '@/components/game-hero';
-import { Empty, Page, Section, T } from '@/components/ui';
-import { useLeague } from '@/lib/league';
+import { Empty, HowItWorks, Page, Section, T } from '@/components/ui';
+import { InSeason, useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 
 function findMatchup(seasons: ReturnType<typeof useLeague>['seasons'], key: string) {
@@ -13,7 +13,7 @@ function findMatchup(seasons: ReturnType<typeof useLeague>['seasons'], key: stri
 
 export default function MatchupScreen() {
   const { key } = useLocalSearchParams<{ key: string }>();
-  const { seasons } = useLeague();
+  const { season, seasons } = useLeague();
   const me = useMe();
   const found = findMatchup(seasons, key);
 
@@ -24,15 +24,19 @@ export default function MatchupScreen() {
       </Page>
     );
   }
-  const { w, m } = found;
+  const { s, w, m } = found;
   const away = m.away;
   // Yours first, the same order as the card at the top.
   const sides = away ? (away.manager === me.id ? [away, m.home] : [m.home, away]) : [m.home];
 
+  const current = season?.season === s.season;
+
   return (
     <Page>
-      <Stack.Screen options={{ title: `Week ${w.week}` }} />
-      <GameHero m={m} week={w.week} myId={me.id} open={false} />
+      <Stack.Screen options={{ title: current ? `Week ${w.week}` : `${s.season}, week ${w.week}` }} />
+      <InSeason year={s.season}>
+        <GameHero m={m} week={w.week} myId={me.id} open={false} />
+      </InSeason>
 
       {m.recap ? (
         <Section title="Recap">
@@ -53,6 +57,10 @@ export default function MatchupScreen() {
       {sides.map((x) => (
         <Bench key={x.espnId} side={x} />
       ))}
+
+      {m.final && m.preview ? (
+        <HowItWorks label="Pregame preview">{m.preview}</HowItWorks>
+      ) : null}
     </Page>
   );
 }

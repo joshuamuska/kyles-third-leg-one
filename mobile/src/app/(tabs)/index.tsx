@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Banner, RankLine, ScoreLines } from '@/components/cards';
@@ -170,7 +171,8 @@ function Champions() {
 }
 
 export default function Home() {
-  const { season, articles } = useLeague();
+  const { season, articles, setViewYear } = useLeague();
+  useFocusEffect(useCallback(() => setViewYear(null), [setViewYear])); // back from an old season
   const me = useMe();
   const c = useColors();
   const preview = useOffseasonPreview();

@@ -2,10 +2,10 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { Card, Empty, Kicker, Page, T } from '@/components/ui';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { Space, useColors } from '@/lib/theme';
 
-export default function Articles() {
+function Articles() {
   const { articles } = useLeague();
   const c = useColors();
   const list = (articles?.weeks ?? []).filter((a) => a.headline).reverse();
@@ -40,3 +40,5 @@ export default function Articles() {
     </Page>
   );
 }
+
+export default viewed(Articles);

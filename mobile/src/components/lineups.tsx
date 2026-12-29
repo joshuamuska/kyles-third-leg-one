@@ -22,7 +22,7 @@ const byslot = (ps: Player[]) => [...ps].sort((a, b) => slotRank(a.slot) - slotR
 function PlayerCell({ p, align, best }: { p?: Player; align: 'left' | 'right'; best: boolean }) {
   if (!p) return <View style={{ flex: 1 }} />;
   const right = align === 'right';
-  const tag = statusLabel(p.status);
+  const tag = statusLabel(p.status ?? p.tag);
   return (
     <PlayerPress id={p.id} name={p.name} style={{ flex: 1, flexDirection: right ? 'row-reverse' : 'row', alignItems: 'center', gap: 6 }}>
       <View style={{ flex: 1, alignItems: right ? 'flex-end' : 'flex-start' }}>
@@ -120,7 +120,7 @@ export function Bench({ side }: { side: Side }) {
               <T kind="small" muted>
                 {p.pos} · {p.nfl}
                 {p.slot === 'IR' ? ' · IR' : ''}
-                {p.status && !(p.slot === 'IR' && /^(ir|injury.?reserve)$/i.test(p.status)) ? ` · ${statusLabel(p.status)}` : ''}
+                {(p.status ?? p.tag) && !(p.slot === 'IR' && /^(ir|injury.?reserve)$/i.test((p.status ?? p.tag)!)) ? ` · ${statusLabel(p.status ?? p.tag)}` : ''}
               </T>
             </T>
             <T kind="num" style={{ fontSize: 15 }}>

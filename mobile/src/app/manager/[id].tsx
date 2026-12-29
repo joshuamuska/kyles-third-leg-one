@@ -39,7 +39,7 @@ function Stats({ items }: { items: [string, string][] }) {
 
 export default function ManagerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { managers, season } = useLeague();
+  const { managers, season, seasons } = useLeague();
   const c = useColors();
   const stripe = useStripes();
  const all = useAllHistory();
@@ -308,15 +308,22 @@ export default function ManagerScreen() {
         <Section title="Season by season">
           <Card style={{ gap: 0, paddingVertical: 0 }}>
             {rows.map((r, i) => (
-              <View
+              <Pressable
                 key={r.year}
-                style={{
+                accessibilityRole="button"
+                onPress={() =>
+                  seasons.some((s) => s.season === r.year)
+                    ? router.push({ pathname: '/review', params: { id, year: String(r.year) } })
+                    : router.push({ pathname: '/seasons', params: { year: String(r.year) } })
+                }
+                style={({ pressed }) => ({
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: Space.md,
                   paddingVertical: Space.md + 2,
                   ...stripe(i),
-                }}>
+                  opacity: pressed ? 0.6 : 1,
+                })}>
                 <T kind="num" muted style={{ width: 48 }}>
                   {r.year}
                 </T>
@@ -330,7 +337,8 @@ export default function ManagerScreen() {
                   </T>
                 </View>
                 <Pill label={ord(r.place).toUpperCase()} color={r.place === 1 ? c.gold : r.po ? c.ink : c.muted} />
-              </View>
+                <T muted>›</T>
+              </Pressable>
             ))}
           </Card>
         </Section>

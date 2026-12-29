@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { Avatar, Button, Card, Empty, Heading, Kicker, Loading, Note, Page, T } from '@/components/ui';
 import { f1, managerColor, managerName, projTotal, rec } from '@/lib/format';
-import { useLeague } from '@/lib/league';
+import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { pickemLocks, pickemMine, pickemPublic, pickemSet, type Pick } from '@/lib/supabase';
 import { Space, useColors, useStripes } from '@/lib/theme';
@@ -74,7 +74,7 @@ function Leaderboard({ season, picks, locked }: { season: Season; picks: Pick[];
   );
 }
 
-export default function Pickem() {
+function Pickem() {
   const { season, managers } = useLeague();
   const me = useMe();
   const c = useColors();
@@ -252,3 +252,5 @@ export default function Pickem() {
     </Page>
   );
 }
+
+export default viewed(Pickem);
