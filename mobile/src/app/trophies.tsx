@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router, Stack, useIsFocused } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
@@ -10,6 +10,7 @@ import { artOf, trophyHeight, TrophyPicture } from '@/components/trophy';
 import { ROOM, Trophy3D } from '@/components/trophy-3d';
 import { Avatar, Empty, Loading, Page, T } from '@/components/ui';
 import { managerColor, managerName } from '@/lib/format';
+import { tapLight } from '@/lib/haptics';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { Space, useColors, useScheme } from '@/lib/theme';
@@ -109,6 +110,7 @@ function Room({ cases }: { cases: Case[] }) {
   const insets = useSafeAreaInsets();
   const c = useColors();
   const reduce = useReducedMotion();
+  const focused = useIsFocused();
   const [at, setAt] = useState(0);
   const [years, setYears] = useState<Record<string, number>>({}); // the winner picked for each trophy
   const [shown, setShown] = useState<string | null>(null); // the trophy the 3D view is showing
@@ -189,7 +191,9 @@ function Room({ cases }: { cases: Case[] }) {
                   year={years[k.t.id] ?? k.wins[0].year}
                   onYear={(y) => {
                     // A swipe that starts on a winner isn't a tap on him.
-                    if (Math.abs(x.get() - i) < 0.02) setYears((old) => ({ ...old, [k.t.id]: y }));
+                    if (Math.abs(x.get() - i) > 0.02) return;
+                    if (y !== (years[k.t.id] ?? k.wins[0].year)) tapLight();
+                    setYears((old) => ({ ...old, [k.t.id]: y }));
                   }}
                   live={i === at}
                   turning={i === at && shown === k.t.id}
@@ -209,7 +213,7 @@ function Room({ cases }: { cases: Case[] }) {
           { position: 'absolute', left: (width - trophy) / 2 - trophy * ROOM, top: size.top - tall * ROOM, width: trophy * (1 + 2 * ROOM), height: tall * (1 + 2 * ROOM), opacity: shown === item.t.id ? 1 : 0.02 },
           stage,
         ]}>
-        <Trophy3D trophy={{ id: item.t.id, art: artOf(item.t.art), name: managerName(managers, win.id, win.id), year: win.year, intro: !greeted, still: reduce }} onShown={onShown} />
+        <Trophy3D trophy={{ id: item.t.id, art: artOf(item.t.art), name: managerName(managers, win.id, win.id), year: win.year, intro: !greeted, still: reduce }} tilt={focused && !reduce && shown === item.t.id} onShown={onShown} />
       </Animated.View>
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', justifyContent: 'center', gap: 6, height: bar, paddingTop: 6, paddingBottom: insets.bottom, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.bg }}>
         {cases.map((k, i) => (

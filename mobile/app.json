@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kyle's 3rd Leg",
     "slug": "kyles-3rd-leg",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "k3l",
@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.joshuamuska.kyles3rdleg",
       "supportsTablet": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMotionUsageDescription": "Moves the shine on the trophies as you tilt your phone."
       }
     },
     "android": {

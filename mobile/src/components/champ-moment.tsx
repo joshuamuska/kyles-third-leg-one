@@ -9,6 +9,7 @@ import { Banner, BannerRod } from '@/components/cards';
 import { TrophyPicture } from '@/components/trophy';
 import { T } from '@/components/ui';
 import { managerName } from '@/lib/format';
+import { tapFirm } from '@/lib/haptics';
 import { useLeague } from '@/lib/league';
 import { EASE_OUT, useIntroDone } from '@/lib/motion';
 import { useColors } from '@/lib/theme';
@@ -16,6 +17,7 @@ import type { HistoryRow } from '@/lib/types';
 
 const KEY = 'champ-shown'; // the last season whose champ has played on this phone
 const STAY = 5000;
+const DROP = 750;
 const unroll = { from: { transform: [{ translateY: '-100%' as const }] }, to: { transform: [{ translateY: '0%' as const }] } };
 const rise = { from: { opacity: 0, transform: [{ translateY: 90 }] }, to: { opacity: 1, transform: [{ translateY: 0 }] } };
 const appear = { from: { opacity: 0 }, to: { opacity: 1 } };
@@ -56,8 +58,12 @@ function Scene({ row, onDone }: { row: HistoryRow; onDone: () => void }) {
 
   useEffect(() => {
     const t = setTimeout(onDone, STAY);
-    return () => clearTimeout(t);
-  }, [onDone]);
+    const drop = setTimeout(tapFirm, reduce ? 0 : DROP); // felt as the banner reaches the bottom
+    return () => {
+      clearTimeout(t);
+      clearTimeout(drop);
+    };
+  }, [onDone, reduce]);
 
   return (
     <Pressable
