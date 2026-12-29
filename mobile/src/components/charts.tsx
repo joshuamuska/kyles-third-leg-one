@@ -98,8 +98,10 @@ export function WeekBars({ data, selected, onSelect }: { data: WeekBar[]; select
   );
 }
 
+const NAMES = 50; // room for names at the right end
+
 // One line per team over the weeks. The highlighted one is in color, the rest are gray.
-export function Lines({ weeks, series, selected, onSelect }: { weeks: number[]; series: { id: number; values: number[]; color?: string }[]; selected: number; onSelect: (i: number) => void }) {
+export function Lines({ weeks, series, selected, onSelect }: { weeks: number[]; series: { id: number; name: string; values: number[]; color?: string }[]; selected: number; onSelect: (i: number) => void }) {
   const c = useColors();
   const [w, onLayout] = useWidth();
   const H = 200;
@@ -108,9 +110,15 @@ export function Lines({ weeks, series, selected, onSelect }: { weeks: number[]; 
   const pad = (hi - lo) * 0.05 || 1;
   const [min, max] = [lo - pad, hi + pad];
   const n = weeks.length;
-  const x = (i: number) => (n > 1 ? 8 + (i / (n - 1)) * (w - 16) : w / 2);
+  const x = (i: number) => (n > 1 ? 8 + (i / (n - 1)) * (w - 16 - NAMES) : w / 2);
   const y = (v: number) => H - ((v - min) / (max - min)) * H;
   // The highlighted line goes on top.
+  // Names at the ends: the highlighted team, the top two and last place, where they fit.
+  const end = (s: (typeof series)[number]) => s.values[n - 1] ?? 0;
+  const byEnd = [...series].sort((a, b) => end(b) - end(a));
+  const named: typeof series = [];
+  for (const s of [...series.filter((q) => q.color), byEnd[0], byEnd[1], byEnd[byEnd.length - 1]])
+    if (s && named.every((q) => Math.abs(y(end(q)) - y(end(s))) >= 14)) named.push(s);
   const order = [...series].sort((a, b) => Number(!!a.color) - Number(!!b.color));
   return (
     <View style={{ flexDirection: 'row' }}>
@@ -159,7 +167,14 @@ export function Lines({ weeks, series, selected, onSelect }: { weeks: number[]; 
                 );
               })
             : null}
-          <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
+          {w > 0
+            ? named.map((s) => (
+                <T key={s.id} numberOfLines={1} muted={!s.color} style={{ position: 'absolute', left: x(n - 1) + 10, width: NAMES, top: y(end(s)) - 8, fontSize: 11, lineHeight: 16, fontWeight: s.color ? '700' : '600' }}>
+                  {s.name}
+                </T>
+              ))
+            : null}
+          <View style={[StyleSheet.absoluteFill, { flexDirection: 'row', right: NAMES }]}>
             {weeks.map((wk, i) => (
               <Pressable key={wk} accessibilityRole="button" accessibilityLabel={`Week ${wk}`} onPress={() => onSelect(i)} style={{ flex: 1 }} />
             ))}

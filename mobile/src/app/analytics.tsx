@@ -49,7 +49,7 @@ function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[
   const all = teams.flatMap((t) => t.scores.filter((x): x is number => x != null));
   const [lo, hi] = [Math.min(...all), Math.max(...all)];
   // One hue, light to dark (dark to light in dark mode), so higher always stands out from the page.
-  const [from, to] = dark ? [[32, 42, 58], [147, 197, 253]] : [[226, 236, 250], [22, 64, 138]];
+  const [from, to] = dark ? [[38, 38, 38], [235, 235, 235]] : [[238, 238, 238], [24, 24, 24]];
   const shade = (v: number) => {
     const k = (v - lo) / (hi - lo || 1);
     return `#${from.map((x, i) => Math.round(x + (to[i] - x) * k).toString(16).padStart(2, '0')).join('')}`;
@@ -113,6 +113,47 @@ function HeatMap({ a, teams, focus, onFocus }: { a: Analytics; teams: TeamStats[
   );
 }
 
+// The four places a team stands out most, good or bad: its ranks closest to first or last.
+function Standouts({ a, t, title }: { a: Analytics; t: TeamStats; title: string }) {
+  const c = useColors();
+  const n = a.teams.length;
+  type Item = { v: (x: TeamStats) => number; show: string; label: string; pos?: boolean };
+  const items: Item[] = [
+    { v: (x) => x.avg, show: f1(t.avg), label: 'points a week' },
+    { v: (x) => x.wins - x.expected, show: signed(t.wins - t.expected), label: 'wins from luck' },
+    { v: (x) => -x.left, show: f1(t.left), label: 'a week left on the bench' },
+    { v: (x) => x.proj, show: signed(t.proj), label: 'a week vs. projections' },
+    ...POSITIONS.map((p) => ({ v: (x: TeamStats) => x.byPos[p] ?? 0, show: signed((t.byPos[p] ?? 0) - (a.posAvg[p] ?? 0)), label: `${posLabel(p)} points vs. average`, pos: true })),
+  ];
+  const ranked = items
+    .map((i) => ({ ...i, rank: 1 + a.teams.filter((x) => i.v(x) > i.v(t)).length }))
+    .sort((x, y) => Math.min(x.rank, n + 1 - x.rank) - Math.min(y.rank, n + 1 - y.rank));
+  const picks: typeof ranked = [];
+  for (const i of ranked) if (picks.length < 4 && !(i.pos && picks.filter((q) => q.pos).length === 2)) picks.push(i);
+  picks.sort((x, y) => x.rank - y.rank);
+  return (
+    <Section title={title}>
+      <Card style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 0, rowGap: Space.lg }}>
+        {picks.map((i) => (
+          <View key={i.label} accessible style={{ width: '50%', paddingRight: Space.sm }}>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+              <T kind="display" style={{ fontSize: 28 }}>
+                {i.show}
+              </T>
+              <T kind="small" color={i.rank <= n / 2 ? c.up : c.down} style={{ fontWeight: '700' }}>
+                {i.rank === n ? 'last' : ord(i.rank)}
+              </T>
+            </View>
+            <T kind="small" muted>
+              {i.label}
+            </T>
+          </View>
+        ))}
+      </Card>
+    </Section>
+  );
+}
+
 function Teams({ a }: { a: Analytics }) {
   const dark = useScheme() === 'dark';
   const me = useMe();
@@ -136,8 +177,8 @@ function Teams({ a }: { a: Analytics }) {
   const maxLeft = Math.max(...a.teams.map((t) => t.left));
   const maxPos = Math.max(...a.teams.flatMap((t) => POSITIONS.map((p) => t.byPos[p] ?? 0)));
   const src: [string, string][] = dark
-    ? [['Drafted', '#5B9BF5'], ['Picked up', '#F0A93B'], ['Traded for', '#B98AF0']]
-    : [['Drafted', '#2563C9'], ['Picked up', '#C77700'], ['Traded for', '#7B3FBF']];
+    ? [['Drafted', '#F2F2F2'], ['Picked up', '#9A9A9A'], ['Traded for', '#4D4D4D']]
+    : [['Drafted', '#111111'], ['Picked up', '#8A8A8A'], ['Traded for', '#CFCFCF']];
 
   return (
     <>
@@ -154,6 +195,8 @@ function Teams({ a }: { a: Analytics }) {
         </ScrollView>
       </View>
 
+      <Standouts a={a} t={f} title={`${name(f)}’s season`} />
+
       {a.regular.length > 1 ? (
         <Chart title="Points race" note="Points above or below league average">
           <T>
@@ -163,9 +206,8 @@ function Teams({ a }: { a: Analytics }) {
             weeks={a.regular}
             selected={at}
             onSelect={setWk}
-            series={a.teams.map((t) => ({ id: t.team.espnId, values: t.total, color: t === f ? color(t) : undefined }))}
+            series={a.teams.map((t) => ({ id: t.team.espnId, name: name(t), values: t.total, color: t === f ? color(t) : undefined }))}
           />
-          <Key items={[{ label: name(f), color: color(f), line: true }, { label: 'Everyone else', color: others, line: true }]} />
         </Chart>
       ) : null}
 
@@ -355,7 +397,6 @@ function Projections({ a }: { a: Analytics }) {
   const c = useColors();
   const all = a.proj.reduce((x, p) => ({ g: x.g + p.games, b: x.b + p.beat, m: x.m + p.miss * p.games }), { g: 0, b: 0, m: 0 });
   const maxMiss = Math.max(...a.proj.map((p) => p.miss));
-  const maxDiff = Math.max(...a.proj.map((p) => Math.abs(p.diff)));
   return (
     <>
       <Section title="ESPN’s projections">
@@ -369,22 +410,12 @@ function Projections({ a }: { a: Analytics }) {
         </T>
       </Section>
 
-      <Chart title="How often players beat it">
+      <Chart title="How often players beat it" note="With average points over or under">
         <Key items={[{ color: c.up, label: 'Over' }, { color: c.down, label: 'Under' }]} />
         <View>
           {a.proj.map((p) => (
-            <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={pct(p.beat, p.games)}>
+            <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={pct(p.beat, p.games)} sub={signed(p.diff)}>
               <StackBar parts={[{ value: p.beat, color: c.up }, { value: p.games - p.beat, color: c.down }]} />
-            </ChartRow>
-          ))}
-        </View>
-      </Chart>
-
-      <Chart title="Which way they miss" note="Average points over or under">
-        <View>
-          {a.proj.map((p) => (
-            <ChartRow key={p.pos} label={posLabel(p.pos)} labelWidth={40} value={signed(p.diff)}>
-              <DivergeBar value={p.diff} max={maxDiff} />
             </ChartRow>
           ))}
         </View>
@@ -409,8 +440,14 @@ function Projections({ a }: { a: Analytics }) {
 const USAGE_POS = ['All', 'RB', 'WR', 'TE'];
 
 // Ten players, each with a bar under his name. Tap one for his page.
-function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }[]; bar: (p: Usage) => ReactNode }) {
+function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }[]; bar?: (p: Usage, color: string) => ReactNode }) {
   const { season, managers } = useLeague();
+  const c = useColors();
+  const gray = useScheme() === 'dark' ? '#6B7280' : '#A3A8B0';
+  const colorOf = (id: number | null) => {
+    const t = season?.teams.find((x) => x.espnId === id);
+    return t ? managerColor(managers, t.manager, c) : gray;
+  };
   const ownerOf = (id: number | null) => {
     const t = season?.teams.find((x) => x.espnId === id);
     return t ? managerName(managers, t.manager, t.owner) : 'Free agent';
@@ -428,7 +465,7 @@ function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }
             <T numberOfLines={1} style={{ fontWeight: '600', fontSize: 14.5, lineHeight: 19 }}>
               {p.name}
             </T>
-            <View style={{ flexDirection: 'row' }}>{bar(p)}</View>
+            {bar ? <View style={{ flexDirection: 'row' }}>{bar(p, colorOf(p.owner))}</View> : null}
             <T muted numberOfLines={1} style={{ fontSize: 11.5, lineHeight: 15 }}>
               {p.pos} · {ownerOf(p.owner)}
               {sub ? ` · ${sub}` : ''}
@@ -445,7 +482,7 @@ function TopList({ rows, bar }: { rows: { p: Usage; value: string; sub: string }
 
 function UsageCharts() {
   const { season } = useLeague();
-  const dark = useScheme() === 'dark';
+  const c = useColors();
   const { file, loading } = usePlayerStats(season);
   const [pos, setPos] = useState('All');
   const all = useMemo(() => (season && file ? usage(file, season) : []), [season, file]);
@@ -453,7 +490,6 @@ function UsageCharts() {
   const list = all.filter((p) => pos === 'All' || p.pos === pos);
   const top = (v: (p: Usage) => number, ok: (p: Usage) => boolean = () => true) =>
     list.filter((p) => ok(p) && v(p) > 0).sort((x, y) => v(y) - v(x)).slice(0, 10);
-  const [first, second] = dark ? ['#5B9BF5', '#F0A93B'] : ['#2563C9', '#C77700'];
 
   const targets = top((p) => p.targets);
   const work = top((p) => (p.carries + p.targets) / p.games, (p) => p.games >= MIN_GAMES);
@@ -467,27 +503,26 @@ function UsageCharts() {
       <Chart title="Target leaders">
         <TopList
           rows={targets.map((p) => ({ p, value: String(p.targets), sub: `${f1(p.targets / p.games)} a game` }))}
-          bar={(p) => <FillBar thin value={p.targets} max={targets[0].targets} color={first} />}
+          bar={(p, col) => <FillBar thin value={p.targets} max={targets[0].targets} color={col} />}
         />
       </Chart>
 
       <Chart title="Points per touch" note={`Carries and catches, ${MIN_TOUCHES}+ touches`}>
         <TopList
           rows={perTouch.map((p) => ({ p, value: p.perTouch.toFixed(2), sub: `${p.touches} touches` }))}
-          bar={(p) => <FillBar thin value={p.perTouch} max={perTouch[0].perTouch} color={first} />}
         />
       </Chart>
 
       <Chart title="Workload" note="Carries and targets a game">
-        <Key items={[{ label: 'Carries', color: first }, { label: 'Targets', color: second }]} />
+        <Key items={[{ label: 'Carries', color: c.text }, { label: 'Targets', color: `${c.text}66` }]} />
         <TopList
           rows={work.map((p) => ({ p, value: f1((p.carries + p.targets) / p.games), sub: `${f1(p.carries / p.games)} car, ${f1(p.targets / p.games)} tgt` }))}
-          bar={(p) => {
+          bar={(p, col) => {
             const share = (p.carries + p.targets) / p.games / maxWork;
             return (
               <>
                 <View style={{ flex: share, flexDirection: 'row' }}>
-                  <StackBar height={8} parts={[{ value: p.carries, color: first }, { value: p.targets, color: second }]} />
+                  <StackBar height={8} parts={[{ value: p.carries, color: col }, { value: p.targets, color: `${col}66` }]} />
                 </View>
                 <View style={{ flex: 1 - share }} />
               </>
@@ -499,7 +534,7 @@ function UsageCharts() {
       <Chart title="Touchdown dependent" note={`Share of points from touchdowns, ${MIN_POINTS}+ points`}>
         <TopList
           rows={tds.map((p) => ({ p, value: `${Math.round(p.tdShare * 100)}%`, sub: `${p.tds} TD${p.tds === 1 ? '' : 's'}` }))}
-          bar={(p) => <FillBar thin value={p.tdShare} max={1} color={first} />}
+          bar={(p, col) => <FillBar thin value={p.tdShare} max={1} color={col} />}
         />
       </Chart>
       <HowItWorks>
