@@ -4,8 +4,8 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const q=new URLSearchParams(location.search),K=q.get('k'),dark=q.has('dark');
-const W=900,H=1100,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
-r.setSize(W,H);r.setPixelRatio(2);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const W=+(q.get('w')||900),H=Math.round(W*11/9),r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setPixelRatio(q.has('w')?1.5:2);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(r.domElement);
 const s=new T.Scene();
 // studio: big soft panels on black, for clean reflections on metal
 const env=new T.Scene();env.background=new T.Color(0x4a4642);
@@ -73,7 +73,10 @@ if(K==='last'){trim(M(0x77706a,{roughness:.5}));
   add(new T.TubeGeometry(c,240,.105,40),wood);add(new T.SphereGeometry(.125,40,32),wood,1.17,1.92,.11);
 }
 const cam=new T.PerspectiveCamera(22,W/H,.1,60);cam.position.set(0,2.55,12.2);cam.lookAt(0,1.2,0);
-g.rotation.y=+(q.get('ry')||0);
 if(K==='toilet')g.rotation.y=-.42;
-r.render(s,cam);document.title='done';
+// ?pad=1 leaves 6% more room on every side, so a turned base isn't cut off (the app's spin sheets use it).
+if(q.has('pad')){const p=.06;r.setSize(W*(1+2*p),H*(1+2*p));cam.setViewOffset(W,H,-W*p,-H*p,W*(1+2*p),H*(1+2*p));}
+// ?w=480 sets the picture's width; window.turn(radians) draws it from another side, for the app's spin.
+window.turn=a=>{root.rotation.y=a;r.render(s,cam);return r.domElement.toDataURL('image/png');};
+window.turn(0);document.title='done';
 </script></body>

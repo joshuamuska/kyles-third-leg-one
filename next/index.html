@@ -763,7 +763,10 @@ tr.line td{background:var(--cup-soft);color:var(--cup);font-size:13px}
 
 /* Champions */
 .banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
-.banner{display:block;text-align:center;text-decoration:none;color:#1A1300;border-top:6px solid var(--rod);padding:22px 10px 50px;background:linear-gradient(180deg,#F9D75F,#EBB01C);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.banner{display:block;text-align:center;text-decoration:none;color:#1A1300}
+.banner::before{content:"";display:block;height:8px;border-radius:4px;background:var(--rod)}
+.banner .cloth{display:block;margin:0 10px;padding:18px 8px 54px;background:linear-gradient(180deg,#F9D65C,#EDB521);clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%)}
+.banner svg{display:block;height:40px;margin:0 auto 8px;fill:#1A1300}
 .banner .yr{display:block;font-family:var(--display);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.02em}
 .banner .who{display:block;font-weight:700;font-size:20px;margin-top:6px}
 .banner .tm{display:block;font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -950,7 +953,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   .lead .sub{font-size:17px}
   .recs,.games{grid-template-columns:minmax(0,1fr)}
   .banners{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
-  .banner{flex:none;width:122px;box-sizing:border-box;padding:14px 6px 34px}
+  .banner{flex:none;width:140px}.banner .cloth{margin:0 7px;padding:13px 5px 38px}.banner svg{height:28px;margin-bottom:5px}
   .banner .yr{font-size:28px}.banner .who{font-size:17px}
   .mgrs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgr .ava{width:76px}
@@ -1258,8 +1261,8 @@ function home(){
 function champions(){
   const champs=[...YEARS].reverse().map(y=>S.find(r=>r.year===y&&r.place===1));
   return `<section><div class="sec-head"><h2>Hall of Champions</h2></div>
-    <div class="banners">${champs.map(c=>`<a class="banner" href="#/seasons/${c.year}"><span class="yr">${c.year}</span><span class="who">${esc(M[c.id].name)}</span>
-      <span class="tm">${esc(c.team)}</span><span class="rc">${c.w}-${c.l}</span></a>`).join("")}</div></section>`;
+    <div class="banners">${champs.map(c=>`<a class="banner" href="#/seasons/${c.year}"><span class="cloth"><svg viewBox="25 25 50 52" aria-hidden="true"><rect x="25" y="25" width="12" height="34" rx="6"/><rect x="44" y="25" width="12" height="52" rx="6"/><rect x="63" y="25" width="12" height="34" rx="6"/></svg><span class="yr">${c.year}</span><span class="who">${esc(M[c.id].name)}</span>
+      <span class="tm">${esc(c.team)}</span><span class="rc">${c.w}-${c.l}</span></span></a>`).join("")}</div></section>`;
 }
 const allTimeSection=()=>`<section><h2>All-time standings</h2><p class="lede">Regular season, ${YEARS[0]}–${inProgress()?LIVE.season:YEARS[YEARS.length-1]}</p><div id="alltime"></div></section>`;
 
