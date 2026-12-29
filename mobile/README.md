@@ -59,6 +59,7 @@ Once it's stable, submit it for App Review with a note that it's for **unlisted 
 npm start                    # Expo dev server
 npx tsc --noEmit             # type check
 npx expo lint                # lint
+npm test                     # plays a season forward and opens every screen (test/)
 EXPO_PUBLIC_SITE_URL=http://localhost:8000/ npm run web   # preview against a local copy of the site
 ```
 - Wording: as few words as possible. No captions that repeat the title, no sentences where a number does the job, no page title when the header already has it. Methods go in `HowItWorks`, in a line or two.

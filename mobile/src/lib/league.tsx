@@ -41,7 +41,7 @@ const COLORS_KEY = 'manager-colors';
 const OLD_CACHE_KEY = 'league-cache-v1';
 const READY_LIMIT = 2500; // never hold the loading screen longer than this waiting for the saved copy
 const EMPTY: Snapshot = { managers: {}, season: null, nextSeason: null, seasons: [], articles: null, rules: null, trophies: [], byYear: {} };
-const Ctx = createContext<League | null>(null);
+export const Ctx = createContext<League | null>(null);
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -73,7 +73,7 @@ function parseFile(files: Files, path: string, text: string) {
 const yearsOf = (files: Files) =>
   [...((files['data/index.json']?.data as { seasons: number[] } | undefined)?.seasons ?? [])].sort((a, b) => b - a);
 
-function toSnapshot(files: Files): Snapshot {
+export function toSnapshot(files: Files): Snapshot {
   const get = <T,>(path: string) => (files[path]?.data as T | undefined) ?? null;
   const years = yearsOf(files);
   const seasons = years.map((y) => get<Season>(`data/${y}.json`)).filter((x): x is Season => !!x);

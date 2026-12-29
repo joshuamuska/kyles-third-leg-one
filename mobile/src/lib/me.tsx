@@ -23,7 +23,7 @@ const secure = {
   del: (k: string) => (Platform.OS === 'web' ? AsyncStorage.removeItem(k) : SecureStore.deleteItemAsync(k)),
 };
 
-const Ctx = createContext<Me | null>(null);
+export const Ctx = createContext<Me | null>(null);
 
 export function MeProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);

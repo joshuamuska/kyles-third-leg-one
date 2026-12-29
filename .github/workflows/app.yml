@@ -60,6 +60,10 @@ jobs:
       - name: Check the code
         if: steps.token.outputs.ok == 'true'
         run: npx tsc --noEmit
+      # Plays a season forward and opens every screen (mobile/test). If anything fails, nothing is sent.
+      - name: Test the season
+        if: steps.token.outputs.ok == 'true'
+        run: npm test
       - name: Send update to phones
         if: steps.token.outputs.ok == 'true' && (github.event_name == 'push' || inputs.action == 'update')
         env:
