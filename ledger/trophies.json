@@ -7,7 +7,7 @@
       "place": 1,
       "art": "gold",
       "hardware": true,
-      "line": "The whole point. A year of bragging rights and zero humility."
+      "line": "Goes to the champ, who gets to bring it up until somebody else wins it."
     },
     {
       "id": "runner-up",
@@ -15,7 +15,7 @@
       "place": 2,
       "art": "silver",
       "hardware": true,
-      "line": "Survived every round just to lose the one game that mattered."
+      "line": "Made the final, lost the final, and has to hear about it from the winner."
     },
     {
       "id": "third",
@@ -23,7 +23,7 @@
       "place": 3,
       "art": "bronze",
       "hardware": true,
-      "line": "Won the third-place game, which is like winning the parking lot."
+      "line": "For winning a game between two guys who'd already lost the one they wanted."
     },
     {
       "id": "toilet-bowl",
@@ -32,7 +32,7 @@
       "historicPlace": 7,
       "art": "toilet",
       "hardware": false,
-      "line": "King of the losers' bracket. Flush with pride."
+      "line": "For the best team that missed the playoffs. Somebody had to be."
     },
     {
       "id": "last",
@@ -40,7 +40,7 @@
       "place": "last",
       "art": "last",
       "hardware": false,
-      "line": "Dead last. Comes with this trophy and a full year of reminders."
+      "line": "Finished last and has to look at this thing all year."
     }
   ]
 }
