@@ -1,6 +1,7 @@
 // The app's live 3D trophy: the same models, lights and camera as source.html, turned by touch.
-// Built into mobile/src/lib/trophy-3d-page.ts by build-app3d.py. The app calls window.show({...}) and
-// window.engrave(name, year); this page answers with postMessage ("ready", "shown", "failed").
+// Built into mobile/src/lib/trophy-3d.html.ts by build-app3d.py. The app calls window.show({...}) and
+// window.engrave(name, year) and window.tilt(x, y); this page answers with postMessage ("ready", "shown", "settled",
+// "failed").
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -94,28 +95,32 @@ function write(name,year,ink){
   c.font=`600 ${w*.04}px IN`;c.fillText(String(year),1024,256+w*.038,2300);tex.needsUpdate=true;
 }
 
-let turn=0,speed=0,held=false,raf=0,last=0,still=false,fade=1,cur={},scale=1;
+let turn=0,speed=0,held=false,raf=0,last=0,still=false,fade=1,cur={},scale=1,spun=false;
+let tx=0,ty=0,ex=0,ey=0; // how far the phone is tilted, and how far the lights have followed
 function size(){
   const w=innerWidth,h=innerHeight;if(!w||!h)return;
   r.setPixelRatio(Math.min(devicePixelRatio||1,3));r.setSize(w,h);
   const W=w/(1+2*PAD),H=h/(1+2*PAD);cam.setViewOffset(W,H,-W*PAD,-H*PAD,w,h);scale=360/(W*1.5);
 }
-const draw=()=>{root.rotation.y=turn*Math.PI/180;print.opacity=fade;r.render(s,cam);};
+const draw=()=>{root.rotation.y=turn*Math.PI/180;print.opacity=fade;s.environmentRotation.set(ey,ex,0);r.render(s,cam);};
 // Let go and it slows down softly to the nearest front, like a heavy thing on a bearing.
 const PULL=3.1;let goal=0;
 function frame(now){
   raf=0;const dt=Math.min(.034,(now-last)/1000||.016);last=now;let more=false;
   if(!held&&(turn!==goal||speed)){
     for(let i=0;i<4;i++){const h=dt/4;speed+=(-PULL*PULL*(turn-goal)-2*PULL*speed)*h;turn+=speed*h;}
+    // The app's small vibration, when it looks stopped (the last fraction of a degree takes another second).
+    if(spun&&Math.abs(turn-goal)<.8&&Math.abs(speed)<4){spun=false;say({t:'settled'});}
     if(Math.abs(turn-goal)<.03&&Math.abs(speed)<.3){turn=goal=0;speed=0;}else more=true;
   }
+  if(Math.abs(tx-ex)+Math.abs(ty-ey)>.0015){const k=1-Math.exp(-dt*9);ex+=(tx-ex)*k;ey+=(ty-ey)*k;more=true;}
   if(fade<1){fade=Math.min(1,fade+dt/.3);more=true;}
   draw();if(more)go();
 }
 const go=()=>{if(!raf){raf=requestAnimationFrame(frame);}};
 const wake=()=>{if(!raf){last=performance.now();go();}};
 function release(){
-  held=false;if(still){speed=0;goal=Math.round(turn/360)*360;turn=goal=0;return wake();}
+  held=false;spun=Math.abs(turn)>8;if(still){speed=0;goal=Math.round(turn/360)*360;turn=goal=0;return wake();}
   speed=Math.max(-1600,Math.min(1600,speed));goal=Math.round((turn+speed/PULL)/360)*360;wake();
 }
 
@@ -130,12 +135,15 @@ addEventListener('resize',()=>{size();wake();});
 window.show=o=>{
   cur=o;still=!!o.still;build(o.art);
   const p=new T.Mesh(new T.PlaneGeometry(2.48,2.48/4),print);p.position.set(0,-.318,.853);root.add(p);
-  write(o.name,o.year,INK[o.art]);fade=1;held=false;speed=0;goal=0;turn=0;draw();
+  write(o.name,o.year,INK[o.art]);fade=1;held=spun=false;speed=0;goal=0;turn=0;draw();
   if(o.intro&&!still){turn=-360;speed=PULL*360;}
   // Two frames, so it's really on screen before the app hides the still picture.
   let told=false;const tell=()=>{if(told||cur!==o)return;told=true;say({t:'shown',id:o.id});wake();};
   requestAnimationFrame(()=>requestAnimationFrame(tell));setTimeout(tell,250);
 };
+// The app sends how the phone is tilted (-1 to 1 each way): the studio lights stay put as it moves, so the
+// shine slides across the metal.
+window.tilt=(x,y)=>{const c=v=>Math.max(-.6,Math.min(.6,v));tx=c(x*1.5);ty=c(y*1.1);wake();};
 window.engrave=(name,year)=>{write(name,year,INK[cur.art]);fade=0;wake();};
 window.addEventListener('message',e=>{try{const m=typeof e.data==='string'?JSON.parse(e.data):e.data;if(m&&m.call)window[m.call](...m.args);}catch(_){}});
 el.addEventListener('webglcontextlost',()=>say({t:'failed'}));
