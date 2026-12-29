@@ -12,11 +12,14 @@ type Me = {
   passcode: string;
   save: (id: string, passcode: string) => Promise<void>;
   signOut: () => Promise<void>;
+  agreed: boolean; // to the Chat rules, privacy policy and AI recaps (components/agreement.tsx)
+  agree: () => void;
 };
 
 export const WELCOMED_KEY = 'welcomed-v1';
 const ID_KEY = 'me-id';
 const PASS_KEY = 'league-passcode';
+const AGREED_KEY = 'agreed-v1'; // who agreed on this phone. A new number asks everyone again, for a big policy change.
 const secure = {
   get: (k: string) => (Platform.OS === 'web' ? AsyncStorage.getItem(k) : SecureStore.getItemAsync(k)),
   set: (k: string, v: string) => (Platform.OS === 'web' ? AsyncStorage.setItem(k, v) : SecureStore.setItemAsync(k, v)),
@@ -29,10 +32,12 @@ export function MeProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [id, setId] = useState<string | null>(null);
   const [passcode, setPasscode] = useState('');
+  const [agreedId, setAgreedId] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([AsyncStorage.getItem(ID_KEY), secure.get(PASS_KEY)])
-      .then(([i, p]) => {
+    Promise.all([AsyncStorage.getItem(ID_KEY), secure.get(PASS_KEY), AsyncStorage.getItem(AGREED_KEY)])
+      .then(([i, p, a]) => {
+        setAgreedId(a);
         const ok = !!p && /#\d{6}$/.test(p);
         setId(ok ? i : null);
         setPasscode(ok ? p! : '');
@@ -44,9 +49,17 @@ export function MeProvider({ children }: { children: ReactNode }) {
   const save = useCallback(async (newId: string, newPass: string) => {
     await AsyncStorage.setItem(ID_KEY, newId);
     await secure.set(PASS_KEY, newPass);
+    await AsyncStorage.setItem(AGREED_KEY, newId); // the sign-in form says so above its button
+    setAgreedId(newId);
     setId(newId);
     setPasscode(newPass);
   }, []);
+
+  const agree = useCallback(() => {
+    if (!id) return;
+    setAgreedId(id);
+    AsyncStorage.setItem(AGREED_KEY, id).catch(() => {});
+  }, [id]);
 
   const signOut = useCallback(async () => {
     await AsyncStorage.removeItem(ID_KEY);
@@ -55,7 +68,7 @@ export function MeProvider({ children }: { children: ReactNode }) {
     setPasscode('');
   }, []);
 
-  const value = useMemo(() => ({ ready, id, passcode, save, signOut }), [ready, id, passcode, save, signOut]);
+  const value = useMemo(() => ({ ready, id, passcode, save, signOut, agreed: !!id && agreedId === id, agree }), [ready, id, passcode, save, signOut, agreedId, agree]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

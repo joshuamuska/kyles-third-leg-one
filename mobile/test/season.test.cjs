@@ -236,6 +236,11 @@ test('signing in shows what you agree to, and the bank has no payment links', ()
       assert.match(screen(data, name, { id: null }), /By signing in, you agree to the Chat rules and Privacy policy ?, and to league data being sent to Anthropic’s AI/, name);
     }
     assert.doesNotMatch(screen(data, 'settings'), /By signing in/);
+    // Already signed in when the agreement arrived: asked once. Signed out or agreed: never.
+    const ask = (more) => draw(data, React.createElement(require('@/components/agreement').AgreeOnce), more);
+    assert.match(ask({ agreed: false }), /Chat rules.*Privacy policy.*Anthropic’s AI.*I agree.*Sign out/);
+    assert.equal(ask({ agreed: true }), '');
+    assert.equal(ask({ id: null, agreed: false }), '');
   });
   assert.doesNotMatch(readFileSync(path.join(pages, 'bank.tsx'), 'utf8'), /venmo|cash\.app|Linking/i);
 });

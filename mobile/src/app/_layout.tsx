@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 
+import { AgreeOnce } from '@/components/agreement';
 import { Intro } from '@/components/intro';
 import { SettingsLogo } from '@/components/site-header';
 import { UpdateBar } from '@/components/update-bar';
@@ -115,6 +116,7 @@ function Shell({ introDone, onReady }: { introDone: boolean; onReady: () => void
         <Stack.Screen name="trade" options={{ title: 'Trade calculator' }} />
         <Stack.Screen name="welcome" options={{ presentation: 'modal', headerShown: false, gestureEnabled: true }} />
       </Stack>
+      <AgreeOnce />
       <UpdateBar />
     </ThemeProvider>
   );

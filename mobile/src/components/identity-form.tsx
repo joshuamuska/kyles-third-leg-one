@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Alert, Linking, Switch, TextInput, View } from 'react-native';
+import { Switch, TextInput, View } from 'react-native';
 
+import { Agreement } from '@/components/agreement';
 import { Button, Card, Note, T } from '@/components/ui';
-import { CHAT_RULES, PRIVACY_URL } from '@/lib/config';
 import { useMe } from '@/lib/me';
-import { TEST_BUILD } from '@/lib/preview';
 import { DEFAULT_PREFS, disablePush, enablePush, loadPrefs } from '@/lib/push';
 import { changePin, credential, memberSignIn, type PushPrefs } from '@/lib/supabase';
 import { fontFor, Radius, Space, useColors } from '@/lib/theme';
@@ -145,31 +144,8 @@ export function IdentityForm({ onDone, doneLabel }: { onDone?: () => void; doneL
       <NotificationSwitches prefs={prefs} setPrefs={setPrefs} />
       {msg ? <Note tone="warn">{msg}</Note> : null}
       <Button label={busy ? 'Signing in…' : (doneLabel ?? 'Sign in')} onPress={signIn} disabled={busy} />
-      <Agreement />
+      <Agreement start="By signing in, you agree" />
     </View>
-  );
-}
-
-// The App Store needs this before anyone signs in. The rules open in an alert, since the first-launch
-// screen is a sheet with nowhere to push a page. The policy isn't live yet in test builds.
-function Agreement() {
-  const link = { fontWeight: '700' as const };
-  return (
-    <T kind="small" muted style={{ textAlign: 'center' }}>
-      By signing in, you agree to the{' '}
-      <T kind="small" style={link} accessibilityRole="link" onPress={() => Alert.alert('Chat rules', CHAT_RULES.join('\n'))}>
-        Chat rules
-      </T>{' '}
-      and{' '}
-      <T
-        kind="small"
-        style={link}
-        accessibilityRole="link"
-        onPress={() => (TEST_BUILD ? Alert.alert('Privacy policy', 'It goes live on launch day.') : void Linking.openURL(PRIVACY_URL).catch(() => {}))}>
-        Privacy policy
-      </T>
-      , and to league data being sent to Anthropic’s AI to write recaps.
-    </T>
   );
 }
 
