@@ -7,6 +7,7 @@ import { ColorPicker } from '@/components/color-picker';
 import { ChangePin, IdentityForm } from '@/components/identity-form';
 import { Avatar, Button, Card, Heading, Page, Segments, T } from '@/components/ui';
 import { managerName } from '@/lib/format';
+import { useChat } from '@/lib/chat';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
 import { setOffseasonPreview, setScoreDemo, setTickerPreview, TEST_BUILD, useOffseasonPreview, useScoreDemo, useTickerPreview } from '@/lib/preview';
@@ -31,6 +32,7 @@ function TestSwitch({ label, note, value, onChange }: { label: string; note: str
 // how the app looks). Signed out, it's the sign-in form: league passcode plus your own PIN.
 export default function Settings() {
   const me = useMe();
+  const chat = useChat();
   const { managers, season } = useLeague();
   const { mode, setMode } = useThemeMode();
   const preview = useTickerPreview();
@@ -102,6 +104,14 @@ export default function Settings() {
       {TEST_BUILD ? (
         <View style={{ gap: Space.md }}>
           <Heading title="Test version" />
+          {me.id ? (
+            <Card>
+              <T style={{ fontWeight: '600' }}>Chat tools</T>
+              <T kind="small" muted>
+                {chat.on ? 'On' : chat.problem || 'Checking…'}
+              </T>
+            </Card>
+          ) : null}
           <Card style={{ gap: Space.lg }}>
             <TestSwitch label="Show the live ticker now" note="Off = only during games" value={preview} onChange={setTickerPreview} />
             <TestSwitch label="Fake live scores" note="Made-up points on your game card" value={demo} onChange={setScoreDemo} />

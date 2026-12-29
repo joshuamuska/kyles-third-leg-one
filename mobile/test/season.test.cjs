@@ -199,7 +199,7 @@ test('Chat asks you to sign in, and reading it sends your passcode and PIN', asy
   }
 });
 
-const chatFor = (more) => ({ on: true, ready: true, blocked: [], reported: [], moderators: ['josh'], waiting: 0, shown: [], show() {}, async refresh() {}, async block() {}, async report() {}, async remove() {}, ...more });
+const chatFor = (more) => ({ on: true, problem: '', ready: true, blocked: [], reported: [], moderators: ['josh'], waiting: 0, shown: [], show() {}, async refresh() {}, async block() {}, async report() {}, async remove() {}, ...more });
 
 test('holding a post offers Delete on your own and Report and Block on anyone else\'s', () => {
   const { actionsFor, ReportSheet } = require('@/components/chat-post');

@@ -10,6 +10,7 @@ import { chatBlock, chatDelete, chatMine, chatReport, isMissing, type ChatMine }
 const EMPTY: ChatMine = { blocked: [], reported: [], moderators: [], waiting: 0 };
 type Chat = ChatMine & {
   on: boolean; // chat-tools.sql has been run
+  problem: string; // why not, for the test version's Settings
   ready: boolean;
   shown: number[]; // hidden posts you tapped Show on, until the app closes
   show: (id: number) => void;
@@ -19,14 +20,14 @@ type Chat = ChatMine & {
   remove: (post: number) => Promise<void>; // your own
 };
 const nothing = async () => {};
-export const ChatCtx = createContext<Chat>({ ...EMPTY, on: false, ready: true, shown: [], show: () => {}, refresh: nothing, block: nothing, report: nothing, remove: nothing });
+export const ChatCtx = createContext<Chat>({ ...EMPTY, on: false, problem: '', ready: true, shown: [], show: () => {}, refresh: nothing, block: nothing, report: nothing, remove: nothing });
 export const useChat = () => useContext(ChatCtx);
 
 export function ChatProvider({ children }: { children: ReactNode }) {
   const me = useMe();
   const cred = me.id ? me.passcode : '';
   const key = `chat-mine-${me.id}`;
-  const [state, setState] = useState<{ cred: string; on: boolean; mine: ChatMine } | null>(null);
+  const [state, setState] = useState<{ cred: string; on: boolean; problem?: string; mine: ChatMine } | null>(null);
   const [shown, setShown] = useState<number[]>([]);
 
   const refresh = useCallback(async () => {
@@ -37,7 +38,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       AsyncStorage.setItem(key, JSON.stringify(mine)).catch(() => {});
     } catch (e) {
       const saved = isMissing(e) ? null : await AsyncStorage.getItem(key).catch(() => null);
-      setState((s) => (s?.cred === cred && !isMissing(e) ? s : { cred, on: !!saved, mine: saved ? { ...EMPTY, ...JSON.parse(saved) } : EMPTY }));
+      const problem = isMissing(e) ? 'Not set up yet. Run chat-tools.sql in Supabase.' : e instanceof Error ? e.message : 'Couldn’t load.';
+      setState((s) => (s?.cred === cred && !isMissing(e) ? s : { cred, on: !!saved, problem, mine: saved ? { ...EMPTY, ...JSON.parse(saved) } : EMPTY }));
     }
   }, [cred, key]);
 
@@ -50,6 +52,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     return {
       ...(now?.mine ?? EMPTY),
       on: !!now?.on,
+      problem: now?.problem ?? '',
       ready: !cred || !!now,
       shown,
       show: (id) => setShown((l) => [...l, id]),

@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { Alert, Linking, Pressable, View } from 'react-native';
 
 import { names } from '@/components/chat-post';
@@ -17,6 +18,12 @@ const failed = (e: unknown) => Alert.alert('That didn’t work', e instanceof Er
 export function ChatSettings() {
   const me = useMe();
   const chat = useChat();
+  const { refresh } = chat;
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
   const stripe = useStripes();
   const { managers } = useLeague();
   const name = (id: string) => managerName(managers, id, id);
