@@ -223,7 +223,7 @@ test('blocked and reported posts are hidden until you tap Show, and only the rig
   assert.equal(hiddenAs(chatFor({ blocked: ['keith'], shown: [5] }), p), null);
   at('during the playoffs', (data) => {
     const chat = chatFor({ blocked: ['keith'], waiting: 2 });
-    assert.match(screen(data, 'settings', { chat }), /Reports 2 waiting.*Chat rules.*Keith.*Unblock.*Delete my info/);
+    assert.match(screen(data, 'settings', { chat }), /Reports 2 waiting.*Chat rules.*Keith.*Unblock.*Contact kyles3rdlegleague@gmail.com.*Delete my info/);
     assert.doesNotMatch(screen(data, 'settings', { chat, id: 'kyle' }), /Reports/);
     assert.match(screen(data, 'reports', { chat, id: 'kyle' }), /can’t see reports/);
   });

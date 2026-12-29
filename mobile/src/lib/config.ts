@@ -15,7 +15,7 @@ export const SUPABASE = {
 export const FORUM_MAX = 1000;
 
 // Shown in Settings under Help. Each row stays hidden while it's empty. The App Store needs both.
-export const CONTACT_EMAIL: string = '';
+export const CONTACT_EMAIL: string = 'kyles3rdlegleague@gmail.com';
 export const PRIVACY_URL: string = '';
 
 export const ESPN_IMG = 'https://a.espncdn.com/combiner/i?img=/i/';
