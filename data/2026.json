@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T23:18+00:00",
+ "updated": "2026-12-29T23:57+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -27084,7 +27084,8 @@
         "nfl": "WSH",
         "slot": "BE",
         "pts": 1.7,
-        "proj": 10.42
+        "proj": 10.42,
+        "status": "questionable"
        },
        {
         "id": 4711533,
@@ -28603,6 +28604,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.15,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 9.15
        },
        {
@@ -32289,7 +32292,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "WSH",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 161.6,
      "avg": 11.54,
      "projAvg": 10.27,
@@ -32864,7 +32867,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 83.3,
+   "owned": 83.2,
    "bye": false
   },
   {
@@ -33418,7 +33421,7 @@
    "name": "Michael Mayer",
    "pos": "TE",
    "nfl": "LV",
-   "injury": "QUESTIONABLE",
+   "injury": "INJURY_RESERVE",
    "pts": 114.8,
    "avg": 8.2,
    "projAvg": 15.19,
@@ -48706,7 +48709,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "WSH",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 161.6,
      "avg": 11.54,
      "projAvg": 10.27,
