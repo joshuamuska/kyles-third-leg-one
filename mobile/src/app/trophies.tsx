@@ -233,7 +233,8 @@ export default function Trophies() {
   const cases = useCases();
   return (
     <>
-      <Stack.Screen options={{ headerTransparent: true, headerStyle: { backgroundColor: 'transparent' }, title: '' }} />
+      {/* iOS 26 swipes back from anywhere on a page, which would fight with turning and swiping the trophies. Only the left edge goes back here. */}
+      <Stack.Screen options={{ headerTransparent: true, headerStyle: { backgroundColor: 'transparent' }, title: '', fullScreenGestureEnabled: false }} />
       {cases.length ? <Room cases={cases} /> : <Page>{league.loading ? <Loading /> : <Empty title="Trophies didn’t load" body="Pull down to try again." />}</Page>}
     </>
   );
