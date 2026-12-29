@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data archive | Kyle's 3rd Leg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Every file the league has saved, by season. The list is data/archive/manifest.json, written by scripts/archive.py. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--text:#111111;--muted:#5E5E5E;--line:#D6D6D6;--row:#ECECEC;--alt:#F2F1ED;--edge:#1F1F1F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F0F0F;--surface:#171717;--text:#F2F2F2;--muted:#ADADAD;--line:#363636;--row:#303030;--alt:#222222;--edge:#6E6E6E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+a{color:inherit}
+h1,h2{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:33px;margin:14px 0 20px}
+h2{font-size:20px;margin:30px 0 10px}
+.back{color:var(--muted);font-weight:600;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:var(--surface)}
+li+li{border-top:1px solid var(--line)}
+li:nth-child(even){background:var(--alt)}
+li a{display:flex;align-items:center;gap:14px;min-height:48px;padding:9px 16px;text-decoration:none;font-weight:600}
+li a:hover{text-decoration:underline}
+li span{margin-left:auto;color:var(--muted);font-weight:400;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+p{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Kyle's 3rd Leg</a>
+  <h1>Data archive</h1>
+  <div class="chips" id="years"></div>
+  <div id="files"><p>Loading…</p></div>
+</main>
+<script>
+const NAMES={mSettings:"League settings",mTeam:"Teams",mStandings:"Standings",mMatchup:"Schedule and results",mMatchupScore:"Scores",mDraftDetail:"Draft",mRoster:"Rosters",
+  mStatus:"League status",mPositionalRatings:"NFL matchup ratings",mNav:"League summary",mLiveScoring:"Live scoring","nfl-schedule":"NFL schedule",activity:"Every add, drop and trade",
+  league:"What ESPN has left","players-full-season":"Every player's full season"};
+function describe(path){
+  const f=path.split("/").pop().replace(/\.json(\.gz)?$/,""), wk=f.match(/^week-(\d+)(?:-(\w+))?$/);
+  if(/^articles\//.test(path)) return ["Season","Roundups and power rankings"];
+  if(/^players\//.test(path)) return ["Season","Players' weekly stats"];
+  if(!path.includes("/")) return ["Season","Scores, lineups, rosters, moves, recaps and draft"];
+  if(f==="timeline") return ["Season","Scores as games were played"];
+  if(/\/weeks\//.test(path)) return ["The league as it stood after each week",f==="final"?"End of season":`Week ${+wk[1]}`];
+  if(wk) return [wk[2]==="transactions"?"ESPN transactions, failed claims included":"ESPN box scores",`Week ${+wk[1]}`];
+  const thru=f.match(/^players-through-week-(\d+)$/);
+  return ["ESPN records",thru?`Every player through week ${+thru[1]}`:NAMES[f]||f];
+}
+const size=n=>n<1e6?`${Math.max(1,Math.round(n/1e3))} KB`:`${(n/1e6).toFixed(1)} MB`;
+const ORDER=["Season","The league as it stood after each week","ESPN records","ESPN box scores","ESPN transactions, failed claims included"];
+let list={};
+function show(year){
+  document.querySelectorAll("#years button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===year)));
+  const groups={};
+  for(const [path,n] of list[year]){ const [g,label]=describe(path); (groups[g]=groups[g]||[]).push([path,label,n]); }
+  document.getElementById("files").innerHTML=ORDER.filter(g=>groups[g]).map(g=>`<h2>${g}</h2><ul>${groups[g].map(([p,l,n])=>
+    `<li><a href="../data/${p}" download="${year}-${p.split("/").pop()}">${l}<span>${size(n)}</span></a></li>`).join("")}</ul>`).join("");
+}
+// The bigger files are stored compressed; unpack them so what downloads is plain JSON.
+document.getElementById("files").addEventListener("click",async e=>{
+  const a=e.target.closest("a"); if(!a||!a.href.endsWith(".gz")||!window.DecompressionStream) return;
+  e.preventDefault();
+  const label=a.querySelector("span"), was=label.textContent; label.textContent="Unpacking…";
+  try{
+    const r=await fetch(a.href); if(!r.ok) throw 0;
+    const url=URL.createObjectURL(await new Response(r.body.pipeThrough(new DecompressionStream("gzip")),{headers:{"Content-Type":"application/json"}}).blob());
+    const d=document.createElement("a"); d.href=url; d.download=a.download.replace(/\.gz$/,""); d.click();
+    setTimeout(()=>URL.revokeObjectURL(url),6e4); label.textContent=was;
+  }catch(x){ label.textContent=was; location.href=a.href; }
+});
+fetch("../data/archive/manifest.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{
+  list=m; const years=Object.keys(m).sort();
+  document.getElementById("years").innerHTML=years.map(y=>`<button type="button">${y}</button>`).join("");
+  document.getElementById("years").addEventListener("click",e=>{ if(e.target.matches("button")) show(e.target.textContent); });
+  show(years[years.length-1]);
+}).catch(()=>{ document.getElementById("files").innerHTML="<p>Couldn't load the file list.</p>"; });
+</script>
+</body>
+</html>

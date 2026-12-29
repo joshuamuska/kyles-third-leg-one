@@ -1042,6 +1042,7 @@ button.row:focus-visible{outline-offset:-3px}
   .punish{grid-template-columns:96px minmax(0,1fr)}
   .cabinet{--w:104px;padding:0 4px}.cabinet a{width:33.33%}.cabinet small{font-size:11px}
 }
+.past{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--row,rgba(127,127,127,.14));border-radius:12px;padding:12px 18px;margin:0 0 24px}
 </style>
 </head>
 <body>
@@ -1134,7 +1135,7 @@ const S = [
   [2025,"reis","Going Dark",4,10,10,0]
 ].map(r=>({year:r[0],id:r[1],team:r[2],w:r[3],l:r[4],place:r[5],po:!!r[6]}));
 
-let YEARS=[], ALL=[], LIVES=[], LIVE=null, NEXT=null;
+let YEARS=[], ALL=[], LIVES=[], LIVE=null, NEXT=null, NOW=null;   // LIVE is the season on screen; NOW is the current one
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct = (w,l) => (w+l) ? w/(w+l) : 0;
 const fmtPct = p => p.toFixed(3).replace(/^0/,"");
@@ -1255,6 +1256,7 @@ function gamePage(key){
     <div class="game"><div>
       ${txt?`<section class="read"><h2>${m.recap?"Recap":"Preview"}</h2>${txt.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</section>`:""}
       ${rest.length?`<section style="margin-top:36px"><h2>Rest of week ${w.week}</h2><div class="card">${rest.map(g=>gameLine(d,w,g)).join("")}</div></section>`:""}
+      ${m.final&&m.preview?`<details style="margin-top:28px"><summary>Pregame preview</summary>${m.preview.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</details>`:""}
     </div><section><h2>Lineups</h2><div class="card">${duo(x,y)}</div></section></div>`;
 }
 const gameLine=(d,w,m)=>{const [x,y]=ranked2(m), r=roundName(d,w,m);
@@ -1378,6 +1380,8 @@ function season(y){
       <td>${r.po?'<span class="po">Made it</span>':""}</td></tr>`).join("")}
     </tbody></table></div>
     <p class="note">Final places include playoff and consolation games.</p>
+    ${LIVES.some(d=>d.season===y)?`<h3 style="margin-top:28px">All of ${y}</h3><div class="chips">${[["live","Scores and recaps"],["rankings","Power rankings"],["rosters","Rosters"],["rosters/transactions","Moves"]]
+      .map(([h,l])=>`<a href="#/${NOW&&NOW.season===y?"":y+"/"}${h}">${l}</a>`).join("")}<a href="#/ledger/brackets/${y}">Brackets</a><a href="#/ledger/draft/${y}">Draft</a></div>`:""}
   </section>`;
 }
 
@@ -1560,7 +1564,7 @@ function seasonRosters(id,y){
   const d=LIVES.find(d=>d.season===y), t=d&&d.teams.find(t=>t.manager===id);
   if(!t) return `<p class="note">Roster data isn't available for ${y}. Only final standings survive from 2021–2025; rosters start with the ${H2H_FROM} ESPN season.</p>`;
   const get=list=>((list||[]).find(r=>r.espnId===t.espnId)||{}).players, end=d.seasonOver;
-  return `<div class="ros2">
+  return `<p style="margin:0 0 12px"><a href="#/${NOW&&NOW.season===y?"":y+"/"}managers/${id}">Every ${y} game ›</a></p><div class="ros2">
     ${rosterList("How it started","Starting lineup right after the draft",get(d.draftRosters),
       p=>p.round?`<span class="acq">R${p.round} · P${p.pick}</span>`:"",(a,b)=>a.round-b.round)}
     ${rosterList(end?"How it ended":"How it's going",end?"Roster in the final week":`Current roster, week ${d.currentWeek}`,get(d.finalRosters),
@@ -1658,7 +1662,7 @@ const nameOfId=id=>id&&M[id]?M[id].name:"Unknown";
 const f1=v=>v.toFixed(1), f2=v=>v.toFixed(2);
 const wkLabel=x=>`${x.kind?x.kind+", week":"Week"} ${x.week}, ${x.season}`;
 const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
-const inProgress=()=>LIVE&&!LIVE.seasonOver&&!S.some(r=>r.year===LIVE.season);
+const inProgress=()=>LIVE&&LIVE===NOW&&!LIVE.seasonOver&&!S.some(r=>r.year===LIVE.season);
 
 let SIDES=null;   // cleared by rebuild() when ESPN data arrives
 // One row per team per final ESPN game, oldest first. id is null for a team not matched to a manager.
@@ -2494,7 +2498,7 @@ function rulesPage(){
 
 /* The second row of the menu: the pages inside Season, Managers and Ledger. */
 const SECTIONS={
-  "#/live":[["#/live","Scores"],["#/articles","Roundups"],["#/rankings","Power rankings"],["#/rosters","Rosters and moves"],["#/seasons","Past seasons"]],
+  "#/live":[["#/live","Scores"],["#/articles","Roundups"],["#/rankings","Power rankings"],["#/rosters","Rosters and moves"],["#/seasons","Past seasons"],[BASE+"archive/","Data archive"]],
   "#/ledger/versus":[["#/ledger/versus","Versus"],["#/ledger/rivalries","Rivalries"],["#/ledger/trophies","Trophies"],["#/ledger/records","Records"],["#/ledger/brackets","Brackets"],["#/ledger/draft","Draft"],["#/rules","Rules"]]};
 function navTo(tab,parts){
   const here=tab==="#/ledger"?`#/ledger/${parts[1]||"versus"}`:tab;
@@ -2628,7 +2632,7 @@ function articlePage(season,week){
     <div class="body">${a.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
   </article>
   ${a.rankings&&a.rankings.length?`<section><div class="sec-head"><div><h2>Power rankings</h2></div>
-    ${a.season===LIVE.season?`<a class="more" href="#/rankings/${a.week}">All ${a.rankings.length} ›</a>`:""}</div>${rankingRows(a)}</section>`:""}
+    <a class="more" href="#/rankings/${a.week}">All ${a.rankings.length} ›</a></div>${rankingRows(a)}</section>`:""}
   <div class="pager">${pn(older,"pv","Previous week")}${pn(newer,"nx","Next week")}</div>`;
 }
 
@@ -2638,10 +2642,10 @@ function live(week){
   const sel=wks.find(w=>w.week===+week)||wks.find(w=>w.week===d.currentWeek)||fin[fin.length-1]||wks[wks.length-1];
   const upd=new Date(d.updated).toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
   return `<div class="season"><section class="side"><div class="sec-head"><h2>${d.season} standings</h2>${d.currentWeek>d.regularSeasonWeeks?`<a class="more" href="#/ledger/brackets/${d.season}">Bracket ›</a>`:""}</div>
-      ${standingsCard(d)}<p class="note">Updated ${upd}</p></section>
+      ${standingsCard(d)}${d.seasonOver?"":`<p class="note">Updated ${upd}</p>`}</section>
     ${sel?`<section><div class="sec-head"><h2>Week ${sel.week}${sel.playoff?" playoffs":""}</h2></div>
       <div class="chips weeks">${[...wks].reverse().map(w=>`<a href="#/live/${w.week}" ${w===sel?'aria-current="page"':""}>${w.week}</a>`).join("")}</div>
-      <div class="games">${[...sel.matchups].sort((a,b)=>(b.type==="WINNERS_BRACKET")-(a.type==="WINNERS_BRACKET")).map(m=>matchCard(d,sel,m)).join("")}</div></section>`:""}</div>`;
+      <div class="games">${[...sel.matchups].sort((a,b)=>(b.type==="WINNERS_BRACKET")-(a.type==="WINNERS_BRACKET")).map(m=>matchCard(d,sel,m)).join("")}</div></section>`:""}</div>${d.seasonOver?`<div style="margin-top:52px">${liveBrackets(d)}</div>`:""}`;
 }
 
 /* ---------- Rosters ---------- */
@@ -2852,8 +2856,17 @@ async function checkForumDot(){
 checkForumDot();
 
 /* ---------- Router ---------- */
+/* An older season's pages are the same ones with the year in front: #/2026/live/16, #/2026/rosters. */
+function pastLinks(y){
+  document.querySelectorAll("#app a[href],#subnav a[href]").forEach(a=>{
+    const h=a.getAttribute("href"); if(/^#\/(live|rankings|rosters)(\/|$)/.test(h)&&!a.closest(".past")) a.setAttribute("href",`#/${y}${h.slice(1)}`);
+  });
+}
 function route(){
   const parts=(location.hash.replace(/^#\/?/,"")||"").split("/").map(decodeURIComponent);
+  let past=/^\d{4}$/.test(parts[0])?LIVES.find(d=>d.season===+parts.shift()):null;
+  if(past===NOW) past=null;
+  LIVE=past||NOW;
   const app=document.getElementById("app");
   let tab="#/";
   switch(parts[0]){
@@ -2875,6 +2888,10 @@ function route(){
   }
   navTo(tab,parts);
   tint();
+  if(past) app.insertAdjacentHTML("afterbegin",`<div class="past"><b>${past.season} season</b><a href="#/live">Current season ›</a></div>`);
+  // A game or roundup from an older season links to that season's pages.
+  const y=past?past.season:parts[0]==="game"&&parts[1]?+parts[1].slice(0,4):parts[0]==="articles"&&parts[2]?+parts[1]:0;
+  if(y&&NOW&&y!==NOW.season) pastLinks(y);
 
 window.scrollTo(0,0);
   if(tab==="#/ledger"&&parts[1]==="trophies"&&parts[3]) openTrophy(parts[2],parts[3]);
@@ -2892,7 +2909,7 @@ fetch(BASE+"managers.json",{cache:"no-store"})
   .then(raw=>{ loadManagers(raw); rebuild(); paintColors();
     sb("manager_colors?select=manager,color").then(rows=>{ PICKS=Object.fromEntries(rows.map(r=>[r.manager,r.color])); paintColors(); }).catch(()=>{}); return Promise.all([ledgerLoad,rulesLoad]); })
   .then(()=>{ route(); return seasonsLoad; })
-  .then(list=>{ LIVES=(list||[]).filter(Boolean).sort((a,b)=>a.season-b.season); LIVE=[...LIVES].reverse().find(d=>d.seasonOver||(d.draft&&d.draft.picks&&d.draft.picks.length))||LIVES[LIVES.length-1]||null; NEXT=LIVES.find(d=>LIVE&&d.season>LIVE.season)||null;
+  .then(list=>{ LIVES=(list||[]).filter(Boolean).sort((a,b)=>a.season-b.season); LIVE=[...LIVES].reverse().find(d=>d.seasonOver||(d.draft&&d.draft.picks&&d.draft.picks.length))||LIVES[LIVES.length-1]||null; NOW=LIVE; NEXT=LIVES.find(d=>LIVE&&d.season>LIVE.season)||null;
     // The forum doesn't use ESPN data, so don't redraw it (that would wipe a half-written post).
     if(LIVES.length){ rebuild(); if(!onForum()) route(); } })
   .catch(e=>{ document.getElementById("app").innerHTML=`<div class="empty"><h3>Couldn't load the managers</h3><p>${esc(e.message)}</p></div>`; });

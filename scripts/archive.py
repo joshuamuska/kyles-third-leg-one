@@ -1,4 +1,4 @@
-"""Keeps a permanent copy of everything, once a day (.github/workflows/archive.yml).
+"""Keeps a permanent copy of everything, once a week (.github/workflows/archive.yml).
 
 ESPN has thrown out this league's old details before (2021-2025 are final standings only), so this
 saves far more than the site uses. It only ever adds to or refreshes data/archive/<season>/:
@@ -27,7 +27,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "league.json").read_text())
 GUID = re.compile(r"\{?[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\}")
-PRIVATE = re.compile(r"email|displayname|username|invit|notification|passcode|password|cookie|phone|watchlist|pending", re.I)
+PRIVATE = re.compile(r"email|displayname|username|invit|notification|passcode|password|cookie|phone|watchlist|pending|draftstrategy", re.I)
 LEAGUE_VIEWS = ["mSettings", "mTeam", "mStandings", "mMatchup", "mMatchupScore", "mDraftDetail", "mRoster",
                 "mStatus", "mPositionalRatings", "mNav", "mLiveScoring"]
 
@@ -91,6 +91,10 @@ def raw(folder, season):
     cookies = {"espn_s2": os.environ["ESPN_S2"], "swid": os.environ["ESPN_SWID"]}
     league = League(league_id=int(CFG["leagueId"]), year=season, **cookies)
     req, last = league.espn_request, min(league.current_week, league.finalScoringPeriod)
+    over = all(t.final_standing for t in league.teams)
+    if over and (folder / "players-full-season.json.gz").exists():
+        print("archive: the season is over and saved; leaving it alone")
+        return
     for v in LEAGUE_VIEWS:
         attempt(v, lambda: req.league_get(params={"view": v}), folder / f"{v}.json.gz")
     attempt("NFL schedule", req.get_pro_schedule, folder / "nfl-schedule.json.gz")
@@ -100,19 +104,18 @@ def raw(folder, season):
     for wk in range(1, last + 1):
         name = f"week-{wk:02d}"
         # Finished weeks are settled after ESPN's stat corrections, so only the last few are asked for again.
+        if wk == last and not over:
+            continue  # still being played, and its waiver claims are private until it's done
         if wk < last - 2 and (folder / f"{name}-boxscores.json.gz").exists():
             continue
         attempt(f"week {wk} box scores", lambda: req.league_get(
             params={"view": ["mMatchup", "mMatchupScore", "mBoxscore", "mRoster"], "scoringPeriodId": wk, "matchupPeriodId": wk}),
             folder / f"{name}-boxscores.json.gz", lambda d: d.get("schedule"))
-        if wk == last and not all(t.final_standing for t in league.teams):
-            continue  # claims are private until the week is over
         attempt(f"week {wk} transactions", lambda: settled(req.league_get(
             params={"view": "mTransactions2", "scoringPeriodId": wk}).get("transactions")),
             folder / f"{name}-transactions.json.gz")
 
     # Big (a few MB), so once a month in season and again when it ends.
-    over = all(t.final_standing for t in league.teams)
     done = folder / f"players-through-week-{last:02d}.json.gz"
     if over:
         done = folder / "players-full-season.json.gz"

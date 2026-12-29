@@ -1,10 +1,10 @@
 name: Season archive
 
-# Once a day, saves a permanent copy of everything ESPN has for the season (scripts/archive.py).
+# Every Wednesday (after ESPN's stat corrections), saves a permanent copy of everything ESPN has for the season (scripts/archive.py).
 # Separate from the hourly update, so a problem here can't stop scores and recaps.
 on:
   schedule:
-    - cron: "23 10 * * *"
+    - cron: "23 14 * * 3"
   workflow_dispatch:
 
 permissions:
