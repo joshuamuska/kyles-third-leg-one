@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T19:17+00:00",
+ "updated": "2026-12-29T20:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -32864,7 +32864,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 83.4,
+   "owned": 83.3,
    "bye": false
   },
   {
@@ -32934,7 +32934,7 @@
    "projAvg": 1.51,
    "gp": 14,
    "projWeek": 1.43,
-   "owned": 25.9,
+   "owned": 25.8,
    "bye": false
   },
   {
@@ -33326,7 +33326,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 40.4,
+   "owned": 40.3,
    "bye": false
   },
   {
@@ -33340,7 +33340,7 @@
    "projAvg": 6.37,
    "gp": 14,
    "projWeek": 6.31,
-   "owned": 37.6,
+   "owned": 37.5,
    "bye": false
   },
   {
@@ -33498,20 +33498,6 @@
    "bye": false
   },
   {
-   "id": -16008,
-   "name": "Lions D/ST",
-   "pos": "D/ST",
-   "nfl": "DET",
-   "injury": null,
-   "pts": 97.0,
-   "avg": 6.47,
-   "projAvg": 0.65,
-   "gp": 15,
-   "projWeek": 4.53,
-   "owned": 59.2,
-   "bye": false
-  },
-  {
    "id": -16030,
    "name": "Jaguars D/ST",
    "pos": "D/ST",
@@ -33522,6 +33508,20 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.38,
+   "owned": 59.2,
+   "bye": false
+  },
+  {
+   "id": -16008,
+   "name": "Lions D/ST",
+   "pos": "D/ST",
+   "nfl": "DET",
+   "injury": null,
+   "pts": 97.0,
+   "avg": 6.47,
+   "projAvg": 0.65,
+   "gp": 15,
+   "projWeek": 4.53,
    "owned": 59.2,
    "bye": false
   },
