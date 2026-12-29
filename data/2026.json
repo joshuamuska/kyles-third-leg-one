@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T22:17+00:00",
+ "updated": "2026-12-29T23:18+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -29709,16 +29709,6 @@
         "projLive": 21.21
        },
        {
-        "id": 4429205,
-        "name": "Jordan Addison",
-        "pos": "WR",
-        "nfl": "MIN",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 11.1,
-        "projLive": 11.1
-       },
-       {
         "id": 3916433,
         "name": "Jakobi Meyers",
         "pos": "WR",
@@ -29749,6 +29739,18 @@
         "projLive": 9.59
        },
        {
+        "id": 16737,
+        "name": "Mike Evans",
+        "pos": "WR",
+        "nfl": "SF",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 13.11,
+        "status": "questionable",
+        "tag": "questionable",
+        "projLive": 13.11
+       },
+       {
         "id": 4427366,
         "name": "Breece Hall",
         "pos": "RB",
@@ -29760,6 +29762,16 @@
        }
       ],
       "bench": [
+       {
+        "id": 4429205,
+        "name": "Jordan Addison",
+        "pos": "WR",
+        "nfl": "MIN",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 11.1,
+        "projLive": 11.1
+       },
        {
         "id": 4430027,
         "name": "Sam LaPorta",
@@ -29805,18 +29817,6 @@
         "projLive": 8.1
        },
        {
-        "id": 16737,
-        "name": "Mike Evans",
-        "pos": "WR",
-        "nfl": "SF",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 13.11,
-        "status": "questionable",
-        "tag": "questionable",
-        "projLive": 13.11
-       },
-       {
         "id": 4035538,
         "name": "David Montgomery",
         "pos": "RB",
@@ -29851,7 +29851,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 134.76
+      "projLive": 136.77
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -31809,7 +31809,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "MIN",
      "injury": null,
      "pts": 100.8,
@@ -31913,7 +31913,7 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 145.6,
@@ -32710,7 +32710,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 41.7,
+   "owned": 41.6,
    "bye": false
   },
   {
@@ -32892,7 +32892,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 41.4,
+   "owned": 41.3,
    "bye": false
   },
   {
@@ -32976,7 +32976,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 21.5,
+   "owned": 21.4,
    "bye": false
   },
   {
@@ -33074,7 +33074,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 57.9,
+   "owned": 57.8,
    "bye": false
   },
   {
@@ -33981,8 +33981,8 @@
      "team": 1,
      "name": "Michael Badgley",
      "pos": "K",
-     "nfl": "PIT",
-     "since": 0.0
+     "nfl": "FA",
+     "since": null
     }
    ]
   },
@@ -34259,7 +34259,7 @@
      "team": 1,
      "name": "Michael Badgley",
      "pos": "K",
-     "nfl": "PIT"
+     "nfl": "FA"
     },
     {
      "player": 17372,
@@ -48160,7 +48160,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "MIN",
      "injury": null,
      "pts": 100.8,
@@ -48282,7 +48282,7 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "SF",
      "injury": "QUESTIONABLE",
      "pts": 145.6,
