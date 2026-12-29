@@ -9,6 +9,7 @@ import { CONTACT_EMAIL, PRIVACY_URL } from '@/lib/config';
 import { managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
+import { TEST_BUILD } from '@/lib/preview';
 import { chatDeleteRequest } from '@/lib/supabase';
 import { useStripes } from '@/lib/theme';
 
@@ -36,8 +37,8 @@ export function ChatSettings() {
       { text: 'Ask', onPress: () => chatDeleteRequest(me.passcode).then(() => Alert.alert(`Sent to ${to}`)).catch(failed) },
     ]);
   const help = [
-    ...(CONTACT_EMAIL ? [{ label: 'Contact', detail: CONTACT_EMAIL, go: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}`).catch(failed) }] : []),
-    ...(PRIVACY_URL ? [{ label: 'Privacy policy', go: () => void Linking.openURL(PRIVACY_URL).catch(failed) }] : []),
+    { label: 'Contact', detail: CONTACT_EMAIL, go: () => void Linking.openURL(`mailto:${CONTACT_EMAIL}`).catch(failed) },
+    ...(!TEST_BUILD ? [{ label: 'Privacy policy', go: () => void Linking.openURL(PRIVACY_URL).catch(failed) }] : []),
     ...(me.id && chat.on ? [{ label: 'Delete my info', go: askDelete }] : []),
   ] as { label: string; detail?: string; go: () => void }[];
 

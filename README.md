@@ -43,6 +43,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `scripts/live.py` and `.github/workflows/live.yml`: near-live scores for the app. During NFL games one run stays going and saves the league's scores from ESPN to Supabase's `live_scores` table once a minute (needs `supabase/live.sql`, run once, and the `SUPABASE_SERVICE_KEY` secret). The app reads it every 30 seconds during games.
 - `scripts/game_time.py`: run by the workflow every 10 minutes to decide whether to update: yes on the hourly schedule, and from 2.5 hours before to 4 hours after any NFL kickoff in the current week (the week's `gameTimes`, saved by `update.py`).
 - `scripts/notify.py`: sends the app's recap and roundup notifications, run by the daily workflow after the update.
+- `privacy.html`: the privacy policy for the app and website, linked from the app's Settings and the App Store listing. If what we collect changes, change it here too.
 - `mobile/`: the iPhone app. See `mobile/README.md` for setup, builds and TestFlight.
 
 ## Forum

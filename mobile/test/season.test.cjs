@@ -228,3 +228,8 @@ test('blocked and reported posts are hidden until you tap Show, and only the rig
     assert.match(screen(data, 'reports', { chat, id: 'kyle' }), /can’t see reports/);
   });
 });
+
+// Runs before every update from main, so the launch can't go out with the date still blank.
+test('the privacy policy has its date filled in on main', { skip: process.env.GITHUB_REF_NAME !== 'main' }, () => {
+  assert.doesNotMatch(require('node:fs').readFileSync(path.join(__dirname, '../../privacy.html'), 'utf8'), /LAUNCH DATE/, 'put the launch date in privacy.html');
+});

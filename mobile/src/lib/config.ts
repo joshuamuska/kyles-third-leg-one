@@ -14,8 +14,9 @@ export const SUPABASE = {
 
 export const FORUM_MAX = 1000;
 
-// Shown in Settings under Help. Each row stays hidden while it's empty. The App Store needs both.
+// Shown in Settings under Help. The App Store needs both. The policy (privacy.html) goes live when the
+// redesign merges into main, so test builds don't link to it.
 export const CONTACT_EMAIL: string = 'kyles3rdlegleague@gmail.com';
-export const PRIVACY_URL: string = '';
+export const PRIVACY_URL = `${SITE_URL}privacy.html`;
 
 export const ESPN_IMG = 'https://a.espncdn.com/combiner/i?img=/i/';
