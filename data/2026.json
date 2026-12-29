@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T21:17+00:00",
+ "updated": "2026-12-29T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -26652,7 +26652,7 @@
         "slot": "RB",
         "pts": 8.3,
         "proj": 11.19,
-        "status": "doubtful",
+        "status": "out",
         "tag": "doubtful"
        },
        {
@@ -29022,8 +29022,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful",
-        "tag": "doubtful",
+        "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -30655,7 +30655,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 122.2,
      "avg": 12.22,
      "projAvg": 0,
@@ -32780,7 +32780,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 24.3,
+   "owned": 24.2,
    "bye": false
   },
   {
@@ -33144,7 +33144,7 @@
    "projAvg": 7.14,
    "gp": 15,
    "projWeek": 7.5,
-   "owned": 29.5,
+   "owned": 29.4,
    "bye": false
   },
   {
@@ -33494,7 +33494,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.86,
-   "owned": 83.3,
+   "owned": 83.2,
    "bye": false
   },
   {
@@ -33522,7 +33522,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 59.2,
+   "owned": 59.1,
    "bye": false
   },
   {
@@ -46815,7 +46815,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "CHI",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 122.2,
      "avg": 12.22,
      "projAvg": 0,
