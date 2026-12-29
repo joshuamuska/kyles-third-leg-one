@@ -1,6 +1,7 @@
-import { useChat } from '@/lib/chat';
 import { names } from '@/components/chat-post';
 import { Card, Page, T } from '@/components/ui';
+import { useChat } from '@/lib/chat';
+import { CHAT_RULES } from '@/lib/config';
 import { managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 
@@ -11,10 +12,9 @@ export default function ChatRules() {
   return (
     <Page refresh={false}>
       <Card>
-        <T>• No threats or harassment</T>
-        <T>• No slurs or hate speech</T>
-        <T>• No sexual content</T>
-        <T>• No spam</T>
+        {CHAT_RULES.map((r) => (
+          <T key={r}>• {r}</T>
+        ))}
       </Card>
       <T muted>Hold a post to report it. {who} can remove posts.</T>
     </Page>

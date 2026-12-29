@@ -14,6 +14,8 @@ export const SUPABASE = {
 
 export const FORUM_MAX = 1000;
 
+export const CHAT_RULES = ['No threats or harassment', 'No slurs or hate speech', 'No sexual content', 'No spam'];
+
 // Shown in Settings under Help. The App Store needs both. The policy (privacy.html) goes live when the
 // redesign merges into main, so test builds don't link to it.
 export const CONTACT_EMAIL: string = 'kyles3rdlegleague@gmail.com';

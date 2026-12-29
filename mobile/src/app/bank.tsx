@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, Linking, Pressable, TextInput, View } from 'react-native';
+import { Alert, Pressable, TextInput, View } from 'react-native';
 
 import { Avatar, Button, Card, Chips, Divider, Empty, Heading, Kicker, Loading, Note, Page, Segments, T } from '@/components/ui';
 import { useLeague } from '@/lib/league';
@@ -8,8 +8,8 @@ import { useMe } from '@/lib/me';
 import { bankAdd, bankList, bankRemove, type BankEntry, type BankKind } from '@/lib/supabase';
 import { fontFor, Radius, Space, useColors, useStripes } from '@/lib/theme';
 
-// The league bank: dues, pick'em pots and payouts, tracked only. No money moves through the app;
-// people pay by Venmo or Cash App and anyone with the league passcode records it here. Every entry
+// The league bank: dues, pick'em pots and payouts, tracked only. No money moves through the app
+// and it has no payment links; people pay each other outside it and record it here. Every entry
 // shows who recorded it, and removed entries stay in the history.
 
 const ACTIVE = ['josh', 'brett', 'kyle', 'brandon', 'keith', 'brad', 'reis', 'noah', 'tyler', 'cody'];
@@ -116,8 +116,6 @@ export default function Bank() {
   const paidOut = live.filter((e) => e.kind === 'paid_out').reduce((a, e) => a + e.amount, 0);
   const stillOwed = [...lines.values()].reduce((a, l) => a + Math.max(0, l.owes), 0);
   const mine = me.id ? lines.get(me.id) : undefined;
-  const v = rules?.bank?.venmo?.replace(/^@/, '');
-  const cash = rules?.bank?.cashApp?.replace(/^\$/, '');
   const dues = new Set(live.filter((e) => e.kind === 'charge' && /dues/i.test(e.note)).map((e) => e.manager));
 
   const save = async () => {
@@ -214,23 +212,10 @@ export default function Bank() {
           <T style={{ fontSize: 17, fontWeight: '700' }}>
             {mine.owes > 0.004 ? `You owe ${money(mine.owes)}` : mine.owed > 0.004 ? `The pot owes you ${money(mine.owed)}` : 'Nothing owed'}
           </T>
-          {mine.owes > 0.004 && (v || cash) ? (
-            <View style={{ gap: Space.sm }}>
-              {v ? (
-                <Button
-                  label={`Pay ${payTo} with Venmo`}
-                  onPress={() =>
-                    Linking.openURL(
-                      `venmo://paycharge?txn=pay&recipients=${encodeURIComponent(v)}&amount=${mine.owes.toFixed(2)}&note=${encodeURIComponent(`Kyle's 3rd Leg ${season.season}`)}`,
-                    ).catch(() => Linking.openURL(`https://venmo.com/${encodeURIComponent(v)}`))
-                  }
-                />
-              ) : null}
-              {cash ? <Button kind="plain" label={`Pay ${payTo} with Cash App`} onPress={() => Linking.openURL(`https://cash.app/$${cash}/${mine.owes.toFixed(2)}`)} /> : null}
-              <T kind="small" muted>
-                Record it below after you pay.
-              </T>
-            </View>
+          {mine.owes > 0.004 ? (
+            <T kind="small" muted>
+              Pay {payTo}, then record it below.
+            </T>
           ) : null}
         </Card>
       ) : null}

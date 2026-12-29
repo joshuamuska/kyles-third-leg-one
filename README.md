@@ -33,7 +33,7 @@ The league website. `index.html` is the site, and `scripts/update.py` pulls the 
 - `supabase/forum.sql`: the forum's database setup, run once in the Supabase SQL Editor.
 - `supabase/push.sql`: push notifications for the iPhone app (device list and forum alerts), run once after `forum.sql`.
 - `supabase/live.sql`: the one-row table the near-live scores go in.
-- `supabase/bank.sql`: the app's League bank (dues, pots, payouts; bookkeeping only, no money moves through the app). Run once after `push.sql`. Who collects, and the Venmo or Cash App handles for the Pay buttons, go under `bank` in `rules.json`.
+- `supabase/bank.sql`: the app's League bank (dues, pots, payouts; bookkeeping only, no money moves through the app). Run once after `push.sql`. Who collects is `bank` in `rules.json`.
 - `supabase/pins.sql`: personal 6-digit PINs. Signing in takes the league passcode plus your PIN (sent as `passcode#PIN`), and the forum, pick'em, bank and notification functions check that the PIN belongs to that manager. Run it after the other files (and again after re-running any of them); it shows new PINs once.
 - `supabase/chat-private.sql`: lets signed-in managers read Chat with their passcode and PIN. Run once, after `pins.sql`. `supabase/chat-private-launch.sql` then closes Chat to everyone else: run it on launch day only, once the new app and website are live, and again any time `forum.sql` is re-run.
 - `supabase/chat-tools.sql`: Chat reports, blocking, deleting your own posts and the word filter. Run once, after `chat-private.sql` (and again if `push.sql` is ever re-run). The top of the file says how to add someone who gets reports and how to change the word list.

@@ -2,7 +2,7 @@
 // Run with: npm test
 const React = require('react');
 const assert = require('node:assert/strict');
-const { readdirSync } = require('node:fs');
+const { readdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const { mock, test } = require('node:test');
 const { draw, hook, open, screen } = require('./app.cjs');
@@ -229,7 +229,17 @@ test('blocked and reported posts are hidden until you tap Show, and only the rig
   });
 });
 
+test('signing in shows what you agree to, and the bank has no payment links', () => {
+  at('during the playoffs', (data) => {
+    for (const name of ['welcome', 'settings']) {
+      assert.match(screen(data, name, { id: null }), /By signing in, you agree to the Chat rules and Privacy policy ?, and to league data being sent to Anthropic’s AI/, name);
+    }
+    assert.doesNotMatch(screen(data, 'settings'), /By signing in/);
+  });
+  assert.doesNotMatch(readFileSync(path.join(pages, 'bank.tsx'), 'utf8'), /venmo|cash\.app|Linking/i);
+});
+
 // Runs before every update from main, so the launch can't go out with the date still blank.
 test('the privacy policy has its date filled in on main', { skip: process.env.GITHUB_REF_NAME !== 'main' }, () => {
-  assert.doesNotMatch(require('node:fs').readFileSync(path.join(__dirname, '../../privacy.html'), 'utf8'), /LAUNCH DATE/, 'put the launch date in privacy.html');
+  assert.doesNotMatch(readFileSync(path.join(__dirname, '../../privacy.html'), 'utf8'), /LAUNCH DATE/, 'put the launch date in privacy.html');
 });
