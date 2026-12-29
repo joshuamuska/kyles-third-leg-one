@@ -1043,6 +1043,52 @@ button.row:focus-visible{outline-offset:-3px}
   .cabinet{--w:104px;padding:0 4px}.cabinet a{width:33.33%}.cabinet small{font-size:11px}
 }
 .past{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--row,rgba(127,127,127,.14));border-radius:12px;padding:12px 18px;margin:0 0 24px}
+
+/* Analytics */
+.an-who{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 0 32px;padding:2px 0}
+.an-who a{flex:none;text-align:center;text-decoration:none;font-size:13px;font-weight:500;opacity:.5}
+.an-who a[aria-current],.an-who a:hover{opacity:1}.an-who a[aria-current]{font-weight:700}
+.an-who .ava{width:52px;border-radius:50%;margin:0 auto 4px}
+.an-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:22px 24px}
+.an-top.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.an-top b{font-family:var(--display);font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.an-top i{font-style:normal;font-weight:700;font-size:15px;margin-left:8px}
+.an-top span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.an-up{color:var(--up)}.an-dn{color:var(--down)}
+.an-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:44px;align-items:start}
+.an-grid>section{margin:0;min-width:0}.an-wide{grid-column:1/-1}
+.an-grid h2{font-size:22px;margin:0 0 2px}.an-grid .lede{font-size:15px;margin:0 0 12px;min-height:1.5em}
+.an-c{padding:14px 18px}
+.an-r{display:grid;grid-template-columns:78px minmax(0,1fr) 74px;align-items:center;gap:12px;min-height:40px;margin:0 -10px;padding:0 10px;border-radius:8px;font-size:15px;text-decoration:none}
+.an-r.on{background:var(--soft);font-weight:700}
+.an-r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.an-r .v small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.an-b{position:relative;height:16px}.an-b i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0}
+.an-b .z{width:1.5px;top:-4px;bottom:-4px;border-radius:0;background:var(--muted)}
+.an-b .mk{width:4px;margin-left:-2px;top:-4px;bottom:-4px;border-radius:0;background:var(--text);box-shadow:0 0 0 1px var(--surface)}
+.an-b .rg{top:5px;bottom:5px;border-radius:3px;opacity:.4}.an-b .dt{width:14px;height:14px;top:1px;margin-left:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--surface)}
+.an-b.st2{display:flex;gap:2px;border-radius:4px;overflow:hidden}.an-b.st2 i{position:static;border-radius:0}
+.an-key{display:flex;gap:16px;color:var(--muted);font-size:13px;margin:2px 0 8px}.an-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.an-svg{display:block;width:100%;height:auto;font-family:var(--body)}
+.an-heat{min-width:0;width:100%;border-spacing:3px;border-collapse:separate;table-layout:fixed}
+.an-heat th,.an-heat td{padding:0;border:0;text-align:center;background:none!important;color:var(--muted);font-size:13px}
+.an-heat tr{background:none!important}.an-heat .n{width:78px;text-align:left;color:var(--text);font-size:15px}
+.an-heat .n a{font-weight:500}.an-heat .on .n a{font-weight:700}
+.an-heat td a{display:block;padding:7px 0;border-radius:4px;font-weight:600;font-size:13px;background:color-mix(in srgb,var(--text) var(--k),var(--surface));color:var(--tc)}
+.an-p{display:grid;grid-template-columns:22px 38px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:7px 0}
+.an-p .pimg,.an-p img{width:38px;height:38px}
+.an-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.an-chips button{font:600 15px var(--body);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-width:44px;cursor:pointer}
+.an-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.an-dot{cursor:pointer;stroke:var(--surface)}.an-dot.on{fill:var(--text)!important;stroke-width:2}
+.an-read{min-height:24px;margin:0 0 6px;font-size:15px}.an-read span{color:var(--muted)}
+.an-how{margin-top:36px;color:var(--muted);font-size:15px;max-width:75ch}.an-how summary{cursor:pointer;font-weight:600}.an-how p{margin:8px 0 0}
+.an-hits rect{fill:transparent}.an-hits rect:hover{fill:var(--text);fill-opacity:.06}
+.an-p>.k{color:var(--muted);font-weight:700}.an-p>.v small{font-weight:400}.an-p>.v{text-align:right;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.an-p b{font-weight:600}.an-p small{display:block;color:var(--muted);font-size:13px}
+.an-p .bar{height:8px;border-radius:0 4px 4px 0;margin:3px 0;display:flex;gap:2px;overflow:hidden}.an-p .bar i{height:100%}
+@media (max-width:760px){.an-grid{grid-template-columns:minmax(0,1fr)}.an-top{grid-template-columns:1fr 1fr;padding:18px}.an-top.three{grid-template-columns:repeat(3,1fr)}.an-top b{font-size:28px}.an-top span{font-size:13px}
+ .an-heat{border-spacing:2px}.an-heat td a{font-size:0;padding:0;height:26px}.an-heat .n{width:62px;font-size:13px}.an-heat th{font-size:11px}}
 </style>
 </head>
 <body>
@@ -2498,7 +2544,7 @@ function rulesPage(){
 
 /* The second row of the menu: the pages inside Season, Managers and Ledger. */
 const SECTIONS={
-  "#/live":[["#/live","Scores"],["#/articles","Roundups"],["#/rankings","Power rankings"],["#/rosters","Rosters and moves"],["#/seasons","Past seasons"],[BASE+"archive/","Data archive"]],
+  "#/live":[["#/live","Scores"],["#/articles","Roundups"],["#/rankings","Power rankings"],["#/rosters","Rosters and moves"],["#/analytics","Analytics"],["#/seasons","Past seasons"],[BASE+"archive/","Data archive"]],
   "#/ledger/versus":[["#/ledger/versus","Versus"],["#/ledger/rivalries","Rivalries"],["#/ledger/trophies","Trophies"],["#/ledger/records","Records"],["#/ledger/brackets","Brackets"],["#/ledger/draft","Draft"],["#/rules","Rules"]]};
 function navTo(tab,parts){
   const here=tab==="#/ledger"?`#/ledger/${parts[1]||"versus"}`:tab;
@@ -2855,11 +2901,159 @@ async function checkForumDot(){
 }
 checkForumDot();
 
+/* ---------- Analytics (the same numbers as the app's) ---------- */
+const APOS=["QB","RB","WR","TE","K","D/ST"], aPos=p=>p==="D/ST"?"DEF":p, amean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const sg=n=>`${n>=0?"+":"−"}${Math.abs(n).toFixed(1)}`;
+function anTeams(d){
+  const done=d.weeks.filter(w=>w.final), reg=done.filter(w=>w.week<=d.regularSeasonWeeks);
+  const drafted=new Set((d.draft&&d.draft.picks||[]).map(p=>`${p.playerId}-${p.espnId}`));
+  const traded=new Set((d.transactions||[]).flatMap(t=>t.moves.filter(m=>m.action==="trade"&&m.to).map(m=>`${m.player}-${m.to}`)));
+  const teams=d.teams.map(t=>{
+    const rows=done.map(w=>{for(const m of w.matchups) for(const s of [m.home,m.away]) if(s&&s.espnId===t.espnId) return {m,s}; return null;}), ss=rows.filter(Boolean).map(r=>r.s);
+    const byPos={}, src=[0,0,0];
+    ss.forEach(s=>s.starters.forEach(p=>{byPos[p.pos]=(byPos[p.pos]||0)+p.pts; const k=`${p.id}-${t.espnId}`; src[drafted.has(k)?0:traded.has(k)?2:1]+=p.pts;}));
+    for(const k in byPos) byPos[k]/=ss.length||1;
+    const diffs=ss.map(s=>s.score-projOf(s)), sc=ss.map(s=>s.score), actual=sc.reduce((a,b)=>a+b,0), best=ss.reduce((a,s)=>a+bestLineup(s),0);
+    let exp=0, run=0; const total=reg.map(w=>{const all=w.matchups.flatMap(m=>[m.home,m.away]).filter(Boolean), me=all.find(s=>s.espnId===t.espnId);
+      if(me){exp+=amean(all.filter(s=>s!==me).map(o=>me.score>o.score?1:me.score===o.score?.5:0)); run+=me.score-amean(all.map(s=>s.score));} return run;});
+    return {t,id:t.manager,name:nameOf(t),rows,total,exp,luck:t.w+t.t/2-exp,avg:amean(sc),low:Math.min(...sc),high:Math.max(...sc),proj:amean(diffs),beat:diffs.filter(x=>x>0).length,games:ss.length,left:(best-actual)/(ss.length||1),share:actual/best,byPos,src};
+  });
+  return {teams,weeks:done.map(w=>w.week),reg:reg.map(w=>w.week),posAvg:Object.fromEntries(APOS.map(p=>[p,amean(teams.map(t=>t.byPos[p]||0))]))};
+}
+const anTabs=v=>`<h2>Analytics</h2><nav class="chips" style="margin-top:14px">${[["teams","Teams"],["players","Players"],["usage","Usage"],["espn","ESPN"]].map(([k,l])=>`<a href="#/analytics/${k}" ${k===v?'aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
+const anSec=(title,note,body,cls="")=>`<section class="${cls}"><h2>${title}</h2><p class="lede">${note}</p><div class="card an-c">${body}</div></section>`;
+function anTeamsPage(who){
+  const a=anTeams(LIVE), T=a.teams, f=T.find(t=>t.id===who)||T[0], n=T.length;
+  const by=v=>[...T].sort((x,y)=>v(y)-v(x)), GR="color-mix(in srgb,var(--muted) 55%,var(--surface))";
+  const fill=t=>t===f?"var(--c)":GR;
+  const row=(t,bar,v,sub)=>`<a class="an-r ${t===f?"on":""} m-${t.id}" href="#/analytics/teams/${t.id}"><span>${esc(t.name)}</span><div class="an-b">${bar}</div><span class="v">${v}<small>${sub}</small></span></a>`;
+  const div=(v,max)=>{const w=Math.abs(v)/max*50; return `<i style="background:var(--${v>=0?"up":"down"});width:${w}%;${v>=0?"left:50%":`left:${50-w}%;border-radius:4px 0 0 4px`}"></i><i class="z" style="left:50%"></i>`;};
+  const items=[[t=>t.avg,f.avg.toFixed(1),"points a week"],[t=>t.luck,sg(f.luck),"wins from luck"],[t=>-t.left,f.left.toFixed(1),"a week left on the bench"],[t=>t.proj,sg(f.proj),"a week vs. projections"],
+    ...APOS.map(p=>[t=>t.byPos[p]||0,sg((f.byPos[p]||0)-a.posAvg[p]),`${aPos(p)} points vs. average`,1])].map(([v,s,l,pos])=>({s,l,pos,r:1+T.filter(x=>v(x)>v(f)).length})).sort((x,y)=>Math.min(x.r,n+1-x.r)-Math.min(y.r,n+1-y.r));
+  const pk=[]; items.forEach(i=>{if(pk.length<4&&!(i.pos&&pk.filter(q=>q.pos).length===2)) pk.push(i);}); pk.sort((x,y)=>x.r-y.r);
+  // Points race
+  const W=innerWidth<760?360:1080,H=innerWidth<760?240:360,L=44,R=W<500?60:78,all=T.flatMap(t=>t.total),lo=Math.min(...all)-15,hi=Math.max(...all)+15;
+  const X=i=>L+i/Math.max(1,a.reg.length-1)*(W-L-R),Y=v=>8+(1-(v-lo)/(hi-lo))*(H-34),fs=W<500?11:13;
+  const ends=by(t=>t.total.at(-1)).map(t=>({t,y:Y(t.total.at(-1))})); const gap=fs+3;
+  for(let k=0;k<60;k++) for(let i=1;i<ends.length;i++){const o=gap-(ends[i].y-ends[i-1].y); if(o>0){ends[i].y+=o/2;ends[i-1].y-=o/2;}}
+  const race=`<svg class="an-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points above or below league average by week">${[-200,-100,0,100,200].filter(v=>v>lo&&v<hi).map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v?"line":"muted"})" stroke-width="${v?1:1.5}"/><text x="0" y="${Y(v)+4}" font-size="${fs}" fill="var(--muted)">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`).join("")}
+    ${[...T].sort((x,y)=>(x===f)-(y===f)).map(t=>`<polyline class="m-${t.id}" points="${t.total.map((v,i)=>`${X(i)},${Y(v)}`).join(" ")}" fill="none" stroke-linejoin="round" stroke="${t===f?"var(--c)":GR}" stroke-width="${t===f?3.5:1.75}"/>`).join("")}
+    <circle class="m-${f.id}" cx="${X(a.reg.length-1)}" cy="${Y(f.total.at(-1))}" r="6" fill="var(--c)" stroke="var(--surface)" stroke-width="2"/>
+    ${ends.map(({t,y})=>`<text x="${W-R+12}" y="${y+4}" font-size="${fs+(W<500?0:1)}" font-weight="${t===f?700:500}" fill="var(--${t===f?"text":"muted"})">${esc(t.name)}</text>`).join("")}
+    ${a.reg.map((w,i)=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">${w}</text>`).join("")}
+    <g class="an-hits">${a.reg.map((w,i)=>{const o=by(t=>t.total[i]), g=(W-L-R)/Math.max(1,a.reg.length-1); return `<rect x="${X(i)-g/2}" y="0" width="${g}" height="${H-22}"><title>Week ${w}\n${o.map((t,k)=>`${k+1}. ${esc(t.name)} ${sg(t.total[i])}`).join("\n")}</title></rect>`;}).join("")}</g></svg>`;
+  const mx=k=>Math.max(...T.map(t=>Math.abs(t[k]))), rl=Math.min(...T.map(t=>t.low)), rh=Math.max(...T.map(t=>t.high)), at=v=>(v-rl)/(rh-rl)*100;
+  const maxPos=Math.max(...T.flatMap(t=>APOS.map(p=>t.byPos[p]||0))), INK=[100,50,20].map(k=>`color-mix(in srgb,var(--text) ${k}%,var(--surface))`);
+  return `${anTabs("teams")}<nav class="an-who" aria-label="Manager">${[f,...T.filter(t=>t!==f)].map(t=>`<a href="#/analytics/teams/${t.id}" ${t===f?'aria-current="true"':""}>${avatar(t.id)}${esc(t.name)}</a>`).join("")}</nav>
+  <section><h2>${esc(f.name)}’s season</h2><div class="card an-top" style="margin-top:12px">${pk.map(i=>`<div><b>${i.s}</b><i class="${i.r<=n/2?"an-up":"an-dn"}">${i.r===n?"last":ord(i.r)}</i><span>${i.l}</span></div>`).join("")}</div></section>
+  <div class="an-grid">
+  ${anSec("Points race","Points above or below league average",race,"an-wide")}
+  ${anSec("Luck","Actual wins vs. earned wins",by(t=>t.luck).map(t=>row(t,div(t.luck,mx("luck")),sg(t.luck),`${t.t.w} vs ${t.exp.toFixed(1)}`)).join(""))}
+  ${anSec("Against projections","Points a week over or under, and weeks over",by(t=>t.proj).map(t=>row(t,div(t.proj,mx("proj")),sg(t.proj),`${t.beat} of ${t.games}`)).join(""))}
+  ${anSec("Every score","Tap one for the game",`<table class="an-heat"><thead><tr><th class="n"></th>${a.weeks.map(w=>`<th>${w}</th>`).join("")}</tr></thead><tbody>${by(t=>t.avg).map(t=>`<tr class="${t===f?"on":""}"><td class="n"><a href="#/analytics/teams/${t.id}" style="all:unset;cursor:pointer;font-weight:${t===f?700:500};font-size:inherit">${esc(t.name)}</a></td>${t.rows.map(r=>{if(!r) return "<td>–</td>"; const k=(r.s.score-rl)/(rh-rl); return `<td><a href="${gameHref(r.m)}" style="--k:${(6+k*88).toFixed(0)}%;--tc:var(--${k<.5?"text":"surface"})">${Math.round(r.s.score)}</a></td>`;}).join("")}</tr>`).join("")}</tbody></table>`,"an-wide")}
+  ${anSec("Highs and lows","Worst week, average, best week",by(t=>t.avg).map(t=>row(t,`<i class="rg" style="left:${at(t.low)}%;width:${at(t.high)-at(t.low)}%;background:${fill(t)}"></i><i class="dt" style="left:${at(t.avg)}%;background:${fill(t)}"></i>`,t.avg.toFixed(1),`${Math.round(t.low)}–${Math.round(t.high)}`)).join(""))}
+  ${anSec("Lineup calls","Points left on the bench a week, and share of the best score",by(t=>-t.left).map(t=>row(t,`<i style="left:0;width:${t.left/mx("left")*100}%;background:${fill(t)}"></i>`,t.left.toFixed(1),Math.round(t.share*100)+"%")).join(""))}
+  ${anSec("Points by position",`${esc(f.name)}, points a week. The line is league average.`,APOS.map(p=>{const v=f.byPos[p]||0; return `<div class="an-r m-${f.id}"><span>${aPos(p)}</span><div class="an-b"><i style="left:0;width:${v/maxPos*100}%;background:var(--c)"></i><i class="mk" style="left:${a.posAvg[p]/maxPos*100}%"></i></div><span class="v">${v.toFixed(1)}<small>${sg(v-a.posAvg[p])}</small></span></div>`;}).join(""))}
+  ${anSec("Where points come from","Share of starter points",`<div class="an-key">${["Drafted","Picked up","Traded for"].map((l,i)=>`<span><i style="background:${INK[i]}"></i>${l}</span>`).join("")}</div>`+by(t=>t.src[0]/t.src.reduce((x,y)=>x+y)).map(t=>row(t,"",Math.round(t.src[0]/t.src.reduce((x,y)=>x+y)*100)+"%","drafted").replace('<div class="an-b">',`<div class="an-b st2">${t.src.map((v,i)=>v?`<i style="flex:${v};background:${INK[i]}"></i>`:"").join("")}`)).join(""))}
+  </div>${anHow("Earned wins: the share of the other nine teams you’d have beaten each week, added up. Best score uses starters and bench, not IR. FLEX points count at the player’s position. Keepers count as drafted.")}`;
+}
+let PSTATS={};   // season -> data/players/<season>.json, or false if it has none
+function anUsagePage(){
+  const y=LIVE.season;
+  if(PSTATS[y]===undefined){
+    PSTATS[y]=null;
+    fetch(`${BASE}data/players/${y}.json`,{cache:"no-store"}).then(r=>r.ok?r.json():false).catch(()=>false).then(j=>{ PSTATS[y]=j; if(/analytics\/usage/.test(location.hash)) route(); });
+  }
+  if(!PSTATS[y]) return anTabs("usage")+(PSTATS[y]===false?`<p class="lede">Couldn’t load NFL stats.</p>`:"");
+  const d=LIVE, own={}; (d.rosters||[]).forEach(r=>r.players.forEach(p=>own[p.id]=r)); const worth=id=>((d.settings&&d.settings.scoring||[]).find(s=>s.id===id)||{points:6}).points;
+  const list=Object.entries(PSTATS[y].players).filter(([,p])=>["RB","WR","TE"].includes(p.pos)&&(AN.use==="All"||p.pos===AN.use)).map(([id,p])=>{
+    const g=Object.entries(p.weeks).filter(([w,x])=>x.pts!=null&&(d.seasonOver||+w<d.currentWeek)).map(([,x])=>x), t=k=>g.reduce((a,x)=>a+(x.stats&&x.stats[k]||0),0), pts=g.reduce((a,x)=>a+x.pts,0), r=own[id], tm=r&&d.teams.find(q=>q.espnId===r.espnId);
+    return {id:+id,name:p.name,pos:p.pos,g:g.length,pts,tgt:t("tgt"),car:t("car"),touch:t("car")+t("rec"),tds:t("rutd")+t("retd"),share:pts>0?(t("rutd")*worth(25)+t("retd")*worth(43))/pts:0,m:tm&&tm.manager,owner:tm?nameOf(tm):"Free agent"};}).filter(p=>p.g);
+  const top=(v,ok=()=>true)=>list.filter(p=>ok(p)&&v(p)>0).sort((a,b)=>v(b)-v(a)).slice(0,10), GR="color-mix(in srgb,var(--muted) 55%,var(--surface))";
+  const rows=(l,v,sub,bar)=>l.map((p,i)=>`<div class="an-p ${p.m?`m-${p.m}`:""}"><span class="k">${i+1}</span>${pimg(p)}<div><b>${esc(p.name)}</b>${bar?`<div class="bar" style="width:${bar(p)[0]*100}%">${bar(p)[1].map(([f,o])=>`<i style="flex:${f};background:${p.m?"var(--c)":GR};opacity:${o}"></i>`).join("")}</div>`:""}<small>${p.pos} · ${esc(p.owner)} · ${sub(p)}</small></div><span class="v">${v(p)}</span></div>`).join("");
+  const A=top(p=>p.tgt), W=top(p=>(p.car+p.tgt)/p.g,p=>p.g>=6), P=top(p=>p.pts/p.touch,p=>p.touch>=50), D=top(p=>p.share,p=>p.pts>=80), wk=p=>(p.car+p.tgt)/p.g;
+  return `${anTabs("usage")}${anChips("use",["All","RB","WR","TE"].map(p=>[p,p]))}<div class="an-grid" style="margin-top:26px">
+  ${anSec("Target leaders","Bars are the owner’s color",rows(A,p=>p.tgt,p=>`${(p.tgt/p.g).toFixed(1)} a game`,p=>[p.tgt/A[0].tgt,[[1,1]]]))}
+  ${anSec("Workload","Carries, then targets, a game",rows(W,p=>wk(p).toFixed(1),p=>`${(p.car/p.g).toFixed(1)} car, ${(p.tgt/p.g).toFixed(1)} tgt`,p=>[wk(p)/wk(W[0]),[[p.car,1],[p.tgt,.4]]]))}
+  ${anSec("Points per touch","Carries and catches, 50+ touches",rows(P,p=>(p.pts/p.touch).toFixed(2),p=>`${p.touch} touches`))}
+  ${anSec("Touchdown dependent","Share of points from touchdowns, 80+ points",rows(D,p=>Math.round(p.share*100)+"%",p=>plural(p.tds,"TD"),p=>[p.share,[[1,1]]]))}</div>${anHow("Finished games, on a team or not. Catches are worth a point each, so receivers lead points per touch. Covers rostered, drafted and top free agents.")}`;
+}
+/* Everyone who has played in a league lineup, week by week: the same rules as the app's lib/players.ts. */
+const AN_MIN=6, RANK_LIMIT={QB:24,RB:36,WR:40,TE:20,K:15,"D/ST":15};
+function anPlayers(d){
+  const by=new Map(), own=new Map(), rank=new Map(), fav={won:0,n:0};
+  (d.rosters||[]).forEach(r=>r.players.forEach(p=>own.set(p.id,r.espnId)));
+  d.weeks.forEach(w=>w.matchups.forEach(m=>{
+    if(w.final&&m.away){const x=projOf(m.home)-projOf(m.away), y=m.home.score-m.away.score; if(x&&y){fav.n++; if(x>0===y>0) fav.won++;}}
+    [m.home,m.away].filter(Boolean).forEach(s=>[...s.starters,...(s.bench||[])].forEach(p=>{
+      if(p.id==null) return;
+      const x=by.get(p.id)||{id:p.id,name:p.name,pos:p.pos,log:[]}; x.nfl=p.nfl||x.nfl; by.set(p.id,x);
+      if(m.final&&p.status!=="bye"&&p.status!=="out"&&(p.proj>0||p.pts!==0)) x.log.push(p);
+    }));
+  }));
+  const seen=new Map(); (d.draft&&d.draft.picks||[]).forEach(p=>seen.set(p.playerId,p)); (d.freeAgents||[]).forEach(p=>seen.set(p.id,p)); (d.rosters||[]).forEach(r=>r.players.forEach(p=>seen.set(p.id,p)));
+  APOS.forEach(q=>[...seen].filter(([,p])=>p.pos===q).sort((a,b)=>b[1].pts-a[1].pts).slice(0,RANK_LIMIT[q]).forEach(([id,p],i)=>{if(p.pts>0) rank.set(id,i+1);}));
+  const all=[...by.values()].map(p=>{
+    const g=p.log.map(x=>x.pts), rated=p.log.filter(x=>x.proj>0), avg=amean(g), t=d.teams.find(q=>q.espnId===own.get(p.id));
+    return {...p,avg,rated,avgProj:amean(rated.map(x=>x.proj)),diff:amean(rated.map(x=>x.pts-x.proj)),over:rated.filter(x=>x.pts>x.proj).length,under:rated.filter(x=>x.pts<x.proj).length,
+      sd:g.length>1?Math.sqrt(amean(g.map(x=>(x-avg)**2))):0,last3:amean(g.slice(-3)),rank:rank.get(p.id),m:t&&t.manager,owner:t?nameOf(t):"Free agent"};});
+  const proj=APOS.map(q=>{const g=all.filter(p=>p.pos===q).flatMap(p=>p.rated); return {pos:q,n:g.length,beat:g.filter(x=>x.pts>x.proj).length,diff:amean(g.map(x=>x.pts-x.proj)),miss:amean(g.map(x=>Math.abs(x.pts-x.proj)))};}).filter(p=>p.n);
+  return {list:all.filter(p=>p.log.length>=AN_MIN),proj,fav};
+}
+const AN={pos:"All",board:"over",use:"All",dot:null};   // what's picked on the page; clicks redraw it in place
+const anChips=(k,opts)=>`<div class="an-chips">${opts.map(([v,l])=>`<button type="button" data-an="${k}" data-v="${v}" aria-pressed="${AN[k]===v}">${l}</button>`).join("")}</div>`;
+const anHow=t=>`<details class="an-how"><summary>How it’s calculated</summary><p>${t}</p></details>`;
+const BOARDS=[["over","Beating it","Points a game over projection"],["under","Falling short","Points a game under projection"],["hot","Hot","Last 3 games vs. his average"],["steady","Steady","Smallest swing for his average, 10+ a game"],["swingy","Boom or bust","Biggest week-to-week swing"]];
+function anPlayersPage(){
+  const L=anPlayers(LIVE).list.filter(p=>AN.pos==="All"||p.pos===AN.pos), b=AN.board, sel=L.find(p=>p.id===AN.dot);
+  const V={over:p=>p.diff,under:p=>-p.diff,hot:p=>p.last3-p.avg,steady:p=>p.avg>=10?-p.sd/p.avg:-Infinity,swingy:p=>p.sd}[b];
+  const top=L.filter(p=>Number.isFinite(V(p))&&(b==="steady"||V(p)>0)).sort((x,y)=>V(y)-V(x)).slice(0,10);
+  const show=p=>b==="over"||b==="under"?[sg(p.diff),`${p[b]} of ${p.rated.length} ${b}`]:b==="hot"?[sg(p.last3-p.avg),`${f1(p.last3)} last 3`]:[`±${f1(p.sd)}`,`${f1(p.avg)} a game`];
+  const small=innerWidth<760, W=small?360:540, H=small?320:470, l=26, bot=34, mx=Math.max(10,...L.flatMap(p=>[p.avg,p.avgProj]))*1.06, X=v=>l+v/mx*(W-l-8), Y=v=>H-bot-Math.max(0,v)/mx*(H-bot-20), ticks=[0,10,20,30].filter(t=>t<mx), fs=small?11:13;
+  const plot=`<p class="an-read">${sel?`<b>${esc(sel.name)}</b> <span>${f1(sel.avg)} a game, projected ${f1(sel.avgProj)} · ${esc(sel.owner)}</span>`:"<span>Tap a dot</span>"}</p>
+    <svg class="an-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Projected against actual points a game">
+    <text x="0" y="11" font-size="${fs}" fill="var(--muted)">Points a game</text><text x="${W-8}" y="${H-5}" text-anchor="end" font-size="${fs}" fill="var(--muted)">Projected a game</text>
+    ${ticks.map(t=>`<line x1="${l}" x2="${W-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="0" y="${Y(t)+4}" font-size="${fs}" fill="var(--muted)">${t}</text><text x="${X(t)}" y="${H-bot+16}" text-anchor="middle" font-size="${fs}" fill="var(--muted)">${t}</text>`).join("")}
+    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="var(--muted)" stroke-width="1.5"/>
+    ${[...L].sort((x,y)=>(x===sel)-(y===sel)).map(p=>`<circle class="an-dot ${p===sel?"on":""}" data-an="dot" data-v="${p.id}" cx="${X(p.avgProj)}" cy="${Y(p.avg)}" r="${p===sel?8:5.5}" fill="var(--${p.avg>p.avgProj?"up":"down"})"><title>${esc(p.name)}: ${f1(p.avg)} a game, projected ${f1(p.avgProj)}</title></circle>`).join("")}</svg>
+    <div class="an-key" style="margin:8px 0 0"><span><i style="background:var(--up)"></i>Over projection</span><span><i style="background:var(--down)"></i>Under projection</span></div>`;
+  const col=b==="under"?"an-dn":b==="over"||b==="hot"?"an-up":"";
+  return `${anTabs("players")}${anChips("pos",["All",...APOS].map(p=>[p,aPos(p)]))}<div class="an-grid" style="margin-top:26px">
+  ${anSec("Projected vs actual","Above the line beats the projection",plot)}
+  <section><h2>Leaderboards</h2><p class="lede">${BOARDS.find(x=>x[0]===b)[2]}</p>${anChips("board",BOARDS)}<div class="card an-c">${top.map((p,i)=>{const [v,sub]=show(p); return `<div class="an-p" style="grid-template-columns:22px 38px minmax(0,1fr) auto"><span class="k">${i+1}</span>${pimg(p)}<div><b>${esc(p.name)}</b><small>${aPos(p.pos)}${p.rank||""} · ${esc(p.owner)}</small></div><span class="v"><span class="${col}">${v}</span><small>${sub}</small></span></div>`;}).join("")||`<p class="lede">Nobody yet</p>`}</div></section>
+  </div>${anHow(`${AN_MIN}+ games on a league team. Byes and missed games don’t count. Swing is the standard deviation of weekly points.`)}`;
+}
+function anEspnPage(){
+  const {proj,fav}=anPlayers(LIVE), n=proj.reduce((a,p)=>a+p.n,0), beat=proj.reduce((a,p)=>a+p.beat,0), miss=proj.reduce((a,p)=>a+p.miss*p.n,0)/(n||1), mm=Math.max(...proj.map(p=>p.miss)), pc=(a,b)=>Math.round(a/(b||1)*100)+"%";
+  const row=(p,cls,bar,v,sub)=>`<div class="an-r"><span>${aPos(p.pos)}</span><div class="an-b ${cls}">${bar}</div><span class="v">${v}${sub?`<small>${sub}</small>`:""}</span></div>`;
+  return `${anTabs("espn")}<section><h2>ESPN’s projections</h2><div class="card an-top three" style="margin-top:12px"><div><b>${pc(beat,n)}</b><span>Players beat it</span></div><div><b>${f1(miss)}</b><span>Average miss</span></div><div><b>${pc(fav.won,fav.n)}</b><span>Favorite wins</span></div></div><p class="note">${n.toLocaleString("en-US")} player games · favorites are ${fav.won}-${fav.n-fav.won}</p></section>
+  <div class="an-grid">
+  ${anSec("How often players beat it","With average points over or under",`<div class="an-key"><span><i style="background:var(--up)"></i>Over</span><span><i style="background:var(--down)"></i>Under</span></div>`+proj.map(p=>row(p,"st2",`<i style="flex:${p.beat};background:var(--up)"></i><i style="flex:${p.n-p.beat};background:var(--down)"></i>`,pc(p.beat,p.n),sg(p.diff))).join(""))}
+  ${anSec("How far off","Average miss, either way",proj.map(p=>row(p,"",`<i style="left:0;width:${p.miss/mm*100}%;background:var(--muted)"></i>`,f1(p.miss))).join(""))}
+  </div>${anHow("Starters and bench, finished games. The favorite is the team projected higher.")}`;
+}
+function analyticsPage(p){
+  if(!LIVE) return "";
+  if(!LIVE.weeks.some(w=>w.final)) return `<h2>Analytics</h2><p class="lede">Charts start after week 1.</p>`;
+  if(p[2]&&p[1]==="teams") store.set("an-who",p[2]);
+  return p[1]==="usage"?anUsagePage():p[1]==="players"?anPlayersPage():p[1]==="espn"?anEspnPage():anTeamsPage(p[2]||store.get("an-who"));
+}
+// Picking a manager, a position or a dot redraws the page where it is, without jumping to the top.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-an]"), a=e.target.closest('#app a[href*="/analytics/teams/"]');
+  if(b){ const k=b.dataset.an; AN[k]=k==="dot"?+b.dataset.v:b.dataset.v; }
+  else if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){ e.preventDefault(); history.replaceState(null,"",a.getAttribute("href")); }
+  else return;
+  const y=scrollY, x=(document.querySelector(".an-who")||{}).scrollLeft||0; route(); window.scrollTo(0,y);
+  const who=document.querySelector(".an-who"); if(who) who.scrollLeft=x;
+  if(b&&b.dataset.an!=="dot"){ const n=document.querySelector(`[data-an="${b.dataset.an}"][data-v="${b.dataset.v}"]`); if(n) n.focus({preventScroll:true}); }
+});
+
 /* ---------- Router ---------- */
 /* An older season's pages are the same ones with the year in front: #/2026/live/16, #/2026/rosters. */
 function pastLinks(y){
   document.querySelectorAll("#app a[href],#subnav a[href]").forEach(a=>{
-    const h=a.getAttribute("href"); if(/^#\/(live|rankings|rosters)(\/|$)/.test(h)&&!a.closest(".past")) a.setAttribute("href",`#/${y}${h.slice(1)}`);
+    const h=a.getAttribute("href"); if(/^#\/(live|rankings|rosters|analytics)(\/|$)/.test(h)&&!a.closest(".past")) a.setAttribute("href",`#/${y}${h.slice(1)}`);
   });
 }
 function route(){
@@ -2882,6 +3076,7 @@ function route(){
       break;
     case "live": app.innerHTML=live(parts[1]); tab="#/live"; break;
     case "rosters": app.innerHTML=rosters(parts[1]); setupRosters(parts[1]); tab="#/rosters"; break;
+    case "analytics": app.innerHTML=analyticsPage(parts); tab="#/analytics"; break;
     case "rules": app.innerHTML=rulesPage(); tab="#/rules"; break;
     case "chat": case "forum": app.innerHTML=forum(); setupForum(); markForumSeen(); tab="#/chat"; break;
     default: app.innerHTML=home(); renderAllTime();
