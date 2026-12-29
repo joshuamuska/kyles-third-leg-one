@@ -1,0 +1,51 @@
+name: Season archive
+
+# Once a day, saves a permanent copy of everything ESPN has for the season (scripts/archive.py).
+# Separate from the hourly update, so a problem here can't stop scores and recaps.
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: season-archive
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the week-by-week copies come out of git's history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/archive.py
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+      - name: Nothing private in the files
+        run: |
+          python - <<'PY'
+          import gzip, os, pathlib, re, sys
+          swid = os.environ["ESPN_SWID"].strip("{}").lower()
+          bad = [str(f) for f in pathlib.Path("data/archive").rglob("*.gz")
+                 if re.search(r"\{[0-9a-f]{8}-[0-9a-f]{4}-|[\w.]+@[\w-]+\.(com|net|org)", t := gzip.decompress(f.read_bytes()).decode().lower()) or swid in t]
+          sys.exit("Private details found in: " + ", ".join(bad) if bad else 0)
+          PY
+        env:
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+      - name: Save the archive
+        run: |
+          git config user.name "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add data/archive
+          git diff --cached --quiet && exit 0
+          git commit -m "Update season archive"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 15; done
+          exit 1
