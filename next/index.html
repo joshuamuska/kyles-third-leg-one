@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px;paddin
 .pimg.logo img{object-fit:contain;padding:9%}
 .pimg.md{width:36px;height:36px}
 .plyr{display:flex;align-items:center;gap:8px;min-width:0}
-.plyr>.nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plyr>.nm{min-width:0;white-space:normal;line-height:1.25}
 .lineups .pimg,.roster .pimg{width:22px;height:22px}
 .tx .pimg{align-self:center}
 
@@ -434,7 +434,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px;paddin
 .rc-list .nm{min-width:0;line-height:1.2}
 .rc-list .nm a{font-weight:700;text-decoration:none}
 .rc-list .nm a:hover{text-decoration:underline}
-.rc-list .nm small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-list .nm small{display:block;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.rc-list .nm small span{display:block}
 .rc-list .val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 
 @media (max-width:600px){
@@ -470,7 +471,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px;paddin
 .bk-n{min-width:0;line-height:1.2;font-weight:600}
 .bk-n a{text-decoration:none}
 .bk-n a:hover{text-decoration:underline}
-.bk-n small{display:block;font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-n small{display:block;font-weight:500;color:var(--muted);font-size:13px;line-height:1.25;overflow-wrap:anywhere}
 .bk-sc{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.12;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .bk-t.won .bk-sc{color:var(--text)}
 .bk-t.won{box-shadow:inset 3px 0 var(--accent)}
@@ -512,7 +513,7 @@ tr.out td a{color:var(--text)}
 .pl-n{min-width:0;line-height:1.25}
 .pl-n a{font-weight:700;text-decoration:none}
 .pl-n a:hover{text-decoration:underline}
-.pl-n small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-n small{display:block;color:var(--muted);font-size:13px;line-height:1.3;overflow-wrap:anywhere}
 .pl-b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
 
 /* Draft recap */
@@ -769,7 +770,7 @@ tr.line td{background:var(--cup-soft);color:var(--cup);font-size:13px}
 .banner svg{display:block;height:40px;margin:0 auto 8px;fill:#1A1300}
 .banner .yr{display:block;font-family:var(--display);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.02em}
 .banner .who{display:block;font-weight:700;font-size:20px;margin-top:6px}
-.banner .tm{display:block;font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banner .tm{display:block;font-size:13px;line-height:1.3;margin-top:4px;text-wrap:balance}
 .banner .rc{display:block;font-size:13px;font-weight:600;margin-top:8px}
 .banner:hover .who{text-decoration:underline;text-underline-offset:3px}
 .champ-lead{color:#1A1300;background:linear-gradient(180deg,#F9D75F,#EBB01C);padding:30px 32px 32px;text-decoration:none;display:block}
@@ -2028,7 +2029,7 @@ function recCard(title,list,o={}){
   if(!list.length) return `<div class="rcard"><div class="rc-top"><h3>${title}</h3><p class="rc-wait">${o.wait}</p></div></div>`;
   const L=[...list].sort((a,b)=>(o.asc?a.v-b.v:b.v-a.v)||(a.tb||0)-(b.tb||0));
   const rank=i=>L.findIndex(x=>x.v===L[i].v)+1, tied=i=>L.filter(x=>x.v===L[i].v).length>1;
-  const sub=x=>[x.team,x.when].filter(Boolean).map(esc).join(" · ");
+  const sub=x=>[x.team,x.when].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join("");   // each on its own line
   const top=L[0];
   return `<div class="rcard"><div class="rc-top"><h3>${title}</h3>
     <div class="rc-hold">${avatar(top.id)}<div>
