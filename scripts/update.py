@@ -705,6 +705,14 @@ def power_rankings(weeks, upto, prev):
     return rows
 
 
+# Each blurb is printed on its own manager's card, so it has to be about that manager.
+BLURB_RULES = (
+    "Each blurb is printed on that manager's own card, under his name, so it's about him: his result this week "
+    "(this_week says who he played and whether he won), his move, his players. Don't use his own name in it, and "
+    "don't open with another manager's name."
+)
+
+
 ARTICLE_STYLE = (
     "You write the weekly front-page roundup for this friends' fantasy football league's website, which "
     "covers the league the way ESPN or The Athletic covers the NFL. Using the data below, write a "
@@ -737,13 +745,14 @@ ARTICLE_STYLE = (
     "the starter he could have replaced. If a starter was out, mention it plainly, without blame. "
     "\n\nReply with only a JSON object, no other text:\n"
     '{"headline": "short and sharp, under 12 words", "subtitle": "one line", '
-    '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {"<team id>": "one sentence"}}\n'
-    "Include a blurb in \"roasts\" for every team id in power_rankings."
+    '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {"<manager>": "one sentence"}}\n'
+    "Include a blurb in \"roasts\" for every manager in power_rankings, under that manager's own name. " + BLURB_RULES
 )
 # Weekly articles written with an older style are rewritten once on the next run...
 ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
 # ...except these older styles, which stay as they are. Empty this to redo them.
-KEEP_ARTICLE_STYLES = {"6dd0dae4fa"}  # weeks 1-15 of 2026, before the December 28 rewrite
+KEEP_ARTICLE_STYLES = {"6dd0dae4fa",  # weeks 1-15 of 2026, before the December 28 rewrite
+                       "b9aeeeb881"}  # week 16, before blurbs were filed by manager name
 
 
 # Bumped when the facts given to the roundup change in a way the last regular-season week and the
@@ -918,6 +927,96 @@ def season_context(n, reg, playoff_teams, order_after, names, rounds=None, name_
     return ctx
 
 
+def week_result(wk, tid):
+    """One team's week in words, such as "lost to Brad, 113.90 to 120.18"."""
+    for m in wk["matchups"]:
+        for me, opp in ((m["home"], m["away"]), (m["away"], m["home"])):
+            if me["espnId"] == tid:
+                verb = "beat" if me["score"] > opp["score"] else "lost to" if me["score"] < opp["score"] else "tied"
+                return f"{verb} {who(opp)}, {pts(me['score'])} to {pts(opp['score'])}"
+    return "had a bye"
+
+
+def rank_move(r):
+    if not r["prev"] or r["prev"] == r["rank"]:
+        return "no change"
+    return f"{'up' if r['rank'] < r['prev'] else 'down'} from {r['prev']} to {r['rank']}"
+
+
+def blurbs_by_id(rankings, roasts):
+    """Claude's blurbs, filed by manager name (or team id), as {team id: blurb}."""
+    got = {str(k).strip().lower(): str(v).strip() for k, v in (roasts or {}).items() if v}
+    out = {}
+    for r in rankings:
+        text = got.get(who(r).lower()) or got.get(str(r["espnId"]))
+        if text:
+            out[str(r["espnId"])] = text
+    return out
+
+
+def blurb_opener(text, rankings):
+    """Team id of the manager a blurb opens with, or None. "Josh Allen" is a player, not Josh."""
+    for r in rankings:
+        if re.match(rf"{re.escape(who(r))}\b(?!\s+[A-Z])", text):
+            return str(r["espnId"])
+    return None
+
+
+def wrong_blurbs(rankings, roasts):
+    """Team ids whose blurb is about someone else: it opens with another manager, or talks about
+    its own manager as if he were somebody else ("after beating Tyler" on Tyler's card)."""
+    bad = []
+    for r in rankings:
+        tid, text = str(r["espnId"]), roasts.get(str(r["espnId"])) or ""
+        opener = blurb_opener(text, rankings)
+        own_later = re.search(rf"(?<!^)\b{re.escape(who(r))}\b(?!\s+[A-Z])", text)
+        if (opener and opener != tid) or (own_later and opener != tid):
+            bad.append(tid)
+    return bad
+
+
+def fix_blurbs(wk, rankings, roasts):
+    """Blurbs with any that landed on the wrong card put right. If every blurb names its manager, they
+    only need moving. Otherwise Claude writes that week's blurbs again, once, and one that's still
+    about someone else is left out."""
+    if not wrong_blurbs(rankings, roasts):
+        return roasts
+    openers = {blurb_opener(t, rankings): t for t in roasts.values()}
+    if None not in openers and len(openers) == len(rankings):
+        return {str(r["espnId"]): openers[str(r["espnId"])] for r in rankings}
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return roasts
+    sides = {s["espnId"]: s for m in wk["matchups"] for s in (m["home"], m["away"])}
+    teams = []
+    for r in rankings:
+        side = sides.get(r["espnId"]) or {"starters": []}
+        top = sorted(side["starters"], key=lambda p: -p["pts"])[:2]
+        teams.append({"manager": who(r), "rank": r["rank"], "move": rank_move(r),
+                      "this_week": week_result(wk, r["espnId"]),
+                      "best_starters": [f"{p['name']} {p['pts']}" for p in top],
+                      "record": f"{r['w']}-{r['l']}" + (f"-{r['t']}" if r["t"] else ""),
+                      "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
+                      "all_play_record": "-".join(map(str, r["allPlay"]))})
+    text = ask_claude(
+        f"Write a one-sentence power-rankings blurb for every team in this friends' fantasy football league after "
+        f"week {wk['week']}: why it sits where it does. One thought each, not all to the same pattern. The record, "
+        "average and all-play record are printed beside the blurb, so use one only when it's the point. "
+        + BLURB_RULES + " " + SOUND_HUMAN +
+        "This is coverage, not a roast. Use only facts in the data.\n\nReply with only a JSON object, no other text: "
+        '{"<manager>": "one sentence"}, with every manager in it.\n\n' + json.dumps(teams),
+        f"week {wk['week']} blurbs", max_tokens=2500)
+    try:
+        new = blurbs_by_id(rankings, json.loads(text[text.index("{"):text.rindex("}") + 1])) if text else {}
+    except (ValueError, AttributeError, TypeError):
+        new = {}
+    if len(new) < len(rankings):
+        print(f"::warning::Claude's week {wk['week']} blurbs couldn't be used; it will try again next run.")
+        return roasts
+    for tid in wrong_blurbs(rankings, new):
+        del new[tid]
+    return new
+
+
 def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, round_weeks=1, recent=()):
     """Claude's roundup and power-ranking roasts for a finished week, or None."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not rankings:
@@ -964,8 +1063,9 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, ro
                        "place_last_week": order_before.index(t) + 1 if t in before else None,
                        "record_now": rec_str(after[t]), "points_for": after[t]["pf"]}
                       for i, t in enumerate(order_after)],
-        "power_rankings": [{"id": r["espnId"], "manager": names[r["espnId"]], "team_name": r["name"],
+        "power_rankings": [{"manager": names[r["espnId"]], "team_name": r["name"],
                             "rank": r["rank"], "last_week_rank": r["prev"], "record": rec_str(r),
+                            "this_week": week_result(wk, r["espnId"]), "move": rank_move(r),
                             "points_per_game": r["ppg"], "last_3_weeks_avg": r["last3"],
                             "all_play_record": "-".join(map(str, r["allPlay"]))} for r in rankings],
         "recent_roundups": list(recent),
@@ -977,7 +1077,7 @@ def ai_article(wk, weeks, rankings, reg=None, playoff_teams=None, seeds=None, ro
     try:
         got = json.loads(text[text.index("{"):text.rindex("}") + 1])
         paragraphs = [p.strip() for p in got.get("paragraphs") or [] if isinstance(p, str) and p.strip()]
-        roasts = {str(k): str(v).strip() for k, v in (got.get("roasts") or {}).items() if v}
+        roasts = blurbs_by_id(rankings, got.get("roasts"))
         missing = [r["espnId"] for r in rankings if str(r["espnId"]) not in roasts]
         if not str(got.get("headline") or "").strip() or len(paragraphs) < 3 or missing:
             raise ValueError(f"incomplete article (missing roasts for {missing})" if missing else "incomplete article")
@@ -1025,6 +1125,12 @@ def update_articles(season, weeks, reg=None, playoff_teams=None, seeds=None, rou
             if got:
                 entry.update(got)
                 wrote += 1
+                save()
+        if entry.get("roasts"):
+            fixed = fix_blurbs(wk, entry["rankings"], entry["roasts"])
+            if fixed != entry["roasts"]:
+                entry["roasts"] = fixed
+                print(f"Put week {wk['week']}'s power-rankings blurbs right.")
                 save()
         prev = {r["espnId"]: r["rank"] for r in entry["rankings"]}
     if wrote:
