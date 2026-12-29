@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T10:17+00:00",
+ "updated": "2026-12-29T11:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28525,16 +28525,6 @@
         "projLive": 14.95
        },
        {
-        "id": 4431299,
-        "name": "Rome Odunze",
-        "pos": "WR",
-        "nfl": "CHI",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 11.79,
-        "projLive": 11.79
-       },
-       {
         "id": 3915511,
         "name": "Joe Burrow",
         "pos": "QB",
@@ -28575,6 +28565,16 @@
         "projLive": 6.35
        },
        {
+        "id": 4600981,
+        "name": "Pat Bryant",
+        "pos": "WR",
+        "nfl": "DEN",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 13.75,
+        "projLive": 13.75
+       },
+       {
         "id": 4686728,
         "name": "Gunnar Helm",
         "pos": "TE",
@@ -28586,6 +28586,16 @@
        }
       ],
       "bench": [
+       {
+        "id": 4431299,
+        "name": "Rome Odunze",
+        "pos": "WR",
+        "nfl": "CHI",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 11.79,
+        "projLive": 11.79
+       },
        {
         "id": 2976212,
         "name": "Stefon Diggs",
@@ -28605,16 +28615,6 @@
         "pts": 0,
         "proj": 11.88,
         "projLive": 11.88
-       },
-       {
-        "id": 4600981,
-        "name": "Pat Bryant",
-        "pos": "WR",
-        "nfl": "DEN",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 13.75,
-        "projLive": 13.75
        },
        {
         "id": 3116389,
@@ -28651,7 +28651,7 @@
         "projLive": 4.74
        }
       ],
-      "projLive": 146.39
+      "projLive": 148.34
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -32265,7 +32265,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "CHI",
      "injury": null,
      "pts": 189.0,
@@ -32356,7 +32356,7 @@
      "id": 4600981,
      "name": "Pat Bryant",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "DEN",
      "injury": null,
      "pts": 159.8,
@@ -48676,7 +48676,7 @@
      "id": 4431299,
      "name": "Rome Odunze",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "CHI",
      "injury": null,
      "pts": 189.0,
@@ -48780,7 +48780,7 @@
      "id": 4600981,
      "name": "Pat Bryant",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "DEN",
      "injury": null,
      "pts": 159.8,
