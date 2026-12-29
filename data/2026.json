@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-29T03:00+00:00",
+ "updated": "2026-12-29T03:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 16,
@@ -26670,7 +26670,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.9,
         "proj": 14.44,
-        "projLive": 17.53
+        "projLive": 16.79
        },
        {
         "id": 4569173,
@@ -26821,7 +26821,7 @@
         "projLive": 10.3
        }
       ],
-      "projLive": 123.42
+      "projLive": 122.57
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -26844,7 +26844,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 104.4,
+      "score": 106.8,
       "starters": [
        {
         "id": 4429795,
@@ -26852,9 +26852,9 @@
         "pos": "RB",
         "nfl": "DET",
         "slot": "RB",
-        "pts": 20.6,
+        "pts": 23.0,
         "proj": 26.51,
-        "projLive": 32.77
+        "projLive": 33.81
        },
        {
         "id": 4361370,
@@ -26904,7 +26904,7 @@
         "slot": "TE",
         "pts": 5.2,
         "proj": 13.89,
-        "projLive": 11.58
+        "projLive": 10.86
        },
        {
         "id": -16023,
@@ -27045,13 +27045,13 @@
         "projLive": 11.2
        }
       ],
-      "projLive": 123.82
+      "projLive": 123.84
      },
      "away": {
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 119.78,
+      "score": 120.88,
       "starters": [
        {
         "id": 4374302,
@@ -27061,7 +27061,7 @@
         "slot": "RB/WR/TE",
         "pts": 10.0,
         "proj": 15.36,
-        "projLive": 17.05
+        "projLive": 16.26
        },
        {
         "id": 4567048,
@@ -27079,9 +27079,9 @@
         "pos": "WR",
         "nfl": "NYG",
         "slot": "WR",
-        "pts": 5.5,
+        "pts": 6.6,
         "proj": 14.97,
-        "projLive": 12.37
+        "projLive": 12.7
        },
        {
         "id": 4685472,
@@ -27217,10 +27217,10 @@
         "proj": 6.75,
         "status": "out",
         "tag": "out",
-        "projLive": 3.1
+        "projLive": 2.75
        }
       ],
-      "projLive": 134.35
+      "projLive": 133.67
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -27746,7 +27746,7 @@
         "slot": "BE",
         "pts": 2.5,
         "proj": 10.04,
-        "projLive": 7.11
+        "projLive": 6.59
        },
        {
         "id": 3046779,
@@ -27754,9 +27754,9 @@
         "pos": "QB",
         "nfl": "DET",
         "slot": "BE",
-        "pts": 10.36,
+        "pts": 10.68,
         "proj": 17.55,
-        "projLive": 18.42
+        "projLive": 17.84
        },
        {
         "id": 4427095,
@@ -27788,7 +27788,7 @@
         "proj": 1.98,
         "status": "out",
         "tag": "out",
-        "projLive": 0.91
+        "projLive": 0.81
        },
        {
         "id": 4038441,
@@ -27921,7 +27921,7 @@
         "slot": "BE",
         "pts": 3.5,
         "proj": 9.83,
-        "projLive": 8.01
+        "projLive": 7.51
        },
        {
         "id": 4366031,
@@ -28946,8 +28946,8 @@
      "slot": "RB",
      "nfl": "DET",
      "injury": null,
-     "pts": 403.7,
-     "avg": 28.84,
+     "pts": 406.1,
+     "avg": 29.01,
      "projAvg": 24.86,
      "gp": 14,
      "projWeek": 26.51
@@ -30271,8 +30271,8 @@
      "slot": "BE",
      "nfl": "DET",
      "injury": null,
-     "pts": 262.06,
-     "avg": 17.47,
+     "pts": 262.38,
+     "avg": 17.49,
      "projAvg": 8.16,
      "gp": 15,
      "projWeek": 17.55
@@ -30393,8 +30393,8 @@
      "slot": "WR",
      "nfl": "NYG",
      "injury": null,
-     "pts": 212.6,
-     "avg": 14.17,
+     "pts": 213.7,
+     "avg": 14.25,
      "projAvg": 15.47,
      "gp": 15,
      "projWeek": 14.97
@@ -30930,8 +30930,8 @@
    "pos": "QB",
    "nfl": "NYG",
    "injury": null,
-   "pts": 117.88,
-   "avg": 10.72,
+   "pts": 118.04,
+   "avg": 10.73,
    "projAvg": 8.35,
    "gp": 11,
    "projWeek": 14.69,
@@ -31168,8 +31168,8 @@
    "pos": "RB",
    "nfl": "DET",
    "injury": null,
-   "pts": 51.8,
-   "avg": 3.7,
+   "pts": 52.3,
+   "avg": 3.74,
    "projAvg": 2.38,
    "gp": 14,
    "projWeek": 2.52,
@@ -32360,7 +32360,7 @@
      "name": "Sione Vaki",
      "pos": "RB",
      "nfl": "DET",
-     "since": 1.5
+     "since": 2.0
     }
    ]
   },
@@ -36999,7 +36999,7 @@
      "name": "Jared Goff",
      "pos": "QB",
      "nfl": "DET",
-     "since": 147.06
+     "since": 147.38
     },
     {
      "player": 2969939,
@@ -40157,7 +40157,7 @@
     "playerId": 4429795,
     "pos": "RB",
     "nfl": "DET",
-    "pts": 403.7,
+    "pts": 406.1,
     "kept": true,
     "keeper": true,
     "bid": null,
@@ -40499,7 +40499,7 @@
     "playerId": 4595348,
     "pos": "WR",
     "nfl": "NYG",
-    "pts": 212.6,
+    "pts": 213.7,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42943,7 +42943,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2738.4,
+    "total": 2740.8,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -42980,7 +42980,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2571.02,
+    "total": 2572.12,
     "grade": "A-",
     "best": 96,
     "worst": 36,
@@ -45126,8 +45126,8 @@
      "slot": "RB",
      "nfl": "DET",
      "injury": null,
-     "pts": 403.7,
-     "avg": 28.84,
+     "pts": 406.1,
+     "avg": 29.01,
      "projAvg": 24.86,
      "gp": 14,
      "projWeek": 26.51,
@@ -46663,8 +46663,8 @@
      "slot": "BE",
      "nfl": "DET",
      "injury": null,
-     "pts": 262.06,
-     "avg": 17.47,
+     "pts": 262.38,
+     "avg": 17.49,
      "projAvg": 8.16,
      "gp": 15,
      "projWeek": 17.55,
@@ -46798,8 +46798,8 @@
      "slot": "WR",
      "nfl": "NYG",
      "injury": null,
-     "pts": 212.6,
-     "avg": 14.17,
+     "pts": 213.7,
+     "avg": 14.25,
      "projAvg": 15.47,
      "gp": 15,
      "projWeek": 14.97,
