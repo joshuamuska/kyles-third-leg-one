@@ -23,7 +23,8 @@ const COLS: { k: keyof AllTime | 'name'; label: string; width: number | 'flex'; 
 
 function AllTimeTable() {
   const c = useColors();
-  const { managers, season, history } = useLeague();
+  const { managers, season } = useLeague();
+  const history = useAllHistory(); // includes ESPN seasons once they're over
   const [key, setKey] = useState<string>('p');
   const [dir, setDir] = useState(-1);
   const rows = allTimeRows(managers, history, season);

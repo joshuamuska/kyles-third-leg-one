@@ -5,13 +5,15 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Trophy } from '@/components/trophy';
 import { Heading, Page, T } from '@/components/ui';
 import { initials, managerColor, managerPhoto, rec } from '@/lib/format';
+import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { allTimeRows } from '@/lib/stats';
 import { fontFor, Radius, textOn, Space, useColors } from '@/lib/theme';
 
 // A tile in the manager's color with big initials, then name, team and records.
 function ManagerCard({ id }: { id: string }) {
-  const { managers, season, history } = useLeague();
+  const { managers, season } = useLeague();
+  const history = useAllHistory();
   const c = useColors();
   const bg = managerColor(managers, id, c);
   const m = managers[id];
