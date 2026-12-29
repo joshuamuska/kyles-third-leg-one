@@ -903,8 +903,6 @@ tr.line td{background:var(--cup-soft);color:var(--cup);font-size:13px}
 .forum input{border-radius:12px;padding:10px 14px}
 .forum textarea{display:block;border-radius:22px;padding:11px 18px;resize:none;min-height:46px;field-sizing:content;max-height:240px}
 .compose{margin-bottom:20px}
-.signin{margin-bottom:12px;font-size:15px}
-.signin summary{cursor:pointer;color:var(--muted);font-weight:600}
 .who-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .forum input,.forum textarea{box-sizing:border-box}
 .who-row label{flex:1 1 200px;font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:4px}
@@ -2781,8 +2779,8 @@ function setupRosters(tab){
 }
 
 /* ---------- Forum ---------- */
-// The publishable (anon) key is safe to have here: it can only read posts and call forum_post(),
-// which checks the passcode inside Supabase. See supabase/forum.sql.
+// The publishable (anon) key is safe to have here: Chat is read and written through functions that
+// check the passcode and PIN inside Supabase. See supabase/pins.sql and chat-private.sql.
 const FORUM={url:"https://uppbazlahrfbjjxpfuzl.supabase.co", key:"sb_publishable_HL-D0PiQE5VKQaCdWP91rg_YajYa-WD", max:1000};
 const posters=()=>Object.keys(M).filter(id=>!M[id].former);
 const clen=s=>[...s.trim()].length;
@@ -2809,25 +2807,42 @@ const postHtml=p=>`<div class="post m-${esc(p.author)}">${M[p.author]?avatar(p.a
   <p class="body">${esc(p.body)}</p></div></div>`;
 const footHtml=label=>`<div class="form-foot"><span class="count">0/${FORUM.max}</span><span class="msg" role="status"></span><button class="btn" type="submit">${label}</button></div>`;
 
+// Signed in on this browser: the passcode and PIN travel together, and the PIN says who you are.
+const chatCred=()=>store.get("forum-pass")&&/^\d{6}$/.test(store.get("forum-pin"))?`${store.get("forum-pass")}#${store.get("forum-pin")}`:"";
+// Every post you can see, oldest first. Until chat-private.sql has been run the function doesn't
+// exist, so this reads the old open way, which chat-private-launch.sql closes.
+async function readChat(cred){
+  try{ return await sb("rpc/forum_read",{p_cred:cred}); }
+  catch(e){ if(!/could not find the function/i.test(e.message)) throw e; }
+  const top=await sb("forum_posts?select=*&parent_id=is.null&order=last_activity.desc&limit=50");
+  return top.length?top.concat(await sb(`forum_posts?select=*&parent_id=in.(${top.map(t=>t.id).join(",")})&order=created_at.asc`)):[];
+}
+
 function forum(){
-  const known=store.get("forum-pin")&&store.get("forum-pass");   // signed in here before: keep those boxes folded away
+  if(!chatCred()) return `<section class="forum"><h2>Chat</h2>
+    <form class="compose" id="f-in"><div class="who-row">
+      <label>League passcode<input id="f-pass" type="password" autocomplete="current-password"></label>
+      <label>Your PIN<input id="f-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
+      <div class="form-foot"><span class="msg" role="status"></span><button class="btn" type="submit">Sign in</button></div>
+    </form></section>`;
   return `<section class="forum"><h2>Chat</h2>
     <form class="compose" id="f-new">
-      <details class="signin" id="f-sign" ${known?"":"open"}><summary>${known?"Signed in":"Sign in to post"}</summary><div class="who-row">
-        <label>League passcode<input id="f-pass" type="password" autocomplete="current-password"></label>
-        <label>Your PIN<input id="f-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label></div></details>
       <label class="sr-only" for="f-body">New thread</label>
       <textarea id="f-body" name="body" rows="1" placeholder="Start a thread"></textarea>
       ${footHtml("Post")}
     </form>
-    <div class="threads" id="threads"><p class="note">Loading posts…</p></div></section>`;
+    <div class="threads" id="threads"><p class="note">Loading posts…</p></div>
+    <button class="linkbtn" type="button" id="f-out" style="margin:16px 0 0">Sign out</button></section>`;
 }
+function openChat(){ document.getElementById("app").innerHTML=forum(); setupForum(); }
+function chatSignOut(){ store.set("forum-pin",""); store.set("forum-pass",""); openChat(); }
 
 async function loadThreads(){
   const el=document.getElementById("threads"); if(!el) return;
   try{
-    const threads=await sb("forum_posts?select=id,author,body,created_at&parent_id=is.null&order=last_activity.desc&limit=50");
-    const replies=threads.length?await sb(`forum_posts?select=id,parent_id,author,body,created_at&parent_id=in.(${threads.map(t=>t.id).join(",")})&order=created_at.asc`):[];
+    const posts=await readChat(chatCred());
+    const threads=posts.filter(p=>p.parent_id===null).sort((a,b)=>Date.parse(b.last_activity)-Date.parse(a.last_activity));
+    const replies=posts.filter(p=>p.parent_id!==null);
     if(!document.body.contains(el)) return;
     // Use the server's own timestamps too, so a slow device clock can't bring the dot back for posts already seen.
     threads.concat(replies).forEach(p=>markForumSeen(p.created_at));
@@ -2842,13 +2857,34 @@ async function loadThreads(){
           ${footHtml("Reply")}
         </form></article>`;}).join("")
       :`<div class="empty"><h3>No posts yet</h3><p>Somebody has to start it.</p></div>`;
-  }catch(e){ el.innerHTML=`<div class="empty"><h3>Couldn't load posts</h3><p>${esc(e.message)}</p></div>`; }
+  }catch(e){
+    if(!document.body.contains(el)) return;
+    // The PIN or passcode changed since this browser signed in.
+    if(/^Wrong passcode/.test(e.message)){ chatSignOut(); document.querySelector("#f-in .msg").textContent=e.message; return; }
+    el.innerHTML=`<div class="empty"><h3>Couldn't load posts</h3><p>${esc(e.message)}</p></div>`; }
 }
 
 function setupForum(){
+  const signIn=document.getElementById("f-in");
+  if(signIn){
+    signIn.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const pin=document.getElementById("f-pin"), pass=document.getElementById("f-pass"), msg=signIn.querySelector(".msg"), btn=signIn.querySelector("button");
+      if(!pass.value){ msg.textContent="Enter the league passcode."; pass.focus(); return; }
+      if(!/^\d{6}$/.test(pin.value)){ msg.textContent="Your PIN is 6 digits."; pin.focus(); return; }
+      btn.disabled=true; msg.textContent="";
+      try{
+        await sb("rpc/member_sign_in",{p_cred:`${pass.value}#${pin.value}`});
+        store.set("forum-pin",pin.value); store.set("forum-pass",pass.value);
+        if(!document.body.contains(signIn)) return;
+        openChat();
+      }catch(err){ msg.textContent=err.message; }
+      finally{ btn.disabled=false; }
+    });
+    return;
+  }
   const form=document.getElementById("f-new"); if(!form) return;
-  const sign=document.getElementById("f-sign"), pin=document.getElementById("f-pin"), pass=document.getElementById("f-pass");
-  pin.value=store.get("forum-pin"); pass.value=store.get("forum-pass");
+  document.getElementById("f-out").onclick=chatSignOut;
   const app=form.closest(".forum");
   app.addEventListener("input",e=>{
     const f=e.target.closest("form"); if(!f||e.target.name!=="body") return;
@@ -2864,18 +2900,14 @@ function setupForum(){
     e.preventDefault();
     const ta=f.querySelector("[name=body]"), msg=f.querySelector(".msg"), btn=f.querySelector("button[type=submit]");
     const say=t=>{msg.textContent=t;};
-    if(!pass.value){ say(f===form?"Enter the league passcode.":"Enter the passcode at the top first."); sign.open=true; pass.focus(); return; }
-    if(!/^\d{6}$/.test(pin.value)){ say(f===form?"Enter your 6-digit PIN.":"Enter your PIN at the top first."); sign.open=true; pin.focus(); return; }
     const n=clen(ta.value);
     if(!n){ say("Write something first."); ta.focus(); return; }
     if(n>FORUM.max){ say(`Keep it under ${FORUM.max} characters.`); ta.focus(); return; }
     btn.disabled=true; say("");
     try{
-      // The passcode and PIN travel together; the PIN says who's posting (supabase/pins.sql).
-      const cred=`${pass.value}#${pin.value}`;
+      const cred=chatCred();
       const author=await sb("rpc/member_sign_in",{p_cred:cred});
       await sb("rpc/forum_post",{p_author:author,p_body:ta.value,p_passcode:cred,p_parent_id:f.dataset.parent?+f.dataset.parent:null});
-      store.set("forum-pin",pin.value); store.set("forum-pass",pass.value);
       ta.value=""; ta.dispatchEvent(new Event("input",{bubbles:true}));
       await loadThreads();
     }catch(err){ say(err.message); }
@@ -2892,12 +2924,13 @@ function markForumSeen(t){
   document.getElementById("forum-dot").hidden=true;
 }
 async function checkForumDot(){
-  if(!FORUM.key) return;
+  const cred=chatCred();
+  if(!FORUM.key||!cred) return;   // signed out: Chat is private, so no dot
   // First-ever visit: start the clock now and show nothing.
   if(!store.get("forum-seen")){ markForumSeen(); return; }
   try{
-    const [p]=await sb("forum_posts?select=created_at&order=created_at.desc&limit=1");
-    if(p&&!onForum()&&Date.parse(p.created_at)>Date.parse(store.get("forum-seen")))
+    const newest=Math.max(0,...(await readChat(cred)).map(p=>Date.parse(p.created_at)));
+    if(!onForum()&&newest>Date.parse(store.get("forum-seen")))
       document.getElementById("forum-dot").hidden=false;
   }catch(e){}   // Supabase down: just no dot.
 }
