@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T22:17+00:00",
+ "updated": "2026-12-30T23:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -26615,7 +26615,8 @@
         "nfl": "ARI",
         "slot": "TE",
         "pts": 4.2,
-        "proj": 14.64
+        "proj": 14.64,
+        "status": "questionable"
        },
        {
         "id": 4567750,
@@ -27189,7 +27190,8 @@
         "nfl": "PHI",
         "slot": "RB/WR/TE",
         "pts": 7.4,
-        "proj": 15.09
+        "proj": 15.09,
+        "status": "questionable"
        },
        {
         "id": 4612826,
@@ -27657,7 +27659,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 1.98,
-        "status": "questionable",
         "tag": "out"
        },
        {
@@ -28643,14 +28644,14 @@
         "projLive": 5.37
        },
        {
-        "id": 4686728,
-        "name": "Gunnar Helm",
-        "pos": "TE",
-        "nfl": "TEN",
+        "id": 5081432,
+        "name": "Antonio Williams",
+        "pos": "WR",
+        "nfl": "WSH",
         "slot": "BE",
         "pts": 0,
-        "proj": 6.31,
-        "projLive": 6.31
+        "proj": 10.77,
+        "projLive": 10.77
        }
       ],
       "projLive": 149.2
@@ -28872,6 +28873,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.53,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 10.53
        }
       ],
@@ -28901,6 +28904,8 @@
         "slot": "TE",
         "pts": 0,
         "proj": 14.69,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 14.69
        },
        {
@@ -29128,6 +29133,8 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 14.48,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 14.48
        },
        {
@@ -30049,8 +30056,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 1.64,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 1.64
        },
        {
@@ -30371,7 +30376,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 164.4,
      "avg": 16.44,
      "projAvg": 14.75,
@@ -30584,7 +30589,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ARI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 235.7,
      "avg": 15.71,
      "projAvg": 13.79,
@@ -31031,7 +31036,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "NO",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 83.2,
      "avg": 10.4,
      "projAvg": 10.07,
@@ -32174,7 +32179,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 3.29,
@@ -32395,19 +32400,6 @@
      "projWeek": 5.37
     },
     {
-     "id": 4686728,
-     "name": "Gunnar Helm",
-     "pos": "TE",
-     "slot": "BE",
-     "nfl": "TEN",
-     "injury": null,
-     "pts": 83.8,
-     "avg": 5.59,
-     "projAvg": 6.4,
-     "gp": 15,
-     "projWeek": 6.31
-    },
-    {
      "id": 3046439,
      "name": "Hunter Henry",
      "pos": "TE",
@@ -32419,6 +32411,19 @@
      "projAvg": 8.48,
      "gp": 15,
      "projWeek": 8.07
+    },
+    {
+     "id": 5081432,
+     "name": "Antonio Williams",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "WSH",
+     "injury": null,
+     "pts": 136.9,
+     "avg": 10.53,
+     "projAvg": 11.98,
+     "gp": 13,
+     "projWeek": 10.77
     }
    ]
   },
@@ -32661,7 +32666,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 72.2,
+   "owned": 72.3,
    "bye": false
   },
   {
@@ -32675,7 +32680,7 @@
    "projAvg": 6.71,
    "gp": 16,
    "projWeek": 13.23,
-   "owned": 61.8,
+   "owned": 61.7,
    "bye": false
   },
   {
@@ -32703,7 +32708,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 42.7,
+   "owned": 42.6,
    "bye": false
   },
   {
@@ -32801,7 +32806,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 23.1,
+   "owned": 23.0,
    "bye": false
   },
   {
@@ -32843,7 +32848,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 12.6,
+   "owned": 12.7,
    "bye": false
   },
   {
@@ -32941,7 +32946,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 36.9,
+   "owned": 36.7,
    "bye": false
   },
   {
@@ -33019,7 +33024,7 @@
    "name": "Sione Vaki",
    "pos": "RB",
    "nfl": "DET",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 56.0,
    "avg": 4.0,
    "projAvg": 2.68,
@@ -33127,20 +33132,6 @@
    "bye": false
   },
   {
-   "id": 5081432,
-   "name": "Antonio Williams",
-   "pos": "WR",
-   "nfl": "WSH",
-   "injury": null,
-   "pts": 136.9,
-   "avg": 10.53,
-   "projAvg": 11.98,
-   "gp": 13,
-   "projWeek": 10.77,
-   "owned": 31.7,
-   "bye": false
-  },
-  {
    "id": 4432773,
    "name": "Brian Thomas Jr.",
    "pos": "WR",
@@ -33179,7 +33170,7 @@
    "projAvg": 7.14,
    "gp": 15,
    "projWeek": 7.5,
-   "owned": 28.6,
+   "owned": 28.5,
    "bye": false
   },
   {
@@ -33221,7 +33212,7 @@
    "projAvg": 11.04,
    "gp": 15,
    "projWeek": 11.32,
-   "owned": 26.1,
+   "owned": 26.2,
    "bye": false
   },
   {
@@ -33278,6 +33269,20 @@
    "gp": 9,
    "projWeek": 6.11,
    "owned": 20.2,
+   "bye": false
+  },
+  {
+   "id": 4879194,
+   "name": "Josh Cameron",
+   "pos": "WR",
+   "nfl": "JAX",
+   "injury": "QUESTIONABLE",
+   "pts": 85.1,
+   "avg": 5.67,
+   "projAvg": 8.36,
+   "gp": 15,
+   "projWeek": 4.13,
+   "owned": 17.8,
    "bye": false
   },
   {
@@ -33347,7 +33352,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 36.1,
+   "owned": 36.0,
    "bye": false
   },
   {
@@ -33403,7 +33408,21 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 24.1,
+   "owned": 24.0,
+   "bye": false
+  },
+  {
+   "id": 4686728,
+   "name": "Gunnar Helm",
+   "pos": "TE",
+   "nfl": "TEN",
+   "injury": null,
+   "pts": 83.8,
+   "avg": 5.59,
+   "projAvg": 6.4,
+   "gp": 15,
+   "projWeek": 6.31,
+   "owned": 19.5,
    "bye": false
   },
   {
@@ -33477,20 +33496,6 @@
    "bye": false
   },
   {
-   "id": 4367209,
-   "name": "Greg Dulcich",
-   "pos": "TE",
-   "nfl": "MIA",
-   "injury": null,
-   "pts": 92.2,
-   "avg": 6.15,
-   "projAvg": 7.75,
-   "gp": 15,
-   "projWeek": 7.77,
-   "owned": 4.7,
-   "bye": false
-  },
-  {
    "id": -16034,
    "name": "Texans D/ST",
    "pos": "D/ST",
@@ -33501,7 +33506,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 76.6,
+   "owned": 76.5,
    "bye": false
   },
   {
@@ -33515,7 +33520,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 61.5,
+   "owned": 61.6,
    "bye": false
   },
   {
@@ -33529,7 +33534,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 58.8,
+   "owned": 59.1,
    "bye": false
   },
   {
@@ -33543,7 +33548,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 53.8,
+   "owned": 53.7,
    "bye": false
   },
   {
@@ -33557,7 +33562,7 @@
    "projAvg": 0.58,
    "gp": 15,
    "projWeek": 3.83,
-   "owned": 47.3,
+   "owned": 47.2,
    "bye": false
   },
   {
@@ -33571,7 +33576,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 44.0,
+   "owned": 43.8,
    "bye": false
   },
   {
@@ -33641,7 +33646,7 @@
    "projAvg": 0.59,
    "gp": 15,
    "projWeek": 3.95,
-   "owned": 26.2,
+   "owned": 26.1,
    "bye": false
   },
   {
@@ -33655,7 +33660,7 @@
    "projAvg": 0.6,
    "gp": 15,
    "projWeek": 4.63,
-   "owned": 22.5,
+   "owned": 22.4,
    "bye": false
   },
   {
@@ -33669,7 +33674,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 22.0,
+   "owned": 21.9,
    "bye": false
   },
   {
@@ -33697,7 +33702,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 12.8,
+   "owned": 12.9,
    "bye": false
   },
   {
@@ -33912,6 +33917,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "ee7ca822-60da-4810-aa58-411c66c4e335",
+   "date": 1798669845883,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4686728,
+     "action": "drop",
+     "team": 9,
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "nfl": "TEN",
+     "since": 0.0
+    },
+    {
+     "player": 5081432,
+     "action": "add",
+     "team": 9,
+     "name": "Antonio Williams",
+     "pos": "WR",
+     "nfl": "WSH"
+    }
+   ]
+  },
   {
    "id": "58ce2573-528c-46a4-8032-d2d5343df433",
    "date": 1798663836015,
@@ -46529,7 +46561,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "PHI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 164.4,
      "avg": 16.44,
      "projAvg": 14.75,
@@ -46780,7 +46812,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ARI",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 235.7,
      "avg": 15.71,
      "projAvg": 13.79,
@@ -47307,7 +47339,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "NO",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 83.2,
      "avg": 10.4,
      "projAvg": 10.07,
@@ -48624,7 +48656,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "DET",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 8.7,
      "avg": 8.7,
      "projAvg": 3.29,
@@ -48876,20 +48908,6 @@
      "how": "fa"
     },
     {
-     "id": 4686728,
-     "name": "Gunnar Helm",
-     "pos": "TE",
-     "slot": "BE",
-     "nfl": "TEN",
-     "injury": null,
-     "pts": 83.8,
-     "avg": 5.59,
-     "projAvg": 6.4,
-     "gp": 15,
-     "projWeek": 6.31,
-     "how": "fa"
-    },
-    {
      "id": 3046439,
      "name": "Hunter Henry",
      "pos": "TE",
@@ -48902,6 +48920,20 @@
      "gp": 15,
      "projWeek": 8.07,
      "how": "waiver"
+    },
+    {
+     "id": 5081432,
+     "name": "Antonio Williams",
+     "pos": "WR",
+     "slot": "BE",
+     "nfl": "WSH",
+     "injury": null,
+     "pts": 136.9,
+     "avg": 10.53,
+     "projAvg": 11.98,
+     "gp": 13,
+     "projWeek": 10.77,
+     "how": "fa"
     }
    ]
   },
