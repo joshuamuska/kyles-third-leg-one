@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T20:17+00:00",
+ "updated": "2026-12-30T21:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -27356,7 +27356,8 @@
         "nfl": "ATL",
         "slot": "TE",
         "pts": 6.6,
-        "proj": 9.28
+        "proj": 9.28,
+        "status": "questionable"
        },
        {
         "id": 4431611,
@@ -28053,7 +28054,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -28715,16 +28716,6 @@
         "projLive": 14.65
        },
        {
-        "id": 4569987,
-        "name": "Jaylen Warren",
-        "pos": "RB",
-        "nfl": "PIT",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 13.67,
-        "projLive": 13.67
-       },
-       {
         "id": 4361050,
         "name": "Isaiah Likely",
         "pos": "TE",
@@ -28733,6 +28724,16 @@
         "pts": 0,
         "proj": 15.79,
         "projLive": 15.79
+       },
+       {
+        "id": 4568490,
+        "name": "RJ Harvey",
+        "pos": "RB",
+        "nfl": "DEN",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 13.78,
+        "projLive": 13.78
        },
        {
         "id": -16023,
@@ -28745,6 +28746,16 @@
         "projLive": 6.81
        },
        {
+        "id": 4361741,
+        "name": "Brock Purdy",
+        "pos": "QB",
+        "nfl": "SF",
+        "slot": "QB",
+        "pts": 0,
+        "proj": 21.94,
+        "projLive": 21.94
+       },
+       {
         "id": 4699354,
         "name": "Harrison Wallace III",
         "pos": "WR",
@@ -28753,16 +28764,6 @@
         "pts": 0,
         "proj": 11.32,
         "projLive": 11.32
-       },
-       {
-        "id": 4837248,
-        "name": "Fernando Mendoza",
-        "pos": "QB",
-        "nfl": "LV",
-        "slot": "QB",
-        "pts": 0,
-        "proj": 19.25,
-        "projLive": 19.25
        },
        {
         "id": 4249087,
@@ -28789,6 +28790,16 @@
         "projLive": 0
        },
        {
+        "id": 4569987,
+        "name": "Jaylen Warren",
+        "pos": "RB",
+        "nfl": "PIT",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 13.67,
+        "projLive": 13.67
+       },
+       {
         "id": 4572680,
         "name": "Tucker Kraft",
         "pos": "TE",
@@ -28811,16 +28822,6 @@
         "projLive": 7.63
        },
        {
-        "id": 4568490,
-        "name": "RJ Harvey",
-        "pos": "RB",
-        "nfl": "DEN",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 13.78,
-        "projLive": 13.78
-       },
-       {
         "id": 4832800,
         "name": "Denzel Boston",
         "pos": "WR",
@@ -28829,16 +28830,6 @@
         "pts": 0,
         "proj": 11.99,
         "projLive": 11.99
-       },
-       {
-        "id": 4361741,
-        "name": "Brock Purdy",
-        "pos": "QB",
-        "nfl": "SF",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 21.94,
-        "projLive": 21.94
        },
        {
         "id": 4426515,
@@ -28853,14 +28844,14 @@
         "projLive": 0
        },
        {
-        "id": 4373626,
-        "name": "Tyler Allgeier",
-        "pos": "RB",
-        "nfl": "ARI",
+        "id": 4837248,
+        "name": "Fernando Mendoza",
+        "pos": "QB",
+        "nfl": "LV",
         "slot": "BE",
         "pts": 0,
-        "proj": 8.01,
-        "projLive": 8.01
+        "proj": 19.25,
+        "projLive": 19.25
        },
        {
         "id": 3929645,
@@ -28871,9 +28862,19 @@
         "pts": 0,
         "proj": 8.26,
         "projLive": 8.26
+       },
+       {
+        "id": 4569682,
+        "name": "Audric Estime",
+        "pos": "RB",
+        "nfl": "NO",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 10.53,
+        "projLive": 10.53
        }
       ],
-      "projLive": 145.86
+      "projLive": 148.66
      },
      "away": {
       "espnId": 2,
@@ -29311,6 +29312,8 @@
         "slot": "TE",
         "pts": 0,
         "proj": 8.02,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 8.02
        },
        {
@@ -30074,8 +30077,6 @@
         "slot": "RB",
         "pts": 0,
         "proj": 18.15,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 18.15
        },
        {
@@ -30856,7 +30857,7 @@
      "id": 4569987,
      "name": "Jaylen Warren",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "PIT",
      "injury": null,
      "pts": 190.5,
@@ -30908,7 +30909,7 @@
      "id": 4568490,
      "name": "RJ Harvey",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "DEN",
      "injury": null,
      "pts": 125.0,
@@ -30947,7 +30948,7 @@
      "id": 4361741,
      "name": "Brock Purdy",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "SF",
      "injury": null,
      "pts": 299.18,
@@ -30983,23 +30984,10 @@
      "projWeek": 11.32
     },
     {
-     "id": 4373626,
-     "name": "Tyler Allgeier",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "ARI",
-     "injury": null,
-     "pts": 154.7,
-     "avg": 10.31,
-     "projAvg": 7.06,
-     "gp": 15,
-     "projWeek": 8.01
-    },
-    {
      "id": 4837248,
      "name": "Fernando Mendoza",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "LV",
      "injury": null,
      "pts": 100.52,
@@ -31033,6 +31021,19 @@
      "projAvg": 8.11,
      "gp": 14,
      "projWeek": 8.26
+    },
+    {
+     "id": 4569682,
+     "name": "Audric Estime",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "NO",
+     "injury": null,
+     "pts": 83.2,
+     "avg": 10.4,
+     "projAvg": 10.07,
+     "gp": 8,
+     "projWeek": 10.53
     }
    ]
   },
@@ -31336,7 +31337,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 121.4,
      "avg": 8.09,
      "projAvg": 7.98,
@@ -32427,7 +32428,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 265.1,
      "avg": 18.94,
      "projAvg": 35.3,
@@ -32699,7 +32700,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 42.9,
+   "owned": 42.8,
    "bye": false
   },
   {
@@ -32713,7 +32714,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 40.0,
+   "owned": 39.9,
    "bye": false
   },
   {
@@ -32741,7 +32742,7 @@
    "projAvg": 7.21,
    "gp": 12,
    "projWeek": 13.45,
-   "owned": 34.0,
+   "owned": 33.9,
    "bye": false
   },
   {
@@ -32749,7 +32750,7 @@
    "name": "Tyler Shough",
    "pos": "QB",
    "nfl": "NO",
-   "injury": "OUT",
+   "injury": "INJURY_RESERVE",
    "pts": 183.12,
    "avg": 16.65,
    "projAvg": 0,
@@ -32769,21 +32770,7 @@
    "projAvg": 7.95,
    "gp": 9,
    "projWeek": 16.36,
-   "owned": 25.0,
-   "bye": false
-  },
-  {
-   "id": 4433970,
-   "name": "J.J. McCarthy",
-   "pos": "QB",
-   "nfl": "NYG",
-   "injury": "OUT",
-   "pts": 124.4,
-   "avg": 11.31,
-   "projAvg": 0,
-   "gp": 11,
-   "projWeek": 0,
-   "owned": 23.2,
+   "owned": 25.1,
    "bye": false
   },
   {
@@ -32801,6 +32788,20 @@
    "bye": false
   },
   {
+   "id": 4433970,
+   "name": "J.J. McCarthy",
+   "pos": "QB",
+   "nfl": "NYG",
+   "injury": "OUT",
+   "pts": 124.4,
+   "avg": 11.31,
+   "projAvg": 0,
+   "gp": 11,
+   "projWeek": 0,
+   "owned": 23.1,
+   "bye": false
+  },
+  {
    "id": 3917315,
    "name": "Kyler Murray",
    "pos": "QB",
@@ -32811,7 +32812,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 18.2,
+   "owned": 18.1,
    "bye": true
   },
   {
@@ -32839,7 +32840,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 12.4,
+   "owned": 12.5,
    "bye": false
   },
   {
@@ -32867,7 +32868,21 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 81.8,
+   "owned": 81.7,
+   "bye": false
+  },
+  {
+   "id": 4373626,
+   "name": "Tyler Allgeier",
+   "pos": "RB",
+   "nfl": "ARI",
+   "injury": null,
+   "pts": 154.7,
+   "avg": 10.31,
+   "projAvg": 7.06,
+   "gp": 15,
+   "projWeek": 8.01,
+   "owned": 62.9,
    "bye": false
   },
   {
@@ -32899,20 +32914,6 @@
    "bye": false
   },
   {
-   "id": 4241474,
-   "name": "Brian Robinson Jr.",
-   "pos": "RB",
-   "nfl": "ATL",
-   "injury": null,
-   "pts": 65.1,
-   "avg": 8.14,
-   "projAvg": 5.08,
-   "gp": 8,
-   "projWeek": 5.22,
-   "owned": 37.2,
-   "bye": false
-  },
-  {
    "id": 4697815,
    "name": "Rachaad White",
    "pos": "RB",
@@ -32927,17 +32928,17 @@
    "bye": false
   },
   {
-   "id": 4569682,
-   "name": "Audric Estime",
+   "id": 4241474,
+   "name": "Brian Robinson Jr.",
    "pos": "RB",
-   "nfl": "NO",
+   "nfl": "ATL",
    "injury": null,
-   "pts": 83.2,
-   "avg": 10.4,
-   "projAvg": 10.07,
+   "pts": 65.1,
+   "avg": 8.14,
+   "projAvg": 5.08,
    "gp": 8,
-   "projWeek": 10.53,
-   "owned": 28.4,
+   "projWeek": 5.22,
+   "owned": 37.0,
    "bye": false
   },
   {
@@ -32945,7 +32946,7 @@
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
    "nfl": "JAX",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 86.8,
    "avg": 6.2,
    "projAvg": 3.02,
@@ -32993,7 +32994,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 20.0,
+   "owned": 19.9,
    "bye": false
   },
   {
@@ -33077,7 +33078,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 57.6,
+   "owned": 57.5,
    "bye": false
   },
   {
@@ -33105,7 +33106,7 @@
    "projAvg": 8.37,
    "gp": 10,
    "projWeek": 7.76,
-   "owned": 34.3,
+   "owned": 34.2,
    "bye": false
   },
   {
@@ -33133,7 +33134,7 @@
    "projAvg": 11.98,
    "gp": 13,
    "projWeek": 10.77,
-   "owned": 31.4,
+   "owned": 31.6,
    "bye": false
   },
   {
@@ -33217,7 +33218,7 @@
    "projAvg": 11.04,
    "gp": 15,
    "projWeek": 11.32,
-   "owned": 25.9,
+   "owned": 26.0,
    "bye": false
   },
   {
@@ -33301,7 +33302,7 @@
    "projAvg": 5.49,
    "gp": 15,
    "projWeek": 5.89,
-   "owned": 42.4,
+   "owned": 42.5,
    "bye": false
   },
   {
@@ -33375,20 +33376,6 @@
    "bye": false
   },
   {
-   "id": 4372780,
-   "name": "Tommy Tremble",
-   "pos": "TE",
-   "nfl": "CAR",
-   "injury": null,
-   "pts": 120.6,
-   "avg": 8.04,
-   "projAvg": 6.5,
-   "gp": 15,
-   "projWeek": 6.17,
-   "owned": 24.2,
-   "bye": false
-  },
-  {
    "id": 4242355,
    "name": "Jake Ferguson",
    "pos": "TE",
@@ -33403,6 +33390,20 @@
    "bye": false
   },
   {
+   "id": 4372780,
+   "name": "Tommy Tremble",
+   "pos": "TE",
+   "nfl": "CAR",
+   "injury": null,
+   "pts": 120.6,
+   "avg": 8.04,
+   "projAvg": 6.5,
+   "gp": 15,
+   "projWeek": 6.17,
+   "owned": 24.1,
+   "bye": false
+  },
+  {
    "id": 4429086,
    "name": "Michael Mayer",
    "pos": "TE",
@@ -33413,7 +33414,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 16.9,
+   "owned": 16.8,
    "bye": false
   },
   {
@@ -33497,7 +33498,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 76.9,
+   "owned": 76.8,
    "bye": false
   },
   {
@@ -33511,7 +33512,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 61.4,
+   "owned": 61.5,
    "bye": false
   },
   {
@@ -33525,7 +33526,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 58.2,
+   "owned": 58.6,
    "bye": false
   },
   {
@@ -33539,7 +33540,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 54.1,
+   "owned": 53.9,
    "bye": false
   },
   {
@@ -33567,7 +33568,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 44.3,
+   "owned": 44.1,
    "bye": false
   },
   {
@@ -33581,7 +33582,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 3.79,
-   "owned": 39.0,
+   "owned": 38.9,
    "bye": false
   },
   {
@@ -33623,7 +33624,7 @@
    "projAvg": 0.63,
    "gp": 15,
    "projWeek": 6.88,
-   "owned": 27.8,
+   "owned": 27.9,
    "bye": false
   },
   {
@@ -33651,7 +33652,7 @@
    "projAvg": 0.6,
    "gp": 15,
    "projWeek": 4.63,
-   "owned": 22.6,
+   "owned": 22.5,
    "bye": false
   },
   {
@@ -33665,7 +33666,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 22.2,
+   "owned": 22.1,
    "bye": false
   },
   {
@@ -33679,7 +33680,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.79,
-   "owned": 15.8,
+   "owned": 15.7,
    "bye": false
   },
   {
@@ -33693,7 +33694,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 12.4,
+   "owned": 12.6,
    "bye": false
   },
   {
@@ -33707,7 +33708,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 72.3,
+   "owned": 72.2,
    "bye": false
   },
   {
@@ -33721,7 +33722,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 57.9,
+   "owned": 58.0,
    "bye": false
   },
   {
@@ -33805,7 +33806,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 20.8,
+   "owned": 20.7,
    "bye": false
   },
   {
@@ -33875,7 +33876,7 @@
    "projAvg": 9.06,
    "gp": 15,
    "projWeek": 9.35,
-   "owned": 12.0,
+   "owned": 12.1,
    "bye": false
   },
   {
@@ -33908,6 +33909,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "58ce2573-528c-46a4-8032-d2d5343df433",
+   "date": 1798663836015,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4569682,
+     "action": "add",
+     "team": 3,
+     "name": "Audric Estime",
+     "pos": "RB",
+     "nfl": "NO"
+    },
+    {
+     "player": 4373626,
+     "action": "drop",
+     "team": 3,
+     "name": "Tyler Allgeier",
+     "pos": "RB",
+     "nfl": "ARI",
+     "since": 0.0
+    }
+   ]
+  },
   {
    "id": "c9ea83d3-7f72-485e-9b0f-e38e9ae3b238",
    "date": 1798619688496,
@@ -47078,7 +47106,7 @@
      "id": 4569987,
      "name": "Jaylen Warren",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "PIT",
      "injury": null,
      "pts": 190.5,
@@ -47142,7 +47170,7 @@
      "id": 4568490,
      "name": "RJ Harvey",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "DEN",
      "injury": null,
      "pts": 125.0,
@@ -47190,7 +47218,7 @@
      "id": 4361741,
      "name": "Brock Purdy",
      "pos": "QB",
-     "slot": "BE",
+     "slot": "QB",
      "nfl": "SF",
      "injury": null,
      "pts": 299.18,
@@ -47229,24 +47257,10 @@
      "how": "waiver"
     },
     {
-     "id": 4373626,
-     "name": "Tyler Allgeier",
-     "pos": "RB",
-     "slot": "BE",
-     "nfl": "ARI",
-     "injury": null,
-     "pts": 154.7,
-     "avg": 10.31,
-     "projAvg": 7.06,
-     "gp": 15,
-     "projWeek": 8.01,
-     "how": "fa"
-    },
-    {
      "id": 4837248,
      "name": "Fernando Mendoza",
      "pos": "QB",
-     "slot": "QB",
+     "slot": "BE",
      "nfl": "LV",
      "injury": null,
      "pts": 100.52,
@@ -47282,6 +47296,20 @@
      "projAvg": 8.11,
      "gp": 14,
      "projWeek": 8.26,
+     "how": "fa"
+    },
+    {
+     "id": 4569682,
+     "name": "Audric Estime",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "NO",
+     "injury": null,
+     "pts": 83.2,
+     "avg": 10.4,
+     "projAvg": 10.07,
+     "gp": 8,
+     "projWeek": 10.53,
      "how": "fa"
     }
    ]
@@ -47636,7 +47664,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 121.4,
      "avg": 8.09,
      "projAvg": 7.98,
@@ -48883,7 +48911,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 265.1,
      "avg": 18.94,
      "projAvg": 35.3,
