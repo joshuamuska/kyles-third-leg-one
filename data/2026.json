@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T13:17+00:00",
+ "updated": "2026-12-30T14:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -32657,7 +32657,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 71.6,
+   "owned": 71.7,
    "bye": false
   },
   {
@@ -32671,7 +32671,7 @@
    "projAvg": 6.71,
    "gp": 16,
    "projWeek": 13.23,
-   "owned": 62.0,
+   "owned": 62.1,
    "bye": false
   },
   {
@@ -32769,7 +32769,7 @@
    "projAvg": 7.95,
    "gp": 9,
    "projWeek": 16.36,
-   "owned": 24.8,
+   "owned": 24.9,
    "bye": false
   },
   {
@@ -32797,7 +32797,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 23.2,
+   "owned": 23.1,
    "bye": false
   },
   {
@@ -32839,7 +32839,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 11.2,
+   "owned": 11.3,
    "bye": false
   },
   {
@@ -32927,6 +32927,20 @@
    "bye": false
   },
   {
+   "id": 4569682,
+   "name": "Audric Estime",
+   "pos": "RB",
+   "nfl": "NO",
+   "injury": null,
+   "pts": 83.2,
+   "avg": 10.4,
+   "projAvg": 10.07,
+   "gp": 8,
+   "projWeek": 10.53,
+   "owned": 25.7,
+   "bye": false
+  },
+  {
    "id": 4362619,
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
@@ -32941,20 +32955,6 @@
    "bye": false
   },
   {
-   "id": 4569682,
-   "name": "Audric Estime",
-   "pos": "RB",
-   "nfl": "NO",
-   "injury": null,
-   "pts": 83.2,
-   "avg": 10.4,
-   "projAvg": 10.07,
-   "gp": 8,
-   "projWeek": 10.53,
-   "owned": 25.4,
-   "bye": false
-  },
-  {
    "id": 4429160,
    "name": "De'Von Achane",
    "pos": "RB",
@@ -32965,7 +32965,7 @@
    "projAvg": 0,
    "gp": 3,
    "projWeek": 0,
-   "owned": 24.8,
+   "owned": 24.7,
    "bye": false
   },
   {
@@ -33021,7 +33021,7 @@
    "projAvg": 2.68,
    "gp": 14,
    "projWeek": 2.68,
-   "owned": 16.5,
+   "owned": 16.6,
    "bye": false
   },
   {
@@ -33035,7 +33035,7 @@
    "projAvg": 0.85,
    "gp": 12,
    "projWeek": 0.89,
-   "owned": 16.5,
+   "owned": 16.6,
    "bye": false
   },
   {
@@ -33077,7 +33077,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 57.7,
+   "owned": 57.6,
    "bye": false
   },
   {
@@ -33091,7 +33091,7 @@
    "projAvg": 9.74,
    "gp": 15,
    "projWeek": 4.75,
-   "owned": 45.5,
+   "owned": 45.6,
    "bye": false
   },
   {
@@ -33119,7 +33119,21 @@
    "projAvg": 7.54,
    "gp": 14,
    "projWeek": 7.37,
-   "owned": 31.7,
+   "owned": 31.8,
+   "bye": false
+  },
+  {
+   "id": 5081432,
+   "name": "Antonio Williams",
+   "pos": "WR",
+   "nfl": "WSH",
+   "injury": null,
+   "pts": 136.9,
+   "avg": 10.53,
+   "projAvg": 11.98,
+   "gp": 13,
+   "projWeek": 10.77,
+   "owned": 29.7,
    "bye": false
   },
   {
@@ -33134,20 +33148,6 @@
    "gp": 15,
    "projWeek": 4.55,
    "owned": 29.6,
-   "bye": false
-  },
-  {
-   "id": 5081432,
-   "name": "Antonio Williams",
-   "pos": "WR",
-   "nfl": "WSH",
-   "injury": null,
-   "pts": 136.9,
-   "avg": 10.53,
-   "projAvg": 11.98,
-   "gp": 13,
-   "projWeek": 10.77,
-   "owned": 29.5,
    "bye": false
   },
   {
@@ -33217,7 +33217,7 @@
    "projAvg": 11.04,
    "gp": 15,
    "projWeek": 11.32,
-   "owned": 25.1,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -33273,7 +33273,7 @@
    "projAvg": 6.64,
    "gp": 9,
    "projWeek": 6.11,
-   "owned": 20.2,
+   "owned": 20.3,
    "bye": false
   },
   {
@@ -33287,7 +33287,7 @@
    "projAvg": 5.73,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 46.3,
+   "owned": 46.4,
    "bye": false
   },
   {
@@ -33315,7 +33315,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 39.1,
+   "owned": 39.2,
    "bye": false
   },
   {
@@ -33343,7 +33343,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 36.1,
+   "owned": 36.2,
    "bye": false
   },
   {
@@ -33371,7 +33371,7 @@
    "projAvg": 7.55,
    "gp": 15,
    "projWeek": 7.09,
-   "owned": 25.2,
+   "owned": 25.3,
    "bye": false
   },
   {
@@ -33385,7 +33385,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 24.9,
+   "owned": 24.8,
    "bye": false
   },
   {
@@ -33413,7 +33413,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 17.1,
+   "owned": 17.2,
    "bye": false
   },
   {
@@ -33497,7 +33497,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 78.5,
+   "owned": 78.4,
    "bye": false
   },
   {
@@ -33511,21 +33511,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 60.5,
-   "bye": false
-  },
-  {
-   "id": -16008,
-   "name": "Lions D/ST",
-   "pos": "D/ST",
-   "nfl": "DET",
-   "injury": null,
-   "pts": 97.0,
-   "avg": 6.47,
-   "projAvg": 0.65,
-   "gp": 15,
-   "projWeek": 4.53,
-   "owned": 55.3,
+   "owned": 60.6,
    "bye": false
   },
   {
@@ -33539,6 +33525,20 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
+   "owned": 55.5,
+   "bye": false
+  },
+  {
+   "id": -16008,
+   "name": "Lions D/ST",
+   "pos": "D/ST",
+   "nfl": "DET",
+   "injury": null,
+   "pts": 97.0,
+   "avg": 6.47,
+   "projAvg": 0.65,
+   "gp": 15,
+   "projWeek": 4.53,
    "owned": 55.3,
    "bye": false
   },
@@ -33581,7 +33581,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 3.79,
-   "owned": 39.4,
+   "owned": 39.3,
    "bye": false
   },
   {
@@ -33623,7 +33623,7 @@
    "projAvg": 0.63,
    "gp": 15,
    "projWeek": 6.88,
-   "owned": 27.7,
+   "owned": 27.8,
    "bye": false
   },
   {
@@ -33651,7 +33651,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 23.4,
+   "owned": 23.3,
    "bye": false
   },
   {
@@ -33875,7 +33875,7 @@
    "projAvg": 9.06,
    "gp": 15,
    "projWeek": 9.35,
-   "owned": 11.8,
+   "owned": 11.9,
    "bye": false
   },
   {
