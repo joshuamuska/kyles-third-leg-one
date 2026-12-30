@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T15:17+00:00",
+ "updated": "2026-12-30T16:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28575,14 +28575,14 @@
         "projLive": 13.75
        },
        {
-        "id": 4686728,
-        "name": "Gunnar Helm",
+        "id": 3046439,
+        "name": "Hunter Henry",
         "pos": "TE",
-        "nfl": "TEN",
+        "nfl": "NE",
         "slot": "TE",
         "pts": 0,
-        "proj": 6.31,
-        "projLive": 6.31
+        "proj": 8.07,
+        "projLive": 8.07
        }
       ],
       "bench": [
@@ -28641,17 +28641,17 @@
         "projLive": 5.37
        },
        {
-        "id": 3046439,
-        "name": "Hunter Henry",
+        "id": 4686728,
+        "name": "Gunnar Helm",
         "pos": "TE",
-        "nfl": "NE",
+        "nfl": "TEN",
         "slot": "BE",
         "pts": 0,
-        "proj": 8.07,
-        "projLive": 8.07
+        "proj": 6.31,
+        "projLive": 6.31
        }
       ],
-      "projLive": 147.45
+      "projLive": 149.2
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -32394,7 +32394,7 @@
      "id": 4686728,
      "name": "Gunnar Helm",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": null,
      "pts": 83.8,
@@ -32407,7 +32407,7 @@
      "id": 3046439,
      "name": "Hunter Henry",
      "pos": "TE",
-     "slot": "BE",
+     "slot": "TE",
      "nfl": "NE",
      "injury": null,
      "pts": 130.4,
@@ -32657,7 +32657,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 71.8,
+   "owned": 71.9,
    "bye": false
   },
   {
@@ -32685,7 +32685,7 @@
    "projAvg": 8.99,
    "gp": 10,
    "projWeek": 0,
-   "owned": 56.1,
+   "owned": 56.0,
    "bye": false
   },
   {
@@ -32699,7 +32699,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 43.4,
+   "owned": 43.3,
    "bye": false
   },
   {
@@ -32713,7 +32713,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 40.3,
+   "owned": 40.2,
    "bye": false
   },
   {
@@ -32741,7 +32741,7 @@
    "projAvg": 7.21,
    "gp": 12,
    "projWeek": 13.45,
-   "owned": 34.1,
+   "owned": 34.0,
    "bye": false
   },
   {
@@ -32783,7 +32783,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 23.5,
+   "owned": 23.4,
    "bye": false
   },
   {
@@ -32825,7 +32825,7 @@
    "projAvg": 7.57,
    "gp": 15,
    "projWeek": 0,
-   "owned": 14.7,
+   "owned": 14.6,
    "bye": false
   },
   {
@@ -32839,7 +32839,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 11.5,
+   "owned": 11.7,
    "bye": false
   },
   {
@@ -32867,7 +32867,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 82.1,
+   "owned": 82.0,
    "bye": false
   },
   {
@@ -32885,20 +32885,6 @@
    "bye": false
   },
   {
-   "id": 4241474,
-   "name": "Brian Robinson Jr.",
-   "pos": "RB",
-   "nfl": "ATL",
-   "injury": null,
-   "pts": 65.1,
-   "avg": 8.14,
-   "projAvg": 5.08,
-   "gp": 8,
-   "projWeek": 5.22,
-   "owned": 38.0,
-   "bye": false
-  },
-  {
    "id": 4432710,
    "name": "TreVeyon Henderson",
    "pos": "RB",
@@ -32910,6 +32896,20 @@
    "gp": 6,
    "projWeek": 0,
    "owned": 38.0,
+   "bye": false
+  },
+  {
+   "id": 4241474,
+   "name": "Brian Robinson Jr.",
+   "pos": "RB",
+   "nfl": "ATL",
+   "injury": null,
+   "pts": 65.1,
+   "avg": 8.14,
+   "projAvg": 5.08,
+   "gp": 8,
+   "projWeek": 5.22,
+   "owned": 37.9,
    "bye": false
   },
   {
@@ -32937,7 +32937,7 @@
    "projAvg": 10.07,
    "gp": 8,
    "projWeek": 10.53,
-   "owned": 26.1,
+   "owned": 26.7,
    "bye": false
   },
   {
@@ -32993,7 +32993,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 20.3,
+   "owned": 20.2,
    "bye": false
   },
   {
@@ -33021,7 +33021,7 @@
    "projAvg": 2.68,
    "gp": 14,
    "projWeek": 2.68,
-   "owned": 16.6,
+   "owned": 16.7,
    "bye": false
   },
   {
@@ -33035,7 +33035,7 @@
    "projAvg": 0.85,
    "gp": 12,
    "projWeek": 0.89,
-   "owned": 16.6,
+   "owned": 16.5,
    "bye": false
   },
   {
@@ -33105,7 +33105,7 @@
    "projAvg": 8.37,
    "gp": 10,
    "projWeek": 7.76,
-   "owned": 34.4,
+   "owned": 34.3,
    "bye": false
   },
   {
@@ -33133,7 +33133,7 @@
    "projAvg": 11.98,
    "gp": 13,
    "projWeek": 10.77,
-   "owned": 29.9,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -33175,7 +33175,7 @@
    "projAvg": 7.14,
    "gp": 15,
    "projWeek": 7.5,
-   "owned": 28.8,
+   "owned": 28.7,
    "bye": false
   },
   {
@@ -33217,7 +33217,7 @@
    "projAvg": 11.04,
    "gp": 15,
    "projWeek": 11.32,
-   "owned": 25.4,
+   "owned": 25.5,
    "bye": false
   },
   {
@@ -33287,7 +33287,7 @@
    "projAvg": 5.73,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 46.3,
+   "owned": 46.2,
    "bye": false
   },
   {
@@ -33315,7 +33315,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 39.1,
+   "owned": 39.0,
    "bye": false
   },
   {
@@ -33343,7 +33343,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 36.2,
+   "owned": 36.1,
    "bye": false
   },
   {
@@ -33371,7 +33371,7 @@
    "projAvg": 7.55,
    "gp": 15,
    "projWeek": 7.09,
-   "owned": 25.3,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -33385,7 +33385,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 24.7,
+   "owned": 24.6,
    "bye": false
   },
   {
@@ -33413,7 +33413,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 17.1,
+   "owned": 17.0,
    "bye": false
   },
   {
@@ -33497,7 +33497,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 78.1,
+   "owned": 77.8,
    "bye": false
   },
   {
@@ -33511,7 +33511,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 60.8,
+   "owned": 60.9,
    "bye": false
   },
   {
@@ -33525,7 +33525,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 56.0,
+   "owned": 56.5,
    "bye": false
   },
   {
@@ -33539,7 +33539,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 55.1,
+   "owned": 54.8,
    "bye": false
   },
   {
@@ -33553,7 +33553,7 @@
    "projAvg": 0.58,
    "gp": 15,
    "projWeek": 3.83,
-   "owned": 47.8,
+   "owned": 47.7,
    "bye": false
   },
   {
@@ -33567,7 +33567,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 45.8,
+   "owned": 45.4,
    "bye": false
   },
   {
@@ -33581,7 +33581,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 3.79,
-   "owned": 39.3,
+   "owned": 39.2,
    "bye": false
   },
   {
@@ -33595,7 +33595,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 5.05,
-   "owned": 35.6,
+   "owned": 35.5,
    "bye": false
   },
   {
@@ -33609,7 +33609,7 @@
    "projAvg": 0.72,
    "gp": 15,
    "projWeek": 6.29,
-   "owned": 29.1,
+   "owned": 29.2,
    "bye": false
   },
   {
@@ -33637,7 +33637,7 @@
    "projAvg": 0.59,
    "gp": 15,
    "projWeek": 3.95,
-   "owned": 26.3,
+   "owned": 26.2,
    "bye": false
   },
   {
@@ -33651,7 +33651,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 23.1,
+   "owned": 22.9,
    "bye": false
   },
   {
@@ -33679,7 +33679,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.79,
-   "owned": 16.0,
+   "owned": 15.9,
    "bye": false
   },
   {
@@ -33707,7 +33707,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 72.7,
+   "owned": 72.6,
    "bye": false
   },
   {
@@ -33721,7 +33721,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 57.6,
+   "owned": 57.7,
    "bye": false
   },
   {
@@ -33735,7 +33735,7 @@
    "projAvg": 8.28,
    "gp": 15,
    "projWeek": 8.19,
-   "owned": 55.0,
+   "owned": 54.9,
    "bye": false
   },
   {
@@ -33833,7 +33833,7 @@
    "projAvg": 9.51,
    "gp": 15,
    "projWeek": 9.25,
-   "owned": 13.9,
+   "owned": 14.0,
    "bye": false
   },
   {
@@ -33861,7 +33861,7 @@
    "projAvg": 9.85,
    "gp": 4,
    "projWeek": 9.46,
-   "owned": 12.8,
+   "owned": 12.9,
    "bye": false
   },
   {
@@ -48848,7 +48848,7 @@
      "id": 4686728,
      "name": "Gunnar Helm",
      "pos": "TE",
-     "slot": "TE",
+     "slot": "BE",
      "nfl": "TEN",
      "injury": null,
      "pts": 83.8,
@@ -48862,7 +48862,7 @@
      "id": 3046439,
      "name": "Hunter Henry",
      "pos": "TE",
-     "slot": "BE",
+     "slot": "TE",
      "nfl": "NE",
      "injury": null,
      "pts": 130.4,
