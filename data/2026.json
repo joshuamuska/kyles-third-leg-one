@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T08:17+00:00",
+ "updated": "2026-12-30T09:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28641,14 +28641,14 @@
         "projLive": 5.37
        },
        {
-        "id": 5123663,
-        "name": "Isaac TeSlaa",
-        "pos": "WR",
-        "nfl": "DET",
+        "id": 3046439,
+        "name": "Hunter Henry",
+        "pos": "TE",
+        "nfl": "NE",
         "slot": "BE",
         "pts": 0,
-        "proj": 4.76,
-        "projLive": 4.76
+        "proj": 8.07,
+        "projLive": 8.07
        }
       ],
       "projLive": 147.45
@@ -32404,17 +32404,17 @@
      "projWeek": 6.31
     },
     {
-     "id": 5123663,
-     "name": "Isaac TeSlaa",
-     "pos": "WR",
+     "id": 3046439,
+     "name": "Hunter Henry",
+     "pos": "TE",
      "slot": "BE",
-     "nfl": "DET",
+     "nfl": "NE",
      "injury": null,
-     "pts": 55.3,
-     "avg": 3.95,
-     "projAvg": 4.78,
-     "gp": 14,
-     "projWeek": 4.76
+     "pts": 130.4,
+     "avg": 8.69,
+     "projAvg": 8.48,
+     "gp": 15,
+     "projWeek": 8.07
     }
    ]
   },
@@ -32657,7 +32657,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 70.3,
+   "owned": 70.8,
    "bye": false
   },
   {
@@ -32671,7 +32671,7 @@
    "projAvg": 6.71,
    "gp": 16,
    "projWeek": 13.23,
-   "owned": 62.7,
+   "owned": 62.4,
    "bye": false
   },
   {
@@ -32685,7 +32685,7 @@
    "projAvg": 8.99,
    "gp": 10,
    "projWeek": 0,
-   "owned": 56.3,
+   "owned": 56.2,
    "bye": false
   },
   {
@@ -32699,7 +32699,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 45.2,
+   "owned": 44.5,
    "bye": false
   },
   {
@@ -32713,7 +32713,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 41.6,
+   "owned": 41.1,
    "bye": false
   },
   {
@@ -32741,7 +32741,7 @@
    "projAvg": 7.21,
    "gp": 12,
    "projWeek": 13.45,
-   "owned": 34.5,
+   "owned": 34.3,
    "bye": false
   },
   {
@@ -32769,7 +32769,7 @@
    "projAvg": 7.95,
    "gp": 9,
    "projWeek": 16.36,
-   "owned": 24.5,
+   "owned": 24.6,
    "bye": false
   },
   {
@@ -32783,7 +32783,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 24.1,
+   "owned": 23.9,
    "bye": false
   },
   {
@@ -32825,7 +32825,21 @@
    "projAvg": 7.57,
    "gp": 15,
    "projWeek": 0,
-   "owned": 15.1,
+   "owned": 14.9,
+   "bye": false
+  },
+  {
+   "id": 4426339,
+   "name": "Spencer Rattler",
+   "pos": "QB",
+   "nfl": "NO",
+   "injury": null,
+   "pts": 82.3,
+   "avg": 11.76,
+   "projAvg": 7.67,
+   "gp": 7,
+   "projWeek": 15.96,
+   "owned": 8.7,
    "bye": false
   },
   {
@@ -32843,20 +32857,6 @@
    "bye": false
   },
   {
-   "id": 3122840,
-   "name": "Deshaun Watson",
-   "pos": "QB",
-   "nfl": "CLE",
-   "injury": "INJURY_RESERVE",
-   "pts": 156.72,
-   "avg": 15.67,
-   "projAvg": 0,
-   "gp": 10,
-   "projWeek": 0,
-   "owned": 7.8,
-   "bye": false
-  },
-  {
    "id": 3929630,
    "name": "Saquon Barkley",
    "pos": "RB",
@@ -32867,7 +32867,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 83.1,
+   "owned": 82.8,
    "bye": false
   },
   {
@@ -32881,7 +32881,7 @@
    "projAvg": 7.36,
    "gp": 13,
    "projWeek": 6.83,
-   "owned": 43.7,
+   "owned": 43.6,
    "bye": false
   },
   {
@@ -32895,7 +32895,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 41.0,
+   "owned": 40.0,
    "bye": false
   },
   {
@@ -32909,7 +32909,7 @@
    "projAvg": 0,
    "gp": 6,
    "projWeek": 0,
-   "owned": 38.1,
+   "owned": 38.0,
    "bye": false
   },
   {
@@ -32937,7 +32937,7 @@
    "projAvg": 3.02,
    "gp": 14,
    "projWeek": 1.43,
-   "owned": 25.8,
+   "owned": 25.7,
    "bye": false
   },
   {
@@ -32965,7 +32965,7 @@
    "projAvg": 5.11,
    "gp": 6,
    "projWeek": 4.5,
-   "owned": 23.7,
+   "owned": 23.6,
    "bye": false
   },
   {
@@ -32979,7 +32979,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 21.4,
+   "owned": 21.0,
    "bye": false
   },
   {
@@ -32997,6 +32997,20 @@
    "bye": true
   },
   {
+   "id": 4569682,
+   "name": "Audric Estime",
+   "pos": "RB",
+   "nfl": "NO",
+   "injury": null,
+   "pts": 83.2,
+   "avg": 10.4,
+   "projAvg": 10.07,
+   "gp": 8,
+   "projWeek": 10.53,
+   "owned": 18.2,
+   "bye": false
+  },
+  {
    "id": 4040761,
    "name": "Devin Singletary",
    "pos": "RB",
@@ -33007,7 +33021,7 @@
    "projAvg": 0.85,
    "gp": 12,
    "projWeek": 0.89,
-   "owned": 16.7,
+   "owned": 16.6,
    "bye": false
   },
   {
@@ -33021,21 +33035,7 @@
    "projAvg": 2.68,
    "gp": 14,
    "projWeek": 2.68,
-   "owned": 16.0,
-   "bye": false
-  },
-  {
-   "id": 4569682,
-   "name": "Audric Estime",
-   "pos": "RB",
-   "nfl": "NO",
-   "injury": null,
-   "pts": 83.2,
-   "avg": 10.4,
-   "projAvg": 10.07,
-   "gp": 8,
-   "projWeek": 10.53,
-   "owned": 13.6,
+   "owned": 16.2,
    "bye": false
   },
   {
@@ -33063,7 +33063,7 @@
    "projAvg": 11.79,
    "gp": 15,
    "projWeek": 7.11,
-   "owned": 12.4,
+   "owned": 12.3,
    "bye": false
   },
   {
@@ -33091,7 +33091,7 @@
    "projAvg": 9.74,
    "gp": 15,
    "projWeek": 4.75,
-   "owned": 45.8,
+   "owned": 45.7,
    "bye": false
   },
   {
@@ -33105,7 +33105,7 @@
    "projAvg": 8.37,
    "gp": 10,
    "projWeek": 7.76,
-   "owned": 34.7,
+   "owned": 34.5,
    "bye": false
   },
   {
@@ -33137,20 +33137,6 @@
    "bye": false
   },
   {
-   "id": 4682648,
-   "name": "Malachi Fields",
-   "pos": "WR",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 99.3,
-   "avg": 6.62,
-   "projAvg": 7.14,
-   "gp": 15,
-   "projWeek": 7.5,
-   "owned": 29.4,
-   "bye": false
-  },
-  {
    "id": 4360761,
    "name": "Michael Wilson",
    "pos": "WR",
@@ -33165,6 +33151,20 @@
    "bye": false
   },
   {
+   "id": 4682648,
+   "name": "Malachi Fields",
+   "pos": "WR",
+   "nfl": "NYG",
+   "injury": null,
+   "pts": 99.3,
+   "avg": 6.62,
+   "projAvg": 7.14,
+   "gp": 15,
+   "projWeek": 7.5,
+   "owned": 29.1,
+   "bye": false
+  },
+  {
    "id": 4569587,
    "name": "Wan'Dale Robinson",
    "pos": "WR",
@@ -33175,7 +33175,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 28.5,
+   "owned": 28.4,
    "bye": false
   },
   {
@@ -33189,21 +33189,21 @@
    "projAvg": 2.4,
    "gp": 8,
    "projWeek": 2.55,
-   "owned": 28.1,
+   "owned": 28.0,
    "bye": false
   },
   {
-   "id": 4686422,
-   "name": "Xavier Hutchinson",
+   "id": 5081432,
+   "name": "Antonio Williams",
    "pos": "WR",
-   "nfl": "HOU",
+   "nfl": "WSH",
    "injury": null,
-   "pts": 126.4,
-   "avg": 8.43,
-   "projAvg": 9.56,
-   "gp": 15,
-   "projWeek": 8.92,
-   "owned": 24.5,
+   "pts": 136.9,
+   "avg": 10.53,
+   "projAvg": 11.98,
+   "gp": 13,
+   "projWeek": 10.77,
+   "owned": 25.1,
    "bye": false
   },
   {
@@ -33221,6 +33221,20 @@
    "bye": false
   },
   {
+   "id": 4686422,
+   "name": "Xavier Hutchinson",
+   "pos": "WR",
+   "nfl": "HOU",
+   "injury": null,
+   "pts": 126.4,
+   "avg": 8.43,
+   "projAvg": 9.56,
+   "gp": 15,
+   "projWeek": 8.92,
+   "owned": 24.4,
+   "bye": false
+  },
+  {
    "id": 4710855,
    "name": "Konata Mumpfield",
    "pos": "WR",
@@ -33231,21 +33245,7 @@
    "projAvg": 11.04,
    "gp": 15,
    "projWeek": 11.32,
-   "owned": 23.4,
-   "bye": false
-  },
-  {
-   "id": 5081432,
-   "name": "Antonio Williams",
-   "pos": "WR",
-   "nfl": "WSH",
-   "injury": null,
-   "pts": 136.9,
-   "avg": 10.53,
-   "projAvg": 11.98,
-   "gp": 13,
-   "projWeek": 10.77,
-   "owned": 22.3,
+   "owned": 24.0,
    "bye": false
   },
   {
@@ -33273,21 +33273,7 @@
    "projAvg": 6.64,
    "gp": 9,
    "projWeek": 6.11,
-   "owned": 20.4,
-   "bye": false
-  },
-  {
-   "id": 3046439,
-   "name": "Hunter Henry",
-   "pos": "TE",
-   "nfl": "NE",
-   "injury": null,
-   "pts": 130.4,
-   "avg": 8.69,
-   "projAvg": 8.48,
-   "gp": 15,
-   "projWeek": 8.07,
-   "owned": 47.8,
+   "owned": 20.3,
    "bye": false
   },
   {
@@ -33301,7 +33287,7 @@
    "projAvg": 5.73,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 47.0,
+   "owned": 46.7,
    "bye": false
   },
   {
@@ -33329,7 +33315,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 40.2,
+   "owned": 39.8,
    "bye": false
   },
   {
@@ -33357,7 +33343,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 36.5,
+   "owned": 36.3,
    "bye": false
   },
   {
@@ -33385,7 +33371,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 26.8,
+   "owned": 26.1,
    "bye": false
   },
   {
@@ -33399,7 +33385,7 @@
    "projAvg": 7.55,
    "gp": 15,
    "projWeek": 7.09,
-   "owned": 25.4,
+   "owned": 25.3,
    "bye": false
   },
   {
@@ -33427,7 +33413,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 17.4,
+   "owned": 17.3,
    "bye": false
   },
   {
@@ -33487,6 +33473,20 @@
    "bye": false
   },
   {
+   "id": 4367209,
+   "name": "Greg Dulcich",
+   "pos": "TE",
+   "nfl": "MIA",
+   "injury": null,
+   "pts": 92.2,
+   "avg": 6.15,
+   "projAvg": 7.75,
+   "gp": 15,
+   "projWeek": 7.77,
+   "owned": 4.6,
+   "bye": false
+  },
+  {
    "id": -16034,
    "name": "Texans D/ST",
    "pos": "D/ST",
@@ -33497,7 +33497,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 83.1,
+   "owned": 81.3,
    "bye": false
   },
   {
@@ -33511,7 +33511,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 59.2,
+   "owned": 59.7,
    "bye": false
   },
   {
@@ -33525,35 +33525,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 59.0,
-   "bye": false
-  },
-  {
-   "id": -16018,
-   "name": "Saints D/ST",
-   "pos": "D/ST",
-   "nfl": "NO",
-   "injury": null,
-   "pts": 68.0,
-   "avg": 4.53,
-   "projAvg": 0.7,
-   "gp": 15,
-   "projWeek": 6.69,
-   "owned": 51.1,
-   "bye": false
-  },
-  {
-   "id": -16003,
-   "name": "Bears D/ST",
-   "pos": "D/ST",
-   "nfl": "CHI",
-   "injury": null,
-   "pts": 103.0,
-   "avg": 6.87,
-   "projAvg": 0.58,
-   "gp": 15,
-   "projWeek": 3.83,
-   "owned": 48.9,
+   "owned": 57.6,
    "bye": false
   },
   {
@@ -33567,7 +33539,35 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 47.3,
+   "owned": 50.3,
+   "bye": false
+  },
+  {
+   "id": -16018,
+   "name": "Saints D/ST",
+   "pos": "D/ST",
+   "nfl": "NO",
+   "injury": null,
+   "pts": 68.0,
+   "avg": 4.53,
+   "projAvg": 0.7,
+   "gp": 15,
+   "projWeek": 6.69,
+   "owned": 49.2,
+   "bye": false
+  },
+  {
+   "id": -16003,
+   "name": "Bears D/ST",
+   "pos": "D/ST",
+   "nfl": "CHI",
+   "injury": null,
+   "pts": 103.0,
+   "avg": 6.87,
+   "projAvg": 0.58,
+   "gp": 15,
+   "projWeek": 3.83,
+   "owned": 48.5,
    "bye": false
   },
   {
@@ -33581,7 +33581,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 3.79,
-   "owned": 40.3,
+   "owned": 40.0,
    "bye": false
   },
   {
@@ -33595,7 +33595,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 5.05,
-   "owned": 36.3,
+   "owned": 36.0,
    "bye": false
   },
   {
@@ -33637,7 +33637,7 @@
    "projAvg": 0.59,
    "gp": 15,
    "projWeek": 3.95,
-   "owned": 26.5,
+   "owned": 26.4,
    "bye": false
   },
   {
@@ -33651,7 +33651,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 26.4,
+   "owned": 25.2,
    "bye": false
   },
   {
@@ -33665,7 +33665,7 @@
    "projAvg": 0.6,
    "gp": 15,
    "projWeek": 4.63,
-   "owned": 23.5,
+   "owned": 23.3,
    "bye": false
   },
   {
@@ -33679,7 +33679,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.79,
-   "owned": 16.6,
+   "owned": 16.4,
    "bye": false
   },
   {
@@ -33707,7 +33707,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 73.8,
+   "owned": 73.4,
    "bye": false
   },
   {
@@ -33721,7 +33721,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 56.7,
+   "owned": 57.0,
    "bye": false
   },
   {
@@ -33735,7 +33735,7 @@
    "projAvg": 8.28,
    "gp": 15,
    "projWeek": 8.19,
-   "owned": 55.2,
+   "owned": 55.1,
    "bye": false
   },
   {
@@ -33749,7 +33749,7 @@
    "projAvg": 8.04,
    "gp": 15,
    "projWeek": 8.56,
-   "owned": 35.3,
+   "owned": 35.1,
    "bye": false
   },
   {
@@ -33763,7 +33763,7 @@
    "projAvg": 9.12,
    "gp": 15,
    "projWeek": 9.04,
-   "owned": 29.7,
+   "owned": 29.8,
    "bye": false
   },
   {
@@ -33777,7 +33777,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 28.3,
+   "owned": 28.2,
    "bye": true
   },
   {
@@ -33791,7 +33791,7 @@
    "projAvg": 8.59,
    "gp": 15,
    "projWeek": 8.48,
-   "owned": 26.6,
+   "owned": 26.7,
    "bye": false
   },
   {
@@ -33805,7 +33805,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 21.3,
+   "owned": 21.2,
    "bye": false
   },
   {
@@ -33833,7 +33833,7 @@
    "projAvg": 7.89,
    "gp": 10,
    "projWeek": 8.08,
-   "owned": 13.6,
+   "owned": 13.7,
    "bye": false
   },
   {
@@ -33847,7 +33847,7 @@
    "projAvg": 9.51,
    "gp": 15,
    "projWeek": 9.25,
-   "owned": 13.4,
+   "owned": 13.6,
    "bye": false
   },
   {
@@ -33861,7 +33861,7 @@
    "projAvg": 9.85,
    "gp": 4,
    "projWeek": 9.46,
-   "owned": 11.7,
+   "owned": 12.1,
    "bye": false
   },
   {
@@ -33875,7 +33875,7 @@
    "projAvg": 9.06,
    "gp": 15,
    "projWeek": 9.35,
-   "owned": 11.4,
+   "owned": 11.6,
    "bye": false
   },
   {
@@ -33908,6 +33908,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "c9ea83d3-7f72-485e-9b0f-e38e9ae3b238",
+   "date": 1798619688496,
+   "types": [
+    "drop",
+    "waiver"
+   ],
+   "moves": [
+    {
+     "player": 5123663,
+     "action": "drop",
+     "team": 9,
+     "name": "Isaac TeSlaa",
+     "pos": "WR",
+     "nfl": "DET",
+     "since": 0.0
+    },
+    {
+     "player": 3046439,
+     "action": "add",
+     "team": 9,
+     "name": "Hunter Henry",
+     "pos": "TE",
+     "nfl": "NE"
+    }
+   ]
+  },
   {
    "id": "dfcc391d-39e8-4dc1-b848-2975c20cfc18",
    "date": 1798388955184,
@@ -48832,18 +48859,18 @@
      "how": "fa"
     },
     {
-     "id": 5123663,
-     "name": "Isaac TeSlaa",
-     "pos": "WR",
+     "id": 3046439,
+     "name": "Hunter Henry",
+     "pos": "TE",
      "slot": "BE",
-     "nfl": "DET",
+     "nfl": "NE",
      "injury": null,
-     "pts": 55.3,
-     "avg": 3.95,
-     "projAvg": 4.78,
-     "gp": 14,
-     "projWeek": 4.76,
-     "how": "fa"
+     "pts": 130.4,
+     "avg": 8.69,
+     "projAvg": 8.48,
+     "gp": 15,
+     "projWeek": 8.07,
+     "how": "waiver"
     }
    ]
   },
