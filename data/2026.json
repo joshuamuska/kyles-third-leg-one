@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-30T00:17+00:00",
+ "updated": "2026-12-30T01:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -32685,7 +32685,7 @@
    "projAvg": 8.99,
    "gp": 10,
    "projWeek": 0,
-   "owned": 56.4,
+   "owned": 56.3,
    "bye": false
   },
   {
@@ -32699,7 +32699,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 45.3,
+   "owned": 45.2,
    "bye": false
   },
   {
@@ -32895,7 +32895,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 41.3,
+   "owned": 41.2,
    "bye": false
   },
   {
@@ -32931,7 +32931,7 @@
    "name": "Chris Rodriguez Jr.",
    "pos": "RB",
    "nfl": "JAX",
-   "injury": null,
+   "injury": "QUESTIONABLE",
    "pts": 86.8,
    "avg": 6.2,
    "projAvg": 1.51,
@@ -33301,7 +33301,7 @@
    "projAvg": 5.72,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 47.1,
+   "owned": 47.0,
    "bye": false
   },
   {
@@ -33385,7 +33385,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 27.0,
+   "owned": 26.9,
    "bye": false
   },
   {
@@ -33539,7 +33539,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 51.2,
+   "owned": 51.1,
    "bye": false
   },
   {
@@ -33553,7 +33553,7 @@
    "projAvg": 0.58,
    "gp": 15,
    "projWeek": 3.83,
-   "owned": 49.0,
+   "owned": 48.9,
    "bye": false
   },
   {
@@ -33627,20 +33627,6 @@
    "bye": false
   },
   {
-   "id": -16024,
-   "name": "Chargers D/ST",
-   "pos": "D/ST",
-   "nfl": "LAC",
-   "injury": null,
-   "pts": 69.0,
-   "avg": 4.6,
-   "projAvg": 0.45,
-   "gp": 15,
-   "projWeek": 3.73,
-   "owned": 26.6,
-   "bye": false
-  },
-  {
    "id": -16017,
    "name": "Patriots D/ST",
    "pos": "D/ST",
@@ -33651,6 +33637,20 @@
    "projAvg": 0.59,
    "gp": 15,
    "projWeek": 3.95,
+   "owned": 26.6,
+   "bye": false
+  },
+  {
+   "id": -16024,
+   "name": "Chargers D/ST",
+   "pos": "D/ST",
+   "nfl": "LAC",
+   "injury": null,
+   "pts": 69.0,
+   "avg": 4.6,
+   "projAvg": 0.45,
+   "gp": 15,
+   "projWeek": 3.73,
    "owned": 26.6,
    "bye": false
   },
