@@ -279,8 +279,8 @@ function Standings({ season }: { season: Season }) {
                     {managerName(managers, t.manager, t.owner)}
                   </T>
                   {sort === 'final' && t.final === 1 ? <Trophy size={17} color={c.champ} /> : sort !== 'final' && seed <= byes ? (
-                    <T color={c.champ} style={{ fontSize: 11, fontWeight: '700', backgroundColor: c.goldSoft, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5, overflow: 'hidden' }}>
-                      BYE
+                    <T color={c.champ} style={{ fontSize: 13, fontWeight: '700' }}>
+                      Bye
                     </T>
                   ) : null}
                 </View>

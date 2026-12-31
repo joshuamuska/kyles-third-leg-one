@@ -47,9 +47,11 @@ function ArticleScreen() {
 
       <View style={{ gap: Space.md }}>
         <Heading kicker={`After week ${a.week}`} title="Power rankings" />
-        {a.rankings.map((r) => (
-          <RankRow key={r.espnId} r={r} blurb={a.roasts?.[String(r.espnId)]} />
-        ))}
+        <View>
+          {a.rankings.map((r) => (
+            <RankRow key={r.espnId} r={r} blurb={a.roasts?.[String(r.espnId)]} />
+          ))}
+        </View>
       </View>
     </Page>
   );

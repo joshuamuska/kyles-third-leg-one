@@ -13,7 +13,7 @@ export const Palette = {
     line: '#D6D6D6',
     row: '#ECECEC',
     edge: '#1F1F1F', // outline around cards and tables
-    alt: '#F2F1ED', // every other row in a list
+    alt: '#F3F3F3', // every other row in a list
     head: '#111111', // the header row of a table or panel
     onHead: '#FFFFFF',
     onHeadMuted: '#BDBDBD',

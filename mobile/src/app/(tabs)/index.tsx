@@ -9,7 +9,6 @@ import { OffseasonHome } from '@/components/offseason';
 import { PlayoffsBox, RoadToTitle, usePlayoffs, YourFinish } from '@/components/playoffs';
 import { goSection, SiteHeader } from '@/components/site-header';
 import { Card, Heading, Loading, More, Page, T } from '@/components/ui';
-import { managerColor } from '@/lib/format';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -20,9 +19,8 @@ import type { Matchup, Week } from '@/lib/types';
 
 const openGame = (m: Matchup) => router.push({ pathname: '/matchup/[key]', params: { key: m.key } });
 
-// One game in a list, with the winner's or leader's color down the side.
+// One game in a list. Recaps sit on the page between thin lines; scores are rows in a box.
 function GameRow({ m, i, live, recap }: { m: Matchup; i: number; live?: boolean; recap?: boolean }) {
-  const { managers } = useLeague();
   const c = useColors();
   const top = !m.away || m.home.score >= m.away.score ? m.home : m.away;
   return (
@@ -30,14 +28,11 @@ function GameRow({ m, i, live, recap }: { m: Matchup; i: number; live?: boolean;
       accessibilityRole="button"
       onPress={() => openGame(m)}
       style={({ pressed }) => ({
-        paddingVertical: 11,
-        paddingLeft: Space.md,
-        paddingRight: Space.lg,
-        gap: 6,
-        borderLeftWidth: 6,
-        borderLeftColor: top.score > 0 ? managerColor(managers, top.manager, c) : c.line,
-        backgroundColor: i % 2 ? c.alt : c.surface,
-        borderTopWidth: i ? StyleSheet.hairlineWidth : 0,
+        paddingVertical: recap ? 14 : 12,
+        paddingHorizontal: recap ? 0 : Space.lg,
+        gap: 7,
+        backgroundColor: recap ? undefined : i % 2 ? c.alt : c.surface,
+        borderTopWidth: i || recap ? StyleSheet.hairlineWidth : 0,
         borderTopColor: c.line,
         opacity: pressed ? 0.6 : 1,
       })}>
@@ -48,7 +43,7 @@ function GameRow({ m, i, live, recap }: { m: Matchup; i: number; live?: boolean;
         </T>
       ) : null}
       {recap && m.recap ? (
-        <T kind="small" muted numberOfLines={2}>
+        <T muted numberOfLines={2}>
           {firstSentence(m.recap)}
         </T>
       ) : null}
@@ -111,21 +106,16 @@ function RecapsPanel() {
   const wk = lastFinal(season);
   if (!wk) return null;
   return (
-    <Card style={{ gap: 0, padding: 0 }}>
-      <View style={{ backgroundColor: c.head, paddingHorizontal: Space.lg, paddingVertical: Space.md }}>
-        <T kind="h2" color={c.onHead} style={{ fontSize: 17 }} accessibilityRole="header">
-          Week {wk.week} recaps
-        </T>
+    <View style={{ gap: Space.md }}>
+      <Heading title={`Week ${wk.week} recaps`} action={<More label="All recaps" color={c.muted} onPress={() => goSection(`/live?week=${wk.week}`)} />} />
+      <View>
+        {wk.matchups
+          .filter((m) => m.away)
+          .map((m, i) => (
+            <GameRow key={m.key} m={m} i={i} recap />
+          ))}
       </View>
-      {wk.matchups
-        .filter((m) => m.away)
-        .map((m, i) => (
-          <GameRow key={m.key} m={m} i={i} recap />
-        ))}
-      <View style={{ paddingHorizontal: Space.lg, paddingVertical: 14, borderTopWidth: 1, borderTopColor: c.line }}>
-        <More label="All recaps" onPress={() => goSection(`/live?week=${wk.week}`)} />
-      </View>
-    </Card>
+    </View>
   );
 }
 
@@ -139,7 +129,10 @@ function Moves() {
   return (
     <View style={{ gap: Space.md }}>
       <Heading title="Transactions" action={<More label="All moves" color={c.muted} onPress={open} />} />
-      <Card style={{ gap: 2 }} onPress={open}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={open}
+        style={({ pressed }) => ({ gap: 2, paddingTop: Space.md, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line, opacity: pressed ? 0.6 : 1 })}>
         {w.fresh ? (
           <T>
             <T style={{ fontWeight: '700' }}>
@@ -149,7 +142,7 @@ function Moves() {
           </T>
         ) : null}
         <T muted>Latest: {w.items[0][1]}</T>
-      </Card>
+      </Pressable>
     </View>
   );
 }
@@ -217,11 +210,11 @@ export default function Home() {
       {ranked ? (
         <View style={{ gap: Space.md }}>
           <Heading title="Power rankings" action={<More label={`All ${ranked.rankings.length}`} color={c.muted} onPress={() => goSection('/rankings')} />} />
-          <Card style={{ gap: 0, paddingVertical: 0 }}>
-            {ranked.rankings.slice(0, 5).map((r, i) => (
-              <RankLine key={r.espnId} r={r} i={i} />
+          <View>
+            {ranked.rankings.slice(0, 5).map((r) => (
+              <RankLine key={r.espnId} r={r} />
             ))}
-          </Card>
+          </View>
         </View>
       ) : null}
 

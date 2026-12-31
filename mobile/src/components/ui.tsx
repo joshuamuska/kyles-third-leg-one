@@ -26,7 +26,7 @@ import type { Player } from '@/lib/types';
 // One job per kind, so every screen reads the same:
 //  Bricolage Grotesque: title (the page's title), h2 (a section's heading, always in capitals), display (headlines,
 //  and the big numbers on cards).
-//  Inter: name (people and titles inside cards), h3, body, small, kicker (small capitals over something),
+//  Inter: name (people and titles inside cards), h3, body, small, kicker (a small label over something),
 //  num (numbers in rows and tables).
 type Kind = 'title' | 'display' | 'h2' | 'name' | 'h3' | 'body' | 'small' | 'kicker' | 'num';
 const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
@@ -37,7 +37,7 @@ const KINDS: Record<Kind, { family: 'display' | 'body'; style: TextStyle }> = {
   h3: { family: 'body', style: { fontSize: 16, lineHeight: 22, fontWeight: '700' } },
   body: { family: 'body', style: { fontSize: 15, lineHeight: 22, fontWeight: '400' } },
   small: { family: 'body', style: { fontSize: 13, lineHeight: 18, fontWeight: '400' } },
-  kicker: { family: 'body', style: { fontSize: 12, lineHeight: 16, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' } },
+  kicker: { family: 'body', style: { fontSize: 13, lineHeight: 18, fontWeight: '700' } },
   num: { family: 'body', style: { fontSize: 16, lineHeight: 21, fontWeight: '700', fontVariant: ['tabular-nums'] } },
 };
 
@@ -401,28 +401,13 @@ export function PlayerImage({ p, size = 32 }: { p: Pick<Player, 'id' | 'pos' | '
   );
 }
 
-export function Pill({ label, color, style }: { label: string; color?: string; style?: StyleProp<TextStyle> }) {
+// A short word about something: an injury, a finish, a role. Plain colored text, never a filled pill.
+export function Tag({ label, color, style }: { label: string; color?: string; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  const bg = color ?? c.muted;
   return (
-    <Text
-      style={[
-        {
-          fontSize: 11,
-          fontFamily: fontFor('body', 700),
-          color: textOn(bg),
-          backgroundColor: bg,
-          paddingHorizontal: 7,
-          paddingVertical: 2,
-          borderRadius: 6,
-          overflow: 'hidden',
-          letterSpacing: 0.6,
-          alignSelf: 'flex-start',
-        },
-        style,
-      ]}>
+    <T kind="small" color={color ?? c.muted} style={[{ fontWeight: '700' }, style]}>
       {label}
-    </Text>
+    </T>
   );
 }
 

@@ -6,7 +6,7 @@ import { GameHero } from '@/components/game-hero';
 import { PlayerName, PlayerPress } from '@/components/player-link';
 import { SeasonReview } from '@/components/season-review';
 import { SiteHeader } from '@/components/site-header';
-import { Avatar, Button, Card, EspnButton, Heading, LinkRow, Loading, More, Page, Pill, PlayerImage, Stat, T } from '@/components/ui';
+import { Avatar, Button, Card, EspnButton, Heading, LinkRow, Loading, More, Page, Tag, PlayerImage, Stat, T } from '@/components/ui';
 import { f1, managerColor, managerName, ord, rec, slotName, slotRank } from '@/lib/format';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { useLeague } from '@/lib/league';
@@ -24,8 +24,8 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
   const c = useColors();
   const stripe = useStripes();
  const tags: [string, string][] = [];
-  if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail].toUpperCase(), p.avail === 'questionable' ? c.champ : c.accent]);
-  if (p.byeThisWeek) tags.push(['BYE', c.muted]);
+  if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail], p.avail === 'questionable' ? c.champ : c.live]);
+  if (p.byeThisWeek) tags.push(['Bye', c.muted]);
   return (
     <PlayerPress
       id={p.id}
@@ -54,7 +54,7 @@ function PlayerRow({ p, slot, right, sub, i }: { p: Rated; slot?: string; right?
             {sub ? ` · ${sub}` : ''}
           </T>
           {tags.map(([t, col]) => (
-            <Pill key={t} label={t} color={col} style={{ fontSize: 11 }} />
+            <Tag key={t} label={t} color={col} />
           ))}
         </View>
       </View>

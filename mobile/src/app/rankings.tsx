@@ -5,7 +5,6 @@ import { View } from 'react-native';
 import { RankRow } from '@/components/cards';
 import { Chips, Empty, HowItWorks, More, Page } from '@/components/ui';
 import { useLeague, viewed } from '@/lib/league';
-import { Space } from '@/lib/theme';
 
 function Rankings() {
   const { articles } = useLeague();
@@ -26,7 +25,7 @@ function Rankings() {
             value={a.week}
             onChange={setPicked}
           />
-          <View style={{ gap: Space.md }}>
+          <View>
             {a.rankings.map((r) => (
               <RankRow key={r.espnId} r={r} blurb={a.roasts?.[String(r.espnId)]} />
             ))}

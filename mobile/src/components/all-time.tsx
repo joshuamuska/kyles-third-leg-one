@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { Table } from '@/components/cards';
-import { Heading } from '@/components/ui';
-import { managerColor } from '@/lib/format';
+import { Avatar, Heading } from '@/components/ui';
 import { useAllHistory } from '@/lib/history';
 import { useLeague } from '@/lib/league';
 import { allTimeRows, fmtPct, inProgress, type AllTime } from '@/lib/stats';
-import { Space, useColors } from '@/lib/theme';
+import { Space } from '@/lib/theme';
 
 const COLS: { k: keyof AllTime | 'name'; label: string; width: number | 'flex'; show: (s: AllTime, name: string) => string | number; asc?: boolean }[] = [
   { k: 'name', label: 'Manager', width: 'flex', show: (_, n) => n },
@@ -22,7 +21,6 @@ const COLS: { k: keyof AllTime | 'name'; label: string; width: number | 'flex'; 
 ];
 
 function AllTimeTable() {
-  const c = useColors();
   const { managers, season } = useLeague();
   const history = useAllHistory(); // includes ESPN seasons once they're over
   const [key, setKey] = useState<string>('p');
@@ -37,12 +35,12 @@ function AllTimeTable() {
   const name = (s: AllTime) => `${managers[s.id].name}${managers[s.id].status === 'former' ? ' (former)' : ''}`;
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -Space.lg }} contentContainerStyle={{ paddingHorizontal: Space.lg }}>
-      <View style={{ width: 640 }}>
+      <View style={{ width: 672 }}>
         <Table
           head={COLS.map((x) => x.label + (x.k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''))}
           widths={COLS.map((x, j) => (j === 0 ? 120 : x.width))}
           rows={sorted.map((s) => COLS.map((x) => x.show(s, name(s))))}
-          bar={(i) => managerColor(managers, sorted[i].id, c)}
+          lead={(i) => <Avatar id={sorted[i].id} size={24} />}
           onPressHead={(j) => {
             const k = COLS[j].k;
             if (k === key) setDir(-dir);

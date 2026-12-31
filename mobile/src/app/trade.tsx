@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { openPlayer, PlayerName } from '@/components/player-link';
-import { Avatar, Card, Divider, Empty, EspnButton, Heading, HowItWorks, Kicker, Loading, Note, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, EspnButton, Heading, HowItWorks, Kicker, Loading, Note, Page, Tag, PlayerImage, Segments, T } from '@/components/ui';
 import { espnLinks } from '@/lib/espn';
 import { f1, managerName } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -360,9 +360,10 @@ export default function TradeCalculator() {
         <View style={{ gap: Space.md }}>
           <Heading title="Verdict" />
           <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Space.md }}>
-            <Pill
-              label={result.fairness.label.toUpperCase()}
-              color={result.fairness.lopsided ? c.accent : c.ink}
+            <Tag
+              label={result.fairness.label}
+              color={result.fairness.lopsided ? c.live : c.text}
+              style={{ fontSize: 15 }}
             />
             <T kind="small" style={{ flex: 1 }}>
               {result.fairness.detail}

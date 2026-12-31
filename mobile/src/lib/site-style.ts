@@ -66,7 +66,8 @@ export function siteSetup(c: Colors, scheme: 'light' | 'dark', managers: Record<
     .duo-t { padding: 10px 0; border-top: 1px solid ${c.line}; font: 700 1.2rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.025em; color: ${c.muted}; }
     .duo-t .w { color: ${c.text}; }
     .duo-t span { font: 700 .66rem/1 Inter, system-ui, sans-serif; letter-spacing: 0; text-align: center; color: ${c.muted}; }
-    .duo-k { padding: 14px 0 6px; border-top: 1px solid ${c.line}; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: ${c.muted}; }
+    .duo-k { padding: 14px 0 6px; border-top: 1px solid ${c.line}; font-size: .75rem; font-weight: 700; color: ${c.muted}; }
+    .kicker.kicker { letter-spacing: 0; text-transform: none; }
     .duo-k + .duo-r { border-top: 0; }
 
     .board.board .bh * { color: inherit; }

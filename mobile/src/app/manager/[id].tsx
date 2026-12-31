@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Cabinet } from '@/components/cabinet';
-import { Avatar, Card, Empty, Page, Pill, Section, T } from '@/components/ui';
+import { Avatar, Card, Empty, Page, Tag, Section, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, ord, rec } from '@/lib/format';
 import { buildBracket } from '@/lib/bracket';
 import { useAllHistory } from '@/lib/history';
@@ -123,8 +123,8 @@ export default function ManagerScreen() {
             {m.full || m.name}
           </T>
           <View style={{ flexDirection: 'row', gap: Space.sm }}>
-            {m.role ? <Pill label={m.role.toUpperCase()} color={c.ink} /> : null}
-            {m.status === 'former' ? <Pill label={(m.left || 'Former manager').toUpperCase()} color={c.muted} /> : null}
+            {m.role ? <Tag label={m.role} color={c.text} /> : null}
+            {m.status === 'former' ? <Tag label={m.left || 'Former manager'} /> : null}
           </View>
           {live ? (
             <T muted style={{ textAlign: 'center' }}>
@@ -336,7 +336,7 @@ export default function ManagerScreen() {
                     {r.po ? ' · Playoffs' : ''}
                   </T>
                 </View>
-                <Pill label={ord(r.place).toUpperCase()} color={r.place === 1 ? c.gold : r.po ? c.ink : c.muted} />
+                <Tag label={ord(r.place)} color={r.place === 1 ? c.champ : r.po ? c.text : c.muted} style={{ fontSize: 15 }} />
                 <T muted>›</T>
               </Pressable>
             ))}

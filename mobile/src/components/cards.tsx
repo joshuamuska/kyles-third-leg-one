@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Card, Divider, Logo, Stat, T } from '@/components/ui';
-import { f1, f2, managerColor, managerName, rec } from '@/lib/format';
+import { Avatar, Card, Logo, Stat, T } from '@/components/ui';
+import { f1, f2, managerName, rec } from '@/lib/format';
 import { useLeague } from '@/lib/league';
 import { useGameTime } from '@/lib/preview';
-import { Radius, Space, useColors, useScheme, useStripes } from '@/lib/theme';
+import { Radius, Space, useColors, useScheme } from '@/lib/theme';
 import type { HistoryRow, Matchup, Ranking, Side } from '@/lib/types';
 
 const openManager = (id: string | null | undefined) => id && router.push({ pathname: '/manager/[id]', params: { id } });
@@ -22,12 +23,11 @@ export function Move({ r }: { r: Ranking }) {
 }
 
 // Home's power rankings: one line each.
-export function RankLine({ r, i }: { r: Ranking; i: number }) {
+export function RankLine({ r }: { r: Ranking }) {
   const { managers } = useLeague();
   const c = useColors();
-  const stripe = useStripes();
   return (
-    <Pressable accessibilityRole="button" onPress={() => openManager(r.manager)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 10, ...stripe(i), opacity: pressed ? 0.6 : 1 })}>
+    <Pressable accessibilityRole="button" onPress={() => openManager(r.manager)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: Space.md, paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line, opacity: pressed ? 0.6 : 1 })}>
       <T kind="display" style={{ fontSize: 24, width: 22 }}>
         {r.rank}
       </T>
@@ -48,17 +48,18 @@ export function RankLine({ r, i }: { r: Ranking; i: number }) {
   );
 }
 
-// Both teams of a game on two lines, winner or leader first.
+// Both teams of a game on two lines with their pictures, winner or leader first.
 export function ScoreLines({ m }: { m: Matchup }) {
   const { managers } = useLeague();
   const [a, b] = !m.away || m.home.score >= m.away.score ? [m.home, m.away] : [m.away, m.home];
   const started = a.score > 0;
   return (
-    <View style={{ gap: 2 }}>
+    <View style={{ gap: 6 }}>
       {[a, b].map((s, j) =>
         s ? (
-          <View key={s.espnId} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <T style={{ fontWeight: j && started ? '500' : '700' }} muted={!!j && started}>
+          <View key={s.espnId} style={{ flexDirection: 'row', alignItems: 'center', gap: Space.sm }}>
+            <Avatar id={s.manager} size={26} />
+            <T numberOfLines={1} style={{ flex: 1, fontWeight: j && started ? '500' : '700' }} muted={!!j && started}>
               {managerName(managers, s.manager, s.name)}
             </T>
             <T style={{ fontWeight: j && started ? '500' : '700', fontVariant: ['tabular-nums'] }} muted={!!j || !started}>
@@ -76,9 +77,10 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
   const { managers } = useLeague();
   const c = useColors();
   return (
-    <Card
+    <Pressable
+      accessibilityRole="button"
       onPress={() => openManager(r.manager)}
-      style={[{ gap: Space.md }, r.rank === 1 && { borderLeftWidth: 4, borderLeftColor: managerColor(managers, r.manager, c) }]}>
+      style={({ pressed }) => ({ gap: Space.md, paddingVertical: 18, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line, opacity: pressed ? 0.6 : 1 })}>
       <View style={{ flexDirection: 'row', gap: Space.md, alignItems: 'center' }}>
         <View style={{ width: 36, alignItems: 'center' }}>
           <T kind="display" style={{ fontSize: 29 }}>
@@ -97,7 +99,6 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
         </View>
       </View>
       {blurb ? <T style={{ fontSize: 15, lineHeight: 22 }}>{blurb}</T> : null}
-      <Divider />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <Stat value={rec(r)} label="Record" />
         <Stat value={`${r.allPlay[0]}-${r.allPlay[1]}${r.allPlay[2] ? `-${r.allPlay[2]}` : ''}`} label="All-play" />
@@ -105,7 +106,7 @@ export function RankRow({ r, blurb }: { r: Ranking; blurb?: string }) {
         <Stat value={f1(r.last3)} label="Last 3" />
         {r.score != null ? <Stat value={f1(r.score)} label="Score" big /> : null}
       </View>
-    </Card>
+    </Pressable>
   );
 }
 
@@ -217,7 +218,7 @@ export function Table({
   onPressRow,
   onPressHead,
   highlight,
-  bar,
+  lead,
 }: {
   head: string[];
   rows: (string | number)[][];
@@ -226,7 +227,7 @@ export function Table({
   onPressRow?: (i: number) => void;
   onPressHead?: (i: number) => void;
   highlight?: (i: number) => boolean;
-  bar?: (i: number) => string; // a color down the left of each row
+  lead?: (i: number) => ReactNode; // something small before the first cell, like a manager's picture
 }) {
   const c = useColors();
   const cell = (j: number) => ({
@@ -236,7 +237,8 @@ export function Table({
   });
   return (
     <View style={{ borderRadius: Radius.lg, borderWidth: 1, borderColor: c.edge, overflow: 'hidden', backgroundColor: c.surface }}>
-      <View style={{ flexDirection: 'row', paddingHorizontal: Space.md, paddingVertical: 10, gap: 8, backgroundColor: c.head, borderLeftWidth: bar ? 5 : 0, borderLeftColor: c.head }}>
+      <View style={{ flexDirection: 'row', paddingHorizontal: Space.md, paddingVertical: 10, gap: 8, backgroundColor: c.head }}>
+        {lead ? <View style={{ width: 24 }} /> : null}
         {head.map((h, j) => (
           <T
             key={j}
@@ -262,9 +264,8 @@ export function Table({
             borderTopWidth: StyleSheet.hairlineWidth,
             borderTopColor: c.line,
             backgroundColor: highlight?.(i) ? c.row : i % 2 ? c.alt : c.surface,
-            borderLeftWidth: bar ? 5 : 0,
-            borderLeftColor: bar?.(i),
           }}>
+          {lead?.(i)}
           {r.map((v, j) => (
             <T
               key={j}

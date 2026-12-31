@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { PlayerName, PlayerPress } from '@/components/player-link';
-import { Avatar, Card, Empty, Kicker, Loading, More, Page, Pill, PlayerImage, Segments, T } from '@/components/ui';
+import { Avatar, Card, Empty, Kicker, Loading, More, Page, Tag, PlayerImage, Segments, T } from '@/components/ui';
 import { f1, managerName, rec, slotName, slotRank, standingsSort } from '@/lib/format';
 import { useLeague, viewed } from '@/lib/league';
 import { useMe } from '@/lib/me';
@@ -12,11 +12,11 @@ import type { RosterPlayer, Transaction } from '@/lib/types';
 
 const STARTING = new Set(['QB', 'RB', 'WR', 'TE', 'RB/WR/TE', 'FLEX', 'WR/TE', 'OP', 'D/ST', 'K']);
 const INJURY: Record<string, string> = {
-  QUESTIONABLE: 'Q',
-  DOUBTFUL: 'D',
-  OUT: 'OUT',
+  QUESTIONABLE: 'Questionable',
+  DOUBTFUL: 'Doubtful',
+  OUT: 'Out',
   INJURY_RESERVE: 'IR',
-  SUSPENSION: 'SUSP',
+  SUSPENSION: 'Suspended',
 };
 
 function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
@@ -48,7 +48,7 @@ function PlayerRow({ p, i }: { p: RosterPlayer; i: number }) {
             {slot === 'FLEX' ? `${p.pos} · ` : ''}
             {p.nfl}
           </T>
-          {tag ? <Pill label={tag} color={tag === 'Q' ? c.champ : c.accent} style={{ fontSize: 11 }} /> : null}
+          {tag ? <Tag label={tag} color={tag === 'Questionable' ? c.champ : c.live} /> : null}
         </View>
       </View>
       <View style={{ alignItems: 'flex-end' }}>

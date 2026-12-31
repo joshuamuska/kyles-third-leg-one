@@ -22,7 +22,7 @@ export function BracketGameCard({ g, width, compact }: { g: BracketGame; width?:
     const won = isTeam && g.winner?.team.espnId === e.team.espnId && !(other === null);
     const lost = isTeam && g.final && g.winner && g.winner.team.espnId !== e.team.espnId;
     return (
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: compact ? 5 : 7, paddingLeft: 6, paddingRight: Space.md, borderLeftWidth: 5, borderLeftColor: isTeam ? color : 'transparent', backgroundColor: isTeam ? color + (dark ? '33' : '1C') : c.alt, opacity: lost ? 0.5 : 1 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: compact ? 5 : 7, paddingLeft: Space.sm, paddingRight: Space.md, backgroundColor: isTeam ? color + (dark ? '33' : '1C') : c.alt, opacity: lost ? 0.5 : 1 }}>
         <T kind="small" muted style={{ width: 14, textAlign: 'right' }}>
           {isTeam ? e.seed : ''}
         </T>

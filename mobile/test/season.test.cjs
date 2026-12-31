@@ -131,7 +131,7 @@ test('the new season starts at 0-0', () => {
 });
 
 test('nobody has a bye before the first week is final', () => {
-  const tagged = (data) => (screen(data, '(tabs)/live').match(/BYE/g) ?? []).length;
+  const tagged = (data) => (screen(data, '(tabs)/live').match(/\bBye\b/g) ?? []).length;
   at('after the next draft', (data) => assert.equal(tagged(data), 0));
   at('during the playoffs', (data) => assert.equal(tagged(data), 2));
 });

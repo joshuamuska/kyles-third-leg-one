@@ -25,12 +25,9 @@ export function roundName(season: Season, week: number, m?: Matchup): string {
 export function LiveTag({ label = 'LIVE' }: { label?: string }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: c.accent, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}>
-      <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
-      <T color="#FFFFFF" style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1 }}>
-        {label}
-      </T>
-    </View>
+    <T color={c.live} style={{ fontWeight: '700' }}>
+      {label}
+    </T>
   );
 }
 

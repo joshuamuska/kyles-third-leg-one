@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { openPlayer, PlayerName, PlayerPress } from '@/components/player-link';
-import { Avatar, Card, Divider, Empty, Heading, HowItWorks, Kicker, Loading, More, Page, Pill, PlayerImage, T } from '@/components/ui';
+import { Avatar, Card, Divider, Empty, Heading, HowItWorks, Kicker, Loading, More, Page, Tag, PlayerImage, T } from '@/components/ui';
 import { espnLinks, openEspn } from '@/lib/espn';
 import { f1, managerName, ord } from '@/lib/format';
 import { useLeague } from '@/lib/league';
@@ -18,13 +18,13 @@ const signed = (n: number) => `${n >= 0 ? '+' : '−'}${f1(Math.abs(n))}`;
 function Flags({ p }: { p: Rated }) {
   const c = useColors();
   const tags: [string, string][] = [];
-  if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail].toUpperCase(), p.avail === 'questionable' ? c.champ : c.accent]);
-  if (p.byeThisWeek) tags.push(['BYE THIS WEEK', c.muted]);
+  if (p.avail !== 'ok') tags.push([AVAIL_LABEL[p.avail], p.avail === 'questionable' ? c.champ : c.live]);
+  if (p.byeThisWeek) tags.push(['Bye this week', c.muted]);
   if (!tags.length) return null;
   return (
     <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap', marginTop: 2 }}>
       {tags.map(([t, col]) => (
-        <Pill key={t} label={t} color={col} style={{ fontSize: 11 }} />
+        <Tag key={t} label={t} color={col} />
       ))}
     </View>
   );

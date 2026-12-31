@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Key, StackBar, WeekBars } from '@/components/charts';
-import { Avatar, Card, Empty, HowItWorks, Loading, Page, Pill, PlayerImage, Section, Stat, T } from '@/components/ui';
+import { Avatar, Card, Empty, HowItWorks, Loading, Page, Tag, PlayerImage, Section, Stat, T } from '@/components/ui';
 import { f1, f2, managerColor, managerName, ord, slotName, statusLabel } from '@/lib/format';
 import { useLeague, viewed } from '@/lib/league';
 import { AVAIL_LABEL, availability } from '@/lib/needs';
@@ -139,8 +139,8 @@ function PlayerScreen() {
                 {p.pos}
                 {p.nfl && p.nfl !== 'FA' ? ` · ${p.nfl}` : ''}
               </T>
-              {avail !== 'ok' ? <Pill label={AVAIL_LABEL[avail].toUpperCase()} color={avail === 'questionable' ? c.champ : c.accent} /> : null}
-              {onBye ? <Pill label="BYE" /> : null}
+              {avail !== 'ok' ? <Tag label={AVAIL_LABEL[avail]} color={avail === 'questionable' ? c.champ : c.live} /> : null}
+              {onBye ? <Tag label="Bye" /> : null}
             </View>
           </View>
         </View>
