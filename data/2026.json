@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-31T23:30+00:00",
+ "updated": "2026-12-31T23:40+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -32670,20 +32670,6 @@
    "bye": false
   },
   {
-   "id": 4688380,
-   "name": "Cam Ward",
-   "pos": "QB",
-   "nfl": "TEN",
-   "injury": null,
-   "pts": 241.2,
-   "avg": 16.08,
-   "projAvg": 6.95,
-   "gp": 15,
-   "projWeek": 13.55,
-   "owned": 61.5,
-   "bye": false
-  },
-  {
    "id": 14880,
    "name": "Kirk Cousins",
    "pos": "QB",
@@ -32695,6 +32681,20 @@
    "gp": 16,
    "projWeek": 13.23,
    "owned": 61.4,
+   "bye": false
+  },
+  {
+   "id": 4688380,
+   "name": "Cam Ward",
+   "pos": "QB",
+   "nfl": "TEN",
+   "injury": null,
+   "pts": 241.2,
+   "avg": 16.08,
+   "projAvg": 6.95,
+   "gp": 15,
+   "projWeek": 13.55,
+   "owned": 61.3,
    "bye": false
   },
   {
@@ -32722,7 +32722,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 41.7,
+   "owned": 41.6,
    "bye": false
   },
   {
@@ -32820,7 +32820,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 22.4,
+   "owned": 22.3,
    "bye": false
   },
   {
@@ -33002,7 +33002,7 @@
    "projAvg": 6.17,
    "gp": 7,
    "projWeek": 5.37,
-   "owned": 19.9,
+   "owned": 19.8,
    "bye": false
   },
   {
@@ -33016,7 +33016,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 19.3,
+   "owned": 19.2,
    "bye": false
   },
   {
@@ -33072,7 +33072,7 @@
    "projAvg": 11.79,
    "gp": 15,
    "projWeek": 7.11,
-   "owned": 12.1,
+   "owned": 12.0,
    "bye": false
   },
   {
@@ -33422,7 +33422,7 @@
    "projAvg": 6.4,
    "gp": 15,
    "projWeek": 6.31,
-   "owned": 17.7,
+   "owned": 17.6,
    "bye": false
   },
   {
@@ -33716,7 +33716,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 71.6,
+   "owned": 71.5,
    "bye": false
   },
   {
@@ -33814,7 +33814,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 20.2,
+   "owned": 20.1,
    "bye": false
   },
   {
