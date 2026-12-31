@@ -184,7 +184,11 @@ NO_FILLER = (
     "hang on the end of a sentence (\"Henry scored 0.4, which is a deep hole to dig out of\", \"he lost by less than a "
     "point, which is a long way to travel for a finish like that\", \"more than enough to flip the game\"), so end "
     "the sentence at the fact. Don't say the same thing twice in different words, don't announce that something was the "
-    "story, the difference or the whole game, and don't use a figure of speech where the plain fact does the job. When "
+    "story, the difference or the whole game, and don't use a figure of speech where the plain fact does the job (\"had "
+    "his own hole to climb out of\", \"had their own swings\", \"led the way\"). Never write a line that would be true "
+    "in any week (\"Kyle will have a full week to set his lineup\"), and stop when the facts run out: there's no need "
+    "for a closing line. Say who advanced or who plays next only once. Short doesn't mean a stat sheet, though: "
+    "connect the facts the way a person would tell it, so each one leads to the next. When "
     "you're done, read it again and delete every sentence and clause a reader wouldn't miss. Shorter is better than "
     "padded to length.\n"
 )
@@ -1927,14 +1931,19 @@ def main():
         except Exception:
             pass
 
-    def status(p, latest):
+    def status(p, latest, done):
         """Why a player didn't play: bye, out (ESPN projected him for 0), or his injury tag.
-        ESPN only gives today's injury tag, so it's used only for the most recent week."""
+        ESPN only gives today's injury tag, so it's used only for the most recent week. Once a week is final,
+        today's tag is about the next game: a player who scored, or was projected to, wasn't out for this one."""
         injury = getattr(p, "injuryStatus", None)
         tag = None if injury in INJURY_OK else str(injury).replace("_", " ").lower()
         if getattr(p, "on_bye_week", False):
             return "bye"
-        if not (p.projected_points or 0) and not (p.points or 0):
+        idle = not (p.projected_points or 0) and not (p.points or 0)
+        if done:
+            long_term = latest and tag and ("reserve" in tag or "suspen" in tag)
+            return (tag if long_term else "out") if idle else None
+        if idle:
             return tag if latest and tag else "out"
         return tag if latest else None
 
@@ -1963,7 +1972,7 @@ def main():
             row = {"id": p.playerId, "name": p.name, "pos": p.position, "nfl": nfl_team(p),
                    "slot": p.slot_position, "pts": round(p.points or 0, 2),
                    "proj": round(p.projected_points or 0, 2)}
-            st = status(p, latest)
+            st = status(p, latest, done)
             if st:
                 row["status"] = st
             injury = getattr(p, "injuryStatus", None)
