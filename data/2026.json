@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-31T21:17+00:00",
+ "updated": "2026-12-31T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28459,14 +28459,16 @@
         "projLive": 9.08
        },
        {
-        "id": 4688380,
-        "name": "Cam Ward",
-        "pos": "QB",
-        "nfl": "TEN",
+        "id": 4912274,
+        "name": "Sione Vaki",
+        "pos": "RB",
+        "nfl": "DET",
         "slot": "BE",
         "pts": 0,
-        "proj": 13.55,
-        "projLive": 13.55
+        "proj": 2.68,
+        "status": "questionable",
+        "tag": "questionable",
+        "projLive": 2.68
        }
       ],
       "projLive": 142.17
@@ -28609,8 +28611,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 13.15,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 13.15
        },
        {
@@ -28677,6 +28677,8 @@
         "slot": "RB",
         "pts": 0,
         "proj": 24.55,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 24.55
        },
        {
@@ -29686,6 +29688,8 @@
         "slot": "RB",
         "pts": 0,
         "proj": 15.3,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 15.3
        },
        {
@@ -29921,16 +29925,6 @@
         "projLive": 12.6
        },
        {
-        "id": 4685247,
-        "name": "Braelon Allen",
-        "pos": "RB",
-        "nfl": "NYJ",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 10.53,
-        "projLive": 10.53
-       },
-       {
         "id": 4571557,
         "name": "Spencer Shrader",
         "pos": "K",
@@ -29981,6 +29975,16 @@
         "projLive": 12.42
        },
        {
+        "id": 4038441,
+        "name": "Justice Hill",
+        "pos": "RB",
+        "nfl": "BAL",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 12.6,
+        "projLive": 12.6
+       },
+       {
         "id": -16027,
         "name": "Buccaneers D/ST",
         "pos": "D/ST",
@@ -30013,6 +30017,16 @@
         "pts": 0,
         "proj": 9.85,
         "projLive": 9.85
+       },
+       {
+        "id": 4685247,
+        "name": "Braelon Allen",
+        "pos": "RB",
+        "nfl": "NYJ",
+        "slot": "BE",
+        "pts": 0,
+        "proj": 10.53,
+        "projLive": 10.53
        },
        {
         "id": 3046779,
@@ -30053,19 +30067,9 @@
         "pts": 0,
         "proj": 1.64,
         "projLive": 1.64
-       },
-       {
-        "id": 4038441,
-        "name": "Justice Hill",
-        "pos": "RB",
-        "nfl": "BAL",
-        "slot": "BE",
-        "pts": 0,
-        "proj": 12.6,
-        "projLive": 12.6
        }
       ],
-      "projLive": 126.85
+      "projLive": 128.93
      },
      "away": {
       "espnId": 10,
@@ -30796,7 +30800,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "DET",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 407.5,
      "avg": 29.11,
      "projAvg": 24.77,
@@ -31716,19 +31720,6 @@
      "projWeek": 9.08
     },
     {
-     "id": 4688380,
-     "name": "Cam Ward",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "TEN",
-     "injury": null,
-     "pts": 241.2,
-     "avg": 16.08,
-     "projAvg": 6.95,
-     "gp": 15,
-     "projWeek": 13.55
-    },
-    {
      "id": 4360234,
      "name": "Evan McPherson",
      "pos": "K",
@@ -31740,6 +31731,19 @@
      "projAvg": 8.89,
      "gp": 15,
      "projWeek": 9.02
+    },
+    {
+     "id": 4912274,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": "QUESTIONABLE",
+     "pts": 56.0,
+     "avg": 4.0,
+     "projAvg": 5.36,
+     "gp": 14,
+     "projWeek": 2.68
     }
    ]
   },
@@ -31765,7 +31769,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 95.7,
      "avg": 13.67,
      "projAvg": 15.43,
@@ -32054,7 +32058,7 @@
      "id": 4685247,
      "name": "Braelon Allen",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "NYJ",
      "injury": null,
      "pts": 177.3,
@@ -32184,7 +32188,7 @@
      "id": 4038441,
      "name": "Justice Hill",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "BAL",
      "injury": null,
      "pts": 145.2,
@@ -32308,7 +32312,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 143.5,
      "avg": 11.04,
      "projAvg": 26.58,
@@ -32660,7 +32664,21 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 73.1,
+   "owned": 73.2,
+   "bye": false
+  },
+  {
+   "id": 4688380,
+   "name": "Cam Ward",
+   "pos": "QB",
+   "nfl": "TEN",
+   "injury": null,
+   "pts": 241.2,
+   "avg": 16.08,
+   "projAvg": 6.95,
+   "gp": 15,
+   "projWeek": 13.55,
+   "owned": 61.6,
    "bye": false
   },
   {
@@ -32702,7 +32720,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 41.8,
+   "owned": 41.7,
    "bye": false
   },
   {
@@ -32716,7 +32734,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 39.5,
+   "owned": 39.4,
    "bye": false
   },
   {
@@ -32828,7 +32846,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 14.5,
+   "owned": 14.6,
    "bye": false
   },
   {
@@ -32846,20 +32864,6 @@
    "bye": false
   },
   {
-   "id": 2969939,
-   "name": "Jameis Winston",
-   "pos": "QB",
-   "nfl": "NYG",
-   "injury": null,
-   "pts": 91.66,
-   "avg": 6.55,
-   "projAvg": 7.93,
-   "gp": 14,
-   "projWeek": 16.79,
-   "owned": 10.5,
-   "bye": false
-  },
-  {
    "id": 3929630,
    "name": "Saquon Barkley",
    "pos": "RB",
@@ -32870,7 +32874,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 80.8,
+   "owned": 80.7,
    "bye": false
   },
   {
@@ -32940,7 +32944,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 34.9,
+   "owned": 34.8,
    "bye": false
   },
   {
@@ -32996,7 +33000,7 @@
    "projAvg": 6.17,
    "gp": 7,
    "projWeek": 5.37,
-   "owned": 20.1,
+   "owned": 20.0,
    "bye": false
   },
   {
@@ -33010,7 +33014,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 19.4,
+   "owned": 19.3,
    "bye": false
   },
   {
@@ -33026,20 +33030,6 @@
    "projWeek": 0,
    "owned": 19.2,
    "bye": true
-  },
-  {
-   "id": 4912274,
-   "name": "Sione Vaki",
-   "pos": "RB",
-   "nfl": "DET",
-   "injury": "QUESTIONABLE",
-   "pts": 56.0,
-   "avg": 4.0,
-   "projAvg": 5.36,
-   "gp": 14,
-   "projWeek": 2.68,
-   "owned": 16.7,
-   "bye": false
   },
   {
    "id": 4040761,
@@ -33067,6 +33057,20 @@
    "gp": 7,
    "projWeek": 0,
    "owned": 13.4,
+   "bye": false
+  },
+  {
+   "id": 4686658,
+   "name": "Mike Washington Jr.",
+   "pos": "RB",
+   "nfl": "LV",
+   "injury": "QUESTIONABLE",
+   "pts": 63.3,
+   "avg": 4.22,
+   "projAvg": 11.79,
+   "gp": 15,
+   "projWeek": 7.11,
+   "owned": 12.1,
    "bye": false
   },
   {
@@ -33130,7 +33134,7 @@
    "name": "Brian Thomas Jr.",
    "pos": "WR",
    "nfl": "JAX",
-   "injury": "QUESTIONABLE",
+   "injury": "OUT",
    "pts": 55.6,
    "avg": 3.71,
    "projAvg": 9.16,
@@ -33164,7 +33168,7 @@
    "projAvg": 0,
    "gp": 9,
    "projWeek": 0,
-   "owned": 28.4,
+   "owned": 28.3,
    "bye": false
   },
   {
@@ -33256,7 +33260,7 @@
    "name": "Josh Cameron",
    "pos": "WR",
    "nfl": "JAX",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 85.1,
    "avg": 5.67,
    "projAvg": 8.36,
@@ -33402,7 +33406,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 23.2,
+   "owned": 23.1,
    "bye": false
   },
   {
@@ -33416,7 +33420,7 @@
    "projAvg": 6.4,
    "gp": 15,
    "projWeek": 6.31,
-   "owned": 17.9,
+   "owned": 17.8,
    "bye": false
   },
   {
@@ -33500,7 +33504,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 74.5,
+   "owned": 74.4,
    "bye": false
   },
   {
@@ -33514,7 +33518,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 63.1,
+   "owned": 63.3,
    "bye": false
   },
   {
@@ -33528,7 +33532,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 62.9,
+   "owned": 63.0,
    "bye": false
   },
   {
@@ -33542,7 +33546,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 51.9,
+   "owned": 51.8,
    "bye": false
   },
   {
@@ -33556,7 +33560,7 @@
    "projAvg": 0.57,
    "gp": 15,
    "projWeek": 3.63,
-   "owned": 46.6,
+   "owned": 46.5,
    "bye": false
   },
   {
@@ -33570,7 +33574,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 41.5,
+   "owned": 41.4,
    "bye": false
   },
   {
@@ -33654,7 +33658,7 @@
    "projAvg": 0.6,
    "gp": 15,
    "projWeek": 4.63,
-   "owned": 22.0,
+   "owned": 21.9,
    "bye": false
   },
   {
@@ -33668,21 +33672,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 20.4,
-   "bye": false
-  },
-  {
-   "id": -16029,
-   "name": "Panthers D/ST",
-   "pos": "D/ST",
-   "nfl": "CAR",
-   "injury": null,
-   "pts": 70.0,
-   "avg": 4.67,
-   "projAvg": 0.69,
-   "gp": 15,
-   "projWeek": 4.73,
-   "owned": 15.3,
+   "owned": 20.3,
    "bye": false
   },
   {
@@ -33696,6 +33686,20 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
+   "owned": 15.4,
+   "bye": false
+  },
+  {
+   "id": -16029,
+   "name": "Panthers D/ST",
+   "pos": "D/ST",
+   "nfl": "CAR",
+   "injury": null,
+   "pts": 70.0,
+   "avg": 4.67,
+   "projAvg": 0.69,
+   "gp": 15,
+   "projWeek": 4.73,
    "owned": 15.3,
    "bye": false
   },
@@ -33724,7 +33728,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 58.6,
+   "owned": 58.7,
    "bye": false
   },
   {
@@ -33738,7 +33742,7 @@
    "projAvg": 8.28,
    "gp": 15,
    "projWeek": 8.19,
-   "owned": 54.6,
+   "owned": 54.5,
    "bye": false
   },
   {
@@ -33836,7 +33840,7 @@
    "projAvg": 9.85,
    "gp": 4,
    "projWeek": 9.46,
-   "owned": 14.2,
+   "owned": 14.3,
    "bye": false
   },
   {
@@ -33911,6 +33915,33 @@
   }
  ],
  "transactions": [
+  {
+   "id": "85c2416a-976d-4570-8598-7c5aa1b414d9",
+   "date": 1798752514147,
+   "types": [
+    "drop",
+    "fa"
+   ],
+   "moves": [
+    {
+     "player": 4688380,
+     "action": "drop",
+     "team": 6,
+     "name": "Cam Ward",
+     "pos": "QB",
+     "nfl": "TEN",
+     "since": 0.0
+    },
+    {
+     "player": 4912274,
+     "action": "add",
+     "team": 6,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "nfl": "DET"
+    }
+   ]
+  },
   {
    "id": "0735c000-de3b-4bae-9180-32beec22803f",
    "date": 1798674637443,
@@ -47084,7 +47115,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "DET",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 407.5,
      "avg": 29.11,
      "projAvg": 24.77,
@@ -48158,20 +48189,6 @@
      "how": "waiver"
     },
     {
-     "id": 4688380,
-     "name": "Cam Ward",
-     "pos": "QB",
-     "slot": "BE",
-     "nfl": "TEN",
-     "injury": null,
-     "pts": 241.2,
-     "avg": 16.08,
-     "projAvg": 6.95,
-     "gp": 15,
-     "projWeek": 13.55,
-     "how": "waiver"
-    },
-    {
      "id": 4360234,
      "name": "Evan McPherson",
      "pos": "K",
@@ -48183,6 +48200,20 @@
      "projAvg": 8.89,
      "gp": 15,
      "projWeek": 9.02,
+     "how": "fa"
+    },
+    {
+     "id": 4912274,
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "slot": "BE",
+     "nfl": "DET",
+     "injury": "QUESTIONABLE",
+     "pts": 56.0,
+     "avg": 4.0,
+     "projAvg": 5.36,
+     "gp": 14,
+     "projWeek": 2.68,
      "how": "fa"
     }
    ]
@@ -48212,7 +48243,7 @@
      "pos": "RB",
      "slot": "RB",
      "nfl": "GB",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 95.7,
      "avg": 13.67,
      "projAvg": 15.43,
@@ -48549,7 +48580,7 @@
      "id": 4685247,
      "name": "Braelon Allen",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "NYJ",
      "injury": null,
      "pts": 177.3,
@@ -48689,7 +48720,7 @@
      "id": 4038441,
      "name": "Justice Hill",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "BAL",
      "injury": null,
      "pts": 145.2,
@@ -48836,7 +48867,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "MIA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 143.5,
      "avg": 11.04,
      "projAvg": 26.58,
