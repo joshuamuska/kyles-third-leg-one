@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-31T20:17+00:00",
+ "updated": "2026-12-31T21:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28823,6 +28823,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 11.99,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 11.99
        },
        {
@@ -30924,7 +30926,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 132.9,
      "avg": 9.49,
      "projAvg": 11.95,
@@ -32686,7 +32688,7 @@
    "projAvg": 8.99,
    "gp": 10,
    "projWeek": 0,
-   "owned": 55.7,
+   "owned": 55.6,
    "bye": false
   },
   {
@@ -32700,7 +32702,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 41.9,
+   "owned": 41.8,
    "bye": false
   },
   {
@@ -32798,7 +32800,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 22.5,
+   "owned": 22.4,
    "bye": false
   },
   {
@@ -32826,7 +32828,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 14.4,
+   "owned": 14.5,
    "bye": false
   },
   {
@@ -32854,7 +32856,7 @@
    "projAvg": 7.93,
    "gp": 14,
    "projWeek": 16.79,
-   "owned": 10.4,
+   "owned": 10.5,
    "bye": false
   },
   {
@@ -32938,7 +32940,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 35.0,
+   "owned": 34.9,
    "bye": false
   },
   {
@@ -32980,7 +32982,7 @@
    "projAvg": 5.11,
    "gp": 6,
    "projWeek": 4.5,
-   "owned": 23.4,
+   "owned": 23.3,
    "bye": false
   },
   {
@@ -33086,7 +33088,7 @@
    "name": "Xavier Worthy",
    "pos": "WR",
    "nfl": "KC",
-   "injury": "QUESTIONABLE",
+   "injury": "OUT",
    "pts": 89.5,
    "avg": 5.97,
    "projAvg": 9.74,
@@ -33176,7 +33178,7 @@
    "projAvg": 7.14,
    "gp": 15,
    "projWeek": 7.5,
-   "owned": 28.4,
+   "owned": 28.3,
    "bye": false
   },
   {
@@ -33288,7 +33290,7 @@
    "projAvg": 5.73,
    "gp": 13,
    "projWeek": 5.14,
-   "owned": 45.5,
+   "owned": 45.4,
    "bye": false
   },
   {
@@ -33316,7 +33318,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 38.1,
+   "owned": 38.0,
    "bye": false
   },
   {
@@ -33456,7 +33458,7 @@
    "projAvg": 5.57,
    "gp": 15,
    "projWeek": 5.74,
-   "owned": 10.5,
+   "owned": 10.4,
    "bye": false
   },
   {
@@ -33498,7 +33500,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 74.6,
+   "owned": 74.5,
    "bye": false
   },
   {
@@ -33512,7 +33514,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 62.9,
+   "owned": 63.1,
    "bye": false
   },
   {
@@ -33540,7 +33542,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 52.0,
+   "owned": 51.9,
    "bye": false
   },
   {
@@ -33568,7 +33570,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 41.7,
+   "owned": 41.5,
    "bye": false
   },
   {
@@ -33666,7 +33668,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 20.5,
+   "owned": 20.4,
    "bye": false
   },
   {
@@ -33680,7 +33682,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.73,
-   "owned": 15.4,
+   "owned": 15.3,
    "bye": false
   },
   {
@@ -33694,7 +33696,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 15.2,
+   "owned": 15.3,
    "bye": false
   },
   {
@@ -33708,7 +33710,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 71.7,
+   "owned": 71.6,
    "bye": false
   },
   {
@@ -33806,7 +33808,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 20.3,
+   "owned": 20.2,
    "bye": false
   },
   {
@@ -33824,20 +33826,6 @@
    "bye": false
   },
   {
-   "id": 4574716,
-   "name": "Harrison Mevis",
-   "pos": "K",
-   "nfl": "FA",
-   "injury": null,
-   "pts": 28.0,
-   "avg": 5.6,
-   "projAvg": 0,
-   "gp": 5,
-   "projWeek": 0,
-   "owned": 14.2,
-   "bye": true
-  },
-  {
    "id": 15683,
    "name": "Justin Tucker",
    "pos": "K",
@@ -33850,6 +33838,20 @@
    "projWeek": 9.46,
    "owned": 14.2,
    "bye": false
+  },
+  {
+   "id": 4574716,
+   "name": "Harrison Mevis",
+   "pos": "K",
+   "nfl": "FA",
+   "injury": null,
+   "pts": 28.0,
+   "avg": 5.6,
+   "projAvg": 0,
+   "gp": 5,
+   "projWeek": 0,
+   "owned": 14.2,
+   "bye": true
   },
   {
    "id": 4697745,
@@ -47242,7 +47244,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 132.9,
      "avg": 9.49,
      "projAvg": 11.95,
