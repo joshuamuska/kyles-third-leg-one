@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-31T18:17+00:00",
+ "updated": "2026-12-31T19:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -29432,6 +29432,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.93,
+        "status": "questionable",
+        "tag": "questionable",
         "projLive": 9.93
        },
        {
@@ -31413,7 +31415,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 118.1,
      "avg": 8.44,
      "projAvg": 10.75,
@@ -32656,7 +32658,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 73.0,
+   "owned": 73.1,
    "bye": false
   },
   {
@@ -32698,7 +32700,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 42.0,
+   "owned": 41.9,
    "bye": false
   },
   {
@@ -32768,7 +32770,7 @@
    "projAvg": 7.95,
    "gp": 9,
    "projWeek": 16.36,
-   "owned": 25.4,
+   "owned": 25.5,
    "bye": false
   },
   {
@@ -32796,7 +32798,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 22.6,
+   "owned": 22.5,
    "bye": false
   },
   {
@@ -32814,20 +32816,6 @@
    "bye": true
   },
   {
-   "id": 15864,
-   "name": "Geno Smith",
-   "pos": "QB",
-   "nfl": "NYJ",
-   "injury": "QUESTIONABLE",
-   "pts": 200.58,
-   "avg": 13.37,
-   "projAvg": 7.57,
-   "gp": 15,
-   "projWeek": 0,
-   "owned": 14.3,
-   "bye": false
-  },
-  {
    "id": 4426339,
    "name": "Spencer Rattler",
    "pos": "QB",
@@ -32838,6 +32826,20 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
+   "owned": 14.3,
+   "bye": false
+  },
+  {
+   "id": 15864,
+   "name": "Geno Smith",
+   "pos": "QB",
+   "nfl": "NYJ",
+   "injury": "QUESTIONABLE",
+   "pts": 200.58,
+   "avg": 13.37,
+   "projAvg": 7.57,
+   "gp": 15,
+   "projWeek": 0,
    "owned": 14.2,
    "bye": false
   },
@@ -32852,7 +32854,7 @@
    "projAvg": 7.93,
    "gp": 14,
    "projWeek": 16.79,
-   "owned": 10.1,
+   "owned": 10.2,
    "bye": false
   },
   {
@@ -32866,7 +32868,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 80.9,
+   "owned": 80.8,
    "bye": false
   },
   {
@@ -32936,7 +32938,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 35.2,
+   "owned": 35.1,
    "bye": false
   },
   {
@@ -32992,7 +32994,7 @@
    "projAvg": 6.17,
    "gp": 7,
    "projWeek": 5.37,
-   "owned": 20.2,
+   "owned": 20.1,
    "bye": false
   },
   {
@@ -33006,7 +33008,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 19.5,
+   "owned": 19.4,
    "bye": false
   },
   {
@@ -33262,16 +33264,16 @@
    "bye": false
   },
   {
-   "id": 5220680,
-   "name": "Ted Hurst III",
+   "id": 4362249,
+   "name": "Jayden Reed",
    "pos": "WR",
-   "nfl": "TB",
-   "injury": null,
-   "pts": 109.2,
-   "avg": 7.28,
-   "projAvg": 10.51,
-   "gp": 15,
-   "projWeek": 10.29,
+   "nfl": "GB",
+   "injury": "INJURY_RESERVE",
+   "pts": 6.4,
+   "avg": 3.2,
+   "projAvg": 0,
+   "gp": 2,
+   "projWeek": 0,
    "owned": 15.3,
    "bye": false
   },
@@ -33412,7 +33414,7 @@
    "projAvg": 6.4,
    "gp": 15,
    "projWeek": 6.31,
-   "owned": 18.1,
+   "owned": 18.0,
    "bye": false
   },
   {
@@ -33426,7 +33428,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 16.5,
+   "owned": 16.4,
    "bye": false
   },
   {
@@ -33496,7 +33498,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 74.8,
+   "owned": 74.7,
    "bye": false
   },
   {
@@ -33510,7 +33512,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 62.7,
+   "owned": 62.8,
    "bye": false
   },
   {
@@ -33524,7 +33526,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 62.5,
+   "owned": 62.8,
    "bye": false
   },
   {
@@ -33538,7 +33540,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 52.2,
+   "owned": 52.1,
    "bye": false
   },
   {
@@ -33566,7 +33568,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 41.9,
+   "owned": 41.8,
    "bye": false
   },
   {
@@ -33650,7 +33652,7 @@
    "projAvg": 0.6,
    "gp": 15,
    "projWeek": 4.63,
-   "owned": 22.1,
+   "owned": 22.0,
    "bye": false
   },
   {
@@ -33664,7 +33666,7 @@
    "projAvg": 0.45,
    "gp": 15,
    "projWeek": 3.69,
-   "owned": 20.7,
+   "owned": 20.6,
    "bye": false
   },
   {
@@ -33692,7 +33694,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 14.9,
+   "owned": 15.0,
    "bye": false
   },
   {
@@ -33706,7 +33708,7 @@
    "projAvg": 8.83,
    "gp": 15,
    "projWeek": 8.72,
-   "owned": 71.8,
+   "owned": 71.7,
    "bye": false
   },
   {
@@ -33720,7 +33722,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 58.5,
+   "owned": 58.6,
    "bye": false
   },
   {
@@ -33748,7 +33750,7 @@
    "projAvg": 8.04,
    "gp": 15,
    "projWeek": 8.56,
-   "owned": 34.3,
+   "owned": 34.2,
    "bye": false
   },
   {
@@ -33762,7 +33764,7 @@
    "projAvg": 9.12,
    "gp": 15,
    "projWeek": 9.04,
-   "owned": 30.2,
+   "owned": 30.3,
    "bye": false
   },
   {
@@ -47812,7 +47814,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "HOU",
-     "injury": null,
+     "injury": "QUESTIONABLE",
      "pts": 118.1,
      "avg": 8.44,
      "projAvg": 10.75,
