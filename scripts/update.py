@@ -228,9 +228,16 @@ RECAP_STYLE = (
     "injured. Only call something a bad lineup decision when the benched player was available and outscored "
     "the starter he could have replaced. If a starter was out, mention it plainly, without blame."
 )
+RECAP_CHECK = (
+    "Fact-check this fantasy football recap against the data below, one claim at a time: every number, who played for "
+    "which manager, starter or bench, who was out, who advanced. Check any claim about a group (\"every other "
+    "starter\", \"the only one above 12\", \"most of his lineup\") against every player it covers, one by one. If a "
+    "claim is wrong, misleading or not in the data, fix it or cut it. Also cut any comment hung on the end of a fact. "
+    "Change nothing else, and keep both final scores. Reply with only the final recap: no notes, no list of changes."
+)
 # Saved Claude recaps are only reused when they were written with this exact style,
 # so editing the prompt above rewrites every recap on the next run...
-RECAP_STYLE_ID = hashlib.md5(RECAP_STYLE.encode()).hexdigest()[:10]
+RECAP_STYLE_ID = hashlib.md5((RECAP_STYLE + RECAP_CHECK).encode()).hexdigest()[:10]
 # ...except the ones written with these older styles, which stay as they are. Empty this to redo them.
 KEEP_RECAP_STYLES = {"fa939edeea"}  # weeks 1-15 of 2026, before the December 28 rewrite
 
@@ -323,6 +330,12 @@ def ai_recap(m, week, fallback, records=None, stakes=None, used=()):
         fixed = ask_claude(f"{prompt}\n\nYour last draft:\n{text}\n\nRewrite it: {problem}. Reply with only the recap.",
                            f"recap for {m['key']}, second try", max_tokens=2500)
         text = fixed or text
+    if text:
+        # A second look against the facts, like previews get. Kept only if it still reads like a recap.
+        checked = ask_claude(f"{RECAP_CHECK}\n\nThe recap:\n{text}\n\nThe data:\n{json.dumps(facts)}",
+                             f"recap check for {m['key']}", max_tokens=4000)
+        if checked and len(checked.split()) >= 25 and "\n" not in checked and not recap_problem(checked, m):
+            text = checked
     return text
 
 
