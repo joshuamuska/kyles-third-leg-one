@@ -15,14 +15,14 @@ The website for Josh's 10-team fantasy league (ESPN league 1870538635, private).
 
 ## Rules
 - **Never hand-edit `data/`.** The league bot overwrites it every run. To change how something is written, change `update.py`.
-- **Prompt edits cost money.** Changing `RECAP_STYLE`, `ARTICLE_STYLE` or `DRAFT_STYLE` changes its style ID, so the next run rewrites every saved recap, article or draft blurb. Tell Josh before changing a prompt. For recaps, adding the old style ID to `KEEP_RECAP_STYLES` leaves the saved ones alone and uses the new prompt only from then on. `KEEP_ARTICLE_STYLES` does the same for roundups. `SOUND_HUMAN` is the shared natural-writing rules (from the humanizer skill) inside the preview, roundup, rankings and draft prompts; editing it changes all of their style IDs.
+- **Prompt edits cost money.** Changing `RECAP_STYLE`, `ARTICLE_STYLE` or `DRAFT_STYLE` changes its style ID, so the next run rewrites every saved recap, article or draft blurb. Tell Josh before changing a prompt. For recaps, adding the old style ID to `KEEP_RECAP_STYLES` leaves the saved ones alone and uses the new prompt only from then on. `KEEP_ARTICLE_STYLES` does the same for roundups. `SOUND_HUMAN` is the shared natural-writing rules (from the humanizer skill) inside the preview, roundup, rankings and draft prompts; editing it changes all of their style IDs. `NO_FILLER` (December 31) is in the recap prompt too, so editing it changes every one.
 - **2021–2025 history is final.** It came from the limited records ESPN showed after it absorbed NFL.com: final standings only (team name, record, place, playoffs). There is no other source. Never estimate, infer or fill in missing history; pre-2026 points, games, head-to-head and drafts stay marked as unavailable.
 - **Manager IDs** are the lowercase first names in `managers.json` (`josh`, `brett`, `kyle`, `brandon`, `keith`, `brad`, `reis`, `noah`, `tyler`, `cody`; former: `dylan`, `twan`). Josh's team is OMM. Brett is the commissioner.
 - **Secrets stay out of the repo:** ESPN cookies, the Anthropic key, the Supabase service role key and the forum passcode. The forum's publishable key in `index.html` is fine.
 
 ## Writing style for recaps, weekly articles and blurbs
 - These rules cover what `update.py` asks Claude to write. The hand-written manager bios (`managers.json`) and rivalry descriptions (`ledger/rivalries.json`) keep their light roast tone on purpose; leave it alone.
-- Cover the league the way ESPN or The Athletic covers the NFL: real recaps with the score, key performers, the deciding lineup call, and standings impact. A dry, witty line is fine. Roasts are not.
+- Cover the league the way ESPN or The Athletic covers the NFL: real recaps with the score, key performers, the deciding lineup call, and standings impact. Keep it short: no comment hung on the end of a fact ("which is a deep hole to dig out of"). Roasts are not fine.
 - Treat every manager the same. No one gets singled out for extra heat.
 - Team names are only names. Don't use them as material for jokes.
 - Never blame a manager for benching a player who was on bye, injured, suspended or inactive. Each player's `status` field (`bye`, `out`, or an ESPN injury tag) exists for this. Only call a lineup decision bad when the benched player was available and outscored the starter.

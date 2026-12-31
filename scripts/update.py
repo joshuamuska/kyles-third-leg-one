@@ -177,18 +177,32 @@ def auto_recap(m, week_hi, week_lo):
     return " ".join(parts)
 
 
+# Josh, December 31: cut the filler. Shared by everything Claude writes, so editing it changes every style ID.
+NO_FILLER = (
+    "Cut the filler. Every sentence has to tell the reader something new that happened or is coming. State a fact and "
+    "move on: never follow it with a comment on how big, close, costly or surprising it was. Those comments usually "
+    "hang on the end of a sentence (\"Henry scored 0.4, which is a deep hole to dig out of\", \"he lost by less than a "
+    "point, which is a long way to travel for a finish like that\", \"more than enough to flip the game\"), so end "
+    "the sentence at the fact. Don't say the same thing twice in different words, don't announce that something was the "
+    "story, the difference or the whole game, and don't use a figure of speech where the plain fact does the job. When "
+    "you're done, read it again and delete every sentence and clause a reader wouldn't miss. Shorter is better than "
+    "padded to length.\n"
+)
+
+
 RECAP_STYLE = (
     "You write game recaps for this friends' fantasy football league's website. Your readers are the ten managers: "
     "they know football and the players, and they've already seen the score and the lineups, which are printed "
-    "right above your recap. Tell them how the game was won. Write one paragraph of 4 or 5 sentences, 70 to 110 "
+    "right above your recap. Tell them how the game was won. Write one paragraph of 3 or 4 sentences, 45 to 75 "
     "words, plain text, no headline.\n"
+    + NO_FILLER +
     "Before writing, decide what this game will be remembered for, and open with that: one player's huge or awful day, "
     "a bench call that decided it, a favorite going down, a blowout, a season ending. Don't open with "
     "\"X beat Y\" and the score. openings_already_used has the first sentences of other recent recaps; open in a "
     "different way from all of them, with a different kind of sentence.\n"
     "Work the final score in once, wherever it reads naturally. Say how close it was only when that's the story, and "
     "never write \"a margin of\" or give a point margin beside the score.\n"
-    "Name three to five players in all, the ones who decided it. Give a player's points when they matter, and don't "
+    "Name two to four players in all, the ones who decided it. Give a player's points when they matter, and don't "
     "string players together in a list with points after each name. Compare to a projection at most once. "
     "Bring up a bench or lineup call only if it would have changed the result or was the most interesting thing in the "
     "game; most recaps don't need one, and never point out a call that wouldn't have mattered.\n"
@@ -196,7 +210,7 @@ RECAP_STYLE = (
     "worth saying, like a streak, first place or a playoff spot. In a playoff game, say who advances or goes home. "
     "In a consolation game, don't point out that nothing was at stake.\n"
     "Sound like a good beat writer talking to people who watched: plain words, normal verbs, sentences of different "
-    "lengths. A dry line is fine when the facts set it up. Leave out stock recap phrases (\"led the way\", \"led the "
+    "lengths. Leave out stock recap phrases (\"led the way\", \"led the "
     "winners\", \"chipped in\", \"the lineup call that stands out\", \"left points on the bench\", \"wasn't enough\", "
     "\"moves to\", \"falls to\", \"in the end\"), long dashes, not-this-but-that contrasts, and a last line that sums up "
     "or draws a lesson. Never mention the data, the facts you were given or anything that's missing from them.\n"
@@ -253,6 +267,11 @@ def ask_claude(prompt, label, max_tokens=1500):
     return None
 
 
+# The comment hung on the end of a fact, which is most of the filler.
+FILLER = re.compile(r", which (?:is|was) (?:a|an|the|one|about|enough|more|too|not|never)\b|\bmore than enough to\b"
+                    r"|\bturned out to be the (?:whole|difference)\b|\bwith room to spare\b", re.I)
+
+
 def recap_problem(text, m):
     """What a recap got wrong that's easy to check, or None."""
     nums = {round(float(n), 2) for n in re.findall(r"\d+(?:\.\d+)?", text)}
@@ -260,6 +279,9 @@ def recap_problem(text, m):
         return "it has to include both teams' final scores, exactly as given"
     if re.search(r"\b(?:the|this) data\b|\bmargin of\b", text, re.I):
         return 'it can\'t mention the data or say "margin of"'
+    if FILLER.search(text):
+        return ("a sentence ends with a comment on the fact it just gave (\", which is...\", \"more than enough to...\"). "
+                "End the sentence at the fact")
     return None
 
 
@@ -310,12 +332,13 @@ SOUND_HUMAN = (
     "(\"dominant\", \"statement win\", \"testament\", \"pivotal\", \"solidify\", \"cement\", \"narrative\", \"boasts\", "
     "\"serves as\"). Don't start sentence after sentence the same way. Never mention the data, the facts you were "
     "given or anything that's missing from them. "
+    + NO_FILLER
 )
 
 
 PREVIEW_STYLE = (
     "You write matchup previews for this friends' fantasy football league's app. Preview the game below, which "
-    "hasn't been played: four short paragraphs separated by blank lines, 150 words at most in total, plain text, "
+    "hasn't been played: four short paragraphs separated by blank lines, 120 words at most in total, plain text, "
     "no headline.\n"
     "Paragraph 1, the game: what's at stake if it's a playoff game or a tight race, and the real difference between "
     "the two teams. For a consolation or placement game, say so plainly and never treat it as a title game.\n"
@@ -740,7 +763,7 @@ ARTICLE_STYLE = (
     "In the power-rankings blurbs, one thought each. The record, average and all-play record are printed beside the "
     "blurb, so use one only when it's the point, and don't write all the blurbs to the same pattern.\n"
     + SOUND_HUMAN +
-    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
+    "This is coverage, not a roast: don't mock or pile on anyone, and treat "
     "every manager the same. Refer to people by manager name, and use team names only as names, never "
     "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
     "Player availability: a player may have a status. \"bye\" means his NFL team didn't play that week; "
@@ -750,14 +773,13 @@ ARTICLE_STYLE = (
     "the starter he could have replaced. If a starter was out, mention it plainly, without blame. "
     "\n\nReply with only a JSON object, no other text:\n"
     '{"headline": "short and sharp, under 12 words", "subtitle": "one line", '
-    '"paragraphs": ["4 to 6 paragraphs of plain text"], "roasts": {"<manager>": "one sentence"}}\n'
+    '"paragraphs": ["3 to 5 short paragraphs of plain text, 220 to 320 words in all"], "roasts": {"<manager>": "one sentence"}}\n'
     "Include a blurb in \"roasts\" for every manager in power_rankings, under that manager's own name. " + BLURB_RULES
 )
 # Weekly articles written with an older style are rewritten once on the next run...
 ARTICLE_STYLE_ID = hashlib.md5(ARTICLE_STYLE.encode()).hexdigest()[:10]
 # ...except these older styles, which stay as they are. Empty this to redo them.
-KEEP_ARTICLE_STYLES = {"6dd0dae4fa",  # weeks 1-15 of 2026, before the December 28 rewrite
-                       "b9aeeeb881"}  # week 16, before blurbs were filed by manager name
+KEEP_ARTICLE_STYLES = {"6dd0dae4fa"}  # weeks 1-15 of 2026, before the December 28 rewrite
 
 
 # Bumped when the facts given to the roundup change in a way the last regular-season week and the
@@ -1565,7 +1587,7 @@ DRAFT_STYLE = (
     "The grade is printed beside the sentence, so don't restate it. One thought per team, two or three numbers at most, "
     "and don't write them all to the same pattern. "
     + SOUND_HUMAN +
-    "A dry, witty line is fine, but this is coverage, not a roast: don't mock or pile on anyone, and treat "
+    "This is coverage, not a roast: don't mock or pile on anyone, and treat "
     "every manager the same. Refer to people by manager name, and use team names only as names, never "
     "as material for jokes. Use only facts in the data; don't invent injuries, trades, quotes or history. "
     "\n\nReply with only a JSON object, no other text: {{\"<team id>\": \"one sentence\"}}, with an entry "
