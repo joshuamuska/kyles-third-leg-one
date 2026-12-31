@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-31T17:38+00:00",
+ "updated": "2026-12-31T17:46+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -26580,8 +26580,7 @@
         "nfl": "SEA",
         "slot": "BE",
         "pts": 13.9,
-        "proj": 13.31,
-        "status": "questionable"
+        "proj": 13.31
        },
        {
         "id": 4688380,
@@ -26616,8 +26615,7 @@
         "nfl": "ARI",
         "slot": "TE",
         "pts": 4.2,
-        "proj": 14.64,
-        "status": "questionable"
+        "proj": 14.64
        },
        {
         "id": 4567750,
@@ -26644,8 +26642,7 @@
         "nfl": "NE",
         "slot": "RB/WR/TE",
         "pts": 8.4,
-        "proj": 17.04,
-        "status": "questionable"
+        "proj": 17.04
        },
        {
         "id": 4608686,
@@ -26655,7 +26652,6 @@
         "slot": "RB",
         "pts": 8.3,
         "proj": 11.19,
-        "status": "out",
         "tag": "doubtful"
        },
        {
@@ -26740,7 +26736,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -26777,9 +26773,9 @@
      "playoff": true,
      "type": "WINNERS_BRACKET",
      "final": true,
-     "recap": "Jaxon Smith-Njigba scored 27.2 and Khalil Shakir added 23.3 from the flex slot, and Keith beat Josh 145.04 to 121.58 to reach the championship. Josh got 22.9 from Emeka Egbuka. Trey McBride, who was questionable, scored 4.2 at tight end against a projection of 14.64. Josh is out of title contention. Keith, the top seed, plays Kyle for the title.",
+     "recap": "Keith got at least 21.9 from each of his top four scorers, and Jaxon Smith-Njigba's 27.2 was the best of them. Khalil Shakir, in the flex, scored 23.3 against a projection of 11.89. Josh got 22.9 from Emeka Egbuka but only 4.2 from Trey McBride, and he finished with 121.58 to Keith's 145.04. Keith plays Kyle for the championship, and Josh is eliminated.",
      "recapBy": "claude",
-     "recapStyle": "fc6bcbd036",
+     "recapStyle": "c7ff922375",
      "preview": "Keith, the top seed, faces fourth-seeded Josh in the semifinals. The loser is eliminated, and the winner meets the Cody-Kyle winner for the title. Keith has outscored Josh over the season and won their earlier meeting narrowly.\n\nFor Keith, Jaxon Smith-Njigba is down to 6.7 targets a game over his last three, from 9.8 on the season, and the Rams allow the fifth-fewest points to receivers. He did top 95 yards in both games against them last season. Parker Washington is up to 11.3 targets a game over his last three, and Dallas allows the third-most points to receivers.\n\nJosh has Ja'Marr Chase up to 15.7 targets a game over his last three, a heavy workload heading into Indianapolis. Bryce Young has averaged 26.3 points over his last three games, but Pittsburgh allows the second-fewest points to quarterbacks.\n\nTwo to watch: Keith's Sean Tucker, who scored 21.3 last week and faces an Atlanta defense that allows the fifth-most points to running backs, and Josh's Rhamondre Stevenson, who is up to 17.7 carries a game over his last three.",
      "previewStyle": "c2179b4043",
      "previewNames": {
@@ -27086,8 +27082,7 @@
         "nfl": "WSH",
         "slot": "BE",
         "pts": 1.7,
-        "proj": 10.42,
-        "status": "questionable"
+        "proj": 10.42
        },
        {
         "id": 4711533,
@@ -27096,8 +27091,7 @@
         "nfl": "MIA",
         "slot": "BE",
         "pts": 15.8,
-        "proj": 13.28,
-        "status": "questionable"
+        "proj": 13.28
        },
        {
         "id": 4600981,
@@ -27142,9 +27136,9 @@
      "playoff": true,
      "type": "WINNERS_BRACKET",
      "final": true,
-     "recap": "Cody started Tee Higgins in his flex slot for 7.3 points while Denzel Boston scored 18.9 on his bench, and Cody lost 126.28 to 125.60. Kyle got 21.7 from Tetairoa McMillan and 21.48 from Joe Burrow, plus 17 from the Browns defense. Kyle advances to the championship against top seed Keith, and Cody is eliminated.",
+     "recap": "Cody started Tee Higgins in his flex spot for 7.3 points while Denzel Boston scored 18.9 on the bench, and Cody lost the semifinal 126.28 to 125.60. Boston in that spot would have put Cody ahead. Kyle got 21.7 from Tetairoa McMillan and 21.48 from Joe Burrow. He plays top seed Keith for the championship, and Cody is out.",
      "recapBy": "claude",
-     "recapStyle": "fc6bcbd036",
+     "recapStyle": "c7ff922375",
      "preview": "The winner reaches the championship and the loser is out. Cody has the league's top scoring average, but Kyle beat him earlier this season, and the projections are less than a point apart.\n\nFor Cody, Jahmyr Gibbs is averaging 34.0 points over his last three games, up from 29.5 on the season, and he ran for 219 yards against the New York Giants last season. Isaiah Likely faces Detroit, which allows the most points to tight ends, and he's up to 9.3 targets a game over his last three.\n\nKyle has Tetairoa McMillan at 24.9 points over his last three games, up from 17.0 on the season. Amon-Ra St. Brown is questionable, and no other receiver on Kyle's roster gets more targets per game.\n\nTwo to watch: Cody's Christian Watson, who scored 32.3 against Chicago earlier this season, and Kyle's Malik Nabers, who faces Detroit, which allows the sixth-most points to receivers.",
      "previewStyle": "c2179b4043",
      "previewNames": {
@@ -27172,7 +27166,6 @@
         "slot": "RB/WR/TE",
         "pts": 11.2,
         "proj": 19.61,
-        "status": "questionable",
         "tag": "questionable"
        },
        {
@@ -27191,8 +27184,7 @@
         "nfl": "PHI",
         "slot": "RB/WR/TE",
         "pts": 7.4,
-        "proj": 15.09,
-        "status": "questionable"
+        "proj": 15.09
        },
        {
         "id": 4612826,
@@ -27255,8 +27247,7 @@
         "nfl": "PIT",
         "slot": "K",
         "pts": -1.0,
-        "proj": 9.88,
-        "status": "questionable"
+        "proj": 9.88
        }
       ],
       "bench": [
@@ -27295,7 +27286,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -27306,7 +27297,6 @@
         "slot": "BE",
         "pts": 18.1,
         "proj": 7.72,
-        "status": "questionable",
         "tag": "questionable"
        },
        {
@@ -27360,8 +27350,7 @@
         "nfl": "ATL",
         "slot": "TE",
         "pts": 6.6,
-        "proj": 9.28,
-        "status": "questionable"
+        "proj": 9.28
        },
        {
         "id": 4431611,
@@ -27438,7 +27427,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -27491,9 +27480,9 @@
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
      "final": true,
-     "recap": "Derrick Henry scored 0.4 points for Tyler against a projection of 15.38, and Caleb Williams gave him 7.4 at quarterback. Brett won 88.94 to 77.60, getting 16.5 from Matthew Golden at receiver. Chuba Hubbard's 17.7 for Tyler was the highest score of any starter in the game.",
+     "recap": "Derrick Henry scored 0.4 points for Tyler against a projection of 15.38, and Chuba Hubbard's 17.7 was the only score on that roster above 12. Brett got 16.5 from Matthew Golden, who matched his projection, and 13.84 from Patrick Mahomes. Brett's other starters came in under their projections, but Tyler's did too. Brett won 88.94 to 77.60.",
      "recapBy": "claude",
-     "recapStyle": "fc6bcbd036",
+     "recapStyle": "c7ff922375",
      "preview": "This is a placement game between two playoff teams already out of title contention, so no title is at stake. The projections are nearly identical, but the recent scoring isn't. Brett dropped to 75.96 last week after a strong stretch, while Tyler has kept scoring.\n\nBrett's CeeDee Lamb is on a downswing. His targets have fallen from 11.1 a game on the season to 7.7 over his last three. Jacksonville allows the seventh-most points to receivers, which gives him a good chance to bounce back.\n\nFor Tyler, Justin Jefferson is drawing 14.3 targets a game over his last three, well above his season pace of 9.9. Washington allows the eighth-most points to receivers.\n\nTwo to watch: Marvin Harrison Jr., who is on Brett's bench but faces a Philadelphia defense that allows the second-most points to receivers, and Tyler's Kyle Pitts Sr., who had a three-touchdown game at Tampa Bay last season.",
      "previewStyle": "c2179b4043",
      "previewNames": {
@@ -27519,7 +27508,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -27714,7 +27703,6 @@
         "slot": "WR",
         "pts": 14.0,
         "proj": 12.71,
-        "status": "questionable",
         "tag": "questionable"
        },
        {
@@ -27790,7 +27778,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -27821,7 +27809,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -27860,9 +27848,9 @@
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": true,
-     "recap": "Drake London, listed questionable, scored 0.0 in Noah's lineup while Caleb Douglas put up 26.0 on his bench. Brad won 120.18 to 113.90. Dak Prescott scored 19.88 for him, and the Chiefs defense added 14.0 against a projection of 3.57. Ashton Jeanty scored 25.7 for Noah, who would have reached 139.9 with Douglas in London's slot.",
+     "recap": "Caleb Douglas scored 26.0 on Noah's bench while Drake London, who was out, sat in a WR slot with zero. Ashton Jeanty gave Noah 25.7, but Brad won 120.18 to 113.90 behind Dak Prescott's 19.88 and 14.0 from the Chiefs defense, which was projected for 3.57. Douglas in London's slot would have made it 139.9 to 120.18.",
      "recapBy": "claude",
-     "recapStyle": "fc6bcbd036",
+     "recapStyle": "c7ff922375",
      "preview": "This is a consolation game between two teams out of the playoffs, so there is no title or playoff spot at stake. Noah has scored more per game all season and won the earlier meeting between them.\n\nNoah has a quarterback on a run and a back in a great spot. Jordan Love has averaged 26.8 points over his last three games, up from 20.3 on the season. Bhayshul Tuten faces Dallas, which allows the most points to running backs, and he's carrying 17 times a game over his last three.\n\nBrad has one receiver rising and one back slumping. Jakobi Meyers is up to 10.7 targets a game over his last three, from 6.6 on the season, and Dallas allows the third-most points to receivers. Breece Hall has scored fewer than six points a game over his last three, but he ran for 111 yards and a touchdown against New England last season.\n\nNoah's Braelon Allen is the sleeper, with carries up to nearly 18 a game over his last three. Brad's Jordan Addison has seen his targets rise over his last three, and Washington allows the eighth-most points to receivers.",
      "previewStyle": "c2179b4043",
      "previewNames": {
@@ -28020,7 +28008,6 @@
         "slot": "BE",
         "pts": 7.0,
         "proj": 8.77,
-        "status": "questionable",
         "tag": "questionable"
        },
        {
@@ -28191,7 +28178,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "questionable",
+        "status": "out",
         "tag": "out"
        },
        {
@@ -28217,9 +28204,9 @@
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": true,
-     "recap": "Reis started two players who were ruled out, at running back and kicker, and got zero from both slots. Brandon won 142.36 to 99.54 behind George Pickens, who scored 31.3 against a 14.5 projection, and Tyler Warren, who had 21.3 at tight end. Josh Allen scored 26.14 at quarterback for Reis.",
+     "recap": "George Pickens scored 31.3 for Brandon, more than double his 14.5 projection, and Tyler Warren added 21.3 at tight end. Reis got 26.1 from Josh Allen and 25.6 from Garrett Wilson, but running back Bijan Robinson and kicker Dominic Zvada were both out and gave him nothing. Brandon won 142.36 to 99.54.",
      "recapBy": "claude",
-     "recapStyle": "fc6bcbd036",
+     "recapStyle": "c7ff922375",
      "preview": "This is a consolation game between two teams that missed the playoffs, with no title or playoff spot at stake. Brandon and Reis split their two meetings this season, and their scoring is nearly level at 123.6 and 122.8 points per game. The difference this week is at kicker: Dominic Zvada is out for Reis, and he has no other kicker on his team.\n\nFor Brandon, Tony Pollard has carried 26.7 times a game over his last three, up from 18.8 on the season. Las Vegas allows the eighth-most points to running backs, so the extra work arrives in a good matchup.\n\nReis has Josh Allen averaging 29.8 points over his last three games, up from 23.4 on the season. That gives Reis a quarterback who is scoring well above his usual pace.\n\nTwo to watch: Brandon's Elic Ayomanor, who has averaged 12.4 points over his last three games and now faces a Las Vegas defense that allows the fifth-most to receivers, and Reis's T.J. Hockenson, who faces a Washington defense that allows the second-most to tight ends.",
      "previewStyle": "c2179b4043",
      "previewNames": {
@@ -28663,13 +28650,14 @@
      "type": "WINNERS_BRACKET",
      "final": false,
      "recap": null,
-     "preview": "The winner becomes league champion. Keith, the top seed, beat Kyle in both regular-season meetings.\n\nFor Keith, Jaxon Smith-Njigba has averaged 28.9 points over his last three games, and Carolina allows the fourth-most points to receivers. He caught nine passes in Carolina last season.\n\nKyle has Pat Bryant up to 8.7 targets a game over his last three, and New England allows the fifth-most points to receivers. Kyle's Tetairoa McMillan faces Seattle, which allows the second-fewest points to receivers.\n\nTwo to watch: Keith's Khalil Shakir, who has scored at least 20 in each of his last four games, and Kyle's Joe Burrow, who scored 28.88 against Baltimore earlier this season. The Ravens allow the eighth-most points to quarterbacks.",
-     "previewStyle": "9393521393",
+     "preview": "This is the league championship. Keith, the 12-2 top seed, beat Kyle both times they met this season.\n\nFor Keith, Jaxon Smith-Njigba has averaged 28.9 points over his last three games, and Carolina allows the fourth-most points to receivers. Khalil Shakir has averaged 23.2 points over his last three games.\n\nKyle has Tetairoa McMillan at 24.6 points over his last three games, but Seattle allows the second-fewest points to receivers. Pat Bryant has averaged 22.1 over his last three games and faces New England, which allows the fifth-most points to receivers.\n\nTwo to watch: Keith's Harold Fannin Jr., who has averaged 15.3 over his last three games, and Kyle's Amon-Ra St. Brown, who had 139 yards at Chicago last season.",
+     "previewStyle": "537f69d041",
      "previewNames": {
       "Jaxon Smith-Njigba": false,
+      "Harold Fannin Jr.": false,
       "Khalil Shakir": false,
+      "Amon-Ra St. Brown": false,
       "Tetairoa McMillan": false,
-      "Joe Burrow": false,
       "Pat Bryant": false
      }
     },
@@ -29089,11 +29077,10 @@
      "type": "WINNERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "This is a placement game, and both teams are out of the title race. Cody won both meetings this season and leads the league in points per game.\n\nFor Cody, Jahmyr Gibbs gets Chicago again after scoring 48.2 points against them earlier this season. Chris Olave has averaged 21.3 points over his last three games, up from his 16.8 season average, and Atlanta allows the eighth-most points to receivers.\n\nJosh has Ja'Marr Chase against Baltimore, who gained 264 yards and scored three touchdowns against them in one 2024 game. Josh's Jameson Williams has averaged 20.4 points over his last three games, up from his 14.2 season average.\n\nHarrison Wallace III has 9 targets a game over his last three for Cody, and Las Vegas allows the seventh-most points to receivers. Josh's Deebo Samuel Sr. faces Philadelphia, which allows the second-most points to receivers.",
-     "previewStyle": "9393521393",
+     "preview": "This is a placement game between playoff teams already out of the title race. Cody has the league's top scoring average and beat Josh both times they met.\n\nFor Cody, Jahmyr Gibbs scored 48.2 against Chicago earlier this season and has carried 22.7 times a game over his last three.\n\nJosh has Ja'Marr Chase, who topped 100 yards in both games against Baltimore last season. Jameson Williams has averaged 20.4 over his last three games, up from 14.2 for the season.\n\nCody's Harrison Wallace III has nine targets a game over his last three, and Las Vegas allows the seventh-most points to receivers. Josh's Deebo Samuel Sr. faces Philadelphia, which allows the second-most points to receivers.",
+     "previewStyle": "537f69d041",
      "previewNames": {
       "Jahmyr Gibbs": false,
-      "Chris Olave": false,
       "Harrison Wallace III": false,
       "Ja'Marr Chase": false,
       "Jameson Williams": false,
@@ -29474,11 +29461,12 @@
      "type": "WINNERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Nobody is playing for a title here. It's a placement game between two 7-7 teams, and Brett has beaten Tyler both times they've met this season.\n\nBrett has James Cook at Miami, which allows the seventh-most points to running backs. Cook ran for 108 yards against the Dolphins last season.\n\nTyler has Chuba Hubbard, who is averaging 25.7 carries a game over his last three, up from 20.1 on the season. That workload runs into Seattle, which allows the second-fewest points to running backs.\n\nBrett's Colston Loveland faces Detroit, which allows the most points to tight ends. Last season he caught 10 passes against the Lions in Week 18 and none in Week 2. Tyler's DK Metcalf plays at Tennessee, which allows the most points to receivers, but he is on Tyler's bench.",
-     "previewStyle": "9393521393",
+     "preview": "Both managers are 7-7 and out of the title race, so this only settles placement. Brett beat Tyler both times they met this season.\n\nFor Brett, CeeDee Lamb has seven targets a game over his last three, down from 10.9 on the season, and he is questionable.\n\nTyler has Chuba Hubbard, who has carried 25.7 times a game over his last three. Seattle allows the second-fewest points to running backs. Tyler also has Caleb Williams, who scored 25.3 at Detroit in Week 12, and Detroit allows the second-most points to quarterbacks.\n\nBrett's Colston Loveland faces Detroit, which allows the most points to tight ends. He caught 10 passes against Detroit in Week 18 last season, but he scored -0.5 at Detroit in Week 12 this year. DK Metcalf is on Tyler's bench, but he plays at Tennessee, which allows the most points to receivers.",
+     "previewStyle": "537f69d041",
      "previewNames": {
-      "James Cook III": false,
+      "CeeDee Lamb": false,
       "Colston Loveland": false,
+      "Caleb Williams": false,
       "Chuba Hubbard": false,
       "DK Metcalf": false
      }
@@ -29877,12 +29865,13 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "This is a consolation game, with no title or playoff spot at stake. Brandon beat Brad earlier this season.\n\nBrandon has Tony Pollard averaging 21 points over his last three games, up from 16 for the season, on 20.7 carries a game. Javonte Williams ran for 97 yards and a touchdown against the New York Giants in Week 2 last season.\n\nFor Brad, Dak Prescott faces the Giants, who allow the seventh-most points to quarterbacks. He threw for 361 yards against them in Week 2 last season and 70 in Week 18.\n\nBrandon's Colby Parkinson, who is questionable and not in his lineup, has 7 targets a game over his last three. Tampa Bay allows the eighth-most points to tight ends. Brad's Germie Bernard, who is also not in his lineup, faces Tennessee, which allows the most points to receivers.",
-     "previewStyle": "9393521393",
+     "preview": "This consolation game decides nothing for either team. Brandon won the first meeting in Week 9.\n\nBrandon has George Pickens, who scored 31.3 last week and has 10.3 targets a game over his last three. Tony Pollard has 20.7 carries a game over his last three, up from 18.8 on the season.\n\nBrad has Brock Bowers, who averages 8.9 targets a game, and Arizona allows the third-most points to tight ends. Dak Prescott faces the Giants, who allow the seventh-most points to quarterbacks. Against them last season he threw for 361 yards in Week 2 and 70 in Week 18.\n\nTyler Warren scored 21.3 last week for Brandon. Brad's Germie Bernard is on the bench, but his team plays at Tennessee, which allows the most points to receivers.",
+     "previewStyle": "537f69d041",
      "previewNames": {
+      "George Pickens": false,
       "Tony Pollard": false,
-      "Javonte Williams": false,
-      "Colby Parkinson": false,
+      "Tyler Warren": false,
+      "Brock Bowers": false,
       "Dak Prescott": false,
       "Germie Bernard": false
      }
@@ -30264,15 +30253,13 @@
      "type": "LOSERS_CONSOLATION_LADDER",
      "final": false,
      "recap": null,
-     "preview": "Both teams are 5-9 and out of the playoffs, so this is a consolation game. Noah won the first meeting in Week 8.\n\nFor Noah, Ashton Jeanty has averaged 20.2 points over his last three games, and Arizona allows the eighth-most points to running backs. Jordan Love faces Houston, which allows the eighth-fewest points to quarterbacks.\n\nFor Reis, Bijan Robinson scored 27.7 against New Orleans earlier this season, and the Saints allow the second-most points to running backs. Josh Allen has averaged 31.3 points over his last three games.\n\nNoah's Cam Skattebo faces Dallas, which allows the most points to running backs, but he is on Noah's bench. Reis's Devaughn Vele scored 17.4 against Atlanta earlier this season.",
-     "previewStyle": "9393521393",
+     "preview": "Both managers are out of the playoffs, so this consolation game only settles who finishes ahead. Noah won their first meeting this season.\n\nNoah has Ashton Jeanty, who has averaged 20.2 over his last three games, up from 16.8 on the season.\n\nReis has Bijan Robinson against New Orleans, which allows the second-most points to running backs. He ran for 116 yards against the Saints in 2024.\n\nNoah's Travis Kelce had 179 receiving yards against the Chargers in 2023. Reis's T.J. Hockenson has climbed to 8.3 targets a game over his last three.",
+     "previewStyle": "537f69d041",
      "previewNames": {
       "Ashton Jeanty": false,
-      "Jordan Love": false,
-      "Cam Skattebo": false,
+      "Travis Kelce": false,
       "Bijan Robinson": false,
-      "Josh Allen": false,
-      "Devaughn Vele": false
+      "T.J. Hockenson": false
      }
     }
    ],
@@ -45043,19 +45030,19 @@
    49
   ],
   "roasts": {
-   "3": "Christian Watson went in the seventh round with 33 receivers already off the board and is now WR5, and Cody also kept Jahmyr Gibbs, who is RB1 with 407.5 points.",
-   "6": "George Kittle went in the 12th round after 11 tight ends were taken and now ranks TE3 with 203.9 points, while Keith's keeper Jaxon Smith-Njigba is WR1.",
-   "5": "Chuba Hubbard was the 38th running back drafted, in the 11th round, and he is RB2 with 347.2 points.",
-   "9": "Joe Burrow came off the board in the eighth round with five quarterbacks ahead of him and is QB2 with 333.9 points, and fifth-rounder Tetairoa McMillan has climbed from WR22 to WR6.",
-   "2": "Blake Corum lasted until the 13th round, after 43 running backs, and is RB15 with 208.0 points, while Josh's keeper Trey McBride is TE1.",
-   "1": "Matthew Golden went in the eighth round as the 36th receiver off the board and is WR7 with 256.7 points, and Brett's keeper James Cook is RB4.",
-   "8": "Khalil Shakir gave Noah WR18 production (194.9 points) from the eighth round and has since been moved on, and Lamar Jackson, the second quarterback taken, is QB11 with 79.1.",
-   "7": "Dak Prescott went eighth among quarterbacks, seventh at the position, and is QB3 with 319.0 points, while third-round pick Josh Jacobs is RB33 with 95.7.",
-   "10": "Josh Allen has been QB1 with 354.2 points, but the receivers Reis took in rounds 5, 6 and 8 (Davante Adams, Courtland Sutton and Brian Thomas Jr.) all rank outside the top 40.",
-   "4": "Brandon kept Javonte Williams, who is RB9 with 248.0 points, but De'Von Achane at pick 14 has 24.6 and Rashee Rice at pick 7 is WR37."
+   "3": "Christian Watson went 66th overall as the 34th receiver off the board and now ranks fifth at the position with 264.9 points.",
+   "6": "George Kittle went in round 12 as the 12th tight end taken and is the TE3 with 203.9 points, and Keith's keeper Jaxon Smith-Njigba is the WR1, while third-rounder A.J. Brown, already dropped, scored 23.8.",
+   "5": "Chuba Hubbard went 109th as the 38th running back off the board and is the RB2 with 347.2 points, while fifth-rounder Terry McLaurin has 46.0 and sits at WR56.",
+   "9": "Joe Burrow went 76th as the sixth quarterback taken and is the QB2 with 333.9 points, and Kyle has already moved on from fourth-rounder Breece Hall.",
+   "2": "Blake Corum went 122nd as the 44th running back off the board and ranks RB15 with 208 points, and Josh's keeper Trey McBride is the TE1.",
+   "1": "Matthew Golden went 71st as the 36th receiver off the board and is the WR7 with 256.7 points, while fourth-rounder Ladd McConkey is WR39.",
+   "8": "Lamar Jackson, the second quarterback off the board at pick 38, is the QB11 with 79.1 points, and Noah has already let go of keeper Puka Nacua and of Khalil Shakir, an eighth-rounder who ranks WR18.",
+   "7": "Dak Prescott went 77th as the seventh quarterback taken and is the QB3 with 319 points, while third-rounder Josh Jacobs is RB33 with 95.7.",
+   "10": "Reis took Travis Kelce 101st as the tenth tight end, and the TE5 with 193.4 points is no longer on the roster, nor is round 5 pick Davante Adams, who scored 102.0.",
+   "4": "Cam Little, the seventh kicker taken, is K1 with 168 points and keeper Javonte Williams is the RB9, but second-rounder De'Von Achane has 24.6."
   },
   "roastWeek": 17,
-  "roastStyle": "756d9fb5a6"
+  "roastStyle": "d54f7a6707"
  },
  "draftRosters": [
   {
