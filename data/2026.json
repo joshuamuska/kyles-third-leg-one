@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T01:50+00:00",
+ "updated": "2027-01-01T02:00+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28366,7 +28366,7 @@
         "slot": "K",
         "pts": 1.0,
         "proj": 9.02,
-        "projLive": 8.38
+        "projLive": 7.91
        }
       ],
       "bench": [
@@ -28378,7 +28378,7 @@
         "slot": "BE",
         "pts": 3.3,
         "proj": 13.05,
-        "projLive": 13.98
+        "projLive": 13.3
        },
        {
         "id": 4880281,
@@ -28469,7 +28469,7 @@
         "projLive": 2.68
        }
       ],
-      "projLive": 141.77
+      "projLive": 141.72
      },
      "away": {
       "espnId": 9,
@@ -28525,7 +28525,7 @@
         "slot": "QB",
         "pts": 6.76,
         "proj": 20.53,
-        "projLive": 23.57
+        "projLive": 22.49
        },
        {
         "id": 4711533,
@@ -28619,9 +28619,9 @@
         "pos": "RB",
         "nfl": "CIN",
         "slot": "BE",
-        "pts": 0.8,
+        "pts": 1.1,
         "proj": 8.72,
-        "projLive": 7.94
+        "projLive": 7.78
        },
        {
         "id": 5081432,
@@ -28644,7 +28644,7 @@
         "projLive": 11.33
        }
       ],
-      "projLive": 142.16
+      "projLive": 142.05
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -28699,7 +28699,7 @@
         "slot": "RB/WR/TE",
         "pts": 5.9,
         "proj": 14.27,
-        "projLive": 17.58
+        "projLive": 16.83
        },
        {
         "id": 4248528,
@@ -28874,7 +28874,7 @@
         "projLive": 10.53
        }
       ],
-      "projLive": 151.35
+      "projLive": 151.28
      },
      "away": {
       "espnId": 2,
@@ -28890,7 +28890,7 @@
         "slot": "WR",
         "pts": 8.3,
         "proj": 20.96,
-        "projLive": 25.46
+        "projLive": 24.36
        },
        {
         "id": 4361307,
@@ -29075,7 +29075,7 @@
         "projLive": 7.74
        }
       ],
-      "projLive": 142.74
+      "projLive": 142.63
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29278,7 +29278,7 @@
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 1.9,
+      "score": 8.8,
       "starters": [
        {
         "id": 3043078,
@@ -29286,9 +29286,9 @@
         "pos": "RB",
         "nfl": "BAL",
         "slot": "RB",
-        "pts": 1.9,
+        "pts": 8.8,
         "proj": 12.63,
-        "projLive": 12.24
+        "projLive": 18.47
        },
        {
         "id": 4430737,
@@ -29461,7 +29461,7 @@
         "projLive": 8.63
        }
       ],
-      "projLive": 123.06
+      "projLive": 129.9
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29627,7 +29627,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.19,
-        "projLive": 8.34
+        "projLive": 7.81
        },
        {
         "id": 4242557,
@@ -29700,7 +29700,7 @@
         "slot": "WR",
         "pts": 5.0,
         "proj": 15.03,
-        "projLive": 17.3
+        "projLive": 16.51
        },
        {
         "id": 3915416,
@@ -29867,7 +29867,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 138.92
+      "projLive": 138.84
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29982,7 +29982,7 @@
         "slot": "RB",
         "pts": 0.6,
         "proj": 12.6,
-        "projLive": 10.92
+        "projLive": 10.25
        },
        {
         "id": -16027,
@@ -30069,7 +30069,7 @@
         "projLive": 1.64
        }
       ],
-      "projLive": 126.4
+      "projLive": 126.33
      },
      "away": {
       "espnId": 10,
@@ -31279,8 +31279,8 @@
      "slot": "RB",
      "nfl": "BAL",
      "injury": null,
-     "pts": 214.28,
-     "avg": 13.39,
+     "pts": 221.18,
+     "avg": 13.82,
      "projAvg": 11.33,
      "gp": 16,
      "projWeek": 12.63
@@ -33611,8 +33611,8 @@
    "pos": "D/ST",
    "nfl": "CIN",
    "injury": null,
-   "pts": 94.0,
-   "avg": 5.88,
+   "pts": 90.0,
+   "avg": 5.62,
    "projAvg": 0.71,
    "gp": 16,
    "projWeek": 6.17,
@@ -33863,10 +33863,10 @@
    "pos": "K",
    "nfl": "BAL",
    "injury": null,
-   "pts": 89.0,
-   "avg": 8.9,
+   "pts": 90.0,
+   "avg": 8.18,
    "projAvg": 7.89,
-   "gp": 10,
+   "gp": 11,
    "projWeek": 8.08,
    "owned": 13.6,
    "bye": false
@@ -34573,7 +34573,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 36.0
+     "since": 36.3
     }
    ]
   },
@@ -37344,7 +37344,7 @@
      "name": "Tyler Loop",
      "pos": "K",
      "nfl": "BAL",
-     "since": 23.0
+     "since": 24.0
     },
     {
      "player": 4689936,
@@ -37816,7 +37816,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 46.0
+     "since": 42.0
     }
    ]
   },
@@ -38032,7 +38032,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 46.0
+     "since": 42.0
     }
    ]
   },
@@ -38970,7 +38970,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 93.6
+     "since": 93.9
     }
    ]
   },
@@ -39437,7 +39437,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 54.0
+     "since": 50.0
     }
    ]
   },
@@ -40312,7 +40312,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 67.0
+     "since": 63.0
     }
    ]
   },
@@ -42255,7 +42255,7 @@
     "playerId": 3043078,
     "pos": "RB",
     "nfl": "BAL",
-    "pts": 214.28,
+    "pts": 221.18,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -44957,7 +44957,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2589.14,
+    "total": 2596.04,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -47672,8 +47672,8 @@
      "slot": "RB",
      "nfl": "BAL",
      "injury": null,
-     "pts": 214.28,
-     "avg": 13.39,
+     "pts": 221.18,
+     "avg": 13.82,
      "projAvg": 11.33,
      "gp": 16,
      "projWeek": 12.63,
