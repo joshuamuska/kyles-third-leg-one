@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T18:17+00:00",
+ "updated": "2027-01-01T19:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28825,8 +28825,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 11.99,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 11.99
        },
        {
@@ -29201,8 +29199,6 @@
         "slot": "K",
         "pts": 0,
         "proj": 9.21,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 9.21
        }
       ],
@@ -29701,18 +29697,6 @@
         "projLive": 22.9
        },
        {
-        "id": 3915416,
-        "name": "DJ Moore",
-        "pos": "WR",
-        "nfl": "BUF",
-        "slot": "WR",
-        "pts": 0,
-        "proj": 14.43,
-        "status": "questionable",
-        "tag": "questionable",
-        "projLive": 14.43
-       },
-       {
         "id": 2577417,
         "name": "Dak Prescott",
         "pos": "QB",
@@ -29721,6 +29705,16 @@
         "pts": 0,
         "proj": 21.21,
         "projLive": 21.21
+       },
+       {
+        "id": 4429205,
+        "name": "Jordan Addison",
+        "pos": "WR",
+        "nfl": "MIN",
+        "slot": "WR",
+        "pts": 0,
+        "proj": 11.1,
+        "projLive": 11.1
        },
        {
         "id": 3916433,
@@ -29777,14 +29771,16 @@
       ],
       "bench": [
        {
-        "id": 4429205,
-        "name": "Jordan Addison",
+        "id": 3915416,
+        "name": "DJ Moore",
         "pos": "WR",
-        "nfl": "MIN",
+        "nfl": "BUF",
         "slot": "BE",
         "pts": 0,
-        "proj": 11.1,
-        "projLive": 11.1
+        "proj": 14.43,
+        "status": "out",
+        "tag": "out",
+        "projLive": 14.43
        },
        {
         "id": 4430027,
@@ -29865,7 +29861,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 145.97
+      "projLive": 142.63
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30539,7 +30535,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 122.0,
      "avg": 8.71,
      "projAvg": 8.88,
@@ -30926,7 +30922,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 132.9,
      "avg": 9.49,
      "projAvg": 23.91,
@@ -31789,9 +31785,9 @@
      "id": 3915416,
      "name": "DJ Moore",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "BUF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 176.3,
      "avg": 13.56,
      "projAvg": 28.94,
@@ -31815,7 +31811,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "MIN",
      "injury": null,
      "pts": 100.8,
@@ -32688,7 +32684,7 @@
    "projAvg": 6.95,
    "gp": 15,
    "projWeek": 13.55,
-   "owned": 59.8,
+   "owned": 59.7,
    "bye": false
   },
   {
@@ -32772,7 +32768,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 28.2,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -32814,7 +32810,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 21.9,
+   "owned": 21.8,
    "bye": false
   },
   {
@@ -32842,7 +32838,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 15.5,
+   "owned": 15.6,
    "bye": false
   },
   {
@@ -32856,7 +32852,7 @@
    "projAvg": 9.75,
    "gp": 15,
    "projWeek": 14.12,
-   "owned": 14.0,
+   "owned": 13.9,
    "bye": false
   },
   {
@@ -32870,7 +32866,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 79.6,
+   "owned": 79.5,
    "bye": false
   },
   {
@@ -32940,7 +32936,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 32.6,
+   "owned": 32.5,
    "bye": false
   },
   {
@@ -33108,7 +33104,7 @@
    "projAvg": 8.37,
    "gp": 10,
    "projWeek": 7.76,
-   "owned": 34.0,
+   "owned": 33.9,
    "bye": false
   },
   {
@@ -33340,7 +33336,7 @@
    "name": "Pat Freiermuth",
    "pos": "TE",
    "nfl": "PIT",
-   "injury": "QUESTIONABLE",
+   "injury": null,
    "pts": 132.0,
    "avg": 9.43,
    "projAvg": 14.47,
@@ -33416,7 +33412,7 @@
    "projAvg": 7.33,
    "gp": 15,
    "projWeek": 8.14,
-   "owned": 16.5,
+   "owned": 16.4,
    "bye": false
   },
   {
@@ -33500,7 +33496,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 72.7,
+   "owned": 72.6,
    "bye": false
   },
   {
@@ -33514,7 +33510,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 66.0,
+   "owned": 66.1,
    "bye": false
   },
   {
@@ -33556,7 +33552,7 @@
    "projAvg": 0.57,
    "gp": 15,
    "projWeek": 3.63,
-   "owned": 45.8,
+   "owned": 45.7,
    "bye": false
   },
   {
@@ -33682,7 +33678,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.1,
-   "owned": 17.3,
+   "owned": 17.4,
    "bye": false
   },
   {
@@ -33774,14 +33770,14 @@
    "name": "Harrison Butker",
    "pos": "K",
    "nfl": "KC",
-   "injury": null,
+   "injury": "OUT",
    "pts": 79.0,
    "avg": 7.18,
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
    "owned": 27.8,
-   "bye": true
+   "bye": false
   },
   {
    "id": 3150744,
@@ -33892,7 +33888,7 @@
    "projAvg": 8.29,
    "gp": 15,
    "projWeek": 8.09,
-   "owned": 10.7,
+   "owned": 10.6,
    "bye": false
   },
   {
@@ -46809,7 +46805,7 @@
      "pos": "K",
      "slot": "K",
      "nfl": "PIT",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 122.0,
      "avg": 8.71,
      "projAvg": 8.88,
@@ -47271,7 +47267,7 @@
      "pos": "WR",
      "slot": "BE",
      "nfl": "CLE",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 132.9,
      "avg": 9.49,
      "projAvg": 23.91,
@@ -48269,9 +48265,9 @@
      "id": 3915416,
      "name": "DJ Moore",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "BE",
      "nfl": "BUF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 176.3,
      "avg": 13.56,
      "projAvg": 28.94,
@@ -48301,7 +48297,7 @@
      "id": 4429205,
      "name": "Jordan Addison",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "WR",
      "nfl": "MIN",
      "injury": null,
      "pts": 100.8,
