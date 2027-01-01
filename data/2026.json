@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T21:17+00:00",
+ "updated": "2027-01-01T22:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28609,8 +28609,8 @@
         "slot": "BE",
         "pts": 0,
         "proj": 0,
-        "status": "doubtful",
-        "tag": "doubtful",
+        "status": "out",
+        "tag": "out",
         "projLive": 0
        },
        {
@@ -28950,8 +28950,8 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 13.8,
-        "status": "questionable",
-        "tag": "questionable",
+        "status": "out",
+        "tag": "out",
         "projLive": 13.8
        },
        {
@@ -29071,7 +29071,7 @@
         "projLive": 7.74
        }
       ],
-      "projLive": 167.13
+      "projLive": 153.33
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29239,8 +29239,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 16.26,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 16.26
        },
        {
@@ -29723,6 +29721,16 @@
         "projLive": 10.32
        },
        {
+        "id": 4685261,
+        "name": "Germie Bernard",
+        "pos": "WR",
+        "nfl": "PIT",
+        "slot": "RB/WR/TE",
+        "pts": 0,
+        "proj": 8.1,
+        "projLive": 8.1
+       },
+       {
         "id": -16012,
         "name": "Chiefs D/ST",
         "pos": "D/ST",
@@ -29741,18 +29749,6 @@
         "pts": 0,
         "proj": 9.59,
         "projLive": 9.59
-       },
-       {
-        "id": 16737,
-        "name": "Mike Evans",
-        "pos": "WR",
-        "nfl": "SF",
-        "slot": "RB/WR/TE",
-        "pts": 0,
-        "proj": 13.24,
-        "status": "questionable",
-        "tag": "questionable",
-        "projLive": 13.24
        },
        {
         "id": 4427366,
@@ -29813,14 +29809,16 @@
         "projLive": 0
        },
        {
-        "id": 4685261,
-        "name": "Germie Bernard",
+        "id": 16737,
+        "name": "Mike Evans",
         "pos": "WR",
-        "nfl": "PIT",
+        "nfl": "SF",
         "slot": "BE",
         "pts": 0,
-        "proj": 8.1,
-        "projLive": 8.1
+        "proj": 13.24,
+        "status": "out",
+        "tag": "out",
+        "projLive": 13.24
        },
        {
         "id": 4035538,
@@ -29857,7 +29855,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 142.63
+      "projLive": 137.49
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -30466,7 +30464,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SEA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 86.0,
      "avg": 12.29,
      "projAvg": 30.52,
@@ -30692,7 +30690,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 134.6,
      "avg": 13.46,
      "projAvg": 27.91,
@@ -31872,7 +31870,7 @@
      "id": 4685261,
      "name": "Germie Bernard",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "PIT",
      "injury": null,
      "pts": 110.4,
@@ -31911,9 +31909,9 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 26.93,
@@ -32326,7 +32324,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SF",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 322.6,
      "avg": 21.51,
      "projAvg": 22.66,
@@ -32666,7 +32664,7 @@
    "projAvg": 6.71,
    "gp": 16,
    "projWeek": 13.23,
-   "owned": 61.0,
+   "owned": 60.9,
    "bye": false
   },
   {
@@ -32680,7 +32678,7 @@
    "projAvg": 6.95,
    "gp": 15,
    "projWeek": 13.55,
-   "owned": 59.5,
+   "owned": 59.4,
    "bye": false
   },
   {
@@ -32708,7 +32706,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 40.6,
+   "owned": 40.5,
    "bye": false
   },
   {
@@ -32722,7 +32720,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 39.0,
+   "owned": 38.9,
    "bye": false
   },
   {
@@ -32800,7 +32798,7 @@
    "name": "J.J. McCarthy",
    "pos": "QB",
    "nfl": "NYG",
-   "injury": "OUT",
+   "injury": "INJURY_RESERVE",
    "pts": 124.4,
    "avg": 11.31,
    "projAvg": 0,
@@ -32834,7 +32832,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 15.6,
+   "owned": 15.7,
    "bye": false
   },
   {
@@ -32876,7 +32874,7 @@
    "projAvg": 7.06,
    "gp": 15,
    "projWeek": 8.01,
-   "owned": 62.5,
+   "owned": 62.4,
    "bye": false
   },
   {
@@ -32918,7 +32916,7 @@
    "projAvg": 3.77,
    "gp": 14,
    "projWeek": 3.48,
-   "owned": 36.9,
+   "owned": 36.8,
    "bye": false
   },
   {
@@ -32932,7 +32930,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 32.3,
+   "owned": 32.2,
    "bye": false
   },
   {
@@ -33212,7 +33210,7 @@
    "projAvg": 9.56,
    "gp": 15,
    "projWeek": 8.92,
-   "owned": 23.7,
+   "owned": 23.6,
    "bye": false
   },
   {
@@ -33324,7 +33322,7 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 37.2,
+   "owned": 37.1,
    "bye": false
   },
   {
@@ -33394,7 +33392,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 22.2,
+   "owned": 22.1,
    "bye": false
   },
   {
@@ -33408,7 +33406,7 @@
    "projAvg": 7.33,
    "gp": 15,
    "projWeek": 8.14,
-   "owned": 16.4,
+   "owned": 16.3,
    "bye": false
   },
   {
@@ -33492,7 +33490,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 72.5,
+   "owned": 72.4,
    "bye": false
   },
   {
@@ -33506,7 +33504,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 66.3,
+   "owned": 66.4,
    "bye": false
   },
   {
@@ -33534,7 +33532,7 @@
    "projAvg": 0.66,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 50.2,
+   "owned": 50.1,
    "bye": false
   },
   {
@@ -33562,7 +33560,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.77,
-   "owned": 39.4,
+   "owned": 39.3,
    "bye": false
   },
   {
@@ -41510,8 +41508,8 @@
      "team": 10,
      "name": "Jauan Jennings",
      "pos": "WR",
-     "nfl": "FA",
-     "since": null
+     "nfl": "WSH",
+     "since": 13.0
     },
     {
      "player": 4426338,
@@ -44204,7 +44202,7 @@
     "player": "Jauan Jennings",
     "playerId": 3886598,
     "pos": "WR",
-    "nfl": "FA",
+    "nfl": "WSH",
     "pts": 18.4,
     "kept": false,
     "keeper": false,
@@ -46729,7 +46727,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SEA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 86.0,
      "avg": 12.29,
      "projAvg": 30.52,
@@ -46996,7 +46994,7 @@
      "pos": "WR",
      "slot": "RB/WR/TE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 134.6,
      "avg": 13.46,
      "projAvg": 27.91,
@@ -48373,7 +48371,7 @@
      "id": 4685261,
      "name": "Germie Bernard",
      "pos": "WR",
-     "slot": "BE",
+     "slot": "RB/WR/TE",
      "nfl": "PIT",
      "injury": null,
      "pts": 110.4,
@@ -48415,9 +48413,9 @@
      "id": 16737,
      "name": "Mike Evans",
      "pos": "WR",
-     "slot": "RB/WR/TE",
+     "slot": "BE",
      "nfl": "SF",
-     "injury": "QUESTIONABLE",
+     "injury": "OUT",
      "pts": 145.6,
      "avg": 13.24,
      "projAvg": 26.93,
@@ -48883,7 +48881,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SF",
-     "injury": "DOUBTFUL",
+     "injury": "OUT",
      "pts": 322.6,
      "avg": 21.51,
      "projAvg": 22.66,
