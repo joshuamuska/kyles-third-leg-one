@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T03:20+00:00",
+ "updated": "2027-01-01T03:30+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28266,7 +28266,7 @@
       "espnId": 6,
       "manager": "keith",
       "name": " Taylor Swift",
-      "score": 11.0,
+      "score": 16.0,
       "starters": [
        {
         "id": 4430878,
@@ -28364,9 +28364,9 @@
         "pos": "K",
         "nfl": "CIN",
         "slot": "K",
-        "pts": 11.0,
+        "pts": 16.0,
         "proj": 9.02,
-        "projLive": 14.22
+        "projLive": 18.75
        }
       ],
       "bench": [
@@ -28376,9 +28376,9 @@
         "pos": "RB",
         "nfl": "CIN",
         "slot": "BE",
-        "pts": 5.3,
+        "pts": 7.2,
         "proj": 13.05,
-        "projLive": 9.96
+        "projLive": 11.18
        },
        {
         "id": 4880281,
@@ -28469,13 +28469,13 @@
         "projLive": 2.68
        }
       ],
-      "projLive": 148.02
+      "projLive": 152.45
      },
      "away": {
       "espnId": 9,
       "manager": "kyle",
       "name": "WE GOT A SITUATION",
-      "score": 17.56,
+      "score": 17.92,
       "starters": [
        {
         "id": 4374302,
@@ -28523,9 +28523,9 @@
         "pos": "QB",
         "nfl": "CIN",
         "slot": "QB",
-        "pts": 17.56,
+        "pts": 17.92,
         "proj": 20.53,
-        "projLive": 24.9
+        "projLive": 24.19
        },
        {
         "id": 4711533,
@@ -28619,9 +28619,9 @@
         "pos": "RB",
         "nfl": "CIN",
         "slot": "BE",
-        "pts": 4.7,
+        "pts": 4.8,
         "proj": 8.72,
-        "projLive": 7.82
+        "projLive": 7.46
        },
        {
         "id": 5081432,
@@ -28644,7 +28644,7 @@
         "projLive": 11.33
        }
       ],
-      "projLive": 144.42
+      "projLive": 143.48
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -28667,7 +28667,7 @@
       "espnId": 3,
       "manager": "cody",
       "name": "KYLE ONLY HATE",
-      "score": 15.7,
+      "score": 17.6,
       "starters": [
        {
         "id": 4429795,
@@ -28697,9 +28697,9 @@
         "pos": "WR",
         "nfl": "CIN",
         "slot": "RB/WR/TE",
-        "pts": 15.7,
+        "pts": 17.6,
         "proj": 14.27,
-        "projLive": 20.8
+        "projLive": 21.96
        },
        {
         "id": 4248528,
@@ -28874,7 +28874,7 @@
         "projLive": 10.53
        }
       ],
-      "projLive": 155.22
+      "projLive": 156.21
      },
      "away": {
       "espnId": 2,
@@ -28890,7 +28890,7 @@
         "slot": "WR",
         "pts": 23.9,
         "proj": 20.96,
-        "projLive": 31.39
+        "projLive": 30.3
        },
        {
         "id": 4361307,
@@ -29075,7 +29075,7 @@
         "projLive": 7.74
        }
       ],
-      "projLive": 149.63
+      "projLive": 148.3
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29278,7 +29278,7 @@
       "espnId": 5,
       "manager": "tyler",
       "name": "Ashton 3:16",
-      "score": 20.1,
+      "score": 20.6,
       "starters": [
        {
         "id": 3043078,
@@ -29286,9 +29286,9 @@
         "pos": "RB",
         "nfl": "BAL",
         "slot": "RB",
-        "pts": 20.1,
+        "pts": 20.6,
         "proj": 12.63,
-        "projLive": 24.61
+        "projLive": 24.46
        },
        {
         "id": 4430737,
@@ -29461,7 +29461,7 @@
         "projLive": 8.63
        }
       ],
-      "projLive": 136.01
+      "projLive": 135.71
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29627,7 +29627,7 @@
         "slot": "BE",
         "pts": 1.9,
         "proj": 10.19,
-        "projLive": 5.54
+        "projLive": 5.01
        },
        {
         "id": 4242557,
@@ -29700,7 +29700,7 @@
         "slot": "WR",
         "pts": 17.9,
         "proj": 15.03,
-        "projLive": 23.27
+        "projLive": 22.49
        },
        {
         "id": 3915416,
@@ -29867,7 +29867,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 145.57
+      "projLive": 144.62
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29982,7 +29982,7 @@
         "slot": "RB",
         "pts": 7.6,
         "proj": 12.6,
-        "projLive": 12.1
+        "projLive": 11.45
        },
        {
         "id": -16027,
@@ -30069,7 +30069,7 @@
         "projLive": 1.64
        }
       ],
-      "projLive": 128.16
+      "projLive": 127.36
      },
      "away": {
       "espnId": 10,
@@ -30827,8 +30827,8 @@
      "slot": "RB/WR/TE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 235.9,
-     "avg": 16.85,
+     "pts": 237.8,
+     "avg": 16.99,
      "projAvg": 13.85,
      "gp": 14,
      "projWeek": 14.27
@@ -31279,8 +31279,8 @@
      "slot": "RB",
      "nfl": "BAL",
      "injury": null,
-     "pts": 232.48,
-     "avg": 14.53,
+     "pts": 232.98,
+     "avg": 14.56,
      "projAvg": 11.33,
      "gp": 16,
      "projWeek": 12.63
@@ -31505,8 +31505,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 190.0,
-     "avg": 12.67,
+     "pts": 191.9,
+     "avg": 12.79,
      "projAvg": 13.11,
      "gp": 15,
      "projWeek": 13.05
@@ -31726,8 +31726,8 @@
      "slot": "K",
      "nfl": "CIN",
      "injury": null,
-     "pts": 157.0,
-     "avg": 9.81,
+     "pts": 162.0,
+     "avg": 10.12,
      "projAvg": 8.89,
      "gp": 16,
      "projWeek": 9.02
@@ -32287,8 +32287,8 @@
      "slot": "QB",
      "nfl": "CIN",
      "injury": null,
-     "pts": 351.12,
-     "avg": 21.95,
+     "pts": 351.84,
+     "avg": 21.99,
      "projAvg": 9.92,
      "gp": 16,
      "projWeek": 20.53
@@ -32378,8 +32378,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 127.6,
-     "avg": 7.97,
+     "pts": 127.7,
+     "avg": 7.98,
      "projAvg": 8.78,
      "gp": 16,
      "projWeek": 8.72
@@ -32692,7 +32692,7 @@
    "projAvg": 6.95,
    "gp": 15,
    "projWeek": 13.55,
-   "owned": 60.4,
+   "owned": 60.3,
    "bye": false
   },
   {
@@ -32720,7 +32720,7 @@
    "projAvg": 7.31,
    "gp": 7,
    "projWeek": 15.21,
-   "owned": 41.1,
+   "owned": 41.0,
    "bye": false
   },
   {
@@ -32818,7 +32818,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 22.1,
+   "owned": 22.0,
    "bye": false
   },
   {
@@ -32846,7 +32846,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 15.0,
+   "owned": 15.1,
    "bye": false
   },
   {
@@ -32860,7 +32860,7 @@
    "projAvg": 7.57,
    "gp": 15,
    "projWeek": 0,
-   "owned": 14.1,
+   "owned": 14.0,
    "bye": false
   },
   {
@@ -32874,7 +32874,7 @@
    "projAvg": 0,
    "gp": 12,
    "projWeek": 0,
-   "owned": 80.1,
+   "owned": 80.0,
    "bye": false
   },
   {
@@ -32888,7 +32888,7 @@
    "projAvg": 7.06,
    "gp": 15,
    "projWeek": 8.01,
-   "owned": 62.6,
+   "owned": 62.5,
    "bye": false
   },
   {
@@ -32944,7 +32944,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 33.3,
+   "owned": 33.1,
    "bye": false
   },
   {
@@ -32958,7 +32958,7 @@
    "projAvg": 1.51,
    "gp": 14,
    "projWeek": 1.43,
-   "owned": 25.0,
+   "owned": 24.9,
    "bye": false
   },
   {
@@ -32986,7 +32986,7 @@
    "projAvg": 5.11,
    "gp": 6,
    "projWeek": 4.5,
-   "owned": 23.3,
+   "owned": 23.2,
    "bye": false
   },
   {
@@ -33084,7 +33084,7 @@
    "projAvg": 0,
    "gp": 4,
    "projWeek": 0,
-   "owned": 57.2,
+   "owned": 57.1,
    "bye": false
   },
   {
@@ -33294,7 +33294,7 @@
    "projAvg": 5.75,
    "gp": 13,
    "projWeek": 5.19,
-   "owned": 45.0,
+   "owned": 44.9,
    "bye": false
   },
   {
@@ -33350,7 +33350,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 35.9,
+   "owned": 35.8,
    "bye": false
   },
   {
@@ -33406,7 +33406,7 @@
    "projAvg": 6.5,
    "gp": 15,
    "projWeek": 6.17,
-   "owned": 22.6,
+   "owned": 22.5,
    "bye": false
   },
   {
@@ -33420,7 +33420,7 @@
    "projAvg": 6.4,
    "gp": 15,
    "projWeek": 6.31,
-   "owned": 17.0,
+   "owned": 16.9,
    "bye": false
   },
   {
@@ -33504,7 +33504,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 73.3,
+   "owned": 73.2,
    "bye": false
   },
   {
@@ -33518,7 +33518,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 64.9,
+   "owned": 65.1,
    "bye": false
   },
   {
@@ -33546,7 +33546,7 @@
    "projAvg": 0.65,
    "gp": 15,
    "projWeek": 4.53,
-   "owned": 50.9,
+   "owned": 50.8,
    "bye": false
   },
   {
@@ -33560,7 +33560,7 @@
    "projAvg": 0.57,
    "gp": 15,
    "projWeek": 3.63,
-   "owned": 46.1,
+   "owned": 46.0,
    "bye": false
   },
   {
@@ -33574,7 +33574,7 @@
    "projAvg": 0.7,
    "gp": 15,
    "projWeek": 6.69,
-   "owned": 40.2,
+   "owned": 40.1,
    "bye": false
   },
   {
@@ -33583,8 +33583,8 @@
    "pos": "D/ST",
    "nfl": "BAL",
    "injury": null,
-   "pts": 88.0,
-   "avg": 5.5,
+   "pts": 89.0,
+   "avg": 5.56,
    "projAvg": 0.72,
    "gp": 16,
    "projWeek": 3.55,
@@ -33602,7 +33602,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 5.05,
-   "owned": 34.5,
+   "owned": 34.4,
    "bye": false
   },
   {
@@ -33672,7 +33672,7 @@
    "projAvg": 0.44,
    "gp": 15,
    "projWeek": 3.64,
-   "owned": 19.6,
+   "owned": 19.5,
    "bye": false
   },
   {
@@ -33686,7 +33686,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 16.5,
+   "owned": 16.7,
    "bye": false
   },
   {
@@ -33728,7 +33728,7 @@
    "projAvg": 9.14,
    "gp": 15,
    "projWeek": 9.49,
-   "owned": 58.9,
+   "owned": 59.0,
    "bye": false
   },
   {
@@ -33826,7 +33826,7 @@
    "projAvg": 9.85,
    "gp": 4,
    "projWeek": 9.46,
-   "owned": 14.6,
+   "owned": 14.7,
    "bye": false
   },
   {
@@ -34573,7 +34573,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 39.9
+     "since": 40.0
     }
    ]
   },
@@ -35432,7 +35432,7 @@
      "name": "Ravens D/ST",
      "pos": "D/ST",
      "nfl": "BAL",
-     "since": 35.0
+     "since": 36.0
     }
    ]
   },
@@ -38970,7 +38970,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "nfl": "CIN",
-     "since": 97.5
+     "since": 97.6
     }
    ]
   },
@@ -39410,7 +39410,7 @@
      "name": "Evan McPherson",
      "pos": "K",
      "nfl": "CIN",
-     "since": 103.0
+     "since": 108.0
     }
    ]
   },
@@ -42255,7 +42255,7 @@
     "playerId": 3043078,
     "pos": "RB",
     "nfl": "BAL",
-    "pts": 232.48,
+    "pts": 232.98,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -42867,7 +42867,7 @@
     "playerId": 4239993,
     "pos": "WR",
     "nfl": "CIN",
-    "pts": 235.9,
+    "pts": 237.8,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -43407,7 +43407,7 @@
     "playerId": 3915511,
     "pos": "QB",
     "nfl": "CIN",
-    "pts": 351.48,
+    "pts": 351.84,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -44708,8 +44708,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 7,
-    "posFinish": 5,
-    "value": 2
+    "posFinish": 6,
+    "value": 1
    },
    {
     "overall": 149,
@@ -44721,13 +44721,13 @@
     "playerId": -16033,
     "pos": "D/ST",
     "nfl": "BAL",
-    "pts": 88.0,
+    "pts": 89.0,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 8,
-    "posFinish": 6,
-    "value": 2
+    "posFinish": 5,
+    "value": 3
    },
    {
     "overall": 150,
@@ -44933,7 +44933,7 @@
     "espnId": 3,
     "manager": "cody",
     "rank": 1,
-    "total": 2775.3,
+    "total": 2777.2,
     "grade": "A+",
     "best": 66,
     "worst": 55,
@@ -44957,7 +44957,7 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2601.34,
+    "total": 2602.84,
     "grade": "A",
     "best": 109,
     "worst": 49,
@@ -44970,7 +44970,7 @@
     "espnId": 9,
     "manager": "kyle",
     "rank": 4,
-    "total": 2598.28,
+    "total": 2598.64,
     "grade": "A",
     "best": 96,
     "worst": 36,
@@ -47148,8 +47148,8 @@
      "slot": "RB/WR/TE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 235.9,
-     "avg": 16.85,
+     "pts": 237.8,
+     "avg": 16.99,
      "projAvg": 13.85,
      "gp": 14,
      "projWeek": 14.27,
@@ -47672,8 +47672,8 @@
      "slot": "RB",
      "nfl": "BAL",
      "injury": null,
-     "pts": 232.48,
-     "avg": 14.53,
+     "pts": 232.98,
+     "avg": 14.56,
      "projAvg": 11.33,
      "gp": 16,
      "projWeek": 12.63,
@@ -47941,8 +47941,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 190.0,
-     "avg": 12.67,
+     "pts": 191.9,
+     "avg": 12.79,
      "projAvg": 13.11,
      "gp": 15,
      "projWeek": 13.05,
@@ -48195,8 +48195,8 @@
      "slot": "K",
      "nfl": "CIN",
      "injury": null,
-     "pts": 157.0,
-     "avg": 9.81,
+     "pts": 162.0,
+     "avg": 10.12,
      "projAvg": 8.89,
      "gp": 16,
      "projWeek": 9.02,
@@ -48836,8 +48836,8 @@
      "slot": "QB",
      "nfl": "CIN",
      "injury": null,
-     "pts": 351.12,
-     "avg": 21.95,
+     "pts": 351.84,
+     "avg": 21.99,
      "projAvg": 9.92,
      "gp": 16,
      "projWeek": 20.53,
@@ -48938,8 +48938,8 @@
      "slot": "BE",
      "nfl": "CIN",
      "injury": null,
-     "pts": 127.6,
-     "avg": 7.97,
+     "pts": 127.7,
+     "avg": 7.98,
      "projAvg": 8.78,
      "gp": 16,
      "projWeek": 8.72,
