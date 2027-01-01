@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T00:00+00:00",
+ "updated": "2027-01-01T00:10+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28454,8 +28454,6 @@
         "slot": "BE",
         "pts": 0,
         "proj": 9.08,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 9.08
        },
        {
@@ -28530,6 +28528,16 @@
         "projLive": 20.53
        },
        {
+        "id": 4711533,
+        "name": "Ollie Gordon II",
+        "pos": "RB",
+        "nfl": "MIA",
+        "slot": "RB",
+        "pts": 0,
+        "proj": 13.15,
+        "projLive": 13.15
+       },
+       {
         "id": 4567104,
         "name": "Will Reichard",
         "pos": "K",
@@ -28538,18 +28546,6 @@
         "pts": 0,
         "proj": 8.41,
         "projLive": 8.41
-       },
-       {
-        "id": 3117251,
-        "name": "Christian McCaffrey",
-        "pos": "RB",
-        "nfl": "SF",
-        "slot": "RB",
-        "pts": 0,
-        "proj": 0,
-        "status": "doubtful",
-        "tag": "doubtful",
-        "projLive": 0
        },
        {
         "id": -16005,
@@ -28606,14 +28602,16 @@
         "projLive": 9.32
        },
        {
-        "id": 4711533,
-        "name": "Ollie Gordon II",
+        "id": 3117251,
+        "name": "Christian McCaffrey",
         "pos": "RB",
-        "nfl": "MIA",
+        "nfl": "SF",
         "slot": "BE",
         "pts": 0,
-        "proj": 13.15,
-        "projLive": 13.15
+        "proj": 0,
+        "status": "doubtful",
+        "tag": "doubtful",
+        "projLive": 0
        },
        {
         "id": 3116389,
@@ -28646,7 +28644,7 @@
         "projLive": 11.33
        }
       ],
-      "projLive": 127.32
+      "projLive": 140.47
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -31714,7 +31712,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SEA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 118.7,
      "avg": 9.89,
      "projAvg": 17.22,
@@ -32312,7 +32310,7 @@
      "id": 4711533,
      "name": "Ollie Gordon II",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "MIA",
      "injury": null,
      "pts": 143.5,
@@ -32338,7 +32336,7 @@
      "id": 3117251,
      "name": "Christian McCaffrey",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "SF",
      "injury": "DOUBTFUL",
      "pts": 322.6,
@@ -48182,7 +48180,7 @@
      "pos": "RB",
      "slot": "BE",
      "nfl": "SEA",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 118.7,
      "avg": 9.89,
      "projAvg": 17.22,
@@ -48867,7 +48865,7 @@
      "id": 4711533,
      "name": "Ollie Gordon II",
      "pos": "RB",
-     "slot": "BE",
+     "slot": "RB",
      "nfl": "MIA",
      "injury": null,
      "pts": 143.5,
@@ -48895,7 +48893,7 @@
      "id": 3117251,
      "name": "Christian McCaffrey",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "BE",
      "nfl": "SF",
      "injury": "DOUBTFUL",
      "pts": 322.6,
