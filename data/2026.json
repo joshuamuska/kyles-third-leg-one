@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T13:17+00:00",
+ "updated": "2027-01-01T14:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -32664,7 +32664,7 @@
    "projAvg": 8.81,
    "gp": 15,
    "projWeek": 16.97,
-   "owned": 73.5,
+   "owned": 73.6,
    "bye": false
   },
   {
@@ -32678,7 +32678,7 @@
    "projAvg": 6.71,
    "gp": 16,
    "projWeek": 13.23,
-   "owned": 61.0,
+   "owned": 61.1,
    "bye": false
   },
   {
@@ -32692,7 +32692,7 @@
    "projAvg": 6.95,
    "gp": 15,
    "projWeek": 13.55,
-   "owned": 59.9,
+   "owned": 60.0,
    "bye": false
   },
   {
@@ -32734,7 +32734,7 @@
    "projAvg": 6.74,
    "gp": 14,
    "projWeek": 12.43,
-   "owned": 39.0,
+   "owned": 39.1,
    "bye": false
   },
   {
@@ -32748,7 +32748,7 @@
    "projAvg": 6.68,
    "gp": 12,
    "projWeek": 14.47,
-   "owned": 37.5,
+   "owned": 37.6,
    "bye": false
   },
   {
@@ -32790,7 +32790,7 @@
    "projAvg": 7.95,
    "gp": 9,
    "projWeek": 16.36,
-   "owned": 25.7,
+   "owned": 25.8,
    "bye": false
   },
   {
@@ -32804,7 +32804,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 23.1,
+   "owned": 23.0,
    "bye": false
   },
   {
@@ -32846,7 +32846,7 @@
    "projAvg": 7.67,
    "gp": 7,
    "projWeek": 15.96,
-   "owned": 15.3,
+   "owned": 15.4,
    "bye": false
   },
   {
@@ -32888,7 +32888,7 @@
    "projAvg": 7.06,
    "gp": 15,
    "projWeek": 8.01,
-   "owned": 62.4,
+   "owned": 62.6,
    "bye": false
   },
   {
@@ -32944,7 +32944,7 @@
    "projAvg": 5.08,
    "gp": 8,
    "projWeek": 5.22,
-   "owned": 32.7,
+   "owned": 32.8,
    "bye": false
   },
   {
@@ -32990,20 +32990,6 @@
    "bye": false
   },
   {
-   "id": 4429023,
-   "name": "MarShawn Lloyd",
-   "pos": "RB",
-   "nfl": "GB",
-   "injury": null,
-   "pts": 61.3,
-   "avg": 6.13,
-   "projAvg": 0,
-   "gp": 10,
-   "projWeek": 0,
-   "owned": 19.1,
-   "bye": true
-  },
-  {
    "id": 4429013,
    "name": "Tank Bigsby",
    "pos": "RB",
@@ -33018,6 +33004,20 @@
    "bye": false
   },
   {
+   "id": 4429023,
+   "name": "MarShawn Lloyd",
+   "pos": "RB",
+   "nfl": "GB",
+   "injury": null,
+   "pts": 61.3,
+   "avg": 6.13,
+   "projAvg": 0,
+   "gp": 10,
+   "projWeek": 0,
+   "owned": 19.1,
+   "bye": true
+  },
+  {
    "id": 4601080,
    "name": "Raheim Sanders",
    "pos": "RB",
@@ -33028,7 +33028,7 @@
    "projAvg": 1.34,
    "gp": 10,
    "projWeek": 1.41,
-   "owned": 18.7,
+   "owned": 18.8,
    "bye": false
   },
   {
@@ -33112,7 +33112,7 @@
    "projAvg": 8.37,
    "gp": 10,
    "projWeek": 7.76,
-   "owned": 33.9,
+   "owned": 34.0,
    "bye": false
   },
   {
@@ -33182,7 +33182,7 @@
    "projAvg": 7.14,
    "gp": 15,
    "projWeek": 7.5,
-   "owned": 28.0,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -33196,7 +33196,7 @@
    "projAvg": 2.4,
    "gp": 8,
    "projWeek": 2.55,
-   "owned": 27.8,
+   "owned": 27.7,
    "bye": false
   },
   {
@@ -33224,7 +33224,7 @@
    "projAvg": 9.56,
    "gp": 15,
    "projWeek": 8.92,
-   "owned": 23.6,
+   "owned": 23.7,
    "bye": false
   },
   {
@@ -33266,7 +33266,7 @@
    "projAvg": 5.76,
    "gp": 15,
    "projWeek": 7.29,
-   "owned": 17.4,
+   "owned": 17.5,
    "bye": false
   },
   {
@@ -33312,20 +33312,6 @@
    "bye": false
   },
   {
-   "id": 4430539,
-   "name": "Brenton Strange",
-   "pos": "TE",
-   "nfl": "JAX",
-   "injury": null,
-   "pts": 107.4,
-   "avg": 7.67,
-   "projAvg": 6.35,
-   "gp": 14,
-   "projWeek": 6.28,
-   "owned": 37.3,
-   "bye": false
-  },
-  {
    "id": 4243331,
    "name": "Cade Otton",
    "pos": "TE",
@@ -33336,7 +33322,21 @@
    "projAvg": 7.04,
    "gp": 15,
    "projWeek": 6.92,
-   "owned": 37.3,
+   "owned": 37.4,
+   "bye": false
+  },
+  {
+   "id": 4430539,
+   "name": "Brenton Strange",
+   "pos": "TE",
+   "nfl": "JAX",
+   "injury": null,
+   "pts": 107.4,
+   "avg": 7.67,
+   "projAvg": 6.35,
+   "gp": 14,
+   "projWeek": 6.28,
+   "owned": 37.4,
    "bye": false
   },
   {
@@ -33350,7 +33350,7 @@
    "projAvg": 14.47,
    "gp": 14,
    "projWeek": 7.64,
-   "owned": 35.8,
+   "owned": 35.9,
    "bye": false
   },
   {
@@ -33364,7 +33364,7 @@
    "projAvg": 6.47,
    "gp": 16,
    "projWeek": 6.64,
-   "owned": 27.9,
+   "owned": 28.0,
    "bye": false
   },
   {
@@ -33434,7 +33434,7 @@
    "projAvg": 0,
    "gp": 14,
    "projWeek": 0,
-   "owned": 16.0,
+   "owned": 16.1,
    "bye": false
   },
   {
@@ -33504,7 +33504,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.89,
-   "owned": 72.9,
+   "owned": 72.8,
    "bye": false
   },
   {
@@ -33518,7 +33518,7 @@
    "projAvg": 0.73,
    "gp": 15,
    "projWeek": 7.47,
-   "owned": 65.6,
+   "owned": 65.8,
    "bye": false
   },
   {
@@ -33532,7 +33532,7 @@
    "projAvg": 0.86,
    "gp": 15,
    "projWeek": 7.35,
-   "owned": 63.7,
+   "owned": 63.8,
    "bye": false
   },
   {
@@ -33560,7 +33560,7 @@
    "projAvg": 0.57,
    "gp": 15,
    "projWeek": 3.63,
-   "owned": 45.8,
+   "owned": 45.9,
    "bye": false
   },
   {
@@ -33602,7 +33602,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 5.05,
-   "owned": 34.3,
+   "owned": 34.4,
    "bye": false
   },
   {
@@ -33630,7 +33630,7 @@
    "projAvg": 0.63,
    "gp": 15,
    "projWeek": 6.88,
-   "owned": 28.0,
+   "owned": 28.1,
    "bye": false
   },
   {
@@ -33686,7 +33686,7 @@
    "projAvg": 0.49,
    "gp": 15,
    "projWeek": 7.01,
-   "owned": 17.0,
+   "owned": 17.1,
    "bye": false
   },
   {
@@ -33700,7 +33700,7 @@
    "projAvg": 0.69,
    "gp": 15,
    "projWeek": 4.73,
-   "owned": 15.0,
+   "owned": 15.1,
    "bye": false
   },
   {
@@ -33756,7 +33756,7 @@
    "projAvg": 8.04,
    "gp": 15,
    "projWeek": 8.56,
-   "owned": 33.9,
+   "owned": 34.0,
    "bye": false
   },
   {
@@ -33784,7 +33784,7 @@
    "projAvg": 0,
    "gp": 11,
    "projWeek": 0,
-   "owned": 27.9,
+   "owned": 27.8,
    "bye": true
   },
   {
@@ -33798,7 +33798,7 @@
    "projAvg": 8.59,
    "gp": 15,
    "projWeek": 8.48,
-   "owned": 26.9,
+   "owned": 27.0,
    "bye": false
   },
   {
@@ -33826,7 +33826,7 @@
    "projAvg": 9.85,
    "gp": 4,
    "projWeek": 9.46,
-   "owned": 14.8,
+   "owned": 14.9,
    "bye": false
   },
   {
@@ -33840,7 +33840,7 @@
    "projAvg": 9.51,
    "gp": 15,
    "projWeek": 9.25,
-   "owned": 14.6,
+   "owned": 14.7,
    "bye": false
   },
   {
@@ -33854,7 +33854,7 @@
    "projAvg": 0,
    "gp": 5,
    "projWeek": 0,
-   "owned": 14.2,
+   "owned": 14.1,
    "bye": true
   },
   {
@@ -33882,7 +33882,7 @@
    "projAvg": 9.06,
    "gp": 15,
    "projWeek": 9.35,
-   "owned": 12.6,
+   "owned": 12.7,
    "bye": false
   },
   {
@@ -33896,7 +33896,7 @@
    "projAvg": 8.29,
    "gp": 15,
    "projWeek": 8.09,
-   "owned": 10.6,
+   "owned": 10.7,
    "bye": false
   },
   {
