@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T01:10+00:00",
+ "updated": "2027-01-01T01:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -28366,7 +28366,7 @@
         "slot": "K",
         "pts": 0,
         "proj": 9.02,
-        "projLive": 9.02
+        "projLive": 8.91
        }
       ],
       "bench": [
@@ -28378,7 +28378,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 13.05,
-        "projLive": 13.05
+        "projLive": 12.89
        },
        {
         "id": 4880281,
@@ -28469,7 +28469,7 @@
         "projLive": 2.68
        }
       ],
-      "projLive": 143.0
+      "projLive": 142.99
      },
      "away": {
       "espnId": 9,
@@ -28525,7 +28525,7 @@
         "slot": "QB",
         "pts": 0,
         "proj": 20.53,
-        "projLive": 20.53
+        "projLive": 20.28
        },
        {
         "id": 4711533,
@@ -28621,7 +28621,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 8.72,
-        "projLive": 8.72
+        "projLive": 8.61
        },
        {
         "id": 5081432,
@@ -28644,7 +28644,7 @@
         "projLive": 11.33
        }
       ],
-      "projLive": 140.47
+      "projLive": 140.45
      },
      "playoff": true,
      "type": "WINNERS_BRACKET",
@@ -28699,7 +28699,7 @@
         "slot": "RB/WR/TE",
         "pts": 0,
         "proj": 14.27,
-        "projLive": 14.27
+        "projLive": 14.09
        },
        {
         "id": 4248528,
@@ -28874,7 +28874,7 @@
         "projLive": 10.53
        }
       ],
-      "projLive": 148.98
+      "projLive": 148.97
      },
      "away": {
       "espnId": 2,
@@ -28890,7 +28890,7 @@
         "slot": "WR",
         "pts": 0,
         "proj": 20.96,
-        "projLive": 20.96
+        "projLive": 20.7
        },
        {
         "id": 4361307,
@@ -29075,7 +29075,7 @@
         "projLive": 7.74
        }
       ],
-      "projLive": 139.62
+      "projLive": 139.6
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29288,7 +29288,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 12.63,
-        "projLive": 12.63
+        "projLive": 12.47
        },
        {
         "id": 4430737,
@@ -29461,7 +29461,7 @@
         "projLive": 8.63
        }
       ],
-      "projLive": 124.29
+      "projLive": 124.27
      },
      "playoff": true,
      "type": "WINNERS_CONSOLATION_LADDER",
@@ -29627,7 +29627,7 @@
         "slot": "BE",
         "pts": 0,
         "proj": 10.19,
-        "projLive": 10.19
+        "projLive": 10.06
        },
        {
         "id": 4242557,
@@ -29668,7 +29668,7 @@
       "espnId": 7,
       "manager": "brad",
       "name": "Free Josh Jacobs",
-      "score": 0,
+      "score": 1.9,
       "starters": [
        {
         "id": 4432665,
@@ -29698,9 +29698,9 @@
         "pos": "WR",
         "nfl": "BAL",
         "slot": "WR",
-        "pts": 0,
+        "pts": 1.9,
         "proj": 15.03,
-        "projLive": 15.03
+        "projLive": 16.75
        },
        {
         "id": 3915416,
@@ -29867,7 +29867,7 @@
         "projLive": 2.19
        }
       ],
-      "projLive": 137.64
+      "projLive": 139.52
      },
      "playoff": true,
      "type": "LOSERS_CONSOLATION_LADDER",
@@ -29982,7 +29982,7 @@
         "slot": "RB",
         "pts": 0,
         "proj": 12.6,
-        "projLive": 12.6
+        "projLive": 12.45
        },
        {
         "id": -16027,
@@ -30006,7 +30006,7 @@
         "proj": 0,
         "status": "injury reserve",
         "tag": "injury reserve",
-        "projLive": 0
+        "projLive": 0.0
        },
        {
         "id": 4696981,
@@ -30069,7 +30069,7 @@
         "projLive": 1.64
        }
       ],
-      "projLive": 128.91
+      "projLive": 128.9
      },
      "away": {
       "espnId": 10,
@@ -31727,9 +31727,9 @@
      "nfl": "CIN",
      "injury": null,
      "pts": 146.0,
-     "avg": 9.73,
+     "avg": 9.12,
      "projAvg": 8.89,
-     "gp": 15,
+     "gp": 16,
      "projWeek": 9.02
     },
     {
@@ -31783,10 +31783,10 @@
      "slot": "WR",
      "nfl": "BAL",
      "injury": null,
-     "pts": 217.4,
-     "avg": 15.53,
+     "pts": 219.3,
+     "avg": 14.62,
      "projAvg": 14.1,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 15.03
     },
     {
@@ -33583,10 +33583,10 @@
    "pos": "D/ST",
    "nfl": "BAL",
    "injury": null,
-   "pts": 85.0,
-   "avg": 5.67,
+   "pts": 95.0,
+   "avg": 5.94,
    "projAvg": 0.72,
-   "gp": 15,
+   "gp": 16,
    "projWeek": 3.55,
    "owned": 38.0,
    "bye": false
@@ -33611,10 +33611,10 @@
    "pos": "D/ST",
    "nfl": "CIN",
    "injury": null,
-   "pts": 84.0,
-   "avg": 5.6,
+   "pts": 94.0,
+   "avg": 5.88,
    "projAvg": 0.71,
-   "gp": 15,
+   "gp": 16,
    "projWeek": 6.17,
    "owned": 29.3,
    "bye": false
@@ -35432,7 +35432,7 @@
      "name": "Ravens D/ST",
      "pos": "D/ST",
      "nfl": "BAL",
-     "since": 32.0
+     "since": 42.0
     }
    ]
   },
@@ -37816,7 +37816,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 36.0
+     "since": 46.0
     }
    ]
   },
@@ -38032,7 +38032,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 36.0
+     "since": 46.0
     }
    ]
   },
@@ -39437,7 +39437,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 44.0
+     "since": 54.0
     }
    ]
   },
@@ -39456,7 +39456,7 @@
      "name": "Jacoby Brissett",
      "pos": "QB",
      "nfl": "BAL",
-     "since": 105.68
+     "since": 106.04
     },
     {
      "player": 4430968,
@@ -40312,7 +40312,7 @@
      "name": "Bengals D/ST",
      "pos": "D/ST",
      "nfl": "CIN",
-     "since": 57.0
+     "since": 67.0
     }
    ]
   },
@@ -42705,7 +42705,7 @@
     "playerId": 4429615,
     "pos": "WR",
     "nfl": "BAL",
-    "pts": 217.4,
+    "pts": 219.3,
     "kept": true,
     "keeper": false,
     "bid": null,
@@ -44510,8 +44510,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 1,
-    "posFinish": 6,
-    "value": -5
+    "posFinish": 7,
+    "value": -6
    },
    {
     "overall": 138,
@@ -44708,8 +44708,8 @@
     "keeper": false,
     "bid": null,
     "posDraft": 7,
-    "posFinish": 5,
-    "value": 2
+    "posFinish": 6,
+    "value": 1
    },
    {
     "overall": 149,
@@ -44721,13 +44721,13 @@
     "playerId": -16033,
     "pos": "D/ST",
     "nfl": "BAL",
-    "pts": 85.0,
+    "pts": 95.0,
     "kept": false,
     "keeper": false,
     "bid": null,
     "posDraft": 8,
-    "posFinish": 7,
-    "value": 1
+    "posFinish": 5,
+    "value": 3
    },
    {
     "overall": 150,
@@ -44957,8 +44957,8 @@
     "espnId": 5,
     "manager": "tyler",
     "rank": 3,
-    "total": 2578.24,
-    "grade": "A-",
+    "total": 2588.24,
+    "grade": "A",
     "best": 109,
     "worst": 49,
     "keepers": [
@@ -45020,7 +45020,7 @@
     "espnId": 7,
     "manager": "brad",
     "rank": 8,
-    "total": 2174.84,
+    "total": 2176.74,
     "grade": "C+",
     "best": 104,
     "worst": 64,
@@ -48196,9 +48196,9 @@
      "nfl": "CIN",
      "injury": null,
      "pts": 146.0,
-     "avg": 9.73,
+     "avg": 9.12,
      "projAvg": 8.89,
-     "gp": 15,
+     "gp": 16,
      "projWeek": 9.02,
      "how": "fa"
     },
@@ -48260,10 +48260,10 @@
      "slot": "WR",
      "nfl": "BAL",
      "injury": null,
-     "pts": 217.4,
-     "avg": 15.53,
+     "pts": 219.3,
+     "avg": 14.62,
      "projAvg": 14.1,
-     "gp": 14,
+     "gp": 15,
      "projWeek": 15.03,
      "how": "draft",
      "round": 4,
