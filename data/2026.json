@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2027-01-01T17:46+00:00",
+ "updated": "2027-01-01T18:17+00:00",
  "regularSeasonWeeks": 14,
  "playoffTeams": 6,
  "currentWeek": 17,
@@ -29318,8 +29318,6 @@
         "slot": "TE",
         "pts": 0,
         "proj": 8.02,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 8.02
        },
        {
@@ -29900,8 +29898,6 @@
         "slot": "WR",
         "pts": 0,
         "proj": 14.81,
-        "status": "questionable",
-        "tag": "questionable",
         "projLive": 14.81
        },
        {
@@ -31343,7 +31339,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 121.4,
      "avg": 8.09,
      "projAvg": 15.95,
@@ -31995,7 +31991,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 204.7,
      "avg": 14.62,
      "projAvg": 29.51,
@@ -47751,7 +47747,7 @@
      "pos": "TE",
      "slot": "TE",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 121.4,
      "avg": 8.09,
      "projAvg": 15.95,
@@ -48504,7 +48500,7 @@
      "pos": "WR",
      "slot": "WR",
      "nfl": "ATL",
-     "injury": "QUESTIONABLE",
+     "injury": null,
      "pts": 204.7,
      "avg": 14.62,
      "projAvg": 29.51,
